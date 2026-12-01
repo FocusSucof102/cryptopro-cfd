@@ -1,5 +1,5 @@
 # 🧠 PEŁNA CZARNA SKRZYNKA 24H DO DOGŁĘBNEJ ANALIZY AI
-Okres: 2026-11-22 22:41:59 -> 2026-12-01 21:46:52
+Okres: 2026-11-22 22:41:59 -> 2026-12-01 22:44:01
 
 === ANALITYKA SESJI DOBOWYCH ===
 {
@@ -63,7 +63,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-01 21:46:52
     "losses": 0,
     "label": "Quantum Wave Interference"
   },
-  "last_learn": "2026-12-01 21:18"
+  "last_learn": "2026-12-01 22:41"
 }
 
 === nzt_synapses.json ===
@@ -81,8 +81,82 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-01 21:46:52
   "side_bias": "BOTH",
   "net_r": 29.55,
   "samples": 45,
-  "ts": "2026-12-01 21:17"
+  "ts": "2026-12-01 22:40"
 }
+
+=== evolution_tournament.json ===
+{
+  "schema_version": 1,
+  "updated_at_utc": "2026-12-01T21:40:19.392812+00:00",
+  "leader": "CHAMPION_LIVE",
+  "active_weights": {
+    "CHAMPION_LIVE": 1.0,
+    "SNIPER_STRICT": 1.0,
+    "MOMENTUM_RIDER": 1.0,
+    "MEAN_REVERSION_FVG": 1.0,
+    "MUTANT_EXPLORER": 1.0
+  },
+  "last_prices": {
+    "BTCUSDT": 60279.1,
+    "ETHUSDT": 1677.79,
+    "SOXLUSDT": 45.24,
+    "XAUUSDT": 3612.38,
+    "ZECUSDT": 845.59,
+    "TSLAUSDT": 423.8,
+    "ANTUSDT": 110.46,
+    "SKHYNIXUSDT": 974.19,
+    "SOXSUSDT": 41.954,
+    "NVDAUSDT": 157.15,
+    "MVLLUSDT": 8.99,
+    "AMZNUSDT": 261.98,
+    "LITEUSDT": 576.21,
+    "PUMPUSDT": 0.002947,
+    "MSTUUSDT": 10.4706,
+    "PROMUSDT": 4.4343,
+    "MONUSDT": 0.00893,
+    "NOKSTOCKUSDT": 8.12,
+    "ETCUSDT": 5.747,
+    "TWASXUSDT": 17.498
+  },
+  "strategies": {
+    "CHAMPION_LIVE": {
+      "open_positions": {},
+      "closed_trades": [],
+      "resolved_count": 0,
+      "net_r": 0.0,
+      "weighted_net_r": 0.0
+    },
+    "SNIPER_STRICT": {
+      "open_positions": {},
+      "closed_trades": [],
+      "resolved_count": 0,
+      "net_r": 0.0,
+      "weighted_net_r": 0.0
+    },
+    "MOMENTUM_RIDER": {
+      "open_positions": {},
+      "closed_trades": [],
+      "resolved_count": 0,
+      "net_r": 0.0,
+      "weighted_net_r": 0.0
+    },
+    "MEAN_REVERSION_FVG": {
+      "open_positions": {},
+      "closed_trades": [],
+      "resolved_count": 0,
+      "net_r": 0.0,
+      "weighted_net_r": 0.0
+    },
+    "MUTANT_EXPLORER": {
+      "open_positions": {},
+      "closed_trades": [],
+      "resolved_count": 0,
+      "net_r": 0.0,
+      "weighted_net_r": 0.0
+    }
+  }
+}
+
 
 === tuner_state.json ===
 {
@@ -93,7 +167,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-01 21:46:52
     "PLATINUM",
     "GOLD"
   ],
-  "last_tune_ts": 1796157192.0831957,
+  "last_tune_ts": 1796160978.9705017,
   "notes": "Skan 45-100% (4 poziomy) | Alerty od 58%"
 }
 
@@ -1766,6 +1840,26 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-01 21:46:52
     "ts": "2026-12-01 20:23:01",
     "status": "PASS",
     "summary": "QA 5.0 PRO+ | Docs:226 | 675279MB | 9/9 ETAPOW OK | Pule: 48/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+  },
+  {
+    "ts": "2026-12-01 22:35:37",
+    "status": "UNRESOLVED",
+    "error": "RuntimeError: QA 5.0 Scope-Guard: Niezdefiniowana zmienna '__file__' w auto_repair_mod.py:108 (run_synthetic_pipeline_canary)!"
+  },
+  {
+    "ts": "2026-12-01 22:38:02",
+    "status": "UNRESOLVED",
+    "error": "RuntimeError: QA 5.0 Scope-Guard: Niezdefiniowana zmienna '__file__' w auto_repair_mod.py:108 (run_synthetic_pipeline_canary)!"
+  },
+  {
+    "ts": "2026-12-01 22:38:41",
+    "status": "UNRESOLVED",
+    "error": "RuntimeError: QA 5.0 Scope-Guard: Niezdefiniowana zmienna '__file__' w crypto_pro.py:2721 (cfd_live_bg_loop)!"
+  },
+  {
+    "ts": "2026-12-01 22:39:51",
+    "status": "PASS",
+    "summary": "QA 5.0 PRO+ | Docs:240 | 674834MB | 9/9 ETAPOW OK | Pule: 46/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
   }
 ]
 

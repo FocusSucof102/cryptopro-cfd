@@ -88,5 +88,20 @@
     "ts": "2026-12-01 22:35:37",
     "status": "UNRESOLVED",
     "error": "RuntimeError: QA 5.0 Scope-Guard: Niezdefiniowana zmienna '__file__' w auto_repair_mod.py:108 (run_synthetic_pipeline_canary)!"
+  },
+  {
+    "ts": "2026-12-01 22:38:02",
+    "status": "UNRESOLVED",
+    "error": "RuntimeError: QA 5.0 Scope-Guard: Niezdefiniowana zmienna '__file__' w auto_repair_mod.py:108 (run_synthetic_pipeline_canary)!"
+  },
+  {
+    "ts": "2026-12-01 22:38:41",
+    "status": "UNRESOLVED",
+    "error": "RuntimeError: QA 5.0 Scope-Guard: Niezdefiniowana zmienna '__file__' w crypto_pro.py:2721 (cfd_live_bg_loop)!"
+  },
+  {
+    "ts": "2026-12-01 22:39:51",
+    "status": "PASS",
+    "summary": "QA 5.0 PRO+ | Docs:240 | 674834MB | 9/9 ETAPOW OK | Pule: 46/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
   }
 ]
