@@ -846,6 +846,176 @@ def apply_market_regime_to_hits(hits):
         )
     return regime_state
 
+def build_tg_sector_summary_table(hits, total_scanned, raw_counts):
+    """Builds a compact Telegram summary with signal groups and live engine status."""
+    grouped_hits = {"A": [], "B": [], "C": []}
+    for hit in hits if isinstance(hits, list) else []:
+        if not isinstance(hit, dict):
+            continue
+        try:
+            probability = float(hit.get("win_prob", 0) or 0)
+        except (TypeError, ValueError):
+            continue
+        if not math.isfinite(probability):
+            continue
+        if probability >= 75:
+            group_name = "A"
+        elif probability >= 60:
+            group_name = "B"
+        elif probability >= 45:
+            group_name = "C"
+        else:
+            continue
+        grouped_hits[group_name].append((probability, hit))
+
+    raw_counts = raw_counts if isinstance(raw_counts, dict) else {}
+    try:
+        raw_a = max(0, int(raw_counts.get("A", 0) or 0))
+        raw_b = max(0, int(raw_counts.get("B", 0) or 0))
+        raw_c = max(0, int(raw_counts.get("C", 0) or 0))
+    except (TypeError, ValueError) as err:
+        print(f"TG_SUMMARY_COUNTS_ERR: {type(err).__name__}: {err}", flush=True)
+        raw_a = raw_b = raw_c = 0
+
+    table_lines = [
+        f"SKAN {max(0, int(total_scanned or 0))} | SUROWE A:{raw_a} B:{raw_b} C:{raw_c}",
+        f"{'PARA':<7} | {'SEKTOR':<7} | {'KIER':<5} | {'%':>3} | {'WER':<5}",
+    ]
+    for group_name, group_label in (
+        ("A", "A (>=75%)"),
+        ("B", "B (60-74%)"),
+        ("C", "C (45-59% Kalibracja)"),
+    ):
+        rows = sorted(grouped_hits[group_name], key=lambda row: -row[0])
+        table_lines.append(f"{group_label} ({len(rows)})")
+        if not rows:
+            table_lines.append("brak")
+            continue
+        for probability, hit in rows[:20]:
+            symbol = str(hit.get("symbol", "") or "").upper()
+            if symbol.endswith("USDT"):
+                symbol = symbol[:-4]
+            sector = str(hit.get("cluster") or hit.get("sector") or "")
+            if not sector:
+                sector = cluster_liquidation_mod.CLUSTER_BY_BASE.get(symbol, "L1_ALT")
+            direction = str(hit.get("side", "") or "").upper()
+            if hit.get("correlation_guard") == "CORRELATION_GUARD":
+                verification = "BLOK"
+            else:
+                verification = "FULL" if probability >= 60 else "KALIB"
+            row = (
+                f"{symbol[:7]:<7} | {sector[:7]:<7} | {direction[:5]:<5} | "
+                f"{round(probability):>3} | {verification:<5}"
+            )
+            table_lines.append(
+                row.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+            )
+        if len(rows) > 20:
+            table_lines.append(f"pozostale: +{len(rows) - 20} poz.")
+
+    regime_state = LATEST.get("market_regime", {})
+    if not isinstance(regime_state, dict) or not regime_state:
+        try:
+            regime_state = regime_predictor_mod.get_cached_regime()
+        except (OSError, TypeError, ValueError) as err:
+            print(f"TG_SUMMARY_REGIME_ERR: {type(err).__name__}: {err}", flush=True)
+            regime_state = {}
+    if not isinstance(regime_state, dict):
+        regime_state = {}
+    regime_name = str(regime_state.get("regime", "UNKNOWN"))
+    calibration_regime = regime_name
+    try:
+        risk_multiplier = float(regime_state.get("risk_multiplier", 1.0))
+    except (TypeError, ValueError) as err:
+        print(f"TG_SUMMARY_RISK_MULTIPLIER_ERR: {type(err).__name__}: {err}", flush=True)
+        risk_multiplier = 1.0
+    if not math.isfinite(risk_multiplier):
+        risk_multiplier = 1.0
+    regime_name = regime_name.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    try:
+        tuner_params = atm.get_tuner_params()
+        min_probability = int(tuner_params.get("min_prob", 58))
+    except (AttributeError, TypeError, ValueError) as err:
+        print(f"TG_SUMMARY_TUNER_ERR: {type(err).__name__}: {err}", flush=True)
+        min_probability = 58
+
+    calibration_n = 0
+    minimum_samples = int(getattr(self_learning_loop_mod, "MIN_CALIBRATION_SAMPLES", 20))
+    calibration_file = getattr(self_learning_loop_mod, "CALIBRATION_WEIGHTS_FILE", "")
+    try:
+        current_session = str(apm.get_session_badge() or "")
+        calibration_key = json.dumps(
+            [calibration_regime, current_session],
+            ensure_ascii=False,
+            separators=(",", ":"),
+        )
+        if calibration_file and os.path.exists(calibration_file):
+            with open(calibration_file, "r", encoding="utf-8") as weights_file:
+                weights_data = json.load(weights_file)
+            if isinstance(weights_data, dict):
+                minimum_samples = int(weights_data.get("min_samples", minimum_samples))
+                group_data = weights_data.get("groups", {}).get(calibration_key, {})
+                if isinstance(group_data, dict):
+                    calibration_n = max(0, int(group_data.get("n", 0) or 0))
+    except (OSError, AttributeError, KeyError, TypeError, ValueError) as err:
+        print(f"TG_SUMMARY_CALIBRATION_ERR: {type(err).__name__}: {err}", flush=True)
+
+    tournament_positions = 0
+    tournament_leader = "CHAMPION_LIVE"
+    tournament_path = os.path.abspath(
+        getattr(atm, "TOURNAMENT_FILE", "evolution_tournament.json")
+    )
+    try:
+        if os.path.exists(tournament_path):
+            with open(tournament_path, "r", encoding="utf-8") as tournament_file:
+                tournament_data = json.load(tournament_file)
+            if isinstance(tournament_data, dict):
+                tournament_leader = str(tournament_data.get("leader") or tournament_leader)
+                strategies = tournament_data.get("strategies", {})
+                if isinstance(strategies, dict):
+                    tournament_positions = sum(
+                        len(strategy.get("open_positions", {}))
+                        for strategy in strategies.values()
+                        if isinstance(strategy, dict)
+                        and isinstance(strategy.get("open_positions", {}), dict)
+                    )
+    except (OSError, AttributeError, TypeError, ValueError) as err:
+        print(f"TG_SUMMARY_TOURNAMENT_ERR: {type(err).__name__}: {err}", flush=True)
+    tournament_leader = tournament_leader.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+    open_forecasts = audited_forecasts = 0
+    try:
+        ledger_path = getattr(self_learning_loop_mod, "FORECAST_LEDGER_FILE", "")
+        if ledger_path and os.path.exists(ledger_path):
+            with open(ledger_path, "r", encoding="utf-8") as ledger_file:
+                forecast_ledger = json.load(ledger_file)
+            if isinstance(forecast_ledger, list):
+                open_forecasts = sum(
+                    1 for row in forecast_ledger
+                    if isinstance(row, dict) and str(row.get("status", "")).upper() == "OPEN"
+                )
+                audited_forecasts = sum(
+                    1 for row in forecast_ledger
+                    if isinstance(row, dict) and str(row.get("status", "")).upper() == "AUDITED"
+                )
+    except (OSError, AttributeError, TypeError, ValueError) as err:
+        print(f"TG_SUMMARY_LEDGER_ERR: {type(err).__name__}: {err}", flush=True)
+
+    calibration_note = (
+        f"wagi bez zmian (N={calibration_n}; wymagane {minimum_samples})"
+        if calibration_n < minimum_samples
+        else f"próbka wystarcza do korekt (N={calibration_n}/{minimum_samples})"
+    )
+    summary = (
+        "<b>WNIOSKI PROGRAMU &amp; PULS SILNIKÓW:</b>\n"
+        f"1) Rynek: {regime_name}, mnożnik ryzyka x{risk_multiplier:.2f}.\n"
+        f"2) Auto-Tuner: alert od {min_probability}%; kalibracja od 45%, {calibration_note}.\n"
+        f"3) Skan: {max(0, int(total_scanned or 0))} par | Turniej {tournament_leader}: "
+        f"{tournament_positions} poz. | Rejestr: {open_forecasts} OPEN / "
+        f"{audited_forecasts} AUDITED prognoz."
+    )
+    return "<pre>\n" + "\n".join(table_lines) + "\n</pre>\n" + summary
+
 def run_full_scan(show_term=False, tg_mid=None):
     """Realizuje logike: run full scan. Parametry: show_term, tg_mid."""
     if PROG["running"]:
@@ -2065,6 +2235,8 @@ def tg_listener():
                                 enabled_filters = scan_settings.get("enabled", ["15m", "1h", "4h", "1d"])
                                 btc_d, btc_lbl = get_live_btc_regime() if "get_live_btc_regime" in globals() else (0, "NEUTRALNY")
                                 hits = []
+                                raw_hits = []
+                                raw_hits_lock = threading.Lock()
                                 tot_c = len(top_cfd)
                                 tp_cfg = atm.get_tuner_params()
                                 min_p_dyn, sl_m_dyn = tp_cfg.get("min_prob", 58), tp_cfg.get("sl_mult", 1.0)
@@ -2081,6 +2253,8 @@ def tg_listener():
                                     ))
                                     if scan_result and scan_result[0] == "hit" and isinstance(scan_result[1], dict):
                                         h = scan_result[1]
+                                        with raw_hits_lock:
+                                            raw_hits.append(dict(h))
                                         if sl_m_dyn != 1.0:
                                             td_w = 1 if h["side"] == "LONG" else -1
                                             h["stop"] = round(h["entry"] - td_w * abs(h["entry"] - h["stop"]) * sl_m_dyn, 6)
@@ -2109,7 +2283,7 @@ def tg_listener():
                                             nzt.record_rejected_hypothesis(h["symbol"], h["side"], h["entry"], h["stop"], why_rej)
                                             for flg, nm in ((ok_ob, "OB_WALL"), (ok_k, "KNN"), (reg_k != "CHOP", "CHOP_SHIELD"), (ok_rt, "RED_TEAM"), (ok_nash, "NASH_TRAP")):
                                                 if not flg: r24.record_funnel_drop(nm)
-                                        if ok_ob and ok_k and reg_k != "CHOP" and ok_rt and ok_nash and ok_tail and h["symbol"] not in sam.get_bitbase_blacklist() and sdm.check_sniper_quality(h["side"], btc_d, fetch_klines("BITGET", h["symbol"], "15m", 5))[0] and apm.validate_cfd_order(h["entry"], h["stop"], h["price"]) and h.get("win_prob", 0) >= min_p_dyn:
+                                        if ok_ob and ok_k and reg_k != "CHOP" and ok_rt and ok_nash and ok_tail and h["symbol"] not in sam.get_bitbase_blacklist() and sdm.check_sniper_quality(h["side"], btc_d, fetch_klines("BITGET", h["symbol"], "15m", 5))[0] and apm.validate_cfd_order(h["entry"], h["stop"], h["price"]) and h.get("price_ok", False) and h.get("win_prob", 0) >= 45:
                                             return h
                                     return None
                                 done_c = 0
@@ -2131,36 +2305,51 @@ def tg_listener():
                                         except Exception as err: log_listener_error("TG_LISTENER_SCAN_STOP_ERR", err)
                                     return
                                 apply_market_regime_to_hits(hits)
-                                hits = [hit for hit in hits if hit.get("win_prob", 0) >= min_p_dyn]
+                                hits = [
+                                    hit for hit in hits
+                                    if hit.get("win_prob", 0) >= 45 and hit.get("price_ok", False)
+                                ]
+                                hits.sort(key=lambda hit: -hit.get("win_prob", 0))
+                                eligible_hits, blocked_hits = apply_correlation_guard(hits) if hits else ([], [])
+                                summary_hits = eligible_hits + blocked_hits
+                                LATEST["hits"] = raw_hits
+                                raw_counts = {
+                                    "A": sum(1 for hit in raw_hits if hit.get("win_prob", 0) >= 75),
+                                    "B": sum(1 for hit in raw_hits if 60 <= hit.get("win_prob", 0) < 75),
+                                    "C": sum(1 for hit in raw_hits if 45 <= hit.get("win_prob", 0) < 60),
+                                }
+                                summary_table = build_tg_sector_summary_table(summary_hits, tot_c, raw_counts)
+                                log_cfd_hits_to_file(summary_hits, "SKAN")
+                                requests.post(
+                                    tg_url(tok, "sendMessage"),
+                                    json={"chat_id": cid, "text": summary_table, "parse_mode": "HTML"},
+                                    timeout=15,
+                                )
                                 if mid:
                                     try:
                                         requests.post(tg_url(tok, "editMessageText"), json={"chat_id": cid, "message_id": mid, "text": "✅ <b>Skan CFD TOP-100 zakonczony!</b>\n<code>[██████████] 100%</code>", "parse_mode": "HTML"}, timeout=15)
                                     except Exception as err:
                                         log_listener_error("TG_LISTENER_SCAN_COMPLETE_ERR", err)
                                 btc_cm = str(btc_lbl).replace("<", "&lt;").replace(">", "&gt;")
-                                if not hits:
-                                    nh_txt = f"⠀⠀🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥\n⛔ <b>BRAK AKTYWNYCH SYGNAŁÓW</b> ⛔\n⠀⠀🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥\n⚡ <b>CFD TOP-100</b> ({btc_cm})\nBrak czystego wejscia w tym kwadransie (próg Auto-Tunera: <b>{min_p_dyn}%</b>). Czekamy na impuls bez otwierania pozycji na sile."
+                                if not eligible_hits:
+                                    nh_txt = f"⠀⠀🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥\n⛔ <b>BRAK AKTYWNYCH SYGNAŁÓW</b> ⛔\n⠀⠀🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥\n⚡ <b>CFD TOP-100</b> ({btc_cm})\nBrak wejścia po filtrach (kalibracja od 45%, alert Auto-Tunera: <b>{min_p_dyn}%</b>)."
                                     requests.post(tg_url(tok, "sendMessage"), json={"chat_id": cid, "text": nh_txt, "parse_mode": "HTML", "reply_markup": {"inline_keyboard": [[{"text": "🔄 Skanuj ponownie", "callback_data": "scan_cfd10"}, {"text": "⬅ Menu", "callback_data": "back_menu"}]]}}, timeout=15)
+                                    if blocked_hits:
+                                        send_telegram(f"🟡 CORRELATION_GUARD: {len(blocked_hits)} sygnałów przekroczyło limit kierunkowy; alerty wejścia pominięto.")
                                 else:
-                                    hits.sort(key=lambda x: -x.get("win_prob", 0))
-                                    eligible_hits, blocked_hits = apply_correlation_guard(hits)
-                                    LATEST["hits"] = eligible_hits + blocked_hits
-                                    top3_m = eligible_hits.__getitem__(slice(0, 2))
-                                    log_cfd_hits_to_file(top3_m, "SKAN")
                                     daily_locked = pf.get_daily_guard_status()["locked"]
                                     if daily_locked:
                                         send_telegram("🔴 DAILY DRAWDOWN LOCK AKTYWNY — skan zapisany, alerty wejścia są wstrzymane.")
-                                    elif top3_m:
-                                        requests.post(tg_url(tok, "sendMessage"), json={"chat_id": cid, "text": f"⠀⠀🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩\n✅ <b>SĄ AKTYWNE OKAZJE!</b> ✅\n⠀⠀🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩\n⚡ <b>SYGNALY CFD TOP-100</b> | {btc_cm}\nZnaleziono <b>{len(top3_m)}</b> najlepsze okazje:", "parse_mode": "HTML"}, timeout=15)
-                                        for h in top3_m:
+                                    else:
+                                        top2_m = eligible_hits.__getitem__(slice(0, 2))
+                                        requests.post(tg_url(tok, "sendMessage"), json={"chat_id": cid, "text": f"⠀⠀🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩\n✅ <b>SĄ AKTYWNE OKAZJE!</b> ✅\n⠀⠀🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩\n⚡ <b>SYGNALY CFD TOP-100</b> | {btc_cm}\nZnaleziono <b>{len(top2_m)}</b> najlepsze okazje:", "parse_mode": "HTML"}, timeout=15)
+                                        for h in top2_m:
                                             card_m = format_tg_card(h, "BITBASE")
                                             kb_m = {"inline_keyboard": [
                                                 [{"text": f"✅ Obstawiłem {h['symbol']}", "callback_data": f"addp_{h['symbol']}"}],
                                                 [{"text": f"🧮 Plan ({h['symbol']})", "callback_data": f"plan_{h['symbol']}"}, {"text": "📈 Wykres", "callback_data": f"ch_{h['symbol']}"}, {"text": "🛡️ Audyt", "callback_data": f"aud_{h['symbol']}"}],
                                             ]}
                                             requests.post(tg_url(tok, "sendMessage"), json={"chat_id": cid, "text": card_m, "parse_mode": "HTML", "reply_markup": kb_m}, timeout=15)
-                                    else:
-                                        send_telegram(f"🟡 CORRELATION_GUARD: {len(blocked_hits)} sygnałów przekroczyło limit kierunkowy; alerty wejścia pominięto.")
                             except Exception as err:
                                 error_text = log_listener_error("TG_LISTENER_SCAN_ERR", err)
                                 requests.post(tg_url(tok, "sendMessage"), json={"chat_id": cid, "text": f"⚠️ Blad skanu CFD: <code>{error_text}</code>", "parse_mode": "HTML"}, timeout=15)
@@ -2866,7 +3055,7 @@ def cfd_live_bg_loop():
                                 nzt.record_rejected_hypothesis(h["symbol"], h["side"], h["entry"], h["stop"], why_rej)
                                 for flg, nm in ((ok_ob, "OB_WALL"), (ok_k, "KNN"), (reg_k != "CHOP", "CHOP_SHIELD"), (ok_rt, "RED_TEAM"), (ok_nash, "NASH_TRAP")):
                                     if not flg: r24.record_funnel_drop(nm)
-                            if ok_ob and ok_k and reg_k != "CHOP" and ok_rt and ok_nash and ok_tail and h["symbol"] not in sam.get_bitbase_blacklist() and sdm.check_sniper_quality(h["side"], btc_d, fetch_klines("BITGET", h["symbol"], "15m", 5))[0] and apm.validate_cfd_order(h["entry"], h["stop"], h["price"]) and h.get("win_prob", 0) >= 45:
+                            if ok_ob and ok_k and reg_k != "CHOP" and ok_rt and ok_nash and ok_tail and h["symbol"] not in sam.get_bitbase_blacklist() and sdm.check_sniper_quality(h["side"], btc_d, fetch_klines("BITGET", h["symbol"], "15m", 5))[0] and apm.validate_cfd_order(h["entry"], h["stop"], h["price"]) and h.get("price_ok", False) and h.get("win_prob", 0) >= 45:
                                 plan = get_bitbase_plan(h, float(load_settings().get("capital", 200.0)))
                                 if plan and plan.get("sl_atr") is not None and 1.2 <= plan["sl_atr"] <= 1.6 and plan["sl_pct"] <= 2.2:
                                     return h
@@ -2880,7 +3069,7 @@ def cfd_live_bg_loop():
                 raw_hits.sort(key=lambda hit: -hit.get("win_prob", 0))
                 cnt_a = sum(1 for hit in raw_hits if hit.get("win_prob", 0) >= 75)
                 cnt_b = sum(1 for hit in raw_hits if 60 <= hit.get("win_prob", 0) < 75)
-                cnt_c = sum(1 for hit in raw_hits if hit.get("win_prob", 0) < 60)
+                cnt_c = sum(1 for hit in raw_hits if 45 <= hit.get("win_prob", 0) < 60)
                 apply_market_regime_to_hits(new_hits)
                 try:
                     hit_by_symbol = {str(hit.get("symbol", "")).upper(): hit for hit in new_hits}
@@ -2959,9 +3148,12 @@ def cfd_live_bg_loop():
                 audit_cfd_history_1m(SHADOW_LAB_FILE)
                 new_hits = [
                     x for x in new_hits
-                    if x.get("win_prob", 0) >= min_p_l and x.get("price_ok", False)
+                    if x.get("win_prob", 0) >= 45 and x.get("price_ok", False)
                 ]
                 eligible_hits, blocked_hits = apply_correlation_guard(new_hits)
+                summary_hits = eligible_hits + blocked_hits
+                raw_counts = {"A": cnt_a, "B": cnt_b, "C": cnt_c}
+                summary_table = build_tg_sector_summary_table(summary_hits, len(top_cfd), raw_counts)
                 LATEST["hits"] = raw_hits
                 LATEST["near"] = []
                 LATEST["time"] = datetime.now().strftime("%H:%M:%S (LIVE CFD)")
@@ -2984,16 +3176,23 @@ def cfd_live_bg_loop():
                 tok_l, cid_l = tc_l.get("token", "").strip(), str(tc_l.get("chat_id", "")).strip()
                 if new_hits:
                     SEEN_CFD_SIGS["__LAST_ANY_ALERT__"] = time.time()
+                if summary_hits:
+                    log_cfd_hits_to_file(summary_hits, "LIVE")
                 if new_hits:
                     new_hits.sort(key=lambda x: -x.get("win_prob", 0))
                     top3_live = new_hits.__getitem__(slice(0, 2))
-                    log_cfd_hits_to_file(top3_live, "LIVE")
                     daily_guard = pf.get_daily_guard_status()
                     if daily_guard["locked"]:
                         print("DAILY_LOCK active: suppressing automatic Telegram entry alerts", flush=True)
+                        if tok_l and cid_l:
+                            requests.post(
+                                tg_url(tok_l, "sendMessage"),
+                                json={"chat_id": cid_l, "text": summary_table, "parse_mode": "HTML", "disable_notification": True},
+                                timeout=15,
+                            )
                     elif tok_l and cid_l:
                         btc_c = str(btc_lbl).replace("<", "&lt;").replace(">", "&gt;")
-                        requests.post(tg_url(tok_l, "sendMessage"), json={"chat_id": cid_l, "text": f"⠀⠀🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩\n✅ <b>SĄ AKTYWNE OKAZJE!</b> ✅\n⠀⠀🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩\n🚨 <b>AUTO-ALERT CFD LIVE (15m)</b> | {btc_c}\nZnaleziono <b>{len(top3_live)}</b> swieze okazje.\n<code>{funnel_line}</code>", "parse_mode": "HTML"}, timeout=15)
+                        requests.post(tg_url(tok_l, "sendMessage"), json={"chat_id": cid_l, "text": f"⠀⠀🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩\n✅ <b>SĄ AKTYWNE OKAZJE!</b> ✅\n⠀⠀🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩\n🚨 <b>AUTO-ALERT CFD LIVE (15m)</b> | {btc_c}\nZnaleziono <b>{len(top3_live)}</b> swieze okazje.\n<code>{funnel_line}</code>\n{summary_table}", "parse_mode": "HTML"}, timeout=15)
                         for h in top3_live:
                             card_l = format_tg_card(h, "BITBASE")
                             kb_l = {"inline_keyboard": [
@@ -3021,8 +3220,8 @@ def cfd_live_bg_loop():
                         tok_h, cid_h = tc_h.get("token", "").strip(), tc_h.get("chat_id", "").strip()
                         if tok_h and cid_h:
                             tp_now = atm.get_tuner_params()
-                            tuner_line = f"\n<code>{funnel_line}</code>\n{r24.get_24h_countdown_line()}\n{nzt.get_nzt_status_line(sys.modules[__name__])}\n{mbm.get_brain_summary_line()}\n🧠 <b>Auto-Tuner (Skan 45-100% | Alerty ≥{tp_now.get('min_prob', 58)}%):</b>\n📊 Poziomy: <code>{atm.get_all_tiers_summary()}</code>"
-                            requests.post(tg_url(tok_h, "sendMessage"), json={"chat_id": cid_h, "text": f"⠀⠀🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥\n⛔ <b>BRAK AKTYWNYCH SYGNAŁÓW</b> ⛔\n⠀⠀🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥\n💓 <b>Puls CFD Live ({datetime.now().strftime('%H:%M')}):</b> Przeskanowano <b>{len(top_cfd)}</b> par | {btc_c} | Brak nowych okazji.{tuner_line}", "parse_mode": "HTML", "disable_notification": True}, timeout=15)
+                            tuner_line = f"\n<code>{funnel_line}</code>\n{r24.get_24h_countdown_line()}\n{nzt.get_nzt_status_line(sys.modules[__name__])}\n{mbm.get_brain_summary_line()}\n🧠 <b>Auto-Tuner (Alerty ≥{tp_now.get('min_prob', 58)}%; kalibracja od 45%):</b>\n📊 Poziomy: <code>{atm.get_all_tiers_summary()}</code>"
+                            requests.post(tg_url(tok_h, "sendMessage"), json={"chat_id": cid_h, "text": f"⠀⠀🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥\n⛔ <b>BRAK AKTYWNYCH SYGNAŁÓW</b> ⛔\n⠀⠀🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥\n💓 <b>Puls CFD Live ({datetime.now().strftime('%H:%M')}):</b> Przeskanowano <b>{len(top_cfd)}</b> par | {btc_c} | Brak nowych okazji.\n{summary_table}{tuner_line}", "parse_mode": "HTML", "disable_notification": True}, timeout=15)
                 cycle_cnt += 1
         except Exception as err:
             print("CFD_LIVE_ERR:", err)
