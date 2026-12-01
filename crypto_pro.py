@@ -11,6 +11,7 @@ import ai_quant_mod as aqm
 import inst_orderflow_mod as iom
 import self_learning_loop_mod
 import regime_predictor_mod
+import quant_arsenal_mod
 STABLECOIN_BLACKLIST = {"BFUSD", "USDC", "USD1", "RLUSD", "FDUSD", "DAI", "TUSD", "USDE", "USDD", "PYUSD", "EURC", "U", "EUR", "GBP", "JPY", "USD1"}
 # ==============================================================================
 # [AI_GUARD_AND_CONTEXT] - OBOWIAZKOWE ZASADY DLA KAZDEGO AI CZYTAJACEGO TEN PLIK:
@@ -634,20 +635,15 @@ def _scan_one_coin(args):
     win_prob = max(42, min(92, prob))
     calibration_regime = "TRENDING" if adx_val >= 22 else ("RANGING" if adx_val < 18 else "TRANSITIONAL")
     calibration_session = apm.get_session_badge()
-    try:
-        calibration_multiplier = self_learning_loop_mod.get_calibration_multiplier(
-            calibration_regime, calibration_session
-        )
-        win_prob = max(0, min(100, round(win_prob * calibration_multiplier)))
-    except Exception as err:
-        print(f"CALIBRATION_READ_ERR: {type(err).__name__}: {err}", flush=True)
     prob_tier = "🔥 WYSOKA (>=75%)" if win_prob >= 75 else ("✅ SOLIDNA (60-74%)" if win_prob >= 60 else "⚠️ RYZYKOWNA (<60%)")
 
     ema200_1h = ema(h1["c"], 200)
     ema_dist_pct = (h1["c"][-1] - ema200_1h[-1]) / ema200_1h[-1] * 100.0 if len(ema200_1h) >= 200 and ema200_1h[-1] else 0.0
     funding_pct = apm.get_derivatives_metrics(sym).get("funding_pct", 0.0)
     funding_warning = apm.get_upcoming_funding_warning("LONG" if td == 1 else "SHORT", funding_pct)
-    return ("hit", {"win_prob": win_prob, "prob_tier": prob_tier, "adx": adx_val, "calibration_regime": calibration_regime, "calibration_session": calibration_session, "vol_r": vol_mult_val, "symbol": sym, "side": "LONG" if td == 1 else "SHORT", "is_trig": is_trig, "price_ok": price_ok, "gap_pct": gap_pct, "max_dev": max_d, "price": price, "entry": entry, "stop": stop, "tp": tp, "dist_atr": round(dist_atr, 2), "dist_pct": round(dist_pct, 2), "eta_str": eta_str, "mom": mom, "qty": qty, "notional": round(notional, 1), "lev": lev, "req_cap": req_cap, "dev_pct": dev_pct, "atr_value": atr_val, "atr_pct": round(atr_val / price * 100.0, 4), "ema200_dist_pct": round(ema_dist_pct, 3), "hour": cur_h, "ts_epoch": int(time.time()), "funding_pct": funding_pct, "funding_warning": funding_warning})
+    atr_baseline = mean(a_vals[max(0, i - 20):i]) or atr_val
+    atr_ratio = atr_val / atr_baseline
+    return ("hit", {"win_prob": win_prob, "prob_tier": prob_tier, "adx": adx_val, "atr_ratio": atr_ratio, "calibration_regime": calibration_regime, "calibration_session": calibration_session, "vol_r": vol_mult_val, "symbol": sym, "side": "LONG" if td == 1 else "SHORT", "is_trig": is_trig, "price_ok": price_ok, "gap_pct": gap_pct, "max_dev": max_d, "price": price, "entry": entry, "stop": stop, "tp": tp, "dist_atr": round(dist_atr, 2), "dist_pct": round(dist_pct, 2), "eta_str": eta_str, "mom": mom, "qty": qty, "notional": round(notional, 1), "lev": lev, "req_cap": req_cap, "dev_pct": dev_pct, "atr_value": atr_val, "atr_pct": round(atr_val / price * 100.0, 4), "ema200_dist_pct": round(ema_dist_pct, 3), "hour": cur_h, "ts_epoch": int(time.time()), "funding_pct": funding_pct, "funding_warning": funding_warning})
 
 def apply_correlation_guard(hits, btc_1h_change_pct=None):
     """Splits candidates into direction-cap-eligible and blocked setups, reserving slots per scan."""
@@ -714,6 +710,68 @@ def get_live_btc_regime():
         return d, lbl
     return 0, "⚪ BRAK DANYCH BTC"
 
+def apply_market_regime_to_hits(hits):
+    """Computes and applies one market-wide regime and calibration to a scan's signals."""
+    valid_hits = [hit for hit in hits if isinstance(hit, dict)]
+    if valid_hits:
+        breadth_pct = 100.0 * sum(hit.get("side") == "LONG" for hit in valid_hits) / len(valid_hits)
+        funding_rates, atr_ratios = [], []
+        for hit in valid_hits:
+            try:
+                funding_rate = float(hit.get("funding_pct", 0.0)) / 100.0
+                atr_ratio = float(hit.get("atr_ratio", 1.0))
+            except (TypeError, ValueError):
+                continue
+            if math.isfinite(funding_rate):
+                funding_rates.append(funding_rate)
+            if math.isfinite(atr_ratio) and atr_ratio > 0.0:
+                atr_ratios.append(atr_ratio)
+    else:
+        breadth_pct, funding_rates, atr_ratios = 50.0, [], []
+
+    btc_1h_pct = 0.0
+    try:
+        btc_candles = fetch_klines("BITGET", "BTCUSDT", "1h", 55)
+        if btc_candles and len(btc_candles.get("c", [])) >= 2:
+            previous_close, latest_close = btc_candles["c"][-2:]
+            if previous_close > 0.0 and all(
+                math.isfinite(value) for value in (previous_close, latest_close)
+            ):
+                btc_1h_pct = (latest_close - previous_close) / previous_close * 100.0
+    except (requests.RequestException, OSError, KeyError, TypeError, ValueError, IndexError) as err:
+        print(f"MARKET_REGIME_BTC_ERR: {type(err).__name__}: {err}", flush=True)
+
+    regime_state = regime_predictor_mod.compute_market_regime(
+        breadth_pct,
+        mean(funding_rates) if funding_rates else 0.0,
+        mean(atr_ratios) if atr_ratios else 1.0,
+        btc_1h_pct,
+    )
+    try:
+        regime_predictor_mod.save_regime_state(regime_state)
+    except (OSError, TypeError, ValueError) as err:
+        print(f"MARKET_REGIME_SAVE_ERR: {type(err).__name__}: {err}", flush=True)
+
+    LATEST["market_regime"] = dict(regime_state)
+    for hit in valid_hits:
+        session = str(hit.get("calibration_session") or apm.get_session_badge())
+        hit["calibration_regime"] = regime_state["regime"]
+        hit["market_regime"] = regime_state["regime"]
+        try:
+            multiplier = self_learning_loop_mod.get_calibration_multiplier(
+                regime_state["regime"], session
+            )
+        except (OSError, TypeError, ValueError) as err:
+            print(f"CALIBRATION_READ_ERR: {type(err).__name__}: {err}", flush=True)
+            multiplier = 1.0
+        hit["win_prob"] = max(0, min(100, round(float(hit.get("win_prob", 0)) * multiplier)))
+        hit["prob_tier"] = (
+            "🔥 WYSOKA (>=75%)" if hit["win_prob"] >= 75 else
+            "✅ SOLIDNA (60-74%)" if hit["win_prob"] >= 60 else
+            "⚠️ RYZYKOWNA (<60%)"
+        )
+    return regime_state
+
 def run_full_scan(show_term=False, tg_mid=None):
     """Realizuje logike: run full scan. Parametry: show_term, tg_mid."""
     if PROG["running"]:
@@ -774,6 +832,7 @@ def run_full_scan(show_term=False, tg_mid=None):
                         pass
 
         if show_term: print("\r" + " " * 55 + "\r", end="")
+        apply_market_regime_to_hits(hits)
         sorted_hits = sorted(hits, key=lambda x: (-x.get("win_prob", 50), x["req_cap"]))
         eligible_hits, blocked_hits = apply_correlation_guard(sorted_hits)
         LATEST.update({"hits": eligible_hits + blocked_hits, "near": sorted(near, key=lambda x: x["dist_atr"]), "time": datetime.now().strftime("%Y-%m-%d %H:%M:%S"), "exchange": ex})
@@ -1975,6 +2034,8 @@ def tg_listener():
                                         try: requests.post(tg_url(tok, "editMessageText"), json={"chat_id": cid, "message_id": mid, "text": "🛑 <b>Skanowanie przerwane i zresetowane!</b>", "parse_mode": "HTML"}, timeout=4)
                                         except Exception as err: log_listener_error("TG_LISTENER_SCAN_STOP_ERR", err)
                                     return
+                                apply_market_regime_to_hits(hits)
+                                hits = [hit for hit in hits if hit.get("win_prob", 0) >= min_p_dyn]
                                 if mid:
                                     try:
                                         requests.post(tg_url(tok, "editMessageText"), json={"chat_id": cid, "message_id": mid, "text": "✅ <b>Skan CFD TOP-100 zakonczony!</b>\n<code>[██████████] 100%</code>", "parse_mode": "HTML"}, timeout=15)
@@ -2646,6 +2707,7 @@ def cfd_live_bg_loop():
                         if h and now_t - SEEN_CFD_SIGS.get(f"{h['symbol']}_{h['side']}", 0) >= 7200:
                             SEEN_CFD_SIGS[f"{h['symbol']}_{h['side']}"] = now_t
                             new_hits.append(h)
+                apply_market_regime_to_hits(new_hits)
                 shadow_hits = [x for x in new_hits if x.get("win_prob", 0) < min_p_l]
                 for sh in shadow_hits[:4]:
                     _append_lab_sample(SHADOW_LAB_FILE, f"SHADOW_T{sh.get('win_prob',50)}", sh["symbol"], sh["side"], sh.get("win_prob", 50), sh.get("alpha_tag", "SNIPER"), sh["entry"], sh["stop"], hit=sh)

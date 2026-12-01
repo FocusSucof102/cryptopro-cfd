@@ -5,7 +5,7 @@ from unittest import mock
 def run_full_self_test():
     # 1. Skladnia wszystkich plikow .py
     """Realizuje logike: run full self test."""
-    req_files = ["crypto_pro.py", "alpha_pro_mod.py", "auto_tuner_mod.py", "portfolio_mod.py", "planner_mod.py", "chart_mod.py", "demo_sim_mod.py", "self_learning_loop_mod.py", "regime_predictor_mod.py"]
+    req_files = ["crypto_pro.py", "alpha_pro_mod.py", "auto_tuner_mod.py", "portfolio_mod.py", "planner_mod.py", "chart_mod.py", "demo_sim_mod.py", "self_learning_loop_mod.py", "regime_predictor_mod.py", "quant_arsenal_mod.py"]
     for fn in req_files:
         if not os.path.exists(fn):
             raise RuntimeError(f"Brak pliku: {fn}")
@@ -13,10 +13,10 @@ def run_full_self_test():
 
     # 2. Importy i podpiecie modulow w rdzeniu
     cp_src = open("crypto_pro.py", encoding="utf-8").read()
-    for mod_name in ["alpha_pro_mod", "auto_tuner_mod", "portfolio_mod", "planner_mod", "chart_mod", "demo_sim_mod", "self_learning_loop_mod", "regime_predictor_mod"]:
+    for mod_name in ["alpha_pro_mod", "auto_tuner_mod", "portfolio_mod", "planner_mod", "chart_mod", "demo_sim_mod", "self_learning_loop_mod", "regime_predictor_mod", "quant_arsenal_mod"]:
         if mod_name not in cp_src:
             raise RuntimeError(f"Brak podpiecia modulu {mod_name} w crypto_pro.py")
-    import alpha_pro_mod as apm, auto_tuner_mod as atm, portfolio_mod as pf, planner_mod as plm, crypto_pro as cp, auto_repair_mod as arm, self_learning_loop_mod as slm, regime_predictor_mod as rpm
+    import alpha_pro_mod as apm, auto_tuner_mod as atm, portfolio_mod as pf, planner_mod as plm, crypto_pro as cp, auto_repair_mod as arm, self_learning_loop_mod as slm, regime_predictor_mod as rpm, quant_arsenal_mod as qam
 
     regime_state = rpm.compute_market_regime(75.0, -0.0002, 0.8, 1.2)
     if (
@@ -26,6 +26,12 @@ def run_full_self_test():
         or not 0.75 <= regime_state["risk_multiplier"] <= 1.15
     ):
         raise RuntimeError("Niepoprawna klasyfikacja lub zakres wyników predyktora reżimu rynku")
+    vpin_result = qam.calc_vpin_toxicity([100.0, 100.0], [0.0, 0.0])
+    kelly_multiplier = qam.calc_fractional_kelly(70.0, 2.0)
+    if not vpin_result["toxic"] or vpin_result["vpin"] != 1.0:
+        raise RuntimeError("Niepoprawny test toksyczności VPIN")
+    if not 0.5 <= kelly_multiplier <= 1.35 or kelly_multiplier <= 1.0:
+        raise RuntimeError("Niepoprawny mnożnik Fractional Kelly")
 
     with tempfile.TemporaryDirectory() as calibration_dir:
         ledger_path = os.path.join(calibration_dir, "forecast_ledger.json")
