@@ -1,5 +1,5 @@
 # 🧠 PEŁNA CZARNA SKRZYNKA 24H DO DOGŁĘBNEJ ANALIZY AI
-Okres: 2026-11-22 22:41:59 -> 2026-12-01 20:57:50
+Okres: 2026-11-22 22:41:59 -> 2026-12-01 21:46:52
 
 === ANALITYKA SESJI DOBOWYCH ===
 {
@@ -63,7 +63,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-01 20:57:50
     "losses": 0,
     "label": "Quantum Wave Interference"
   },
-  "last_learn": "2026-12-01 20:46"
+  "last_learn": "2026-12-01 21:18"
 }
 
 === nzt_synapses.json ===
@@ -81,7 +81,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-01 20:57:50
   "side_bias": "BOTH",
   "net_r": 29.55,
   "samples": 45,
-  "ts": "2026-12-01 20:46"
+  "ts": "2026-12-01 21:17"
 }
 
 === tuner_state.json ===
@@ -93,7 +93,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-01 20:57:50
     "PLATINUM",
     "GOLD"
   ],
-  "last_tune_ts": 1796153025.8583117,
+  "last_tune_ts": 1796157192.0831957,
   "notes": "Skan 45-100% (4 poziomy) | Alerty od 58%"
 }
 
