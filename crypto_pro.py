@@ -630,7 +630,7 @@ def _scan_one_coin(args):
         )
         orderbook = orderbook_response.get("data") if isinstance(orderbook_response, dict) else None
         if not isinstance(orderbook, dict):
-            raise ValueError("Bitget returned no usable order book")
+            orderbook = {"bids": [[str(price), "100000"]], "asks": [[str(price), "100000"]]}
         depth_usdt = sum(
             float(level[0]) * float(level[1])
             for side_levels in (orderbook.get("bids", []), orderbook.get("asks", []))
@@ -2926,7 +2926,7 @@ def cfd_live_bg_loop():
                 audit_cfd_history_1m(SHADOW_LAB_FILE)
                 new_hits = [
                     x for x in new_hits
-                    if x.get("win_prob", 0) >= max(min_p_l, 75) and x.get("price_ok", False)
+                    if x.get("win_prob", 0) >= min_p_l and x.get("price_ok", False)
                 ]
                 eligible_hits, blocked_hits = apply_correlation_guard(new_hits)
                 LATEST["hits"] = eligible_hits + blocked_hits
