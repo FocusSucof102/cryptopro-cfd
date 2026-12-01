@@ -1,5 +1,5 @@
 # 🧠 PEŁNA CZARNA SKRZYNKA 24H DO DOGŁĘBNEJ ANALIZY AI
-Okres: 2026-11-22 22:41:59 -> 2026-12-01 01:01:18
+Okres: 2026-11-22 22:41:59 -> 2026-12-01 20:57:50
 
 === ANALITYKA SESJI DOBOWYCH ===
 {
@@ -63,7 +63,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-01 01:01:18
     "losses": 0,
     "label": "Quantum Wave Interference"
   },
-  "last_learn": "2026-11-27 09:09"
+  "last_learn": "2026-12-01 20:46"
 }
 
 === nzt_synapses.json ===
@@ -81,7 +81,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-01 01:01:18
   "side_bias": "BOTH",
   "net_r": 29.55,
   "samples": 45,
-  "ts": "2026-11-27 09:09"
+  "ts": "2026-12-01 20:46"
 }
 
 === tuner_state.json ===
@@ -93,7 +93,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-01 01:01:18
     "PLATINUM",
     "GOLD"
   ],
-  "last_tune_ts": 1796083268.8184934,
+  "last_tune_ts": 1796153025.8583117,
   "notes": "Skan 45-100% (4 poziomy) | Alerty od 58%"
 }
 
@@ -1741,8 +1741,33 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-01 01:01:18
     "ts": "2026-12-01 01:00:58",
     "status": "PASS",
     "summary": "QA 5.0 PRO+ | Docs:200 | 675910MB | 9/9 ETAPOW OK | Pule: 47/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+  },
+  {
+    "ts": "2026-12-01 16:47:51",
+    "status": "PASS",
+    "summary": "QA 5.0 PRO+ | Docs:200 | 675107MB | 9/9 ETAPOW OK | Pule: 47/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+  },
+  {
+    "ts": "2026-12-01 18:15:38",
+    "status": "PASS",
+    "summary": "QA 5.0 PRO+ | Docs:200 | 674997MB | 9/9 ETAPOW OK | Pule: 49/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+  },
+  {
+    "ts": "2026-12-01 18:43:16",
+    "status": "PASS",
+    "summary": "QA 5.0 PRO+ | Docs:213 | 674945MB | 9/9 ETAPOW OK | Pule: 48/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+  },
+  {
+    "ts": "2026-12-01 19:18:57",
+    "status": "PASS",
+    "summary": "QA 5.0 PRO+ | Docs:213 | 674850MB | 9/9 ETAPOW OK | Pule: 48/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+  },
+  {
+    "ts": "2026-12-01 20:23:01",
+    "status": "PASS",
+    "summary": "QA 5.0 PRO+ | Docs:226 | 675279MB | 9/9 ETAPOW OK | Pule: 48/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
   }
 ]
 
 === scanner_settings.json ===
-{"capital": 200.0, "risk_pct": 1.0, "top_n": 62, "exchange": "BITBASE", "liq_only": true, "chart_opts": {"ema": false, "smc": true, "levels": false, "vol": true, "hurst": true, "rsi": true, "macd": true, "chop": true}}
+{"capital": 200.0, "risk_pct": 1.0, "top_n": 62, "exchange": "BITBASE", "liq_only": true, "chart_opts": {"ema": true, "smc": true, "levels": true, "vol": true, "hurst": true, "rsi": true, "macd": true, "chop": true}}
