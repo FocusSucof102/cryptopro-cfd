@@ -1,9 +1,183 @@
 import os, json, time, subprocess
-from datetime import datetime
+from datetime import datetime, timezone
 
 STATE_24H = "sprint_24h_state.json"
 DECISIONS_LOG = "ai_decisions_log.json"
 TG_CONFIG_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tg_config.json")
+
+def _read_report_json(file_name):
+    """Reads one local JSON snapshot and returns its data with a visible status."""
+    if not os.path.exists(file_name):
+        return None, "brak pliku"
+    try:
+        with open(file_name, "r", encoding="utf-8") as state_file:
+            return json.load(state_file), ""
+    except (OSError, json.JSONDecodeError, UnicodeError) as err:
+        return None, f"błąd {type(err).__name__}"
+
+
+def _build_human_summary_block(snapshots, session_stats):
+    """Builds five plain-language lines from health, market, tournament, learning, and session data."""
+    canary, canary_error = snapshots["canary_state.json"]
+    qa_history, qa_error = snapshots["qa_health_history.json"]
+    regime, regime_error = snapshots["market_regime_state.json"]
+    tournament, tournament_error = snapshots["evolution_tournament.json"]
+    forecasts, forecast_error = snapshots["forecast_ledger.json"]
+
+    canary_time = None
+    if isinstance(canary, dict):
+        try:
+            canary_timestamp = float(canary.get("last_run_ts", 0.0))
+            if canary_timestamp > 0.0:
+                canary_time = datetime.fromtimestamp(
+                    canary_timestamp, tz=timezone.utc
+                )
+        except (OverflowError, OSError, TypeError, ValueError):
+            canary_time = None
+
+    qa_rows = qa_history if isinstance(qa_history, list) else []
+    unresolved_qa = [
+        row for row in qa_rows
+        if isinstance(row, dict) and str(row.get("status", "")).upper() == "UNRESOLVED"
+    ]
+    latest_qa = next(
+        (row for row in reversed(qa_rows) if isinstance(row, dict)),
+        None,
+    )
+    latest_qa_status = str(latest_qa.get("status", "brak wpisu")).upper() if latest_qa else "brak wpisu"
+    latest_qa_time = None
+    if latest_qa and latest_qa.get("ts"):
+        try:
+            latest_qa_time = datetime.fromisoformat(
+                str(latest_qa["ts"]).replace("Z", "+00:00")
+            )
+            if latest_qa_time.tzinfo is None:
+                latest_qa_time = latest_qa_time.replace(tzinfo=timezone.utc)
+        except (TypeError, ValueError):
+            latest_qa_time = None
+
+    canary_label = canary_time.strftime("%H:%M UTC") if canary_time else canary_error
+    if canary_time is None and not canary_error:
+        canary_label = "czas nieczytelny"
+    if unresolved_qa or (isinstance(canary, dict) and canary.get("ok") is False):
+        health_status = "NIE — wykryto nierozwiązany problem"
+    elif (
+        isinstance(canary, dict)
+        and canary.get("ok") is True
+        and not unresolved_qa
+    ):
+        health_status = "TAK — Canary przeszedł"
+    elif (
+        canary_time
+        and latest_qa_status == "PASS"
+        and latest_qa_time
+        and latest_qa_time >= canary_time
+    ):
+        health_status = "TAK — ostatni QA PASS po Canary"
+    elif canary_error or qa_error:
+        health_status = f"NIEPOTWIERDZONY — Canary: {canary_error or 'OK'}, QA: {qa_error or latest_qa_status}"
+    else:
+        health_status = "NIEPOTWIERDZONY — brak potwierdzonego wyniku Canary/QA"
+    qa_label = f"{latest_qa_status}, nierozwiązane: {len(unresolved_qa)}"
+    technical_line = (
+        f"Stan techniczny — 100% sprawny? {health_status}; "
+        f"Canary: {canary_label}; QA: {qa_label}."
+    )
+
+    regime_names = {
+        "CHOP_RANGE": "rynek boczny/konsolidacja",
+        "TREND_BULL": "hossa",
+        "TREND_BEAR": "bessa",
+        "SQUEEZE_BREAKOUT": "ściśnięcie przed wybiciem",
+        "EXTREME_VOL": "ekstremalna zmienność",
+    }
+    if isinstance(regime, dict):
+        regime_name = str(regime.get("regime", "nieznany"))
+        try:
+            risk_multiplier = float(regime.get("risk_multiplier"))
+            multiplier_text = f"{risk_multiplier:.2f}x"
+        except (TypeError, ValueError):
+            multiplier_text = "brak mnożnika"
+        market_line = (
+            f"Pogoda na rynku: {regime_names.get(regime_name, regime_name)} "
+            f"({regime_name}); mnożnik stawki {multiplier_text}."
+        )
+    else:
+        market_line = f"Pogoda na rynku: brak danych ({regime_error})."
+
+    if isinstance(tournament, dict):
+        leader = str(tournament.get("leader", "brak lidera"))
+        strategy_rows = tournament.get("strategies", {})
+        if not isinstance(strategy_rows, dict):
+            strategy_rows = {}
+        leader_state = strategy_rows.get(leader, {})
+        if not isinstance(leader_state, dict):
+            leader_state = {}
+        try:
+            leader_count = int(leader_state.get("resolved_count", 0))
+        except (TypeError, ValueError):
+            leader_count = 0
+        mutant_state = strategy_rows.get("MUTANT_EXPLORER", {})
+        if not isinstance(mutant_state, dict):
+            mutant_state = {}
+        try:
+            mutant_count = int(mutant_state.get("resolved_count", 0))
+        except (TypeError, ValueError):
+            mutant_count = 0
+        tournament_line = (
+            f"Turniej: prowadzi {leader} ({leader_count} rozlicz.); "
+            f"mutant {mutant_count}/25 transakcji do awansu."
+        )
+    else:
+        tournament_line = f"Turniej: brak danych ({tournament_error}); mutant 0/25 do awansu."
+
+    if isinstance(forecasts, list):
+        open_count = sum(
+            1 for row in forecasts
+            if isinstance(row, dict) and str(row.get("status", "")).upper() == "OPEN"
+        )
+        audited_count = sum(
+            1 for row in forecasts
+            if isinstance(row, dict) and str(row.get("status", "")).upper() == "AUDITED"
+        )
+        learning_line = (
+            f"Samouczenie: {open_count} prognoz czeka (OPEN); "
+            f"{audited_count} ma już wynik (AUDITED)."
+        )
+    else:
+        learning_line = f"Samouczenie: brak danych ({forecast_error})."
+
+    ranked_sessions = []
+    if isinstance(session_stats, dict):
+        for session_name, stats in session_stats.items():
+            if not isinstance(stats, dict):
+                continue
+            try:
+                sample_count = int(stats.get("count", 0))
+                net_r = float(stats.get("net_r", 0.0))
+            except (TypeError, ValueError):
+                continue
+            if sample_count > 0:
+                ranked_sessions.append((str(session_name), net_r, sample_count))
+    if ranked_sessions:
+        best_session = max(ranked_sessions, key=lambda row: row[1])
+        worst_session = min(ranked_sessions, key=lambda row: row[1])
+        sessions_line = (
+            f"Sesje: najlepsza {best_session[0]} ({best_session[1]:+.2f}R); "
+            f"najsłabsza {worst_session[0]} ({worst_session[1]:+.2f}R)."
+        )
+    else:
+        sessions_line = "Sesje: brak rozliczonych próbek do rankingu."
+
+    return "\n".join((
+        "=== PODSUMOWANIE PO LUDZKU (DLA CIEBIE) ===",
+        technical_line,
+        market_line,
+        tournament_line,
+        learning_line,
+        sessions_line,
+    ))
+
 
 def log_ai_decision(module_name, action, reason, details=""):
     """Zapisuje kazda autonomiczna decyzje AI (co zmienil i dlaczego) do dziennika 24H."""
@@ -28,8 +202,23 @@ def check_and_build_24h_report(cp_mod, force=False):
     cp_mod.build_ai_context_bundle()
 
     import session_analytics_mod as sam
-    files = ["funnel_stats.json", "ai_decisions_log.json", "meta_brain_weights.json", "nzt_synapses.json", "evolution_champion.json", "evolution_tournament.json", "tuner_state.json", "cfd_live_history.json", "market_shadow_lab.json", "wild_market_lab.json", "micro_market_lab.json", "module_heartbeats.json", "qa_health_history.json", "bitbase_blacklist.json", "scanner_settings.json"]
-    blocks = [f"# 🧠 PEŁNA CZARNA SKRZYNKA 24H DO DOGŁĘBNEJ ANALIZY AI\nOkres: {st['start_str']} -> {st['end_str']}\n\n=== ANALITYKA SESJI DOBOWYCH ===\n{json.dumps(sam.compute_session_edge(), indent=2, ensure_ascii=False)}"]
+    files = ["funnel_stats.json", "ai_decisions_log.json", "meta_brain_weights.json", "nzt_synapses.json", "evolution_champion.json", "evolution_tournament.json", "market_regime_state.json", "forecast_ledger.json", "canary_state.json", "tuner_state.json", "cfd_live_history.json", "market_shadow_lab.json", "wild_market_lab.json", "micro_market_lab.json", "module_heartbeats.json", "qa_health_history.json", "bitbase_blacklist.json", "scanner_settings.json"]
+    session_stats = sam.compute_session_edge()
+    summary_snapshots = {
+        file_name: _read_report_json(file_name)
+        for file_name in (
+            "canary_state.json",
+            "qa_health_history.json",
+            "market_regime_state.json",
+            "evolution_tournament.json",
+            "forecast_ledger.json",
+        )
+    }
+    blocks = [
+        _build_human_summary_block(summary_snapshots, session_stats),
+        f"# 🧠 PEŁNA CZARNA SKRZYNKA 24H DO DOGŁĘBNEJ ANALIZY AI\nOkres: {st['start_str']} -> {st['end_str']}",
+        f"=== ANALITYKA SESJI DOBOWYCH ===\n{json.dumps(session_stats, indent=2, ensure_ascii=False)}",
+    ]
     live_cnt = 0
     for fn in files:
         if os.path.exists(fn):
