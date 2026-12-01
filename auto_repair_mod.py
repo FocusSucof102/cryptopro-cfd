@@ -105,7 +105,7 @@ def run_synthetic_pipeline_canary():
         return {"ok": True, "details": details}
     except Exception as err:
         details = f"{type(err).__name__}: {err}"
-        qa_history_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "qa_health_history.json")
+        qa_history_path = os.path.join(os.getcwd(), "qa_health_history.json")
         incident = {
             "ts": datetime.now(timezone.utc).isoformat(),
             "status": "UNRESOLVED",
