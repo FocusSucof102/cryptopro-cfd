@@ -201,15 +201,15 @@ def get_cfd_top60_symbols():
             if sym.endswith("USDT") and is_liquid_24h_volume(vol_u):
                 rows.append((sym, vol_u))
         rows.sort(key=lambda x: -x.__getitem__(1))
-        if len(rows) < 25:
+        if len(rows) < 15:
             print(f"BITGET_LIQUIDITY_FILTER: only {len(rows)} pairs meet 15M USDT/24h", flush=True)
-            return []
+            return CACHE_TOP60["syms"] if CACHE_TOP60["syms"] else []
         syms = [x.__getitem__(0) for x in rows.__getitem__(slice(0, 100)) if not any(x.__getitem__(0).startswith(sb) for sb in STABLECOIN_BLACKLIST)]
         CACHE_TOP60.update({"ts": now, "syms": syms})
         return syms
     except Exception as err:
         print(f"BITGET_LIQUIDITY_FILTER_ERR: {err}", flush=True)
-        return []
+        return CACHE_TOP60["syms"] if CACHE_TOP60["syms"] else []
 
 def validate_cfd_order(entry, stop, cur_price):
     """Waliduje dystans zlecenia i SL (0.35%-6.5%) pod wymogi CFD. Parametry: entry, stop, cur_price."""

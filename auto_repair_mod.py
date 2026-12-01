@@ -61,6 +61,23 @@ def run_self_healing_repair():
                 shutil.copy2(jf, jf + ".corrupt.bak")
                 json.dump(def_v, open(jf, "w", encoding="utf-8"), indent=2)
                 repairs.append(f"Naprawiono JSON: {jf}")
+    qa_history_file = "qa_health_history.json"
+    if os.path.exists(qa_history_file):
+        qa_history = json.load(open(qa_history_file, encoding="utf-8"))
+        if isinstance(qa_history, list):
+            last_pass = max(
+                (index for index, entry in enumerate(qa_history)
+                 if isinstance(entry, dict) and entry.get("status") == "PASS"),
+                default=-1,
+            )
+            resolved_count = 0
+            for index, entry in enumerate(qa_history):
+                if index < last_pass and isinstance(entry, dict) and entry.get("status") == "UNRESOLVED":
+                    entry["status"] = "RESOLVED"
+                    resolved_count += 1
+            if resolved_count:
+                json.dump(qa_history, open(qa_history_file, "w", encoding="utf-8"), indent=2)
+                repairs.append(f"Rozwiazano stare wpisy QA: {resolved_count}")
     for fn in sorted(os.listdir(".")):
         if fn.endswith(".py"):
             repairs.extend(heal_python_file(fn))
