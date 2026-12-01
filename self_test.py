@@ -42,6 +42,21 @@ def run_full_self_test():
         if abs(calibrated_weight - 1.0375) > 1e-9 or low_sample_weight != 1.0:
             raise RuntimeError("Niepoprawne wagi kalibracji lub prog N>=20")
 
+    with tempfile.TemporaryDirectory() as forecast_dir:
+        ledger_path = os.path.join(forecast_dir, "forecast_ledger.json")
+        calibration_path = os.path.join(forecast_dir, "calibration_weights.json")
+        with mock.patch.object(slm, "FORECAST_LEDGER_FILE", ledger_path), \
+             mock.patch.object(slm, "CALIBRATION_WEIGHTS_FILE", calibration_path):
+            slm.record_forecast("TESTUSDT", "LONG", 70, "TRENDING", "LONDON", 2.5, entry_price=100.0)
+            evaluated_count = slm.evaluate_closed_forecasts([{
+                "id": "test-trade", "symbol": "TESTUSDT", "side": "LONG",
+                "entry_price": 100.0, "res_r": 1.0, "closed_final": True,
+            }])
+            slm.compute_calibration_weights()
+            cycle_multiplier = slm.get_calibration_multiplier("TRENDING", "LONDON")
+        if evaluated_count != 1 or cycle_multiplier != 1.0:
+            raise RuntimeError("Niepoprawny pełny cykl rejestracji, oceny i kalibracji prognozy")
+
     # 3. BitBase risk plan, target split, blacklist and pattern matching
     expected_stablecoins = {"USD1", "RLUSD", "USDE", "FDUSD", "PYUSD", "TUSD", "DAI"}
     if not expected_stablecoins.issubset(apm.STABLECOIN_BLACKLIST) or not expected_stablecoins.issubset(cp.STABLECOIN_BLACKLIST):

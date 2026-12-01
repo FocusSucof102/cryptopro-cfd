@@ -631,13 +631,22 @@ def _scan_one_coin(args):
     if is_trig: prob += 6
     if not price_ok: prob -= 8
     win_prob = max(42, min(92, prob))
+    calibration_regime = "TRENDING" if adx_val >= 22 else ("RANGING" if adx_val < 18 else "TRANSITIONAL")
+    calibration_session = apm.get_session_badge()
+    try:
+        calibration_multiplier = self_learning_loop_mod.get_calibration_multiplier(
+            calibration_regime, calibration_session
+        )
+        win_prob = max(0, min(100, round(win_prob * calibration_multiplier)))
+    except Exception as err:
+        print(f"CALIBRATION_READ_ERR: {type(err).__name__}: {err}", flush=True)
     prob_tier = "🔥 WYSOKA (>=75%)" if win_prob >= 75 else ("✅ SOLIDNA (60-74%)" if win_prob >= 60 else "⚠️ RYZYKOWNA (<60%)")
 
     ema200_1h = ema(h1["c"], 200)
     ema_dist_pct = (h1["c"][-1] - ema200_1h[-1]) / ema200_1h[-1] * 100.0 if len(ema200_1h) >= 200 and ema200_1h[-1] else 0.0
     funding_pct = apm.get_derivatives_metrics(sym).get("funding_pct", 0.0)
     funding_warning = apm.get_upcoming_funding_warning("LONG" if td == 1 else "SHORT", funding_pct)
-    return ("hit", {"win_prob": win_prob, "prob_tier": prob_tier, "adx": adx_val, "vol_r": vol_mult_val, "symbol": sym, "side": "LONG" if td == 1 else "SHORT", "is_trig": is_trig, "price_ok": price_ok, "gap_pct": gap_pct, "max_dev": max_d, "price": price, "entry": entry, "stop": stop, "tp": tp, "dist_atr": round(dist_atr, 2), "dist_pct": round(dist_pct, 2), "eta_str": eta_str, "mom": mom, "qty": qty, "notional": round(notional, 1), "lev": lev, "req_cap": req_cap, "dev_pct": dev_pct, "atr_value": atr_val, "atr_pct": round(atr_val / price * 100.0, 4), "ema200_dist_pct": round(ema_dist_pct, 3), "hour": cur_h, "ts_epoch": int(time.time()), "funding_pct": funding_pct, "funding_warning": funding_warning})
+    return ("hit", {"win_prob": win_prob, "prob_tier": prob_tier, "adx": adx_val, "calibration_regime": calibration_regime, "calibration_session": calibration_session, "vol_r": vol_mult_val, "symbol": sym, "side": "LONG" if td == 1 else "SHORT", "is_trig": is_trig, "price_ok": price_ok, "gap_pct": gap_pct, "max_dev": max_d, "price": price, "entry": entry, "stop": stop, "tp": tp, "dist_atr": round(dist_atr, 2), "dist_pct": round(dist_pct, 2), "eta_str": eta_str, "mom": mom, "qty": qty, "notional": round(notional, 1), "lev": lev, "req_cap": req_cap, "dev_pct": dev_pct, "atr_value": atr_val, "atr_pct": round(atr_val / price * 100.0, 4), "ema200_dist_pct": round(ema_dist_pct, 3), "hour": cur_h, "ts_epoch": int(time.time()), "funding_pct": funding_pct, "funding_warning": funding_warning})
 
 def apply_correlation_guard(hits, btc_1h_change_pct=None):
     """Splits candidates into direction-cap-eligible and blocked setups, reserving slots per scan."""
@@ -1073,6 +1082,7 @@ def log_cfd_hits_to_file(hits_list, src="LIVE"):
         btc_r, btc_lbl = get_live_btc_regime() if "get_live_btc_regime" in globals() else (0, "NEUTRAL")
         sess_s = apm.get_session_badge() if "apm" in globals() else ""
         t_st = atm.get_tuner_params() if "atm" in globals() else {}
+        forecast_metadata = []
         for h in hits_list:
             en_v = float(h.get("entry", 0) or 0)
             sl_v = float(h.get("stop", 0) or 0)
@@ -1084,6 +1094,7 @@ def log_cfd_hits_to_file(hits_list, src="LIVE"):
             tp1_v = float(tps_v[0]) if len(tps_v) > 0 else round(en_v + td_v * sd_v * 0.75, 6)
             tp2_v = float(tps_v[1]) if len(tps_v) > 1 else round(en_v + td_v * sd_v * 1.5, 6)
             tp3_v = float(tps_v[2]) if len(tps_v) > 2 else round(en_v + td_v * sd_v * 2.5, 6)
+            forecast_metadata.append((h, en_v, sl_v, tp3_v, sd_v))
             mtf_str = apm.get_mtf_status_line("BITGET", h.get("symbol", ""), h.get("side", "LONG")) if "apm" in globals() else ""
             mtf_cnt = mtf_str.count("✅")
             cur_h.append({
@@ -1100,6 +1111,24 @@ def log_cfd_hits_to_file(hits_list, src="LIVE"):
                 "mfe_r": 0.0, "mae_r": 0.0, "fail_reason": "PENDING", "closed_final": False
             })
         json.dump(cur_h.__getitem__(slice(-100, None)), open(CFD_HIST_FILE, "w"), indent=2)
+        for hit, entry_price, stop_loss, take_profit, risk_distance in forecast_metadata:
+            fallback_regime = "BULL" if btc_r > 0 else ("BEAR" if btc_r < 0 else "UNKNOWN")
+            regime = str(hit.get("calibration_regime") or fallback_regime)
+            session = str(hit.get("calibration_session") or sess_s)
+            try:
+                self_learning_loop_mod.record_forecast(
+                    hit.get("symbol", ""),
+                    hit.get("side", ""),
+                    hit.get("win_prob", 0),
+                    regime,
+                    session,
+                    abs(take_profit - entry_price) / risk_distance,
+                    entry_price=entry_price,
+                    stop_loss=stop_loss,
+                    take_profit=take_profit,
+                )
+            except Exception as err:
+                print(f"FORECAST_RECORD_ERR {hit.get('symbol', '')}: {type(err).__name__}: {err}", flush=True)
     except Exception as err:
         print(f"CFD_HISTORY_WRITE_ERR: {type(err).__name__}: {err}", flush=True)
 

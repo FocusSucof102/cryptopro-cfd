@@ -22,6 +22,7 @@ import os, json, math, time, threading
 from datetime import datetime, date, time as datetime_time, timedelta, timezone
 import crypto_pro as cp
 import smart_sl_mod as ssl
+import self_learning_loop_mod
 
 POS_FILE = "active_positions.json"
 DAILY_GUARD_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "daily_guard.json")
@@ -203,15 +204,20 @@ def record_closed_position(position, close_price=None, close_reason=None):
             state["consecutive_sl"] = int(state.get("consecutive_sl", 0)) + 1
         else:
             state["consecutive_sl"] = 0
-        state.setdefault("closed_trades", []).append({
+        closed_trade = {
             "id": trade_id,
             "symbol": str(position.get("symbol", "")),
             "side": side,
+            "entry_price": entry,
             "closed_at": warsaw_now().isoformat(),
             "close_reason": resolved_reason,
             "close_price": resolved_price,
             "pnl_usdt": net_pnl,
-        })
+            "closed_final": True,
+        }
+        if net_pnl is not None and risk > 0:
+            closed_trade["res_r"] = round(net_pnl / risk + 0.07, 6)
+        state.setdefault("closed_trades", []).append(closed_trade)
         state["closed_trades"] = state["closed_trades"][-200:]
         base_capital = float(state.get("base_capital", 200.0) or 200.0)
         daily_loss = max(0.0, -float(state.get("realized_pnl_usdt", 0.0)))
@@ -227,6 +233,12 @@ def record_closed_position(position, close_price=None, close_reason=None):
             })
             lock_activated = True
         save_daily_guard(state)
+
+    try:
+        self_learning_loop_mod.evaluate_closed_forecasts(state["closed_trades"])
+        self_learning_loop_mod.compute_calibration_weights()
+    except Exception as err:
+        print(f"FORECAST_EVALUATION_ERR: {type(err).__name__}: {err}", flush=True)
 
     return {
         "recorded": True,
