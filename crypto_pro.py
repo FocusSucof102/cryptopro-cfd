@@ -1155,13 +1155,13 @@ def r_backtest():
     """Realizuje logike: r backtest."""
     from flask import request
     sym = request.args.get("sym", "M10").strip().upper()
-    t20 = ["BTCUSDT","ETHUSDT","SOLUSDT","BNBUSDT","XRPUSDT","ADAUSDT","DOGEUSDT","AVAXUSDT","LINKUSDT","DOTUSDT","TRXUSDT","MATICUSDT","LTCUSDT","BCHUSDT","ATOMUSDT","UNIUSDT","NEARUSDT","APTUSDT","FILUSDT","INJUSDT"]
+    t20 = ["BTCUSDT","ETHUSDT","SOLUSDT","BNBUSDT","XRPUSDT","ADAUSDT","DOGEUSDT","AVAXUSDT","LINKUSDT","DOTUSDT","TRXUSDT","LTCUSDT","BCHUSDT","ATOMUSDT","UNIUSDT","NEARUSDT","APTUSDT","FILUSDT","INJUSDT","OPUSDT"]
     res = bt20.run_multi_backtest_2020(t20.__getitem__(slice(0, 10)), 2020, 1000.0) if sym == "M10" else (bt20.run_multi_backtest_2020(t20, 2020, 1000.0) if sym == "M20" else bt20.run_backtest_2020(sym, 2020, 1000.0, 1.0))
     if not res: return f'<body style="background:#0d1117;color:#fff;padding:15px"><a href="/">⬅ Powrot</a><p>Brak danych dla {sym}</p></body>'
     yr_html = "".join(f"<div style='display:inline-block;margin:4px 10px 4px 0'><b>{y}:</b> <span style='color:{"#3fb950" if p>=0 else "#f85149"}'>{p:+.2f}$</span></div>" for y, p in sorted(res["yearly"].items()))
     mo_html = "".join(f"<div style='background:#0d1117;padding:5px 8px;border-radius:5px;border:1px solid #21262d'><b>{ym}</b><br><span style='color:{"#3fb950" if p>=0 else "#f85149"}'>{p:+.2f}$</span></div>" for ym, p in sorted(res["monthly"].items()))
     cs_html = ("<h3>🏆 Wynik per Moneta:</h3>" + "".join(f"<span style='display:inline-block;margin:3px 10px 3px 0'><b>{c}:</b> <span style='color:{"#3fb950" if v>=0 else "#f85149"}'>{v:+.2f}$</span> (WR {w}%)</span>" for c, v, w in res["coin_stats"])) if "coin_stats" in res else ""
-    return f'<body style="background:#0d1117;color:#c9d1d9;font-family:sans-serif;padding:14px"><div style="margin-bottom:10px"><a href="/" style="background:#1f6feb;color:#fff;padding:6px 10px;border-radius:6px;text-decoration:none">⬅ Skaner</a> <a href="/backtest?sym=M10" style="background:#238636;color:#fff;padding:6px 10px;border-radius:6px;text-decoration:none;margin-left:4px">🌐 TOP 10</a> <a href="/backtest?sym=M20" style="background:#238636;color:#fff;padding:6px 10px;border-radius:6px;text-decoration:none;margin-left:4px">🌐 TOP 20</a> <form style="display:inline-block;margin-left:6px"><input name="sym" value="{sym}" style="background:#161b22;color:#fff;border:1px solid #30363d;padding:5px;border-radius:5px;width:85px"><button type="submit" style="background:#1f6feb;color:#fff;border:none;padding:6px 10px;border-radius:5px">Testuj</button></form></div><div style="background:#161b22;border:1px solid #30363d;border-radius:10px;padding:14px"><h2>📜 Backtest 2020–2026: {res["symbol"]} ({res["date_from"]} → {res["date_to"]})</h2><p>Swiece 4H: <b>{res["bars"]}</b> | Srednio: <b>{res["avg_month"]:+.2f}$/mies.</b> | Win Rate: <b>{res["win_rate"]}%</b></p><p>Kapital: <b>1000.00$</b> → <b style="color:{"#3fb950" if res["final_cap"]>=1000 else "#f85149"};font-size:18px">{res["final_cap"]:.2f}$ ({res["net_pct"]:+.1f}%)</b></p><h3>📊 Podzial roczny:</h3>{yr_html}{cs_html}<h3>🗓️ Podzial miesieczny ({len(res["monthly"])} mies.):</h3><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(95px,1fr));gap:6px">{mo_html}</div></div></body>'
+    return f'<body style="background:#0d1117;color:#c9d1d9;font-family:sans-serif;padding:14px"><div style="margin-bottom:10px"><a href="/" style="background:#1f6feb;color:#fff;padding:6px 10px;border-radius:6px;text-decoration:none">⬅ Skaner</a> <a href="/backtest?sym=M10" style="background:#238636;color:#fff;padding:6px 10px;border-radius:6px;text-decoration:none;margin-left:4px">🌐 TOP 10</a> <a href="/backtest?sym=M20" style="background:#238636;color:#fff;padding:6px 10px;border-radius:6px;text-decoration:none;margin-left:4px">🌐 TOP 20</a> <form style="display:inline-block;margin-left:6px"><input name="sym" value="{sym}" style="background:#161b22;color:#fff;border:1px solid #30363d;padding:5px;border-radius:5px;width:85px"><button type="submit" style="background:#1f6feb;color:#fff;border:none;padding:6px 10px;border-radius:5px">Testuj</button></form></div><div style="background:#161b22;border:1px solid #30363d;border-radius:10px;padding:14px"><h2>📜 Backtest historyczny: {res["symbol"]} ({res["date_from"]} → {res["date_to"]})</h2><p>Świece 1D: <b>{res["bars"]}</b> | Średnio: <b>{res["avg_month"]:+.2f}$/mies.</b> | Win Rate: <b>{res["win_rate"]}%</b></p><p>Kapitał: <b>1000.00$</b> → <b style="color:{"#3fb950" if res["final_cap"]>=1000 else "#f85149"};font-size:18px">{res["final_cap"]:.2f}$ ({res["net_pct"]:+.1f}%)</b></p><h3>📊 Podział roczny:</h3>{yr_html}{cs_html}<h3>🗓️ Podział miesięczny ({len(res["monthly"])} mies.):</h3><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(95px,1fr));gap:6px">{mo_html}</div><div style="margin-top:14px;padding:10px;background:#0d1117;border-left:3px solid #58a6ff"><b>Co to oznacza w praktyce:</b> wynik pokazuje zachowanie strategii na dostępnej historii.<br>Nie jest prognozą ani gwarancją; uwzględnij prowizje, poślizg i ryzyko.</div></div></body>'
 
 @app.route("/")
 def index(): cfg_w = load_settings(); tiers_w, mx_w = get_dynamic_top_tiers(cfg_w["exchange"]); return render_template_string(HTML_TPL, res=LATEST, prog=PROG, cfg=cfg_w, live=LIVE_ACTIVE, pf=pf.get_portfolio_summary(), tiers=tiers_w, mx_coins=mx_w)
@@ -1438,7 +1438,7 @@ def tg_menu(cid=None, tok=None, notice=""):
         [{"text": "⚡ 🌐 Otwórz Pulpit Chrome (2.0)", "callback_data": "open_chrome_ui"}], [{"text": "⚡ Skanuj CFD (Long/Short)", "callback_data": "scan_cfd10"}, {"text": live_txt, "callback_data": "tgl_cfd_live"}],
         [{"text": "💼 Portfel CFD", "callback_data": "tg_pf"}, {"text": "🧮 Planner", "callback_data": "tg_plan_menu"}, {"text": "📈 Wykresy", "callback_data": "prop_charts"}],
         [{"text": "⚙️ Warstwy", "callback_data": "chart_layers"}, {"text": "🏆 Symulacja CFD PRO", "callback_data": "demo_pro"}],
-        [{"text": "📜 Backtest 2020-26", "callback_data": "bt_menu"}, {"text": "📊 Historia CSV", "callback_data": "csv"}],
+        [{"text": "📜 Backtest do dziś", "callback_data": "bt_menu"}, {"text": "📊 Historia CSV", "callback_data": "csv"}],
         [{"text": "🩺 Diagnoza Konta", "callback_data": "doc_rep"}, {"text": "🚀 Pump & Dump", "callback_data": "scan_pd"}],
         [{"text": "📊 Raport 24H Teraz", "callback_data": "force_r24"}, {"text": "🎭 Demo Okazji", "callback_data": "demo_preview"}]
     ]}
@@ -2017,10 +2017,20 @@ def tg_listener():
                         side_d = "LONG" if btc_d == 1 else "SHORT"
                         td_d = 1 if side_d == "LONG" else -1
                         demo_hits = []
+                        _, _, demo_market_prices = get_market_meta("BITGET", 100)
                         for sym_d, tag_d, prob_d in [("DOTUSDT", "💥 SQUEEZE CFD | 💪 RS +3.2% | FR -0.008%", 86), ("LINKUSDT", "🧲 Sweep & Reclaim | FR +0.004%", 82), ("INJUSDT", "💪 RS +2.6% | FR -0.012%", 79)]:
-                            kl_d = fetch_klines("BITGET", sym_d, "15m", 20)
-                            pr_d = kl_d["c"].__getitem__(-1) if kl_d else 10.0
-                            en_d = round(pr_d * (1.002 * td_d + 1.0) if td_d == 1 else pr_d * 0.998, 4)
+                            pr_d = demo_market_prices.get(sym_d)
+                            if not pr_d:
+                                kl_d = fetch_klines("BITGET", sym_d, "15m", 80)
+                                pr_d = kl_d["c"].__getitem__(-1) if kl_d and kl_d.get("c") else None
+                            try:
+                                pr_d = float(pr_d)
+                            except (TypeError, ValueError):
+                                pr_d = 0.0
+                            if not math.isfinite(pr_d) or pr_d <= 0.0:
+                                print(f"DEMO_PRICE_UNAVAILABLE: {sym_d}", flush=True)
+                                continue
+                            en_d = round(pr_d * (1.002 if td_d == 1 else 0.998), 4)
                             sl_d = round(en_d * (1.0 - 0.018 * td_d), 4)
                             tp_d = [round(en_d + td_d * abs(en_d - sl_d) * m, 4) for m in (1.0, 1.5, 2.5, 3.5, 5.0)]
                             demo_hits.append({
@@ -2262,13 +2272,13 @@ def tg_listener():
                             requests.post(tg_url(tok, "sendPhoto"), data={"chat_id": cid, "caption": f"📈 <b>{sym} ({ex})</b>\n{ta_info['summary']}", "parse_mode": "HTML"}, files={"photo": ("c.png", buf, "image/png")}, timeout=15)
                     elif cb == "bt_menu":
                         kb_bt = {"inline_keyboard": [
-                            [{"text": "📜 BTCUSDT (2020-2026)", "callback_data": "bt_BTCUSDT"}, {"text": "📜 ETHUSDT (2020-2026)", "callback_data": "bt_ETHUSDT"}],
-                            [{"text": "📜 SOLUSDT (2020-2026)", "callback_data": "bt_SOLUSDT"}, {"text": "📜 BNBUSDT (2020-2026)", "callback_data": "bt_BNBUSDT"}],[{"text": "🌐 Portfel TOP 10 (2020-26)", "callback_data": "bt_M10"}],[{"text": "🌐 Portfel TOP 20 (2020-26)", "callback_data": "bt_M20"}],
+                            [{"text": "📜 BTCUSDT (historia)", "callback_data": "bt_BTCUSDT"}, {"text": "📜 ETHUSDT (historia)", "callback_data": "bt_ETHUSDT"}],
+                            [{"text": "📜 SOLUSDT (historia)", "callback_data": "bt_SOLUSDT"}, {"text": "📜 BNBUSDT (historia)", "callback_data": "bt_BNBUSDT"}],[{"text": "🌐 Portfel TOP 10", "callback_data": "bt_M10"}],[{"text": "🌐 Portfel TOP 20", "callback_data": "bt_M20"}],
                             [{"text": "🚀 Rotacja TOP-3 Liderow", "callback_data": "bt_ROT3"}],
                             [{"text": "⚡ CFD Turbo (Squeeze + Piramida)", "callback_data": "bt_CFD"}],
                             [{"text": "🛑 STOP / Reset Backtestu", "callback_data": "bt_stop"}], [{"text": "⬅ Menu", "callback_data": "back_menu"}]
                         ]}
-                        requests.post(tg_url(tok, "sendMessage"), json={"chat_id": cid, "text": "📜 <b>BACKTEST HISTORYCZNY (2020 — 2026)</b>\nWybierz monete (symulacja 1000 USDT, ryzyko 1%, swiece 1H od 2020 roku):", "parse_mode": "HTML", "reply_markup": kb_bt})
+                        requests.post(tg_url(tok, "sendMessage"), json={"chat_id": cid, "text": "📜 <b>BACKTEST HISTORYCZNY</b>\nWybierz monetę (symulacja 1000 USDT, ryzyko 1%; główne pary od 2017-08-17, jeśli historia jest dostępna; koniec: bieżący dzień UTC):", "parse_mode": "HTML", "reply_markup": kb_bt})
                     elif cb == "bt_stop":
                         bt20.BT_STOP = True
                         send_telegram("🛑 <b>Zatrzymano i zresetowano Backtest!</b> Mozesz uruchomic nowy test.")
@@ -2284,7 +2294,7 @@ def tg_listener():
                                     st["t"] = time.time(); bar = "█"*(p//10) + "░"*(10 - p//10)
                                     try: requests.post(tg_url(tok, "editMessageText"), json={"chat_id": cid, "message_id": mid, "text": f"⏳ <b>{info}</b>\n<code>[{bar}] {p}%</code>", "parse_mode": "HTML", "reply_markup": {"inline_keyboard": [[{"text": "🛑 STOP / Reset", "callback_data": "bt_stop"}]]}}, timeout=5)
                                     except Exception as err: log_listener_error("TG_LISTENER_BACKTEST_PROGRESS_ERR", err)
-                            t20 = ["BTCUSDT","ETHUSDT","SOLUSDT","BNBUSDT","XRPUSDT","ADAUSDT","DOGEUSDT","AVAXUSDT","LINKUSDT","DOTUSDT","TRXUSDT","MATICUSDT","LTCUSDT","BCHUSDT","ATOMUSDT","UNIUSDT","NEARUSDT","APTUSDT","FILUSDT","INJUSDT"]
+                            t20 = ["BTCUSDT","ETHUSDT","SOLUSDT","BNBUSDT","XRPUSDT","ADAUSDT","DOGEUSDT","AVAXUSDT","LINKUSDT","DOTUSDT","TRXUSDT","LTCUSDT","BCHUSDT","ATOMUSDT","UNIUSDT","NEARUSDT","APTUSDT","FILUSDT","INJUSDT","OPUSDT"]
                             res = bt20.run_multi_backtest_2020(t20.__getitem__(slice(0, 10)), 2020, 1000.0, ub) if bsym=="M10" else (bt20.run_cfd_turbo_2020(apm.get_cfd_top60_symbols(), 2020, 1000.0) if bsym=="CFD" else (bt20.run_rotation_top3_2020(["BTCUSDT","DOTUSDT","LINKUSDT","TRXUSDT","ADAUSDT","DOGEUSDT","INJUSDT","BCHUSDT"], 2020, 1000.0) if bsym=="ROT3" else (bt20.run_multi_backtest_2020(t20, 2020, 1000.0, ub) if bsym=="M20" else bt20.run_backtest_2020(bsym, 2020, 1000.0, 1.0, ub))))
                             if mid:
                                 try: requests.post(tg_url(tok, "editMessageText"), json={"chat_id": cid, "message_id": mid, "text": f"✅ <b>Zakonczono analizę {bsym}!</b>\n<code>[██████████] 100%</code>", "parse_mode": "HTML"}, timeout=5)
@@ -2295,7 +2305,7 @@ def tg_listener():
                             cs_l = ("\n\n<b>🏆 MONETY:</b>\n" + "\n".join(f"• <b>{c}:</b> {v:+.2f}$ (WR {w}%)" for c, v, w in res["coin_stats"].__getitem__(slice(0, 10)))) if "coin_stats" in res else ""
                             cb_img = bt20.build_bt_chart_png(res)
                             if cb_img: requests.post(tg_url(tok, "sendPhoto"), data={"chat_id": cid, "caption": f"📈 {res['symbol']} ({res['date_from']} -> {res['date_to']})"}, files={"photo": ("bt.png", cb_img, "image/png")}, timeout=15)
-                            send_telegram(f"📜 <b>{res['symbol']}</b> ({res['date_from']} → {res['date_to']})\n💰 1000$ → <b>{res['final_cap']:.2f}$</b> (<b>{res['net_pct']:+.1f}%</b>) | WR: <b>{res['win_rate']}%</b>\n\n<b>📊 LATA:</b>\n{yr_l}\n\n<b>🗓️ OSTATNIE 12 MIES.:</b>\n{mo_l}{cs_l}")
+                            send_telegram(f"📜 <b>{res['symbol']}</b> ({res['date_from']} → {res['date_to']})\n💰 1000$ → <b>{res['final_cap']:.2f}$</b> (<b>{res['net_pct']:+.1f}%</b>) | WR: <b>{res['win_rate']}%</b>\n\n<b>📊 LATA:</b>\n{yr_l}\n\n<b>🗓️ OSTATNIE 12 MIES.:</b>\n{mo_l}{cs_l}\n\n<b>Co to oznacza w praktyce:</b> wynik pokazuje zachowanie strategii na dostępnej historii.\nNie jest prognozą ani gwarancją; uwzględnij prowizje, poślizg i ryzyko.")
                         threading.Thread(target=bg_bt, daemon=True).start()
                     elif cb == "chart_layers":
                         st_l = load_settings()
@@ -2509,7 +2519,7 @@ def main():
         print("1. Skanuj TERAZ (Tabelka)    | 2. Tryb Live (Auto 5m + Tabelka + TG + CSV)")
         print("3. Otworz Chrome na ekranie  | 4. Zmien Gielde (Binance/Bybit/Bitget/WEEX/BitBase)")
         print("5. TEST DEMO (Wszystkie)     | 6. Wykresy SMC + Analiza")
-        print("7. Zmien ilosc monet (TOP N) | 8. Planner | 9. Portfel & Margin | 10. Backtest 2020-26 | 0. Wyjscie")
+        print("7. Zmien ilosc monet (TOP N) | 8. Planner | 9. Portfel & Margin | 10. Backtest do dziś | 0. Wyjscie")
         try:
             ch = input(f"{B}Wybor (0-7): {W}").strip()
         except EOFError:
@@ -2621,7 +2631,7 @@ def main():
                     if 1 <= pi <= len(lst): pf.close_position(lst.__getitem__(pi-1)["id"])
         elif ch == "10":
             bsym = input("Wpisz monete (np. BTCUSDT) lub M10 (Portfel TOP 10) / M20 (Portfel TOP 20): ").strip().upper() or "M10"
-            print(f"{C}Licze Backtest 2020-2026 dla {bsym}...{W}")
+            print(f"{C}Licze backtest historyczny do bieżącego dnia UTC dla {bsym}...{W}")
             t20 = ["BTCUSDT","ETHUSDT","SOLUSDT","BNBUSDT","XRPUSDT","ADAUSDT","DOGEUSDT","AVAXUSDT","LINKUSDT","DOTUSDT","TRXUSDT","MATICUSDT","LTCUSDT","BCHUSDT","ATOMUSDT","UNIUSDT","NEARUSDT","APTUSDT","FILUSDT","INJUSDT"]
             res = bt20.run_multi_backtest_2020(t20.__getitem__(slice(0, 10)), 2020, 1000.0) if bsym=="M10" else (bt20.run_multi_backtest_2020(t20, 2020, 1000.0) if bsym=="M20" else bt20.run_backtest_2020(bsym, 2020, 1000.0, 1.0))
             if not res: print(f"{R}Brak danych dla {bsym}.{W}")
@@ -2744,6 +2754,13 @@ def cfd_live_bg_loop():
                         )
                     except Exception as alert_err:
                         print(f"SYNTH_CANARY_ALERT_ERR: {alert_err}", flush=True)
+                else:
+                    canary_details = str(canary_result.get("details", "Pipeline checks passed"))
+                    canary_details = canary_details.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+                    try:
+                        send_telegram(f"✅ <b>CANARY 24H OK:</b> {canary_details[:1200]}")
+                    except Exception as alert_err:
+                        print(f"SYNTH_CANARY_ALERT_ERR: {alert_err}", flush=True)
             if CFD_LIVE_ACTIVE and time.time() >= CFD_SNOOZE_UNTIL:
                 top_cfd = apm.get_cfd_top60_symbols()
                 btc_d, btc_lbl = get_live_btc_regime() if "get_live_btc_regime" in globals() else (0, "NEUTRALNY")
@@ -2824,6 +2841,77 @@ def cfd_live_bg_loop():
                             SEEN_CFD_SIGS[f"{h['symbol']}_{h['side']}"] = now_t
                             new_hits.append(h)
                 apply_market_regime_to_hits(new_hits)
+                try:
+                    hit_by_symbol = {str(hit.get("symbol", "")).upper(): hit for hit in new_hits}
+                    top_hit_symbols = [
+                        symbol for symbol in hit_by_symbol
+                        if symbol in set(top_cfd)
+                    ]
+                    top_pool = list(dict.fromkeys(top_hit_symbols + list(top_cfd)))[:10]
+                    selected_symbols = set(top_pool)
+                    tournament_candidates = []
+                    for source_name, source_symbols, source_limit in (
+                        ("TOP60", top_pool, 10),
+                        ("WILD", apm.get_wild_61_160_symbols(), 5),
+                        ("MICRO", apm.get_micro_161_plus_symbols(), 5),
+                    ):
+                        added = 0
+                        for symbol in source_symbols:
+                            normalized_symbol = str(symbol).upper()
+                            if normalized_symbol[:-4] in apm.STABLECOIN_BLACKLIST:
+                                continue
+                            if normalized_symbol in selected_symbols and source_name != "TOP60":
+                                continue
+                            if normalized_symbol in selected_symbols and source_name == "TOP60" and any(
+                                row.get("symbol") == normalized_symbol for row in tournament_candidates
+                            ):
+                                continue
+                            selected_symbols.add(normalized_symbol)
+                            hit_data = hit_by_symbol.get(normalized_symbol)
+                            tournament_candidate = dict(hit_data) if isinstance(hit_data, dict) else {
+                                "symbol": normalized_symbol,
+                            }
+                            tournament_candidate["source"] = source_name
+                            tournament_candidates.append(tournament_candidate)
+                            added += 1
+                            if added >= source_limit or len(tournament_candidates) >= 20:
+                                break
+                        if len(tournament_candidates) >= 20:
+                            break
+
+                    ticker_response = get_json(
+                        u_join("https:", "", "://bitget.com", "api", "v2", "mix", "market", "tickers"),
+                        productType="USDT-FUTURES",
+                    )
+                    tournament_prices = {}
+                    ticker_rows = ticker_response.get("data", []) if isinstance(ticker_response, dict) else []
+                    for ticker in ticker_rows:
+                        if not isinstance(ticker, dict):
+                            continue
+                        symbol = str(ticker.get("symbol", "")).upper()
+                        try:
+                            price = float(ticker.get("lastPr", 0.0) or 0.0)
+                        except (TypeError, ValueError):
+                            continue
+                        if symbol.endswith("USDT") and math.isfinite(price) and price > 0.0:
+                            tournament_prices[symbol] = price
+                    for hit in new_hits:
+                        if hit.get("symbol") and hit.get("price"):
+                            try:
+                                hit_price = float(hit["price"])
+                            except (TypeError, ValueError):
+                                continue
+                            if math.isfinite(hit_price) and hit_price > 0.0:
+                                tournament_prices.setdefault(str(hit["symbol"]).upper(), hit_price)
+                    promotion = atm.update_real_token_tournament(tournament_candidates, tournament_prices)
+                    if promotion:
+                        print(f"[TOURNAMENT] {promotion}", flush=True)
+                        try:
+                            send_telegram(f"🏆 <b>TURNIEJ STRATEGII:</b> {promotion}")
+                        except Exception as promotion_alert_err:
+                            print(f"TOURNAMENT_ALERT_ERR: {promotion_alert_err}", flush=True)
+                except Exception as tournament_err:
+                    print(f"REAL_TOKEN_TOURNAMENT_ERR: {tournament_err}", flush=True)
                 shadow_hits = [x for x in new_hits if x.get("win_prob", 0) < min_p_l]
                 for sh in shadow_hits[:4]:
                     _append_lab_sample(SHADOW_LAB_FILE, f"SHADOW_T{sh.get('win_prob',50)}", sh["symbol"], sh["side"], sh.get("win_prob", 50), sh.get("alpha_tag", "SNIPER"), sh["entry"], sh["stop"], hit=sh)

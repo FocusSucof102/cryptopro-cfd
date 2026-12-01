@@ -5,7 +5,7 @@ from unittest import mock
 def run_full_self_test():
     # 1. Skladnia wszystkich plikow .py
     """Realizuje logike: run full self test."""
-    req_files = ["crypto_pro.py", "alpha_pro_mod.py", "auto_tuner_mod.py", "portfolio_mod.py", "planner_mod.py", "chart_mod.py", "demo_sim_mod.py", "self_learning_loop_mod.py", "regime_predictor_mod.py", "quant_arsenal_mod.py", "cluster_liquidation_mod.py"]
+    req_files = ["crypto_pro.py", "alpha_pro_mod.py", "auto_tuner_mod.py", "portfolio_mod.py", "planner_mod.py", "chart_mod.py", "demo_sim_mod.py", "self_learning_loop_mod.py", "regime_predictor_mod.py", "quant_arsenal_mod.py", "cluster_liquidation_mod.py", "backtest_2020.py", "report_24h_mod.py"]
     for fn in req_files:
         if not os.path.exists(fn):
             raise RuntimeError(f"Brak pliku: {fn}")
@@ -43,6 +43,39 @@ def run_full_self_test():
         raise RuntimeError("Niepoprawny test limitu ryzyka klastra")
     if liquidation_result["magnet_side"] != "LONG_LIQ" or liquidation_result["magnet_price"] >= 100.0:
         raise RuntimeError("Niepoprawny test magnesu likwidacyjnego")
+    tail_result = clm.calc_asymmetric_tail_correlation(
+        [0.01, 0.02, 0.03, 0.04, -0.02, -0.03, -0.04, -0.05],
+        [0.04, 0.01, 0.03, 0.00, -0.04, -0.06, -0.08, -0.10],
+    )
+    if not tail_result["panic_spike"] or tail_result["crash_corr"] <= tail_result["normal_corr"] or tail_result["risk_cut"] >= 1.0:
+        raise RuntimeError("Niepoprawna asymetryczna korelacja w ogonie spadkowym")
+
+    tournament_candidate = {
+        "symbol": "BTCUSDT", "side": "LONG", "entry": 100.0, "stop": 98.6,
+        "tp1": 101.05, "win_prob": 80.0, "is_trig": True, "adx": 25.0,
+        "dist_atr": 1.0, "source": "TOP60",
+    }
+    with tempfile.TemporaryDirectory(dir=os.getcwd()) as tournament_dir:
+        tournament_path = os.path.join(tournament_dir, "evolution_tournament.json")
+        with mock.patch.object(atm, "TOURNAMENT_FILE", tournament_path):
+            atm.update_real_token_tournament([tournament_candidate], {"BTCUSDT": 100.0})
+            atm.update_real_token_tournament([], {"BTCUSDT": 101.1})
+            with open(tournament_path, encoding="utf-8") as tournament_file:
+                tournament_state = json.load(tournament_file)
+            champion_state = tournament_state["strategies"]["CHAMPION_LIVE"]
+            if champion_state["resolved_count"] != 1 or abs(champion_state["net_r"] - 0.68) > 1e-6:
+                raise RuntimeError("Turniej nie rozliczył TP1 netto po prowizji -0.07R")
+            tournament_state["strategies"]["MUTANT_EXPLORER"]["resolved_count"] = 25
+            tournament_state["strategies"]["MUTANT_EXPLORER"]["net_r"] = 2.0
+            with open(tournament_path, "w", encoding="utf-8") as tournament_file:
+                json.dump(tournament_state, tournament_file)
+            promotion = atm.update_real_token_tournament([], {})
+            with open(tournament_path, encoding="utf-8") as tournament_file:
+                promoted_state = json.load(tournament_file)
+        if not promotion or promoted_state["leader"] != "MUTANT_EXPLORER":
+            raise RuntimeError("Turniej nie awansował mutanta po osiągnięciu N>=25 i przewagi netto")
+        if not all(0.75 <= weight <= 1.25 for weight in promoted_state["active_weights"].values()):
+            raise RuntimeError("Wagi turnieju przekroczyły bezpieczny zakres")
 
     with tempfile.TemporaryDirectory() as calibration_dir:
         ledger_path = os.path.join(calibration_dir, "forecast_ledger.json")

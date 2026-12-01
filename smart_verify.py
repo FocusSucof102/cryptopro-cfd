@@ -11,7 +11,7 @@ REQ_PY = [
     "meta_brain_mod.py", "nzt_cortex_mod.py", "orchestrator.py",
     "risk_guard_mod.py", "time_decay_mod.py", "report_24h_mod.py",
     "self_learning_loop_mod.py", "regime_predictor_mod.py", "quant_arsenal_mod.py",
-    "cluster_liquidation_mod.py"
+    "cluster_liquidation_mod.py", "backtest_2020.py"
 ]
 
 def check_ast_and_scope(fn):

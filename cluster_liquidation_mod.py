@@ -133,3 +133,62 @@ def calc_liquidation_magnet(price, high_24h, low_24h, funding_rate, oi_change_pc
         "magnet_side": magnet_side,
         "pull_score": round(pull_score, 4),
     }
+
+
+def _pearson_correlation(left, right):
+    """Calculates Pearson correlation for aligned return samples, returning zero for flat data."""
+    if len(left) != len(right) or len(left) < 2:
+        return 0.0
+    left_mean = sum(left) / len(left)
+    right_mean = sum(right) / len(right)
+    covariance = sum(
+        (left_value - left_mean) * (right_value - right_mean)
+        for left_value, right_value in zip(left, right)
+    )
+    left_variance = sum((value - left_mean) ** 2 for value in left)
+    right_variance = sum((value - right_mean) ** 2 for value in right)
+    denominator = math.sqrt(left_variance * right_variance)
+    if denominator == 0.0:
+        return 0.0
+    return max(-1.0, min(1.0, covariance / denominator))
+
+
+def calc_asymmetric_tail_correlation(btc_returns, alt_returns, crash_threshold=-0.015):
+    """Compares BTC/alt correlation during BTC drawdowns with correlation in normal markets."""
+    btc = [float(value) for value in btc_returns]
+    alt = [float(value) for value in alt_returns]
+    threshold = float(crash_threshold)
+    if len(btc) != len(alt) or len(btc) < 2:
+        raise ValueError("BTC and alt returns must have equal lengths of at least two")
+    if not math.isfinite(threshold) or not all(
+        math.isfinite(value) for value in btc + alt
+    ):
+        raise ValueError("Returns and crash_threshold must be finite")
+
+    crash_pairs = [
+        (btc_value, alt_value)
+        for btc_value, alt_value in zip(btc, alt)
+        if btc_value < threshold
+    ]
+    normal_pairs = [
+        (btc_value, alt_value)
+        for btc_value, alt_value in zip(btc, alt)
+        if btc_value >= threshold
+    ]
+    crash_corr = _pearson_correlation(
+        [pair[0] for pair in crash_pairs],
+        [pair[1] for pair in crash_pairs],
+    )
+    normal_corr = _pearson_correlation(
+        [pair[0] for pair in normal_pairs],
+        [pair[1] for pair in normal_pairs],
+    )
+    correlation_spread = crash_corr - normal_corr
+    panic_spike = len(crash_pairs) >= 3 and crash_corr >= 0.65 and correlation_spread >= 0.25
+    risk_cut = max(0.5, min(1.0, 1.0 - max(0.0, correlation_spread) * 0.75))
+    return {
+        "normal_corr": round(normal_corr, 6),
+        "crash_corr": round(crash_corr, 6),
+        "panic_spike": panic_spike,
+        "risk_cut": round(risk_cut, 4),
+    }

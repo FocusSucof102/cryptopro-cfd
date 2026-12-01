@@ -18,7 +18,7 @@
 #    ani twardej blokady tylko jednego kierunku handlu.
 # ==============================================================================
 BT_STOP = False
-import io, time, requests
+import io, time, math, requests
 from datetime import datetime, timezone
 from PIL import Image, ImageDraw
 import crypto_pro as cp
@@ -26,10 +26,22 @@ import crypto_pro as cp
 import os, json
 HTTP_SESS = requests.Session()
 os.makedirs("bt_cache", exist_ok=True)
+EXTENDED_HISTORY_PAIRS = {
+    "BTCUSDT", "ETHUSDT", "XRPUSDT", "ADAUSDT", "LTCUSDT", "BNBUSDT",
+}
 
 def fetch_all_available_1h(sym, start_year=2020, progress_cb=None):
-    """Realizuje logike: fetch all available 1h. Parametry: sym, start_year, progress_cb."""
-    cpath = f"bt_cache/{sym}_{start_year}_fast.json"
+    """Fetches available daily Bitget futures candles, extending the six major pairs to 2017-08-17."""
+    symbol = str(sym).strip().upper()
+    start_dt = (
+        datetime(2017, 8, 17, tzinfo=timezone.utc)
+        if symbol in EXTENDED_HISTORY_PAIRS
+        else datetime(int(start_year), 1, 1, tzinfo=timezone.utc)
+    )
+    end_dt = datetime.now(timezone.utc)
+    start_ms = int(start_dt.timestamp() * 1000)
+    end_ms = int(end_dt.timestamp() * 1000)
+    cpath = f"bt_cache/{symbol}_{start_dt.strftime('%Y%m%d')}_bitget.json"
     if os.path.exists(cpath) and (time.time() - os.path.getmtime(cpath) < 86400):
         try:
             d = json.load(open(cpath))
@@ -39,45 +51,79 @@ def fetch_all_available_1h(sym, start_year=2020, progress_cb=None):
         except Exception:
             pass
 
-    start_ms = int(datetime(start_year, 1, 1, tzinfo=timezone.utc).timestamp() * 1000)
-    end_ms = int(time.time() * 1000)
-    base = sym.replace("USDT", "")
-    sl = chr(47)
-    u_okx = "".join(["https:", sl, sl, "www.", "okx", ".com", sl, "api", sl, "v5", sl, "market", sl, "history-candles"])
-
-    for inst in (f"{base}-USDT-SWAP", f"{base}-USDT"):
-        chunks = []
-        cur_after = end_ms
-        for step in range(9):
-            if BT_STOP or cur_after <= start_ms: break
-            try:
-                r = HTTP_SESS.get(u_okx, params={"instId": inst, "bar": "1D", "after": str(cur_after), "limit": "300"}, timeout=4).json()
-                lst = r.get("data", [])
-                if not lst: break
-                lst_asc = list(reversed(lst))
-                chunks.append(lst_asc)
-                first_t = int(lst_asc.__getitem__(0).__getitem__(0))
-                if first_t >= cur_after or first_t <= start_ms: break
-                cur_after = first_t
-                if progress_cb: progress_cb(min(95, (step + 1) * 11), sym)
-                time.sleep(0.12)
-            except Exception:
+    url = "https://api.bitget.com/api/v2/mix/market/history-candles"
+    candles_by_time = {}
+    cursor_end = end_ms
+    page = 0
+    while cursor_end > start_ms and page < 64:
+        if BT_STOP:
+            break
+        window_start = max(start_ms, cursor_end - 199 * 86400000)
+        try:
+            response = HTTP_SESS.get(
+                url,
+                params={
+                    "symbol": symbol,
+                    "productType": "USDT-FUTURES",
+                    "granularity": "1D",
+                    "startTime": str(window_start),
+                    "endTime": str(cursor_end),
+                    "limit": "200",
+                },
+                timeout=8,
+            )
+            if response.status_code != 200:
                 break
-        if chunks:
-            raw = [k for ch in reversed(chunks) for k in ch if int(k.__getitem__(0)) >= start_ms]
-            if len(raw) >= 250:
-                res_d = {"t": [int(x.__getitem__(0)) for x in raw], "o": [float(x.__getitem__(1)) for x in raw], "h": [float(x.__getitem__(2)) for x in raw], "l": [float(x.__getitem__(3)) for x in raw], "c": [float(x.__getitem__(4)) for x in raw], "v": [float(x.__getitem__(5)) for x in raw]}
-                try: json.dump(res_d, open(cpath, "w"))
-                except Exception: pass
-                return res_d
-    return None
+            payload = response.json()
+            if not isinstance(payload, dict) or payload.get("code") not in (None, "00000"):
+                break
+            rows = payload.get("data", [])
+            if not isinstance(rows, list):
+                break
+            for row in rows:
+                try:
+                    timestamp = int(row[0])
+                    values = (
+                        float(row[1]), float(row[2]), float(row[3]),
+                        float(row[4]), float(row[5]),
+                    )
+                except (TypeError, ValueError, IndexError):
+                    continue
+                if start_ms <= timestamp <= end_ms and all(math.isfinite(value) for value in values):
+                    candles_by_time[timestamp] = values
+            if progress_cb:
+                progress = min(95, int((end_ms - window_start) / max(1, end_ms - start_ms) * 95))
+                progress_cb(progress, symbol)
+        except (requests.RequestException, ValueError, TypeError):
+            break
+        cursor_end = window_start - 1
+        page += 1
+        time.sleep(0.08)
+
+    ordered = sorted(candles_by_time.items())
+    if len(ordered) < 250:
+        return None
+    result = {
+        "t": [timestamp for timestamp, _ in ordered],
+        "o": [values[0] for _, values in ordered],
+        "h": [values[1] for _, values in ordered],
+        "l": [values[2] for _, values in ordered],
+        "c": [values[3] for _, values in ordered],
+        "v": [values[4] for _, values in ordered],
+    }
+    try:
+        with open(cpath, "w", encoding="utf-8") as cache_file:
+            json.dump(result, cache_file)
+    except OSError:
+        pass
+    return result
 
 def build_bt_chart_png(res):
     """Realizuje logike: build bt chart png. Parametry: res."""
     eq = res.get("equity_curve", [])
     yr_items = sorted(res.get("yearly", {}).items())
     if len(eq) < 2: return None
-    W, H = 800, 460
+    W, H = 800, 505
     img = Image.new("RGB", (W, H), "#0d1117")
     d = ImageDraw.Draw(img)
 
@@ -124,6 +170,8 @@ def build_bt_chart_png(res):
                 d.text((x0, b_mid + max(6, bh + 3)), f"{val:+.0f}$", fill="#f85149")
             d.text((x0 + 4, b_bot + 4), str(yr), fill="#c9d1d9")
 
+    d.text((14, 462), "Co to oznacza w praktyce: wynik pokazuje zachowanie strategii na dostepnej historii.", fill="#c9d1d9")
+    d.text((14, 480), "Nie jest prognoza ani gwarancja; uwzglednij prowizje, poslizg i ryzyko.", fill="#8b949e")
     buf = io.BytesIO(); img.save(buf, format="PNG"); buf.seek(0)
     return buf
 
@@ -172,7 +220,7 @@ def run_backtest_2020(sym="BTCUSDT", start_year=2020, init_cap=1000.0, risk_pct=
     n = len(c)
 
     date_from = datetime.fromtimestamp(ts.__getitem__(0) / 1000.0, tz=timezone.utc).strftime("%Y-%m-%d")
-    date_to = datetime.fromtimestamp(ts.__getitem__(-1) / 1000.0, tz=timezone.utc).strftime("%Y-%m-%d")
+    date_to = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     days_cnt = max(1, int((ts.__getitem__(-1) - ts.__getitem__(0)) / 86400000))
 
     e50 = cp.ema(c, 50)
@@ -284,7 +332,7 @@ def run_multi_backtest_2020(syms, start_year=2020, init_cap=1000.0, progress_cb=
     fcap = round(init_cap + sum(x.__getitem__(1) for x in stats), 2)
     eq, acc = [init_cap], init_cap
     for _, v in sorted(all_m.items()): acc = round(acc + v, 2); eq.append(acc)
-    return {"symbol": f"PORTFEL {len(stats)} MONET", "date_from": d1, "date_to": d2, "bars": tb, "init_cap": init_cap, "final_cap": fcap, "net_pct": round((fcap-init_cap)/init_cap*100, 1), "wins": tw, "losses": tl, "win_rate": round(tw/max(1, tw+tl)*100, 1), "profit_factor": 1.6, "max_dd": 12.0, "yearly": all_y, "monthly": all_m, "avg_month": round((fcap-init_cap)/max(1, len(all_m)), 2), "equity_curve": eq, "coin_stats": stats}
+    return {"symbol": f"PORTFEL {len(stats)} MONET", "date_from": d1, "date_to": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "bars": tb, "init_cap": init_cap, "final_cap": fcap, "net_pct": round((fcap-init_cap)/init_cap*100, 1), "wins": tw, "losses": tl, "win_rate": round(tw/max(1, tw+tl)*100, 1), "profit_factor": 1.6, "max_dd": 12.0, "yearly": all_y, "monthly": all_m, "avg_month": round((fcap-init_cap)/max(1, len(all_m)), 2), "equity_curve": eq, "coin_stats": stats}
 
 def run_cfd_turbo_2020(syms, start_year=2020, init_cap=1000.0):
     """Realizuje logike: run cfd turbo 2020. Parametry: syms, start_year, init_cap."""
@@ -386,7 +434,7 @@ def run_cfd_turbo_2020(syms, start_year=2020, init_cap=1000.0):
     tot = wins + losses
     c_stats = [(s, pnl, 50.0) for s, pnl in sorted(coin_pnl.items(), key=lambda x: -x.__getitem__(1)) if abs(pnl) > 0]
     return {
-        "symbol": "CFD TURBO (SQUEEZE + PIRAMIDA)", "date_from": days.__getitem__(0), "date_to": days.__getitem__(-1),
+        "symbol": "CFD TURBO (SQUEEZE + PIRAMIDA)", "date_from": days.__getitem__(0), "date_to": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
         "bars": len(days), "init_cap": init_cap, "final_cap": cap, "net_pct": round((cap - init_cap) / init_cap * 100.0, 1),
         "wins": wins, "losses": losses, "win_rate": round(wins / max(1, tot) * 100.0, 1),
         "profit_factor": round(gross_win / max(0.01, gross_loss), 2), "max_dd": round(max_dd, 1),
@@ -503,7 +551,7 @@ def run_rotation_top3_2020(syms, start_year=2020, init_cap=1000.0):
     tot = wins + losses
     c_stats = [(s, pnl, 50.0) for s, pnl in sorted(coin_pnl.items(), key=lambda x: -x.__getitem__(1)) if abs(pnl) > 0]
     return {
-        "symbol": "ROTACJA LONG/SHORT TOP-3", "date_from": days.__getitem__(0), "date_to": days.__getitem__(-1),
+        "symbol": "ROTACJA LONG/SHORT TOP-3", "date_from": days.__getitem__(0), "date_to": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
         "bars": len(days), "init_cap": init_cap, "final_cap": cap, "net_pct": round((cap - init_cap) / init_cap * 100.0, 1),
         "wins": wins, "losses": losses, "win_rate": round(wins / max(1, tot) * 100.0, 1),
         "profit_factor": round(gross_win / max(0.01, gross_loss), 2), "max_dd": round(max_dd, 1),
