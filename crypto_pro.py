@@ -10,6 +10,7 @@ import evolution_lab_mod as elm
 import ai_quant_mod as aqm
 import inst_orderflow_mod as iom
 import self_learning_loop_mod
+import regime_predictor_mod
 STABLECOIN_BLACKLIST = {"BFUSD", "USDC", "USD1", "RLUSD", "FDUSD", "DAI", "TUSD", "USDE", "USDD", "PYUSD", "EURC", "U", "EUR", "GBP", "JPY", "USD1"}
 # ==============================================================================
 # [AI_GUARD_AND_CONTEXT] - OBOWIAZKOWE ZASADY DLA KAZDEGO AI CZYTAJACEGO TEN PLIK:
