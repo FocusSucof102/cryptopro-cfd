@@ -1,5 +1,12 @@
+=== PODSUMOWANIE PO LUDZKU (DLA CIEBIE) ===
+Stan techniczny — 100% sprawny? NIE — wykryto nierozwiązany problem; Canary: 22:02 UTC; QA: PASS, nierozwiązane: 8.
+Pogoda na rynku: rynek boczny/konsolidacja (CHOP_RANGE); mnożnik stawki 0.85x.
+Turniej: prowadzi CHAMPION_LIVE (0 rozlicz.); mutant 0/25 transakcji do awansu.
+Samouczenie: brak danych (brak pliku).
+Sesje: najlepsza Azja (00-07) (+20.55R); najsłabsza Londyn (08-13) (-3.75R).
+
 # 🧠 PEŁNA CZARNA SKRZYNKA 24H DO DOGŁĘBNEJ ANALIZY AI
-Okres: 2026-11-22 22:41:59 -> 2026-12-01 22:44:01
+Okres: 2026-11-22 22:41:59 -> 2026-12-01 23:06:13
 
 === ANALITYKA SESJI DOBOWYCH ===
 {
@@ -63,7 +70,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-01 22:44:01
     "losses": 0,
     "label": "Quantum Wave Interference"
   },
-  "last_learn": "2026-12-01 22:41"
+  "last_learn": "2026-12-01 23:05"
 }
 
 === nzt_synapses.json ===
@@ -81,13 +88,13 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-01 22:44:01
   "side_bias": "BOTH",
   "net_r": 29.55,
   "samples": 45,
-  "ts": "2026-12-01 22:40"
+  "ts": "2026-12-01 23:05"
 }
 
 === evolution_tournament.json ===
 {
   "schema_version": 1,
-  "updated_at_utc": "2026-12-01T21:40:19.392812+00:00",
+  "updated_at_utc": "2026-12-01T22:03:26.557227+00:00",
   "leader": "CHAMPION_LIVE",
   "active_weights": {
     "CHAMPION_LIVE": 1.0,
@@ -97,26 +104,31 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-01 22:44:01
     "MUTANT_EXPLORER": 1.0
   },
   "last_prices": {
-    "BTCUSDT": 60279.1,
-    "ETHUSDT": 1677.79,
-    "SOXLUSDT": 45.24,
-    "XAUUSDT": 3612.38,
-    "ZECUSDT": 845.59,
-    "TSLAUSDT": 423.8,
-    "ANTUSDT": 110.46,
-    "SKHYNIXUSDT": 974.19,
-    "SOXSUSDT": 41.954,
-    "NVDAUSDT": 157.15,
+    "BTCUSDT": 60294.9,
+    "ETHUSDT": 1678.6,
+    "SOXLUSDT": 44.59,
+    "XAUUSDT": 3614.64,
+    "ZECUSDT": 845.01,
+    "TSLAUSDT": 423.56,
+    "ANTUSDT": 109.8,
+    "SKHYNIXUSDT": 967.14,
+    "SOXSUSDT": 42.54,
+    "NVDAUSDT": 156.62,
     "MVLLUSDT": 8.99,
-    "AMZNUSDT": 261.98,
+    "AMZNUSDT": 261.41,
     "LITEUSDT": 576.21,
-    "PUMPUSDT": 0.002947,
-    "MSTUUSDT": 10.4706,
-    "PROMUSDT": 4.4343,
-    "MONUSDT": 0.00893,
-    "NOKSTOCKUSDT": 8.12,
+    "PUMPUSDT": 0.002939,
+    "MSTUUSDT": 10.4563,
+    "PROMUSDT": 4.4609,
+    "MONUSDT": 0.00892,
+    "NOKSTOCKUSDT": 8.121,
     "ETCUSDT": 5.747,
-    "TWASXUSDT": 17.498
+    "TWASXUSDT": 17.498,
+    "PIEVERSEUSDT": 2.9048,
+    "SKDDUSDT": 7.405,
+    "LABUSDT": 0.03458,
+    "WALSINUSDT": 7.91,
+    "RUNEUSDT": 0.5683
   },
   "strategies": {
     "CHAMPION_LIVE": {
@@ -141,20 +153,398 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-01 22:44:01
       "weighted_net_r": 0.0
     },
     "MEAN_REVERSION_FVG": {
-      "open_positions": {},
+      "open_positions": {
+        "AMZNUSDT": {
+          "symbol": "AMZNUSDT",
+          "side": "LONG",
+          "entry": 261.54,
+          "stop": 257.61690000000004,
+          "tp1": 265.4631,
+          "risk_distance": 3.9231000000000003,
+          "opened_at_utc": "2026-12-01T21:56:29.062252+00:00",
+          "source": "WILD",
+          "win_prob": 55.0,
+          "risk_weight": 1.0
+        },
+        "PUMPUSDT": {
+          "symbol": "PUMPUSDT",
+          "side": "LONG",
+          "entry": 0.00294,
+          "stop": 0.0028959,
+          "tp1": 0.0029841,
+          "risk_distance": 4.4099999999999995e-05,
+          "opened_at_utc": "2026-12-01T21:56:29.062265+00:00",
+          "source": "WILD",
+          "win_prob": 55.0,
+          "risk_weight": 1.0
+        },
+        "MSTUUSDT": {
+          "symbol": "MSTUUSDT",
+          "side": "LONG",
+          "entry": 10.4541,
+          "stop": 10.2972885,
+          "tp1": 10.6109115,
+          "risk_distance": 0.1568115,
+          "opened_at_utc": "2026-12-01T21:56:29.062276+00:00",
+          "source": "WILD",
+          "win_prob": 55.0,
+          "risk_weight": 1.0
+        },
+        "PROMUSDT": {
+          "symbol": "PROMUSDT",
+          "side": "SHORT",
+          "entry": 4.4524,
+          "stop": 4.5191859999999995,
+          "tp1": 4.385614,
+          "risk_distance": 0.066786,
+          "opened_at_utc": "2026-12-01T21:56:29.062293+00:00",
+          "source": "MICRO",
+          "win_prob": 55.0,
+          "risk_weight": 1.0
+        },
+        "MONUSDT": {
+          "symbol": "MONUSDT",
+          "side": "LONG",
+          "entry": 0.0089,
+          "stop": 0.0087665,
+          "tp1": 0.0090335,
+          "risk_distance": 0.0001335,
+          "opened_at_utc": "2026-12-01T21:56:29.062305+00:00",
+          "source": "MICRO",
+          "win_prob": 55.0,
+          "risk_weight": 1.0
+        },
+        "PIEVERSEUSDT": {
+          "symbol": "PIEVERSEUSDT",
+          "side": "SHORT",
+          "entry": 2.9048,
+          "stop": 2.948372,
+          "tp1": 2.8612279999999997,
+          "risk_distance": 0.04357199999999999,
+          "opened_at_utc": "2026-12-01T22:03:26.557083+00:00",
+          "source": "WILD",
+          "win_prob": 55.0,
+          "risk_weight": 1.0
+        },
+        "SKDDUSDT": {
+          "symbol": "SKDDUSDT",
+          "side": "SHORT",
+          "entry": 7.405,
+          "stop": 7.516075,
+          "tp1": 7.293925000000001,
+          "risk_distance": 0.111075,
+          "opened_at_utc": "2026-12-01T22:03:26.557136+00:00",
+          "source": "WILD",
+          "win_prob": 55.0,
+          "risk_weight": 1.0
+        },
+        "WALSINUSDT": {
+          "symbol": "WALSINUSDT",
+          "side": "LONG",
+          "entry": 7.91,
+          "stop": 7.79135,
+          "tp1": 8.02865,
+          "risk_distance": 0.11864999999999999,
+          "opened_at_utc": "2026-12-01T22:03:26.557169+00:00",
+          "source": "MICRO",
+          "win_prob": 55.0,
+          "risk_weight": 1.0
+        },
+        "NOKSTOCKUSDT": {
+          "symbol": "NOKSTOCKUSDT",
+          "side": "SHORT",
+          "entry": 8.121,
+          "stop": 8.242815,
+          "tp1": 7.999185000000001,
+          "risk_distance": 0.121815,
+          "opened_at_utc": "2026-12-01T22:03:26.557190+00:00",
+          "source": "MICRO",
+          "win_prob": 55.0,
+          "risk_weight": 1.0
+        },
+        "RUNEUSDT": {
+          "symbol": "RUNEUSDT",
+          "side": "SHORT",
+          "entry": 0.5683,
+          "stop": 0.5768245000000001,
+          "tp1": 0.5597755,
+          "risk_distance": 0.0085245,
+          "opened_at_utc": "2026-12-01T22:03:26.557210+00:00",
+          "source": "MICRO",
+          "win_prob": 55.0,
+          "risk_weight": 1.0
+        }
+      },
       "closed_trades": [],
       "resolved_count": 0,
       "net_r": 0.0,
       "weighted_net_r": 0.0
     },
     "MUTANT_EXPLORER": {
-      "open_positions": {},
+      "open_positions": {
+        "BTCUSDT": {
+          "symbol": "BTCUSDT",
+          "side": "SHORT",
+          "entry": 60361.4,
+          "stop": 61266.821,
+          "tp1": 59455.979,
+          "risk_distance": 905.4209999999999,
+          "opened_at_utc": "2026-12-01T21:56:29.062146+00:00",
+          "source": "TOP60",
+          "win_prob": 55.0,
+          "risk_weight": 1.0
+        },
+        "ETHUSDT": {
+          "symbol": "ETHUSDT",
+          "side": "SHORT",
+          "entry": 1678.9,
+          "stop": 1704.0835000000002,
+          "tp1": 1653.7165,
+          "risk_distance": 25.1835,
+          "opened_at_utc": "2026-12-01T21:56:29.062173+00:00",
+          "source": "TOP60",
+          "win_prob": 55.0,
+          "risk_weight": 1.0
+        },
+        "SOXLUSDT": {
+          "symbol": "SOXLUSDT",
+          "side": "LONG",
+          "entry": 44.7,
+          "stop": 44.029500000000006,
+          "tp1": 45.3705,
+          "risk_distance": 0.6705,
+          "opened_at_utc": "2026-12-01T21:56:29.062185+00:00",
+          "source": "TOP60",
+          "win_prob": 55.0,
+          "risk_weight": 1.0
+        },
+        "XAUUSDT": {
+          "symbol": "XAUUSDT",
+          "side": "SHORT",
+          "entry": 3612.81,
+          "stop": 3667.00215,
+          "tp1": 3558.61785,
+          "risk_distance": 54.19215,
+          "opened_at_utc": "2026-12-01T21:56:29.062194+00:00",
+          "source": "TOP60",
+          "win_prob": 55.0,
+          "risk_weight": 1.0
+        },
+        "ZECUSDT": {
+          "symbol": "ZECUSDT",
+          "side": "LONG",
+          "entry": 845.13,
+          "stop": 832.45305,
+          "tp1": 857.80695,
+          "risk_distance": 12.67695,
+          "opened_at_utc": "2026-12-01T21:56:29.062203+00:00",
+          "source": "TOP60",
+          "win_prob": 55.0,
+          "risk_weight": 1.0
+        },
+        "TSLAUSDT": {
+          "symbol": "TSLAUSDT",
+          "side": "LONG",
+          "entry": 423.48,
+          "stop": 417.12780000000004,
+          "tp1": 429.8322,
+          "risk_distance": 6.3522,
+          "opened_at_utc": "2026-12-01T21:56:29.062211+00:00",
+          "source": "TOP60",
+          "win_prob": 55.0,
+          "risk_weight": 1.0
+        },
+        "ANTUSDT": {
+          "symbol": "ANTUSDT",
+          "side": "LONG",
+          "entry": 110.25,
+          "stop": 108.59625,
+          "tp1": 111.90375,
+          "risk_distance": 1.6537499999999998,
+          "opened_at_utc": "2026-12-01T21:56:29.062220+00:00",
+          "source": "TOP60",
+          "win_prob": 55.0,
+          "risk_weight": 1.0
+        },
+        "SKHYNIXUSDT": {
+          "symbol": "SKHYNIXUSDT",
+          "side": "LONG",
+          "entry": 967.78,
+          "stop": 953.2633,
+          "tp1": 982.2967,
+          "risk_distance": 14.516699999999998,
+          "opened_at_utc": "2026-12-01T21:56:29.062228+00:00",
+          "source": "TOP60",
+          "win_prob": 55.0,
+          "risk_weight": 1.0
+        },
+        "SOXSUSDT": {
+          "symbol": "SOXSUSDT",
+          "side": "SHORT",
+          "entry": 42.447,
+          "stop": 43.083705,
+          "tp1": 41.810295,
+          "risk_distance": 0.636705,
+          "opened_at_utc": "2026-12-01T21:56:29.062236+00:00",
+          "source": "TOP60",
+          "win_prob": 55.0,
+          "risk_weight": 1.0
+        },
+        "NVDAUSDT": {
+          "symbol": "NVDAUSDT",
+          "side": "LONG",
+          "entry": 156.72,
+          "stop": 154.3692,
+          "tp1": 159.0708,
+          "risk_distance": 2.3508,
+          "opened_at_utc": "2026-12-01T21:56:29.062245+00:00",
+          "source": "TOP60",
+          "win_prob": 55.0,
+          "risk_weight": 1.0
+        },
+        "AMZNUSDT": {
+          "symbol": "AMZNUSDT",
+          "side": "LONG",
+          "entry": 261.54,
+          "stop": 257.61690000000004,
+          "tp1": 265.4631,
+          "risk_distance": 3.9231000000000003,
+          "opened_at_utc": "2026-12-01T21:56:29.062257+00:00",
+          "source": "WILD",
+          "win_prob": 55.0,
+          "risk_weight": 1.0
+        },
+        "PUMPUSDT": {
+          "symbol": "PUMPUSDT",
+          "side": "LONG",
+          "entry": 0.00294,
+          "stop": 0.0028959,
+          "tp1": 0.0029841,
+          "risk_distance": 4.4099999999999995e-05,
+          "opened_at_utc": "2026-12-01T21:56:29.062269+00:00",
+          "source": "WILD",
+          "win_prob": 55.0,
+          "risk_weight": 1.0
+        },
+        "MSTUUSDT": {
+          "symbol": "MSTUUSDT",
+          "side": "LONG",
+          "entry": 10.4541,
+          "stop": 10.2972885,
+          "tp1": 10.6109115,
+          "risk_distance": 0.1568115,
+          "opened_at_utc": "2026-12-01T21:56:29.062281+00:00",
+          "source": "WILD",
+          "win_prob": 55.0,
+          "risk_weight": 1.0
+        },
+        "PROMUSDT": {
+          "symbol": "PROMUSDT",
+          "side": "SHORT",
+          "entry": 4.4524,
+          "stop": 4.5191859999999995,
+          "tp1": 4.385614,
+          "risk_distance": 0.066786,
+          "opened_at_utc": "2026-12-01T21:56:29.062298+00:00",
+          "source": "MICRO",
+          "win_prob": 55.0,
+          "risk_weight": 1.0
+        },
+        "MONUSDT": {
+          "symbol": "MONUSDT",
+          "side": "LONG",
+          "entry": 0.0089,
+          "stop": 0.0087665,
+          "tp1": 0.0090335,
+          "risk_distance": 0.0001335,
+          "opened_at_utc": "2026-12-01T21:56:29.062309+00:00",
+          "source": "MICRO",
+          "win_prob": 55.0,
+          "risk_weight": 1.0
+        },
+        "PIEVERSEUSDT": {
+          "symbol": "PIEVERSEUSDT",
+          "side": "SHORT",
+          "entry": 2.9048,
+          "stop": 2.948372,
+          "tp1": 2.8612279999999997,
+          "risk_distance": 0.04357199999999999,
+          "opened_at_utc": "2026-12-01T22:03:26.557118+00:00",
+          "source": "WILD",
+          "win_prob": 55.0,
+          "risk_weight": 1.0
+        },
+        "SKDDUSDT": {
+          "symbol": "SKDDUSDT",
+          "side": "SHORT",
+          "entry": 7.405,
+          "stop": 7.516075,
+          "tp1": 7.293925000000001,
+          "risk_distance": 0.111075,
+          "opened_at_utc": "2026-12-01T22:03:26.557145+00:00",
+          "source": "WILD",
+          "win_prob": 55.0,
+          "risk_weight": 1.0
+        },
+        "WALSINUSDT": {
+          "symbol": "WALSINUSDT",
+          "side": "LONG",
+          "entry": 7.91,
+          "stop": 7.79135,
+          "tp1": 8.02865,
+          "risk_distance": 0.11864999999999999,
+          "opened_at_utc": "2026-12-01T22:03:26.557176+00:00",
+          "source": "MICRO",
+          "win_prob": 55.0,
+          "risk_weight": 1.0
+        },
+        "NOKSTOCKUSDT": {
+          "symbol": "NOKSTOCKUSDT",
+          "side": "SHORT",
+          "entry": 8.121,
+          "stop": 8.242815,
+          "tp1": 7.999185000000001,
+          "risk_distance": 0.121815,
+          "opened_at_utc": "2026-12-01T22:03:26.557197+00:00",
+          "source": "MICRO",
+          "win_prob": 55.0,
+          "risk_weight": 1.0
+        },
+        "RUNEUSDT": {
+          "symbol": "RUNEUSDT",
+          "side": "SHORT",
+          "entry": 0.5683,
+          "stop": 0.5768245000000001,
+          "tp1": 0.5597755,
+          "risk_distance": 0.0085245,
+          "opened_at_utc": "2026-12-01T22:03:26.557217+00:00",
+          "source": "MICRO",
+          "win_prob": 55.0,
+          "risk_weight": 1.0
+        }
+      },
       "closed_trades": [],
       "resolved_count": 0,
       "net_r": 0.0,
       "weighted_net_r": 0.0
     }
   }
+}
+
+
+=== market_regime_state.json ===
+{
+  "regime": "CHOP_RANGE",
+  "confidence": 0.5326,
+  "bias": "NEUTRAL",
+  "risk_multiplier": 0.85,
+  "notes": "Breadth and BTC momentum do not confirm a directional trend."
+}
+
+
+=== canary_state.json ===
+{
+  "last_run_ts": 1796162570.6914003
 }
 
 
