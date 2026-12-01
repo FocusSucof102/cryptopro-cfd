@@ -247,15 +247,23 @@ def check_and_build_24h_report(cp_mod, force=False):
             report_attached = response.status_code == 200 and response_data.get("ok") is True
     except Exception as report_send_err:
         print(f"24H_REPORT_TELEGRAM_ERR: {type(report_send_err).__name__}", flush=True)
-    st["telegram_attachment_sent"] = report_attached
-    with open(STATE_24H, "w", encoding="utf-8") as state_file:
-        json.dump(st, state_file, indent=2)
     report_delivery = (
         "📎 Pełny plik <code>raport_24h_dla_ai.txt</code> został załączony bezpośrednio nad tą wiadomością w Telegramie."
         if report_attached
         else "⚠️ Załącznik Telegram nie został potwierdzony; pełny raport jest zapisany lokalnie jako <code>raport_24h_dla_ai.txt</code>."
     )
     cp_mod.send_telegram(f"🔄 <b>System pracuje w trybie ciągłym 24/7.</b>\n📊 Zebrano <b>{live_cnt}</b> nowych próbek <code>LIVE_FORWARD</code> i pełny dziennik decyzji AI.\n{report_delivery}")
+    if not force:
+        st = {
+            "start_ts": now_t,
+            "start_str": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+            "reported": False,
+            "telegram_attachment_sent": report_attached,
+        }
+    else:
+        st["telegram_attachment_sent"] = report_attached
+    with open(STATE_24H, "w", encoding="utf-8") as state_file:
+        json.dump(st, state_file, indent=2)
     return True
 
 def get_24h_countdown_line():

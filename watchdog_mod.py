@@ -1,5 +1,6 @@
 import os, json, time, threading
 from datetime import datetime
+import math
 
 HB_FILE = "module_heartbeats.json"
 WORKERS = {}
@@ -58,3 +59,107 @@ def check_stalled_modules():
     """Zwraca liste krytycznie zawieszonych modulow dla audytora QA 5.0."""
     _, crit = check_and_heal_modules()
     return crit
+
+def check_scheduled_tasks_sla(cp_mod):
+    """Runs overdue canary and 24-hour report checks and returns user-facing alerts."""
+    sla_seconds = 88200
+    now_ts = time.time()
+    alerts = []
+
+    canary_path = "canary_state.json"
+    canary_state = {}
+    canary_read_error = ""
+    try:
+        if os.path.exists(canary_path):
+            with open(canary_path, "r", encoding="utf-8") as state_file:
+                canary_state = json.load(state_file)
+            if not isinstance(canary_state, dict):
+                raise ValueError("canary state must be a JSON object")
+    except (OSError, json.JSONDecodeError, UnicodeError, ValueError) as err:
+        canary_state = {}
+        canary_read_error = f"{type(err).__name__}: {err}"
+
+    try:
+        canary_ts = float(canary_state.get("last_run_ts", 0.0))
+    except (TypeError, ValueError):
+        canary_ts = 0.0
+    if not math.isfinite(canary_ts) or canary_ts <= 0.0 or now_ts - canary_ts > sla_seconds:
+        import auto_repair_mod
+
+        try:
+            result = auto_repair_mod.run_synthetic_pipeline_canary()
+            if not isinstance(result, dict) or not isinstance(result.get("ok"), bool):
+                result = {"ok": False, "details": "Canary zwrócił nieprawidłowy wynik"}
+        except Exception as err:
+            result = {"ok": False, "details": f"{type(err).__name__}: {err}"}
+
+        canary_state = {
+            "last_run_ts": time.time(),
+            "ok": result["ok"],
+            "details": str(result.get("details", ""))[:1200],
+        }
+        try:
+            temporary_path = canary_path + ".tmp"
+            with open(temporary_path, "w", encoding="utf-8") as state_file:
+                json.dump(canary_state, state_file, ensure_ascii=False, indent=2)
+                state_file.write("\n")
+            os.replace(temporary_path, canary_path)
+        except (OSError, TypeError, ValueError) as err:
+            alerts.append(f"⚠️ Nie zapisano canary_state.json: {type(err).__name__}")
+
+        details = canary_state["details"].replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+        if result["ok"]:
+            alerts.append(f"🧪 <b>Canary Test SLA:</b> test zakończony PASS. <code>{details}</code>")
+        else:
+            alerts.append(f"🚨 <b>Canary Test SLA:</b> test nie przeszedł. <code>{details}</code>")
+        if canary_read_error:
+            safe_read_error = canary_read_error.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+            alerts.append(f"⚠️ Poprzedni stan Canary był nieczytelny: {safe_read_error}")
+
+    report_path = "sprint_24h_state.json"
+    report_state = None
+    try:
+        if os.path.exists(report_path):
+            with open(report_path, "r", encoding="utf-8") as state_file:
+                report_state = json.load(state_file)
+            if not isinstance(report_state, dict):
+                raise ValueError("report state must be a JSON object")
+    except (OSError, json.JSONDecodeError, UnicodeError, ValueError) as err:
+        alerts.append(f"⚠️ Nie można odczytać sprint_24h_state.json: {type(err).__name__}")
+
+    if isinstance(report_state, dict) and not report_state.get("reported"):
+        try:
+            report_start_ts = float(report_state.get("start_ts", 0.0))
+        except (TypeError, ValueError):
+            report_start_ts = 0.0
+        if math.isfinite(report_start_ts) and report_start_ts > 0.0 and now_ts - report_start_ts > sla_seconds:
+            import report_24h_mod as r24
+
+            try:
+                report_sent = r24.check_and_build_24h_report(cp_mod, force=True)
+                if not report_sent:
+                    alerts.append("🚨 <b>Raport 24H SLA:</b> wymuszenie nie potwierdziło utworzenia raportu.")
+                else:
+                    try:
+                        with open(report_path, "r", encoding="utf-8") as state_file:
+                            sent_state = json.load(state_file)
+                        if not isinstance(sent_state, dict):
+                            raise ValueError("report state must be a JSON object")
+                        next_state = {
+                            "start_ts": time.time(),
+                            "start_str": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+                            "reported": False,
+                            "telegram_attachment_sent": bool(sent_state.get("telegram_attachment_sent", False)),
+                        }
+                        temporary_path = report_path + ".tmp"
+                        with open(temporary_path, "w", encoding="utf-8") as state_file:
+                            json.dump(next_state, state_file, ensure_ascii=False, indent=2)
+                            state_file.write("\n")
+                        os.replace(temporary_path, report_path)
+                    except (OSError, json.JSONDecodeError, UnicodeError, TypeError, ValueError) as err:
+                        alerts.append(f"⚠️ Raport 24H wysłany, ale nie zresetowano zegara: {type(err).__name__}")
+                    alerts.append("🚨 <b>Raport 24H SLA:</b> przekroczono 24,5 h; wymuszono raport i rozpoczęto nowy cykl.")
+            except Exception as err:
+                alerts.append(f"🚨 <b>Raport 24H SLA:</b> wymuszenie nie powiodło się: {type(err).__name__}")
+
+    return alerts

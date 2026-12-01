@@ -2739,7 +2739,15 @@ def cfd_live_bg_loop():
                 try:
                     temporary_state_file = canary_state_file + ".tmp"
                     with open(temporary_state_file, "w", encoding="utf-8") as state_file:
-                        json.dump({"last_run_ts": canary_last_run_ts}, state_file, indent=2)
+                        json.dump(
+                            {
+                                "last_run_ts": canary_last_run_ts,
+                                "ok": canary_result.get("ok") is True,
+                                "details": str(canary_result.get("details", ""))[:1200],
+                            },
+                            state_file,
+                            indent=2,
+                        )
                         state_file.write("\n")
                     os.replace(temporary_state_file, canary_state_file)
                 except (OSError, TypeError, ValueError) as state_err:
@@ -2994,6 +3002,7 @@ ACTIVE_TP_ALERTS = set()
 def fast_active_positions_loop():
     """Realizuje logike: fast active positions loop."""
     while True:
+        pos_list = []
         try:
             sm = pf.get_portfolio_summary()
             pos_list = sm.get("positions", [])
@@ -3046,6 +3055,12 @@ def fast_active_positions_loop():
         except Exception as err:
             print("FAST_GUARDIAN_ERR:", err)
         wd.beat('fast_guardian_60s', f'Pozycje: {len(pos_list) if pos_list else 0}')
+        try:
+            sla_alerts = wd.check_scheduled_tasks_sla(sys.modules[__name__])
+            if sla_alerts:
+                send_telegram("\n".join(sla_alerts))
+        except Exception as sla_err:
+            print(f"SCHEDULED_TASK_SLA_ERR: {type(sla_err).__name__}", flush=True)
         time.sleep(60)
 
 
