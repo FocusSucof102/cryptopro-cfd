@@ -57,7 +57,7 @@ def calc_vpin_toxicity(volumes_buy, volumes_sell):
 
 
 def check_orderbook_slippage(orderbook_depth_usdt, position_size_usdt, max_slippage_pct=0.25):
-    """Estimates position slippage from quoted USDT depth and checks its configured limit."""
+    """Estimates square-root price impact and rejects orders above the depth or slippage limits."""
     depth = float(orderbook_depth_usdt)
     position_size = float(position_size_usdt)
     slippage_limit = float(max_slippage_pct)
@@ -66,20 +66,15 @@ def check_orderbook_slippage(orderbook_depth_usdt, position_size_usdt, max_slipp
     if depth < 0.0 or position_size < 0.0 or slippage_limit < 0.0:
         raise ValueError("Order-book depth, position size, and slippage limit must not be negative")
 
-    if position_size == 0.0:
-        estimate = 0.0
-        reason = "Position size is zero."
-    elif depth == 0.0:
-        estimate = 100.0
-        reason = "No quoted order-book depth is available."
+    depth_ratio = position_size / max(depth, 1.0)
+    estimate = math.sqrt(depth_ratio) * 1.4
+    allowed = depth_ratio <= 0.03 and estimate <= slippage_limit
+    if depth_ratio > 0.03:
+        reason = "Position exceeds 3% of visible order-book depth."
+    elif estimate > slippage_limit:
+        reason = "Estimated slippage exceeds the configured limit."
     else:
-        estimate = position_size / depth * 100.0
-        reason = (
-            "Estimated slippage is within the configured limit."
-            if estimate <= slippage_limit
-            else "Estimated slippage exceeds the configured limit."
-        )
-    allowed = estimate <= slippage_limit
+        reason = "Estimated slippage and order-book depth are within limits."
     return {
         "allowed": allowed,
         "est_slippage_pct": round(estimate, 6),

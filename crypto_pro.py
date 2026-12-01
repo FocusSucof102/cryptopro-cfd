@@ -561,7 +561,8 @@ def format_tg_card(h, ex, tag=""):
 
 def _scan_one_coin(args):
     """Realizuje logike: scan one coin. Parametry: args."""
-    ex, sym, price, rules, enabled, cap, rpct = args
+    ex, sym, price, rules, enabled, cap, rpct = args[:7]
+    funnel_callback = args[7] if len(args) > 7 else None
     base = sym.replace("USDT", "")
     if base in STABLECOIN_BLACKLIST or any(sb == base for sb in STABLECOIN_BLACKLIST):
         return None
@@ -700,6 +701,9 @@ def _scan_one_coin(args):
         prob += round(lead_lag_result["alpha_bonus"])
     except (KeyError, TypeError, ValueError, ZeroDivisionError) as err:
         print(f"LEAD_LAG_ERR {sym}: {err}", flush=True)
+
+    if funnel_callback:
+        funnel_callback("quant_ok")
 
     win_prob = max(42, min(92, prob))
     calibration_regime = "TRENDING" if adx_val >= 22 else ("RANGING" if adx_val < 18 else "TRANSITIONAL")
@@ -2719,11 +2723,17 @@ def cfd_live_bg_loop():
                 min_p_l, sl_m_l = t_cfg.get("min_prob", 64), t_cfg.get("sl_mult", 1.0)
                 cur_h = datetime.now().hour
                 is_london = (8 <= cur_h < 13)
+                funnel_counts = {"quant_ok": 0, "smc_ok": 0}
+                funnel_lock = threading.Lock()
+                def _bump_funnel(stage):
+                    """Atomically increments one live-scan funnel counter."""
+                    with funnel_lock:
+                        funnel_counts[stage] += 1
                 if is_london:
                     min_p_l += int(t_cfg.get("london_prob_boost", 10))
                 def _live_w(sym_l):
                     try:
-                        h = _scan_one_coin(("BITGET", sym_l, 1.0, load_settings().get("rules", {}), load_settings().get("enabled", ["15m", "1h", "4h", "1d"]), 1000.0, 1.5))
+                        h = _scan_one_coin(("BITGET", sym_l, 1.0, load_settings().get("rules", {}), load_settings().get("enabled", ["15m", "1h", "4h", "1d"]), 1000.0, 1.5, _bump_funnel))
                         if h and isinstance(h, dict):
                             h["btc_regime"] = btc_d
                             h["hour"] = datetime.now().hour
@@ -2741,6 +2751,8 @@ def cfd_live_bg_loop():
                                 td_l = 1 if h["side"] == "LONG" else -1
                                 h["stop"] = round(h["entry"] - td_l * abs(h["entry"] - h["stop"]) * sl_m_l, 6)
                             ok_ob, ob_b, ob_tag = iom.get_orderflow_and_walls(h["symbol"], h["side"], h["entry"], h["tp"].__getitem__(0))
+                            if ok_ob:
+                                _bump_funnel("smc_ok")
                             sl_k = (abs(h["entry"] - h["stop"]) / max(1e-9, h["entry"])) * 100.0
                             ok_k, kb, kt = aqm.evaluate_knn_pattern(h["side"], h.get("win_prob", 55), 25, sl_k, datetime.now().hour)
                             ld, lt = aqm.get_lead_lag_impulse(sys.modules[__name__], h["symbol"])
@@ -2789,6 +2801,12 @@ def cfd_live_bg_loop():
                 LATEST["hits"] = eligible_hits + blocked_hits
                 LATEST["ts"] = datetime.now().strftime("%H:%M:%S (LIVE CFD)")
                 new_hits = eligible_hits
+                print(
+                    f"[LEJEK] Skan: {len(top_cfd)} -> VPIN/Slippage/Cluster: "
+                    f"{funnel_counts['quant_ok']} -> SMC/OB: {funnel_counts['smc_ok']} "
+                    f"-> Final: {len(new_hits)}",
+                    flush=True,
+                )
                 last_alert_ts = SEEN_CFD_SIGS.get("__LAST_ANY_ALERT__", 0)
                 maybe_send_user_override_summary()
                 tc_l = json.load(open(TG_CONFIG_FILE, encoding="utf-8-sig")) if os.path.exists(TG_CONFIG_FILE) else {}
