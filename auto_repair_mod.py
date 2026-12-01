@@ -46,6 +46,95 @@ def heal_python_file(fn):
             fixed.append(f"import:{alias}->{fn}")
     return fixed
 
+def run_synthetic_pipeline_canary():
+    """Runs read-only synthetic checks across risk modules and records failures in QA history."""
+    token = "SYNTH_CANARY_USDT"
+    try:
+        from datetime import datetime, timezone
+        import cluster_liquidation_mod
+        import quant_arsenal_mod
+        import regime_predictor_mod
+        import self_learning_loop_mod
+
+        regime = regime_predictor_mod.compute_market_regime(60.0, 0.0001, 0.9, 0.4)
+        if regime.get("regime") not in regime_predictor_mod.VALID_REGIMES:
+            raise ValueError("Regime predictor returned an unsupported regime")
+
+        vpin = quant_arsenal_mod.calc_vpin_toxicity([80.0, 70.0], [20.0, 30.0])
+        if not 0.0 <= float(vpin["vpin"]) <= 1.0:
+            raise ValueError("VPIN result is outside [0, 1]")
+
+        slippage = quant_arsenal_mod.check_orderbook_slippage(50000.0, 250.0)
+        if not slippage["allowed"] or not 0.05 <= float(slippage["est_slippage_pct"]) <= 0.15:
+            raise ValueError("Order-book slippage canary did not pass its expected range")
+
+        lead_lag = quant_arsenal_mod.detect_lead_lag_decoupling(
+            [0.01, -0.02, 0.03],
+            [0.012, -0.018, 0.028],
+        )
+        if not -1.0 <= float(lead_lag["corr"]) <= 1.0:
+            raise ValueError("Lead-lag correlation is outside [-1, 1]")
+
+        kelly = quant_arsenal_mod.calc_fractional_kelly(70.0, 2.5, fraction=0.25, fee_r=0.07)
+        if not 0.5 <= float(kelly) <= 1.35:
+            raise ValueError("Fractional Kelly multiplier is outside its safe range")
+
+        cluster = cluster_liquidation_mod.check_cluster_risk_cap(
+            token,
+            [{"symbol": token, "risk": 0.0, "tracked_as": "OBSTAWIONE"}],
+        )
+        if not cluster["allowed"]:
+            raise ValueError(f"Synthetic cluster-risk check failed: {cluster['reason']}")
+
+        magnet = cluster_liquidation_mod.calc_liquidation_magnet(
+            100.0, 105.0, 95.0, 0.0002, 1.0,
+        )
+        if magnet["magnet_side"] not in ("LONG_LIQ", "SHORT_LIQ", "NONE"):
+            raise ValueError("Liquidation-magnet side is unsupported")
+
+        calibration = self_learning_loop_mod.get_calibration_multiplier(regime["regime"], "CANARY")
+        if not 0.95 <= float(calibration) <= 1.05:
+            raise ValueError("Calibration multiplier is outside its safe range")
+
+        details = (
+            f"{token}: PASS; regime={regime['regime']}; vpin={vpin['vpin']}; "
+            f"slippage={slippage['est_slippage_pct']}%; corr={lead_lag['corr']}; "
+            f"kelly={kelly}; cluster={cluster['cluster']}; "
+            f"magnet={magnet['magnet_side']}; calibration={calibration}"
+        )
+        return {"ok": True, "details": details}
+    except Exception as err:
+        details = f"{type(err).__name__}: {err}"
+        qa_history_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "qa_health_history.json")
+        incident = {
+            "ts": datetime.now(timezone.utc).isoformat(),
+            "status": "UNRESOLVED",
+            "location": "auto_repair_mod.run_synthetic_pipeline_canary",
+            "error": details,
+            "check": "SYNTHETIC_PIPELINE_CANARY",
+        }
+        try:
+            if os.path.exists(qa_history_path):
+                with open(qa_history_path, "r", encoding="utf-8") as history_file:
+                    qa_history = json.load(history_file)
+                if not isinstance(qa_history, list):
+                    raise ValueError("qa_health_history.json must contain a JSON list")
+            else:
+                qa_history = []
+            qa_history.append(incident)
+            temporary_path = qa_history_path + ".tmp"
+            try:
+                with open(temporary_path, "w", encoding="utf-8") as history_file:
+                    json.dump(qa_history, history_file, ensure_ascii=False, indent=2)
+                    history_file.write("\n")
+                os.replace(temporary_path, qa_history_path)
+            finally:
+                if os.path.exists(temporary_path):
+                    os.remove(temporary_path)
+        except (OSError, TypeError, ValueError, json.JSONDecodeError) as incident_err:
+            details += f"; QA incident append failed: {type(incident_err).__name__}: {incident_err}"
+        return {"ok": False, "details": details}
+
 def run_self_healing_repair():
     """Autonomicznie leczy pliki JSON, blokady Git, wciecia, importy i cofa bledy krytyczne."""
     repairs = []

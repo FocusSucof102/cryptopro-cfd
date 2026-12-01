@@ -1,4 +1,5 @@
 import risk_guard_mod as rgm
+import auto_repair_mod
 import time_decay_mod as tdm
 import report_24h_mod as r24
 import quant_edge_pro_mod as qep
@@ -2707,8 +2708,42 @@ def cfd_live_bg_loop():
     """Realizuje logike: cfd live bg loop."""
     import re
     cycle_cnt = 0
+    canary_state_file = os.path.join(os.path.dirname(os.path.abspath(__file__)), "canary_state.json")
+    canary_startup_run = False
+    canary_last_run_ts = 0.0
     while True:
         try:
+            canary_now = time.time()
+            if not canary_startup_run or canary_now - canary_last_run_ts >= 86400:
+                canary_startup_run = True
+                try:
+                    canary_result = auto_repair_mod.run_synthetic_pipeline_canary()
+                    if not isinstance(canary_result, dict) or not isinstance(canary_result.get("ok"), bool):
+                        canary_result = {"ok": False, "details": "Canary returned an invalid result shape"}
+                except Exception as canary_err:
+                    canary_result = {
+                        "ok": False,
+                        "details": f"{type(canary_err).__name__}: {canary_err}",
+                    }
+                canary_last_run_ts = time.time()
+                try:
+                    temporary_state_file = canary_state_file + ".tmp"
+                    with open(temporary_state_file, "w", encoding="utf-8") as state_file:
+                        json.dump({"last_run_ts": canary_last_run_ts}, state_file, indent=2)
+                        state_file.write("\n")
+                    os.replace(temporary_state_file, canary_state_file)
+                except (OSError, TypeError, ValueError) as state_err:
+                    print(f"SYNTH_CANARY_STATE_ERR: {state_err}", flush=True)
+                if canary_result.get("ok") is False:
+                    canary_details = str(canary_result.get("details", "Unknown canary failure"))
+                    canary_details = canary_details.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+                    try:
+                        send_telegram(
+                            "🚨 <b>SYNTHETIC PIPELINE CANARY FAILED</b>\n"
+                            f"<code>{canary_details[:1200]}</code>"
+                        )
+                    except Exception as alert_err:
+                        print(f"SYNTH_CANARY_ALERT_ERR: {alert_err}", flush=True)
             if CFD_LIVE_ACTIVE and time.time() >= CFD_SNOOZE_UNTIL:
                 top_cfd = apm.get_cfd_top60_symbols()
                 btc_d, btc_lbl = get_live_btc_regime() if "get_live_btc_regime" in globals() else (0, "NEUTRALNY")
