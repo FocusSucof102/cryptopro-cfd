@@ -21,6 +21,8 @@ import ai_quant_mod as aqm
 import math
 from decimal import Decimal, ROUND_DOWN
 import crypto_pro as cp
+import quant_arsenal_mod
+import cluster_liquidation_mod
 
 def calc_plan(ex, sym, capital, risk_pct, max_lev, entry=None, stop=None, side=None):
     """Wylicza wielkosc pozycji, bezpieczna dzwignie, margin i TP1-TP5. Parametry: ex, sym, capital, risk_pct, max_lev, entry, stop, side."""
@@ -87,7 +89,7 @@ def calc_plan(ex, sym, capital, risk_pct, max_lev, entry=None, stop=None, side=N
         "passed": passed, "checks": checks
     }
 
-def calc_bitbase_plan(entry, stop, side, capital, max_lev=1000, risk_pct=1.5, atr_value=None):
+def calc_bitbase_plan(entry, stop, side, capital, max_lev=1000, risk_pct=1.5, atr_value=None, symbol=None, win_prob=None):
     """Wylicza plan BitBase: SL w ATR, ryzyko, bezpieczna dzwignia i trzy cele z podzialem pozycji."""
     entry, stop, capital = float(entry), float(stop), float(capital)
     if not all(math.isfinite(value) for value in (entry, stop, capital)):
@@ -110,7 +112,14 @@ def calc_bitbase_plan(entry, stop, side, capital, max_lev=1000, risk_pct=1.5, at
         sl_atr = stop_dist / atr_value
         if not 1.2 <= sl_atr <= 1.6:
             return None
-    risk_budget = capital * (float(risk_pct) / 100.0)
+    kelly_multiplier = 1.0
+    if win_prob is not None:
+        try:
+            kelly_multiplier = quant_arsenal_mod.calc_fractional_kelly(win_prob, 2.5, fraction=0.25, fee_r=0.07)
+        except (TypeError, ValueError) as err:
+            print(f"KELLY_SIZING_ERR {symbol or 'unknown'}: {err}", flush=True)
+    effective_risk_pct = float(risk_pct) * kelly_multiplier
+    risk_budget = capital * (effective_risk_pct / 100.0)
     fee_slip = ((cp.FEE_SIDE_PCT / 100.0) + (cp.SLIPPAGE_BPS / 10000.0)) * (entry + stop)
     risk_per_unit = stop_dist + fee_slip
     if risk_budget <= 0 or risk_per_unit <= 0 or stop_pct <= 0:
@@ -118,6 +127,17 @@ def calc_bitbase_plan(entry, stop, side, capital, max_lev=1000, risk_pct=1.5, at
 
     qty = risk_budget / risk_per_unit
     notional = qty * entry
+    if symbol:
+        try:
+            projected_positions = list(cp.pf.load_positions())
+            projected_positions.append({"symbol": symbol, "risk": qty * risk_per_unit})
+            cluster_check = cluster_liquidation_mod.check_cluster_risk_cap(symbol, projected_positions)
+            if not cluster_check["allowed"]:
+                return None
+        except (AttributeError, OSError, TypeError, ValueError) as err:
+            print(f"CLUSTER_RISK_ERR {symbol}: {err}", flush=True)
+            return None
+
     max_safe_lev = max(1, int(50.0 / stop_pct))
     leverage = min(max(1, int(max_lev)), max_safe_lev)
     margin = notional / leverage
@@ -131,7 +151,7 @@ def calc_bitbase_plan(entry, stop, side, capital, max_lev=1000, risk_pct=1.5, at
         "qty": round(qty, 6),
         "notional": round(notional, 2),
         "risk_usdt": round(qty * risk_per_unit, 2),
-        "risk_pct": float(risk_pct),
+        "risk_pct": effective_risk_pct,
         "leverage": leverage,
         "max_safe_lev": max_safe_lev,
         "margin": round(margin, 2),

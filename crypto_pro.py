@@ -12,6 +12,7 @@ import inst_orderflow_mod as iom
 import self_learning_loop_mod
 import regime_predictor_mod
 import quant_arsenal_mod
+import cluster_liquidation_mod
 STABLECOIN_BLACKLIST = {"BFUSD", "USDC", "USD1", "RLUSD", "FDUSD", "DAI", "TUSD", "USDE", "USDD", "PYUSD", "EURC", "U", "EUR", "GBP", "JPY", "USD1"}
 # ==============================================================================
 # [AI_GUARD_AND_CONTEXT] - OBOWIAZKOWE ZASADY DLA KAZDEGO AI CZYTAJACEGO TEN PLIK:
@@ -97,6 +98,8 @@ def get_bitbase_plan(hit, capital=None):
         max_lev=10,
         risk_pct=BITBASE_RISK_PCT,
         atr_value=hit.get("atr_value"),
+        symbol=hit.get("symbol"),
+        win_prob=hit.get("win_prob"),
     )
 
 def get_pattern_match_summary(hit, history_rows=None):
@@ -616,6 +619,38 @@ def _scan_one_coin(args):
     u_cap = max(cap, float(req_cap))
     qty = max(min_q, round_qty_down((u_cap * rpct / 100.0) / r_unit, rules["step"]))
     notional = qty * entry
+    try:
+        orderbook_response = get_json(
+            u_join("https:", "", "://bitget.com", "api", "v2", "mix", "market", "merge-depth"),
+            productType="USDT-FUTURES",
+            symbol=sym,
+            limit=20,
+        )
+        orderbook = orderbook_response.get("data") if isinstance(orderbook_response, dict) else None
+        if not isinstance(orderbook, dict):
+            raise ValueError("Bitget returned no usable order book")
+        depth_usdt = sum(
+            float(level[0]) * float(level[1])
+            for side_levels in (orderbook.get("bids", []), orderbook.get("asks", []))
+            for level in side_levels
+        )
+        slippage_check = quant_arsenal_mod.check_orderbook_slippage(depth_usdt, notional)
+        if not slippage_check["allowed"]:
+            return None
+    except (AttributeError, IndexError, KeyError, TypeError, ValueError, ZeroDivisionError) as err:
+        print(f"ORDERBOOK_SLIPPAGE_ERR {sym}: {err}", flush=True)
+        return None
+
+    try:
+        projected_positions = list(pf.load_positions())
+        projected_positions.append({"symbol": sym, "risk": qty * r_unit})
+        cluster_check = cluster_liquidation_mod.check_cluster_risk_cap(sym, projected_positions)
+        if not cluster_check["allowed"]:
+            return None
+    except (AttributeError, OSError, TypeError, ValueError) as err:
+        print(f"CLUSTER_RISK_ERR {sym}: {err}", flush=True)
+        return None
+
     lev = max(1, math.ceil(notional / (u_cap * MAX_MARGIN_FRACTION)))
     max_d = rules.get("max_dev", EX_MAX_DEV.get(ex, 5.0))
     dev_pct = abs(entry - price)/price * 100.0 if price > 0 else 999.0
@@ -632,6 +667,40 @@ def _scan_one_coin(args):
     elif mom == "Stabilny": prob += 5
     if is_trig: prob += 6
     if not price_ok: prob -= 8
+    vpin_result = None
+    try:
+        buy_volumes = [
+            float(volume) if float(close) >= float(open_price) else 0.0
+            for open_price, close, volume in zip(m15["o"], m15["c"], m15["v"])
+        ]
+        sell_volumes = [
+            float(volume) if float(close) < float(open_price) else 0.0
+            for open_price, close, volume in zip(m15["o"], m15["c"], m15["v"])
+        ]
+        vpin_result = quant_arsenal_mod.calc_vpin_toxicity(buy_volumes, sell_volumes)
+        prob -= round(vpin_result["penalty_pct"])
+    except (KeyError, TypeError, ValueError) as err:
+        print(f"VPIN_ERR {sym}: {err}", flush=True)
+
+    lead_lag_result = None
+    try:
+        btc_15m = fetch_klines("BITGET", "BTCUSDT", "15m", 70)
+        if not btc_15m:
+            raise ValueError("BTC 15m candles are unavailable")
+        return_count = min(len(btc_15m["c"]), len(m15["c"]), 36)
+        btc_returns = [
+            (btc_15m["c"][index] - btc_15m["c"][index - 1]) / btc_15m["c"][index - 1]
+            for index in range(len(btc_15m["c"]) - return_count + 1, len(btc_15m["c"]))
+        ]
+        alt_returns = [
+            (m15["c"][index] - m15["c"][index - 1]) / m15["c"][index - 1]
+            for index in range(len(m15["c"]) - return_count + 1, len(m15["c"]))
+        ]
+        lead_lag_result = quant_arsenal_mod.detect_lead_lag_decoupling(btc_returns, alt_returns)
+        prob += round(lead_lag_result["alpha_bonus"])
+    except (KeyError, TypeError, ValueError, ZeroDivisionError) as err:
+        print(f"LEAD_LAG_ERR {sym}: {err}", flush=True)
+
     win_prob = max(42, min(92, prob))
     calibration_regime = "TRENDING" if adx_val >= 22 else ("RANGING" if adx_val < 18 else "TRANSITIONAL")
     calibration_session = apm.get_session_badge()
@@ -643,7 +712,7 @@ def _scan_one_coin(args):
     funding_warning = apm.get_upcoming_funding_warning("LONG" if td == 1 else "SHORT", funding_pct)
     atr_baseline = mean(a_vals[max(0, i - 20):i]) or atr_val
     atr_ratio = atr_val / atr_baseline
-    return ("hit", {"win_prob": win_prob, "prob_tier": prob_tier, "adx": adx_val, "atr_ratio": atr_ratio, "calibration_regime": calibration_regime, "calibration_session": calibration_session, "vol_r": vol_mult_val, "symbol": sym, "side": "LONG" if td == 1 else "SHORT", "is_trig": is_trig, "price_ok": price_ok, "gap_pct": gap_pct, "max_dev": max_d, "price": price, "entry": entry, "stop": stop, "tp": tp, "dist_atr": round(dist_atr, 2), "dist_pct": round(dist_pct, 2), "eta_str": eta_str, "mom": mom, "qty": qty, "notional": round(notional, 1), "lev": lev, "req_cap": req_cap, "dev_pct": dev_pct, "atr_value": atr_val, "atr_pct": round(atr_val / price * 100.0, 4), "ema200_dist_pct": round(ema_dist_pct, 3), "hour": cur_h, "ts_epoch": int(time.time()), "funding_pct": funding_pct, "funding_warning": funding_warning})
+    return ("hit", {"win_prob": win_prob, "prob_tier": prob_tier, "adx": adx_val, "atr_ratio": atr_ratio, "calibration_regime": calibration_regime, "calibration_session": calibration_session, "vpin": vpin_result["vpin"] if vpin_result else None, "vpin_toxic": vpin_result["toxic"] if vpin_result else None, "lead_lag_corr": lead_lag_result["corr"] if lead_lag_result else None, "lead_lag_decoupled": lead_lag_result["decoupled"] if lead_lag_result else None, "slippage_pct": slippage_check["est_slippage_pct"], "cluster": cluster_check["cluster"], "vol_r": vol_mult_val, "symbol": sym, "side": "LONG" if td == 1 else "SHORT", "is_trig": is_trig, "price_ok": price_ok, "gap_pct": gap_pct, "max_dev": max_d, "price": price, "entry": entry, "stop": stop, "tp": tp, "dist_atr": round(dist_atr, 2), "dist_pct": round(dist_pct, 2), "eta_str": eta_str, "mom": mom, "qty": qty, "notional": round(notional, 1), "lev": lev, "req_cap": req_cap, "dev_pct": dev_pct, "atr_value": atr_val, "atr_pct": round(atr_val / price * 100.0, 4), "ema200_dist_pct": round(ema_dist_pct, 3), "hour": cur_h, "ts_epoch": int(time.time()), "funding_pct": funding_pct, "funding_warning": funding_warning})
 
 def apply_correlation_guard(hits, btc_1h_change_pct=None):
     """Splits candidates into direction-cap-eligible and blocked setups, reserving slots per scan."""

@@ -5,7 +5,7 @@ from unittest import mock
 def run_full_self_test():
     # 1. Skladnia wszystkich plikow .py
     """Realizuje logike: run full self test."""
-    req_files = ["crypto_pro.py", "alpha_pro_mod.py", "auto_tuner_mod.py", "portfolio_mod.py", "planner_mod.py", "chart_mod.py", "demo_sim_mod.py", "self_learning_loop_mod.py", "regime_predictor_mod.py", "quant_arsenal_mod.py"]
+    req_files = ["crypto_pro.py", "alpha_pro_mod.py", "auto_tuner_mod.py", "portfolio_mod.py", "planner_mod.py", "chart_mod.py", "demo_sim_mod.py", "self_learning_loop_mod.py", "regime_predictor_mod.py", "quant_arsenal_mod.py", "cluster_liquidation_mod.py"]
     for fn in req_files:
         if not os.path.exists(fn):
             raise RuntimeError(f"Brak pliku: {fn}")
@@ -13,10 +13,13 @@ def run_full_self_test():
 
     # 2. Importy i podpiecie modulow w rdzeniu
     cp_src = open("crypto_pro.py", encoding="utf-8").read()
-    for mod_name in ["alpha_pro_mod", "auto_tuner_mod", "portfolio_mod", "planner_mod", "chart_mod", "demo_sim_mod", "self_learning_loop_mod", "regime_predictor_mod", "quant_arsenal_mod"]:
+    for mod_name in ["alpha_pro_mod", "auto_tuner_mod", "portfolio_mod", "planner_mod", "chart_mod", "demo_sim_mod", "self_learning_loop_mod", "regime_predictor_mod", "quant_arsenal_mod", "cluster_liquidation_mod"]:
         if mod_name not in cp_src:
             raise RuntimeError(f"Brak podpiecia modulu {mod_name} w crypto_pro.py")
-    import alpha_pro_mod as apm, auto_tuner_mod as atm, portfolio_mod as pf, planner_mod as plm, crypto_pro as cp, auto_repair_mod as arm, self_learning_loop_mod as slm, regime_predictor_mod as rpm, quant_arsenal_mod as qam
+    planner_src = open("planner_mod.py", encoding="utf-8").read()
+    if "import cluster_liquidation_mod" not in planner_src:
+        raise RuntimeError("Brak podpiecia cluster_liquidation_mod w planner_mod.py")
+    import alpha_pro_mod as apm, auto_tuner_mod as atm, portfolio_mod as pf, planner_mod as plm, crypto_pro as cp, auto_repair_mod as arm, self_learning_loop_mod as slm, regime_predictor_mod as rpm, quant_arsenal_mod as qam, cluster_liquidation_mod as clm
 
     regime_state = rpm.compute_market_regime(75.0, -0.0002, 0.8, 1.2)
     if (
@@ -32,6 +35,14 @@ def run_full_self_test():
         raise RuntimeError("Niepoprawny test toksyczności VPIN")
     if not 0.5 <= kelly_multiplier <= 1.35 or kelly_multiplier <= 1.0:
         raise RuntimeError("Niepoprawny mnożnik Fractional Kelly")
+    cluster_result = clm.check_cluster_risk_cap("BTCUSDT", [
+        {"symbol": "BTCUSDT", "risk": 1.6, "tracked_as": "OBSTAWIONE"},
+    ])
+    liquidation_result = clm.calc_liquidation_magnet(100.0, 105.0, 95.0, 0.001, 10.0)
+    if cluster_result["allowed"] or cluster_result["cluster"] != "MAJORS" or cluster_result["cluster_used"] != 1.6:
+        raise RuntimeError("Niepoprawny test limitu ryzyka klastra")
+    if liquidation_result["magnet_side"] != "LONG_LIQ" or liquidation_result["magnet_price"] >= 100.0:
+        raise RuntimeError("Niepoprawny test magnesu likwidacyjnego")
 
     with tempfile.TemporaryDirectory() as calibration_dir:
         ledger_path = os.path.join(calibration_dir, "forecast_ledger.json")
@@ -81,6 +92,9 @@ def run_full_self_test():
         raise RuntimeError("Niepoprawne cele planu BitBase")
     if bitbase_plan["target_splits"] != [50, 30, 20] or bitbase_plan["leverage"] != 35:
         raise RuntimeError("Niepoprawne podzialy TP lub bezpieczna dzwignia")
+    kelly_plan = plm.calc_bitbase_plan(100.0, 98.6, "LONG", 1000.0, atr_value=1.0, win_prob=70.0)
+    if not kelly_plan or kelly_plan["risk_usdt"] <= bitbase_plan["risk_usdt"]:
+        raise RuntimeError("Planner nie zastosowal mnoznika Fractional Kelly")
     if plm.calc_bitbase_plan(100.0, 98.9, "LONG", 1000.0, atr_value=1.0) is not None:
         raise RuntimeError("Plan BitBase przyjął SL poniżej 1.2 ATR")
     if plm.calc_bitbase_plan(100.0, 98.3, "LONG", 1000.0, atr_value=1.0) is not None:
