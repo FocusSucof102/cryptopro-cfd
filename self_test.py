@@ -5,7 +5,7 @@ from unittest import mock
 def run_full_self_test():
     # 1. Skladnia wszystkich plikow .py
     """Realizuje logike: run full self test."""
-    req_files = ["crypto_pro.py", "alpha_pro_mod.py", "auto_tuner_mod.py", "portfolio_mod.py", "planner_mod.py", "chart_mod.py", "demo_sim_mod.py"]
+    req_files = ["crypto_pro.py", "alpha_pro_mod.py", "auto_tuner_mod.py", "portfolio_mod.py", "planner_mod.py", "chart_mod.py", "demo_sim_mod.py", "self_learning_loop_mod.py"]
     for fn in req_files:
         if not os.path.exists(fn):
             raise RuntimeError(f"Brak pliku: {fn}")
@@ -13,10 +13,34 @@ def run_full_self_test():
 
     # 2. Importy i podpiecie modulow w rdzeniu
     cp_src = open("crypto_pro.py", encoding="utf-8").read()
-    for mod_name in ["alpha_pro_mod", "auto_tuner_mod", "portfolio_mod", "planner_mod", "chart_mod", "demo_sim_mod"]:
+    for mod_name in ["alpha_pro_mod", "auto_tuner_mod", "portfolio_mod", "planner_mod", "chart_mod", "demo_sim_mod", "self_learning_loop_mod"]:
         if mod_name not in cp_src:
             raise RuntimeError(f"Brak podpiecia modulu {mod_name} w crypto_pro.py")
-    import alpha_pro_mod as apm, auto_tuner_mod as atm, portfolio_mod as pf, planner_mod as plm, crypto_pro as cp
+    import alpha_pro_mod as apm, auto_tuner_mod as atm, portfolio_mod as pf, planner_mod as plm, crypto_pro as cp, auto_repair_mod as arm, self_learning_loop_mod as slm
+
+    with tempfile.TemporaryDirectory() as calibration_dir:
+        ledger_path = os.path.join(calibration_dir, "forecast_ledger.json")
+        calibration_path = os.path.join(calibration_dir, "calibration_weights.json")
+        calibration_rows = []
+        for calibration_index in range(20):
+            calibration_rows.append({
+                "status": "AUDITED", "regime": "BULL", "session": "LONDON",
+                "pred_win_prob": 0.5, "won": calibration_index < 15,
+            })
+        for _ in range(4):
+            calibration_rows.append({
+                "status": "AUDITED", "regime": "RANGE", "session": "TOKYO",
+                "pred_win_prob": 0.5, "won": True,
+            })
+        with open(ledger_path, "w", encoding="utf-8") as ledger_file:
+            json.dump(calibration_rows, ledger_file)
+        with mock.patch.object(slm, "FORECAST_LEDGER_FILE", ledger_path), \
+             mock.patch.object(slm, "CALIBRATION_WEIGHTS_FILE", calibration_path):
+            slm.compute_calibration_weights()
+            calibrated_weight = slm.get_calibration_multiplier("BULL", "LONDON")
+            low_sample_weight = slm.get_calibration_multiplier("RANGE", "TOKYO")
+        if abs(calibrated_weight - 1.0375) > 1e-9 or low_sample_weight != 1.0:
+            raise RuntimeError("Niepoprawne wagi kalibracji lub prog N>=20")
 
     # 3. BitBase risk plan, target split, blacklist and pattern matching
     expected_stablecoins = {"USD1", "RLUSD", "USDE", "FDUSD", "PYUSD", "TUSD", "DAI"}
@@ -66,6 +90,34 @@ def run_full_self_test():
         raise RuntimeError("Blad progu plynnosci 24h 15M USDT")
     if apm.is_liquid_24h_volume(float("inf")):
         raise RuntimeError("Filtr plynnosci powinien odrzucic niefinitywny obrot")
+    cached_symbols = ["CACHEDUSDT"]
+    with mock.patch.dict(apm.CACHE_TOP60, {"ts": 0, "syms": cached_symbols}):
+        with mock.patch.object(apm.SESS, "get", return_value=mock.Mock(json=mock.Mock(return_value={"data": []}))):
+            if apm.get_cfd_top60_symbols() != cached_symbols:
+                raise RuntimeError("TOP60 nie uzyl cache przy mniej niz 15 parach")
+        with mock.patch.object(apm.SESS, "get", side_effect=RuntimeError("API unavailable")):
+            if apm.get_cfd_top60_symbols() != cached_symbols:
+                raise RuntimeError("TOP60 nie uzyl cache przy bledzie API")
+
+    with tempfile.TemporaryDirectory() as qa_dir:
+        qa_path = os.path.join(qa_dir, "qa_health_history.json")
+        with open(qa_path, "w", encoding="utf-8") as qa_file:
+            json.dump([
+                {"status": "UNRESOLVED"},
+                {"status": "PASS"},
+                {"status": "UNRESOLVED"},
+            ], qa_file)
+        original_cwd = os.getcwd()
+        try:
+            os.chdir(qa_dir)
+            with mock.patch.object(arm, "JSON_DEFAULTS", {"qa_health_history.json": []}):
+                arm.run_self_healing_repair()
+            with open(qa_path, encoding="utf-8") as qa_file:
+                qa_history = json.load(qa_file)
+        finally:
+            os.chdir(original_cwd)
+        if [entry["status"] for entry in qa_history] != ["RESOLVED", "PASS", "UNRESOLVED"]:
+            raise RuntimeError("Auto-repair nie wygasil UNRESOLVED po pozniejszym PASS")
     bitget_contracts = {
         "data": [{
             "symbol": "TESTUSDT", "symbolStatus": "normal",

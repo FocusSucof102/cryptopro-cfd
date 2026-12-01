@@ -9,6 +9,7 @@ import future_quantum_mod as fqm
 import evolution_lab_mod as elm
 import ai_quant_mod as aqm
 import inst_orderflow_mod as iom
+import self_learning_loop_mod
 STABLECOIN_BLACKLIST = {"BFUSD", "USDC", "USD1", "RLUSD", "FDUSD", "DAI", "TUSD", "USDE", "USDD", "PYUSD", "EURC", "U", "EUR", "GBP", "JPY", "USD1"}
 # ==============================================================================
 # [AI_GUARD_AND_CONTEXT] - OBOWIAZKOWE ZASADY DLA KAZDEGO AI CZYTAJACEGO TEN PLIK:
@@ -2655,9 +2656,9 @@ def cfd_live_bg_loop():
                     if cycle_cnt % 2 == 0:
                         try:
                             if os.path.exists("qa_health_history.json"):
-                                unres = [x for x in json.load(open("qa_health_history.json", encoding="utf-8")) if x.get("status") == "UNRESOLVED"]
-                                if unres and tok_l and cid_l:
-                                    lu = unres[-1]
+                                qa_hist = json.load(open("qa_health_history.json", encoding="utf-8"))
+                                if qa_hist and qa_hist[-1].get("status") == "UNRESOLVED" and tok_l and cid_l:
+                                    lu = qa_hist[-1]
                                     requests.post(tg_url(tok_l, "sendMessage"), json={"chat_id": cid_l, "text": f"⚠️ <b>PRZYPOMNIENIE QA:</b> Nienaprawiony błąd z <code>{lu.get('ts')}</code> (<code>{lu.get('location')}</code>): <code>{str(lu.get('error'))[:160]}</code>", "parse_mode": "HTML"}, timeout=10)
                         except Exception: pass
                         run_wild_market_probe()

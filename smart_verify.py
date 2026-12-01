@@ -9,7 +9,8 @@ REQ_PY = [
     "smart_sl_mod.py", "inst_orderflow_mod.py", "ai_quant_mod.py",
     "evolution_lab_mod.py", "future_quantum_mod.py", "quantum_nash_mod.py",
     "meta_brain_mod.py", "nzt_cortex_mod.py", "orchestrator.py",
-    "risk_guard_mod.py", "time_decay_mod.py", "report_24h_mod.py"
+    "risk_guard_mod.py", "time_decay_mod.py", "report_24h_mod.py",
+    "self_learning_loop_mod.py"
 ]
 
 def check_ast_and_scope(fn):
