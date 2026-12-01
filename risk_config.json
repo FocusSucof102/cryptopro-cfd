@@ -1,0 +1,7 @@
+{
+  "capital_usdt": 200.0,
+  "risk_pct": 1.0,
+  "max_drawdown_pct": 6.0,
+  "current_drawdown_pct": 0.0,
+  "safe_lock_active": false
+}

@@ -1,12 +1,12 @@
 === PODSUMOWANIE PO LUDZKU (DLA CIEBIE) ===
-Stan techniczny — 100% sprawny? NIE — wykryto nierozwiązany problem; Canary: 22:02 UTC; QA: PASS, nierozwiązane: 8.
+Stan techniczny — 100% sprawny? TAK — Canary przeszedł; Canary: 22:22 UTC; QA: PASS, nierozwiązane: 0.
 Pogoda na rynku: rynek boczny/konsolidacja (CHOP_RANGE); mnożnik stawki 0.85x.
 Turniej: prowadzi CHAMPION_LIVE (0 rozlicz.); mutant 0/25 transakcji do awansu.
 Samouczenie: brak danych (brak pliku).
 Sesje: najlepsza Azja (00-07) (+20.55R); najsłabsza Londyn (08-13) (-3.75R).
 
 # 🧠 PEŁNA CZARNA SKRZYNKA 24H DO DOGŁĘBNEJ ANALIZY AI
-Okres: 2026-11-22 22:41:59 -> 2026-12-01 23:06:13
+Okres: 2026-11-22 22:41:59 -> 2026-12-01 23:22:23
 
 === ANALITYKA SESJI DOBOWYCH ===
 {
@@ -31,6 +31,12 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-01 23:06:13
     "net_r": 12.75
   }
 }
+
+=== funnel_stats.json ===
+{}
+
+=== ai_decisions_log.json ===
+[]
 
 === meta_brain_weights.json ===
 {
@@ -70,7 +76,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-01 23:06:13
     "losses": 0,
     "label": "Quantum Wave Interference"
   },
-  "last_learn": "2026-12-01 23:05"
+  "last_learn": "2026-12-01 23:06"
 }
 
 === nzt_synapses.json ===
@@ -94,7 +100,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-01 23:06:13
 === evolution_tournament.json ===
 {
   "schema_version": 1,
-  "updated_at_utc": "2026-12-01T22:03:26.557227+00:00",
+  "updated_at_utc": "2026-12-01T22:21:36.651030+00:00",
   "leader": "CHAMPION_LIVE",
   "active_weights": {
     "CHAMPION_LIVE": 1.0,
@@ -104,31 +110,31 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-01 23:06:13
     "MUTANT_EXPLORER": 1.0
   },
   "last_prices": {
-    "BTCUSDT": 60294.9,
-    "ETHUSDT": 1678.6,
-    "SOXLUSDT": 44.59,
-    "XAUUSDT": 3614.64,
-    "ZECUSDT": 845.01,
-    "TSLAUSDT": 423.56,
-    "ANTUSDT": 109.8,
-    "SKHYNIXUSDT": 967.14,
-    "SOXSUSDT": 42.54,
-    "NVDAUSDT": 156.62,
+    "BTCUSDT": 60216.1,
+    "ETHUSDT": 1675.19,
+    "SOXLUSDT": 44.22,
+    "XAUUSDT": 3612.07,
+    "ZECUSDT": 837.11,
+    "TSLAUSDT": 423.35,
+    "ANTUSDT": 109.57,
+    "SKHYNIXUSDT": 965.22,
+    "SOXSUSDT": 42.879,
+    "NVDAUSDT": 156.24,
     "MVLLUSDT": 8.99,
-    "AMZNUSDT": 261.41,
+    "AMZNUSDT": 261.95,
     "LITEUSDT": 576.21,
-    "PUMPUSDT": 0.002939,
-    "MSTUUSDT": 10.4563,
+    "PUMPUSDT": 0.002927,
+    "MSTUUSDT": 10.3989,
     "PROMUSDT": 4.4609,
-    "MONUSDT": 0.00892,
-    "NOKSTOCKUSDT": 8.121,
+    "MONUSDT": 0.00886,
+    "NOKSTOCKUSDT": 8.126,
     "ETCUSDT": 5.747,
-    "TWASXUSDT": 17.498,
-    "PIEVERSEUSDT": 2.9048,
-    "SKDDUSDT": 7.405,
+    "TWASXUSDT": 17.499,
+    "PIEVERSEUSDT": 2.88262,
+    "SKDDUSDT": 7.455,
     "LABUSDT": 0.03458,
     "WALSINUSDT": 7.91,
-    "RUNEUSDT": 0.5683
+    "RUNEUSDT": 0.5686
   },
   "strategies": {
     "CHAMPION_LIVE": {
@@ -270,6 +276,18 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-01 23:06:13
           "tp1": 0.5597755,
           "risk_distance": 0.0085245,
           "opened_at_utc": "2026-12-01T22:03:26.557210+00:00",
+          "source": "MICRO",
+          "win_prob": 55.0,
+          "risk_weight": 1.0
+        },
+        "TWASXUSDT": {
+          "symbol": "TWASXUSDT",
+          "side": "SHORT",
+          "entry": 17.499,
+          "stop": 17.761485,
+          "tp1": 17.236514999999997,
+          "risk_distance": 0.26248499999999997,
+          "opened_at_utc": "2026-12-01T22:21:36.650992+00:00",
           "source": "MICRO",
           "win_prob": 55.0,
           "risk_weight": 1.0
@@ -535,7 +553,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-01 23:06:13
 === market_regime_state.json ===
 {
   "regime": "CHOP_RANGE",
-  "confidence": 0.5326,
+  "confidence": 0.5455,
   "bias": "NEUTRAL",
   "risk_multiplier": 0.85,
   "notes": "Breadth and BTC momentum do not confirm a directional trend."
@@ -544,9 +562,10 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-01 23:06:13
 
 === canary_state.json ===
 {
-  "last_run_ts": 1796162570.6914003
+  "last_run_ts": 1796163727.9534225,
+  "ok": true,
+  "details": "Canary Test OK"
 }
-
 
 === tuner_state.json ===
 {
@@ -557,7 +576,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-01 23:06:13
     "PLATINUM",
     "GOLD"
   ],
-  "last_tune_ts": 1796160978.9705017,
+  "last_tune_ts": 1796163686.1821792,
   "notes": "Skan 45-100% (4 poziomy) | Alerty od 58%"
 }
 
@@ -2106,41 +2125,18 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-01 23:06:13
 === module_heartbeats.json ===
 {
   "fast_guardian_60s": {
-    "ts": 1795566096.8512783,
-    "time_str": "2026-11-25 01:21:36",
+    "ts": 1796163710.7120056,
+    "time_str": "2026-12-01 23:21:50",
     "note": "Pozycje: 0",
     "misses": 0,
     "restarts": 0
   },
-  "github_sync_5m": {
-    "ts": 1795566096.689263,
-    "time_str": "2026-11-25 01:21:36",
-    "note": "Start systemu",
-    "misses": 0,
-    "restarts": 0
-  },
   "cfd_live_scanner": {
-    "ts": 1795566096.6889734,
-    "time_str": "2026-11-25 01:21:36",
-    "note": "Start systemu",
+    "ts": 1796163697.027903,
+    "time_str": "2026-12-01 23:21:37",
+    "note": "Przeskanowano 46 par",
     "misses": 0,
     "restarts": 0
-  },
-  "market_labs_30m": {
-    "ts": 1795566096.6891577,
-    "time_str": "2026-11-25 01:21:36",
-    "note": "Start systemu",
-    "misses": 0,
-    "restarts": 0
-  },
-  "macro_pump_dump_30m": {
-    "ts": 1795566096.689213,
-    "time_str": "2026-11-25 01:21:36",
-    "note": "Start systemu",
-    "misses": 0,
-    "restarts": 0
-  }
-} 0
   }
 }
 
@@ -2178,27 +2174,27 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-01 23:06:13
   },
   {
     "ts": "2026-11-27 09:27:50",
-    "status": "UNRESOLVED",
+    "status": "RESOLVED",
     "error": "RuntimeError: Niepelne pule par API: TOP60=33, Wild=80, Micro=100"
   },
   {
     "ts": "2026-11-27 09:28:33",
-    "status": "UNRESOLVED",
+    "status": "RESOLVED",
     "error": "RuntimeError: Niepelne pule par API: TOP60=33, Wild=80, Micro=100"
   },
   {
     "ts": "2026-11-28 17:21:08",
-    "status": "UNRESOLVED",
+    "status": "RESOLVED",
     "error": "RuntimeError: Niepelne pule par API: TOP60=0, Wild=80, Micro=100"
   },
   {
     "ts": "2026-11-28 17:21:16",
-    "status": "UNRESOLVED",
+    "status": "RESOLVED",
     "error": "RuntimeError: Niepelne pule par API: TOP60=0, Wild=80, Micro=100"
   },
   {
     "ts": "2026-11-28 17:21:20",
-    "status": "UNRESOLVED",
+    "status": "RESOLVED",
     "error": "RuntimeError: Niepelne pule par API: TOP60=0, Wild=80, Micro=100"
   },
   {
@@ -2233,17 +2229,17 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-01 23:06:13
   },
   {
     "ts": "2026-12-01 22:35:37",
-    "status": "UNRESOLVED",
+    "status": "RESOLVED",
     "error": "RuntimeError: QA 5.0 Scope-Guard: Niezdefiniowana zmienna '__file__' w auto_repair_mod.py:108 (run_synthetic_pipeline_canary)!"
   },
   {
     "ts": "2026-12-01 22:38:02",
-    "status": "UNRESOLVED",
+    "status": "RESOLVED",
     "error": "RuntimeError: QA 5.0 Scope-Guard: Niezdefiniowana zmienna '__file__' w auto_repair_mod.py:108 (run_synthetic_pipeline_canary)!"
   },
   {
     "ts": "2026-12-01 22:38:41",
-    "status": "UNRESOLVED",
+    "status": "RESOLVED",
     "error": "RuntimeError: QA 5.0 Scope-Guard: Niezdefiniowana zmienna '__file__' w crypto_pro.py:2721 (cfd_live_bg_loop)!"
   },
   {
@@ -2252,6 +2248,9 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-01 23:06:13
     "summary": "QA 5.0 PRO+ | Docs:240 | 674834MB | 9/9 ETAPOW OK | Pule: 46/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
   }
 ]
+
+=== bitbase_blacklist.json ===
+[]
 
 === scanner_settings.json ===
 {"capital": 200.0, "risk_pct": 1.0, "top_n": 62, "exchange": "BITBASE", "liq_only": true, "chart_opts": {"ema": true, "smc": true, "levels": true, "vol": true, "hurst": true, "rsi": true, "macd": true, "chop": true}}

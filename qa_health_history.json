@@ -31,27 +31,27 @@
   },
   {
     "ts": "2026-11-27 09:27:50",
-    "status": "UNRESOLVED",
+    "status": "RESOLVED",
     "error": "RuntimeError: Niepelne pule par API: TOP60=33, Wild=80, Micro=100"
   },
   {
     "ts": "2026-11-27 09:28:33",
-    "status": "UNRESOLVED",
+    "status": "RESOLVED",
     "error": "RuntimeError: Niepelne pule par API: TOP60=33, Wild=80, Micro=100"
   },
   {
     "ts": "2026-11-28 17:21:08",
-    "status": "UNRESOLVED",
+    "status": "RESOLVED",
     "error": "RuntimeError: Niepelne pule par API: TOP60=0, Wild=80, Micro=100"
   },
   {
     "ts": "2026-11-28 17:21:16",
-    "status": "UNRESOLVED",
+    "status": "RESOLVED",
     "error": "RuntimeError: Niepelne pule par API: TOP60=0, Wild=80, Micro=100"
   },
   {
     "ts": "2026-11-28 17:21:20",
-    "status": "UNRESOLVED",
+    "status": "RESOLVED",
     "error": "RuntimeError: Niepelne pule par API: TOP60=0, Wild=80, Micro=100"
   },
   {
@@ -86,17 +86,17 @@
   },
   {
     "ts": "2026-12-01 22:35:37",
-    "status": "UNRESOLVED",
+    "status": "RESOLVED",
     "error": "RuntimeError: QA 5.0 Scope-Guard: Niezdefiniowana zmienna '__file__' w auto_repair_mod.py:108 (run_synthetic_pipeline_canary)!"
   },
   {
     "ts": "2026-12-01 22:38:02",
-    "status": "UNRESOLVED",
+    "status": "RESOLVED",
     "error": "RuntimeError: QA 5.0 Scope-Guard: Niezdefiniowana zmienna '__file__' w auto_repair_mod.py:108 (run_synthetic_pipeline_canary)!"
   },
   {
     "ts": "2026-12-01 22:38:41",
-    "status": "UNRESOLVED",
+    "status": "RESOLVED",
     "error": "RuntimeError: QA 5.0 Scope-Guard: Niezdefiniowana zmienna '__file__' w crypto_pro.py:2721 (cfd_live_bg_loop)!"
   },
   {

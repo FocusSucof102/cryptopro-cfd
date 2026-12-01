@@ -66,7 +66,7 @@ def _build_human_summary_block(snapshots, session_stats):
         and canary.get("ok") is True
         and not unresolved_qa
     ):
-        health_status = "TAK — Canary przeszedł"
+        health_status = "TAK — Canary Test przeszedł"
     elif (
         canary_time
         and latest_qa_status == "PASS"
@@ -75,13 +75,13 @@ def _build_human_summary_block(snapshots, session_stats):
     ):
         health_status = "TAK — ostatni QA PASS po Canary"
     elif canary_error or qa_error:
-        health_status = f"NIEPOTWIERDZONY — Canary: {canary_error or 'OK'}, QA: {qa_error or latest_qa_status}"
+        health_status = f"NIEPOTWIERDZONY — Canary Test: {canary_error or 'OK'}, QA: {qa_error or latest_qa_status}"
     else:
         health_status = "NIEPOTWIERDZONY — brak potwierdzonego wyniku Canary/QA"
     qa_label = f"{latest_qa_status}, nierozwiązane: {len(unresolved_qa)}"
     technical_line = (
         f"Stan techniczny — 100% sprawny? {health_status}; "
-        f"Canary: {canary_label}; QA: {qa_label}."
+        f"Canary Test: {canary_label}; QA: {qa_label}."
     )
 
     regime_names = {
