@@ -2060,15 +2060,27 @@ def tg_listener():
                             SCAN_STOP = False
                             try:
                                 top_cfd = apm.get_cfd_top60_symbols()
+                                _, rules_map, prices_map = get_market_meta("BITGET", 100)
+                                scan_settings = load_settings()
+                                enabled_filters = scan_settings.get("enabled", ["15m", "1h", "4h", "1d"])
                                 btc_d, btc_lbl = get_live_btc_regime() if "get_live_btc_regime" in globals() else (0, "NEUTRALNY")
                                 hits = []
                                 tot_c = len(top_cfd)
                                 tp_cfg = atm.get_tuner_params()
-                                min_p_dyn, sl_m_dyn = tp_cfg.get("min_prob", 64), tp_cfg.get("sl_mult", 1.0)
+                                min_p_dyn, sl_m_dyn = tp_cfg.get("min_prob", 58), tp_cfg.get("sl_mult", 1.0)
                                 def _worker_cfd(sym_w):
                                     if SCAN_STOP: return None
-                                    h = _scan_one_coin(("BITGET", sym_w, 1.0, load_settings().get("rules", {}), load_settings().get("enabled", ["15m", "1h", "4h", "1d"]), 1000.0, 1.5))
-                                    if h and isinstance(h, dict):
+                                    scan_result = _scan_one_coin((
+                                        "BITGET",
+                                        sym_w,
+                                        prices_map.get(sym_w, 0.0),
+                                        rules_map.get(sym_w, {}),
+                                        enabled_filters,
+                                        1000.0,
+                                        1.5,
+                                    ))
+                                    if scan_result and scan_result[0] == "hit" and isinstance(scan_result[1], dict):
+                                        h = scan_result[1]
                                         if sl_m_dyn != 1.0:
                                             td_w = 1 if h["side"] == "LONG" else -1
                                             h["stop"] = round(h["entry"] - td_w * abs(h["entry"] - h["stop"]) * sl_m_dyn, 6)
@@ -2521,7 +2533,7 @@ def main():
         print("5. TEST DEMO (Wszystkie)     | 6. Wykresy SMC + Analiza")
         print("7. Zmien ilosc monet (TOP N) | 8. Planner | 9. Portfel & Margin | 10. Backtest do dziś | 0. Wyjscie")
         try:
-            ch = input(f"{B}Wybor (0-7): {W}").strip()
+            ch = input(f"{B}Wybor (0-10): {W}").strip()
         except EOFError:
             while True: time.sleep(3600)
         if ch == "1": run_full_scan(show_term=True); draw_term()
@@ -2771,8 +2783,13 @@ def cfd_live_bg_loop():
                         print(f"SYNTH_CANARY_ALERT_ERR: {alert_err}", flush=True)
             if CFD_LIVE_ACTIVE and time.time() >= CFD_SNOOZE_UNTIL:
                 top_cfd = apm.get_cfd_top60_symbols()
+                _, rules_map, prices_map = get_market_meta("BITGET", 100)
+                scan_settings = load_settings()
+                enabled_filters = scan_settings.get("enabled", ["15m", "1h", "4h", "1d"])
                 btc_d, btc_lbl = get_live_btc_regime() if "get_live_btc_regime" in globals() else (0, "NEUTRALNY")
                 new_hits = []
+                raw_hits = []
+                raw_hits_lock = threading.Lock()
                 now_t = time.time()
                 audit_cfd_history_1m()
                 t_cfg, tune_msg = atm.run_auto_tuner(CFD_HIST_FILE)
@@ -2780,7 +2797,7 @@ def cfd_live_bg_loop():
                     tc_t = json.load(open(TG_CONFIG_FILE)) if os.path.exists(TG_CONFIG_FILE) else {}
                     if tc_t.get("token") and tc_t.get("chat_id"):
                         requests.post(tg_url(tc_t["token"].strip(), "sendMessage"), json={"chat_id": tc_t["chat_id"].strip(), "text": f"🧠 <b>AUTO-TUNER CFD:</b>\n{tune_msg}", "parse_mode": "HTML"}, timeout=15)
-                min_p_l, sl_m_l = t_cfg.get("min_prob", 64), t_cfg.get("sl_mult", 1.0)
+                min_p_l, sl_m_l = t_cfg.get("min_prob", 58), t_cfg.get("sl_mult", 1.0)
                 cur_h = datetime.now().hour
                 is_london = (8 <= cur_h < 13)
                 funnel_counts = {"quant_ok": 0, "smc_ok": 0}
@@ -2793,8 +2810,20 @@ def cfd_live_bg_loop():
                     min_p_l += int(t_cfg.get("london_prob_boost", 10))
                 def _live_w(sym_l):
                     try:
-                        h = _scan_one_coin(("BITGET", sym_l, 1.0, load_settings().get("rules", {}), load_settings().get("enabled", ["15m", "1h", "4h", "1d"]), 1000.0, 1.5, _bump_funnel))
-                        if h and isinstance(h, dict):
+                        scan_result = _scan_one_coin((
+                            "BITGET",
+                            sym_l,
+                            prices_map.get(sym_l, 0.0),
+                            rules_map.get(sym_l, {}),
+                            enabled_filters,
+                            1000.0,
+                            1.5,
+                            _bump_funnel,
+                        ))
+                        if scan_result and scan_result[0] == "hit" and isinstance(scan_result[1], dict):
+                            with raw_hits_lock:
+                                raw_hits.append(dict(scan_result[1]))
+                            h = dict(scan_result[1])
                             h["btc_regime"] = btc_d
                             h["hour"] = datetime.now().hour
                             if is_london:
@@ -2848,6 +2877,10 @@ def cfd_live_bg_loop():
                         if h and now_t - SEEN_CFD_SIGS.get(f"{h['symbol']}_{h['side']}", 0) >= 7200:
                             SEEN_CFD_SIGS[f"{h['symbol']}_{h['side']}"] = now_t
                             new_hits.append(h)
+                raw_hits.sort(key=lambda hit: -hit.get("win_prob", 0))
+                cnt_a = sum(1 for hit in raw_hits if hit.get("win_prob", 0) >= 75)
+                cnt_b = sum(1 for hit in raw_hits if 60 <= hit.get("win_prob", 0) < 75)
+                cnt_c = sum(1 for hit in raw_hits if hit.get("win_prob", 0) < 60)
                 apply_market_regime_to_hits(new_hits)
                 try:
                     hit_by_symbol = {str(hit.get("symbol", "")).upper(): hit for hit in new_hits}
@@ -2929,15 +2962,22 @@ def cfd_live_bg_loop():
                     if x.get("win_prob", 0) >= min_p_l and x.get("price_ok", False)
                 ]
                 eligible_hits, blocked_hits = apply_correlation_guard(new_hits)
-                LATEST["hits"] = eligible_hits + blocked_hits
+                LATEST["hits"] = raw_hits
+                LATEST["near"] = []
+                LATEST["time"] = datetime.now().strftime("%H:%M:%S (LIVE CFD)")
+                LATEST["exchange"] = "BITGET"
                 LATEST["ts"] = datetime.now().strftime("%H:%M:%S (LIVE CFD)")
                 new_hits = eligible_hits
+                funnel_line = (
+                    f"[LEJEK] Skan: {len(top_cfd)} -> Surowe grupy "
+                    f"A:{cnt_a} B:{cnt_b} C:{cnt_c} -> "
+                    f"Po filtrach AI/Sniper: {len(new_hits)}"
+                )
                 print(
-                    f"[LEJEK] Skan: {len(top_cfd)} -> VPIN/Slippage/Cluster: "
-                    f"{funnel_counts['quant_ok']} -> SMC/OB: {funnel_counts['smc_ok']} "
-                    f"-> Final: {len(new_hits)}",
+                    funnel_line,
                     flush=True,
                 )
+                draw_term()
                 last_alert_ts = SEEN_CFD_SIGS.get("__LAST_ANY_ALERT__", 0)
                 maybe_send_user_override_summary()
                 tc_l = json.load(open(TG_CONFIG_FILE, encoding="utf-8-sig")) if os.path.exists(TG_CONFIG_FILE) else {}
@@ -2953,7 +2993,7 @@ def cfd_live_bg_loop():
                         print("DAILY_LOCK active: suppressing automatic Telegram entry alerts", flush=True)
                     elif tok_l and cid_l:
                         btc_c = str(btc_lbl).replace("<", "&lt;").replace(">", "&gt;")
-                        requests.post(tg_url(tok_l, "sendMessage"), json={"chat_id": cid_l, "text": f"⠀⠀🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩\n✅ <b>SĄ AKTYWNE OKAZJE!</b> ✅\n⠀⠀🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩\n🚨 <b>AUTO-ALERT CFD LIVE (15m)</b> | {btc_c}\nZnaleziono <b>{len(top3_live)}</b> swieze okazje:", "parse_mode": "HTML"}, timeout=15)
+                        requests.post(tg_url(tok_l, "sendMessage"), json={"chat_id": cid_l, "text": f"⠀⠀🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩\n✅ <b>SĄ AKTYWNE OKAZJE!</b> ✅\n⠀⠀🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩\n🚨 <b>AUTO-ALERT CFD LIVE (15m)</b> | {btc_c}\nZnaleziono <b>{len(top3_live)}</b> swieze okazje.\n<code>{funnel_line}</code>", "parse_mode": "HTML"}, timeout=15)
                         for h in top3_live:
                             card_l = format_tg_card(h, "BITBASE")
                             kb_l = {"inline_keyboard": [
@@ -2981,7 +3021,7 @@ def cfd_live_bg_loop():
                         tok_h, cid_h = tc_h.get("token", "").strip(), tc_h.get("chat_id", "").strip()
                         if tok_h and cid_h:
                             tp_now = atm.get_tuner_params()
-                            tuner_line = f"\n{r24.get_24h_countdown_line()}\n{nzt.get_nzt_status_line(sys.modules[__name__])}\n{mbm.get_brain_summary_line()}\n🧠 <b>Auto-Tuner (Skan 45-100% | Alerty ≥{tp_now.get('min_prob', 58)}%):</b>\n📊 Poziomy: <code>{atm.get_all_tiers_summary()}</code>"
+                            tuner_line = f"\n<code>{funnel_line}</code>\n{r24.get_24h_countdown_line()}\n{nzt.get_nzt_status_line(sys.modules[__name__])}\n{mbm.get_brain_summary_line()}\n🧠 <b>Auto-Tuner (Skan 45-100% | Alerty ≥{tp_now.get('min_prob', 58)}%):</b>\n📊 Poziomy: <code>{atm.get_all_tiers_summary()}</code>"
                             requests.post(tg_url(tok_h, "sendMessage"), json={"chat_id": cid_h, "text": f"⠀⠀🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥\n⛔ <b>BRAK AKTYWNYCH SYGNAŁÓW</b> ⛔\n⠀⠀🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥\n💓 <b>Puls CFD Live ({datetime.now().strftime('%H:%M')}):</b> Przeskanowano <b>{len(top_cfd)}</b> par | {btc_c} | Brak nowych okazji.{tuner_line}", "parse_mode": "HTML", "disable_notification": True}, timeout=15)
                 cycle_cnt += 1
         except Exception as err:
