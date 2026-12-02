@@ -2873,7 +2873,7 @@ def draw_term():
         for t, col, grp in tiers:
             if grp: draw_box(t, col, grp)
     if not LATEST["near"]:
-        print(f"{C}  Brak monet w strefie obserwacji (<= 1.5 ATR).{W}")
+        print(f"{C}  Brak monet w strefie obserwacji (<= 3.5 ATR).{W}")
     else:
         cols = min(56, max(48, shutil.get_terminal_size((52, 24)).columns))
         av = max(30, cols - 1 - 17); ws = 6 + max(0, (av - 30)//4); wp = 8 + max(0, (av - 30)//4); wm = av - ws - wp
