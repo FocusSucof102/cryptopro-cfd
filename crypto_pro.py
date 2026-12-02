@@ -1173,6 +1173,17 @@ def build_tg_sector_summary_table(hits, total_scanned, raw_counts):
         f"{tournament_positions} poz. | Rejestr: {open_forecasts} OPEN / "
         f"{audited_forecasts} AUDITED prognoz."
     )
+    near_rows = LATEST.get("near", []) if isinstance(LATEST.get("near"), list) else []
+    table_lines.append(f"RADAR / DALEKO ({len(near_rows)})")
+    if not near_rows:
+        table_lines.append("brak")
+    else:
+        for nr in near_rows[:4]:
+            nsym = str(nr.get("symbol", "")).replace("USDT", "")[:7]
+            ndir = str(nr.get("side", ""))[:5]
+            neta = str(nr.get("eta_str", "?"))[:6]
+            ndst = f"{nr.get('dist_atr', 0):.1f}A"
+            table_lines.append(f"{nsym:<7} | DALEKO | {ndir:<5} | {ndst:>4} | ETA:{neta} (Wazn:2h)")
     return "<pre>\n" + "\n".join(table_lines) + "\n</pre>\n" + summary
 
 def run_full_scan(show_term=False, tg_mid=None):
@@ -3202,6 +3213,7 @@ def cfd_live_bg_loop():
                 btc_d, btc_lbl = get_live_btc_regime() if "get_live_btc_regime" in globals() else (0, "NEUTRALNY")
                 new_hits = []
                 raw_hits = []
+                near_hits = []
                 raw_hits_lock = threading.Lock()
                 now_t = time.time()
                 audit_cfd_history_1m()
@@ -3236,6 +3248,9 @@ def cfd_live_bg_loop():
                             1.5 * macro_directive["risk_multiplier"],
                             _bump_funnel,
                         ))
+                        if scan_result and scan_result[0] == "near" and isinstance(scan_result[1], dict):
+                            with raw_hits_lock:
+                                near_hits.append(dict(scan_result[1]))
                         if scan_result and scan_result[0] == "hit" and isinstance(scan_result[1], dict):
                             with raw_hits_lock:
                                 raw_hits.append(dict(scan_result[1]))
@@ -3472,7 +3487,8 @@ def cfd_live_bg_loop():
                 raw_counts = {"A": cnt_a, "B": cnt_b, "C": cnt_c}
                 summary_table = build_tg_sector_summary_table(summary_hits, len(top_cfd), raw_counts)
                 LATEST["hits"] = raw_hits
-                LATEST["near"] = []
+                near_hits.sort(key=lambda x: x.get("dist_atr", 99))
+                LATEST["near"] = near_hits[:8]
                 LATEST["time"] = datetime.now().strftime("%H:%M:%S (LIVE CFD)")
                 LATEST["exchange"] = "BITGET"
                 LATEST["ts"] = datetime.now().strftime("%H:%M:%S (LIVE CFD)")
