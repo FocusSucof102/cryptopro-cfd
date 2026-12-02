@@ -208,7 +208,7 @@ def _apply_autofix_patch(issue, service_name):
     target_name = AUTOFIX_TARGETS.get(service_name)
     if not target_name:
         raise ValueError(f"No safe autofix target is configured for {service_name}")
-    target_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), target_name)
+    target_path = os.path.join(os.getcwd(), target_name)
     if not os.path.isfile(target_path):
         raise FileNotFoundError(f"Autofix target does not exist: {target_name}")
 
