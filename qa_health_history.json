@@ -128,5 +128,15 @@
     "ts": "2026-12-02 02:15:32",
     "status": "PASS",
     "summary": "QA 5.0 PRO+ | Docs:282 | 674046MB | 9/9 ETAPOW OK | Pule: 47/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+  },
+  {
+    "ts": "2026-12-02 02:47:04",
+    "status": "UNRESOLVED",
+    "error": "RuntimeError: QA 5.0 Scope-Guard: Niezdefiniowana zmienna '__file__' w auto_repair_mod.py:211 (_apply_autofix_patch)!"
+  },
+  {
+    "ts": "2026-12-02 02:47:40",
+    "status": "PASS",
+    "summary": "QA 5.0 PRO+ | Docs:301 | 674170MB | 9/9 ETAPOW OK | Pule: 47/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
   }
 ]
