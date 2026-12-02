@@ -131,7 +131,7 @@
   },
   {
     "ts": "2026-12-02 02:47:04",
-    "status": "UNRESOLVED",
+    "status": "RESOLVED",
     "error": "RuntimeError: QA 5.0 Scope-Guard: Niezdefiniowana zmienna '__file__' w auto_repair_mod.py:211 (_apply_autofix_patch)!"
   },
   {
