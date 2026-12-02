@@ -238,10 +238,10 @@ def send_dialog_message(to_agent, msg_type, payload, reply_to=None):
             message = {
                 "id": uuid.uuid4().hex,
                 "timestamp_utc": datetime.now(timezone.utc).isoformat(),
-                "from_agent": "cryptopro",
-                "to_agent": recipient,
+                "from": "cryptopro", "from_agent": "cryptopro",
+                "to": recipient, "to_agent": recipient,
                 "type": message_type,
-                "payload": payload,
+                "message": str(payload), "payload": payload,
                 "reply_to": str(reply_to) if reply_to is not None else None,
             }
             with open(bus_path, "a", encoding="utf-8") as bus_file:
