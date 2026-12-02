@@ -104,6 +104,54 @@ def run_full_self_test():
             ):
                 raise RuntimeError("Most ekosystemu nie zapisał anonimowej pętli zwrotnej")
 
+    with tempfile.TemporaryDirectory() as dialog_test_dir:
+        dialog_bus_path = os.path.join(dialog_test_dir, "agent_dialog_bus.jsonl")
+        dialog_cursor_path = os.path.join(dialog_test_dir, "cryptopro_dialog_cursor.json")
+        dialog_ledger_path = os.path.join(dialog_test_dir, "forecast_ledger.json")
+        with open(dialog_ledger_path, "w", encoding="utf-8") as dialog_ledger_file:
+            json.dump([{"forecast_id": "keep-forecast", "status": "OPEN"}], dialog_ledger_file)
+        with mock.patch.object(ebm, "ECOSYSTEM_DIR", dialog_test_dir), \
+             mock.patch.object(ebm, "DIALOG_BUS_FILE", dialog_bus_path), \
+             mock.patch.object(ebm, "DIALOG_CURSOR_FILE", dialog_cursor_path), \
+             mock.patch.object(slm, "FORECAST_LEDGER_FILE", dialog_ledger_path):
+            query_result = ebm.send_dialog_message(
+                "genesis",
+                "query",
+                {"question": "Review current risk conditions."},
+            )
+            rate_limited_result = ebm.send_dialog_message(
+                "genesis",
+                "query",
+                {"question": "Follow-up before the interval."},
+            )
+            genesis_reply = {
+                "id": "genesis-reply-1",
+                "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+                "from_agent": "genesis",
+                "to_agent": "cryptopro",
+                "type": "reply",
+                "payload": {"insight": "Reduce exposure in the current regime."},
+                "reply_to": query_result["message"]["id"],
+            }
+            with open(dialog_bus_path, "a", encoding="utf-8") as dialog_bus:
+                dialog_bus.write(json.dumps(genesis_reply) + "\n")
+            unread_replies = ebm.poll_dialog_messages()
+            repeated_replies = ebm.poll_dialog_messages()
+            recorded_notes = cp._record_genesis_dialog_notes(unread_replies)
+            with open(dialog_ledger_path, "r", encoding="utf-8") as dialog_ledger_file:
+                dialog_ledger = json.load(dialog_ledger_file)
+        if (
+            query_result.get("sent") is not True
+            or rate_limited_result.get("reason") != "rate_limited"
+            or len(unread_replies) != 1
+            or repeated_replies
+            or len(recorded_notes) != 1
+            or dialog_ledger[0].get("forecast_id") != "keep-forecast"
+            or dialog_ledger[-1].get("ai_dialog_notes", [{}])[0].get("insight")
+            != "Reduce exposure in the current regime."
+        ):
+            raise RuntimeError("AI dialog bus rate limit, unread cursor, or forecast notes failed")
+
     if cp.get_effective_min_prob({"min_prob": 58}, {"min_prob_boost": 2}) != 60:
         raise RuntimeError("Dyrektywa GENESIS nie podniosła efektywnego progu Auto-Tunera")
     with tempfile.TemporaryDirectory() as ledger_test_dir:

@@ -6,10 +6,16 @@ import os
 import re
 import tempfile
 import threading
+import time
+import uuid
 from datetime import datetime, timezone
 
 ECOSYSTEM_DIR = os.path.join(os.path.expanduser("~"), ".ecosystem")
 _FEEDBACK_LOCK = threading.RLock()
+_DIALOG_LOCK = threading.RLock()
+DIALOG_BUS_FILE = os.path.join(ECOSYSTEM_DIR, "agent_dialog_bus.jsonl")
+DIALOG_CURSOR_FILE = os.path.join(ECOSYSTEM_DIR, "cryptopro_dialog_cursor.json")
+DIALOG_QUERY_INTERVAL_SEC = 900
 
 
 def _finite_number(value, name, minimum=None, maximum=None):
@@ -27,8 +33,8 @@ def _finite_number(value, name, minimum=None, maximum=None):
     return number
 
 
-def _feedback_lock(lock_path):
-    """Acquires an OS-level exclusive lock for feedback read-modify-write cycles."""
+def _acquire_file_lock(lock_path):
+    """Acquires an OS-level exclusive lock for shared file read-modify-write cycles."""
     lock_file = open(lock_path, "a+b")
     try:
         try:
@@ -48,8 +54,8 @@ def _feedback_lock(lock_path):
     return lock_file
 
 
-def _release_feedback_lock(lock_file):
-    """Releases the OS-level feedback lock and closes its file handle."""
+def _release_file_lock(lock_file):
+    """Releases an OS-level file lock and closes its file handle."""
     try:
         try:
             import fcntl
@@ -70,7 +76,7 @@ def _atomic_write_json(path, value):
             mode="w",
             encoding="utf-8",
             dir=os.path.dirname(path),
-            prefix=".cfd-feedback-",
+            prefix=".ecosystem-",
             suffix=".tmp",
             delete=False,
         ) as temporary_file:
@@ -174,7 +180,7 @@ def push_cfd_feedback_event(cluster, direction, result_r, atr_ratio, macro_risk_
     feedback_path = os.path.join(ECOSYSTEM_DIR, "cfd_feedback_loop.json")
     lock_path = feedback_path + ".lock"
     with _FEEDBACK_LOCK:
-        lock_file = _feedback_lock(lock_path)
+        lock_file = _acquire_file_lock(lock_path)
         try:
             if os.path.exists(feedback_path):
                 with open(feedback_path, "r", encoding="utf-8") as feedback_file:
@@ -187,4 +193,121 @@ def push_cfd_feedback_event(cluster, direction, result_r, atr_ratio, macro_risk_
             _atomic_write_json(feedback_path, events[-500:])
             return {"saved": True, "count": min(len(events), 500)}
         finally:
-            _release_feedback_lock(lock_file)
+            _release_file_lock(lock_file)
+
+
+def send_dialog_message(to_agent, msg_type, payload, reply_to=None):
+    """Appends a message to the shared AI dialog bus, rate-limiting queries to 15 minutes."""
+    recipient = str(to_agent or "").strip().lower()
+    message_type = str(msg_type or "").strip().lower()
+    if not recipient or not message_type:
+        raise ValueError("to_agent and msg_type must not be empty")
+    json.dumps(payload, ensure_ascii=False)
+
+    os.makedirs(ECOSYSTEM_DIR, exist_ok=True)
+    bus_path = DIALOG_BUS_FILE
+    cursor_path = DIALOG_CURSOR_FILE
+    lock_path = bus_path + ".lock"
+    is_query = message_type in {"query", "question", "request"}
+    now_ts = time.time()
+    with _DIALOG_LOCK:
+        lock_file = _acquire_file_lock(lock_path)
+        try:
+            cursor = {"read_ids": [], "last_query_ts": 0.0}
+            if os.path.exists(cursor_path):
+                with open(cursor_path, "r", encoding="utf-8") as cursor_file:
+                    saved_cursor = json.load(cursor_file)
+                if not isinstance(saved_cursor, dict):
+                    raise ValueError("cryptopro_dialog_cursor.json must contain a JSON object")
+                cursor.update(saved_cursor)
+            if is_query:
+                try:
+                    last_query_ts = float(cursor.get("last_query_ts", 0.0) or 0.0)
+                except (TypeError, ValueError) as err:
+                    raise ValueError("dialog cursor last_query_ts must be numeric") from err
+                if not math.isfinite(last_query_ts) or last_query_ts < 0.0:
+                    raise ValueError("dialog cursor last_query_ts must be finite and non-negative")
+                retry_after = DIALOG_QUERY_INTERVAL_SEC - (now_ts - last_query_ts)
+                if last_query_ts > 0.0 and retry_after > 0.0:
+                    return {
+                        "sent": False,
+                        "reason": "rate_limited",
+                        "retry_after_sec": int(retry_after + 0.999),
+                    }
+
+            message = {
+                "id": uuid.uuid4().hex,
+                "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+                "from_agent": "cryptopro",
+                "to_agent": recipient,
+                "type": message_type,
+                "payload": payload,
+                "reply_to": str(reply_to) if reply_to is not None else None,
+            }
+            with open(bus_path, "a", encoding="utf-8") as bus_file:
+                bus_file.write(json.dumps(message, ensure_ascii=False, separators=(",", ":")) + "\n")
+                bus_file.flush()
+                os.fsync(bus_file.fileno())
+            if is_query:
+                cursor["last_query_ts"] = now_ts
+                if not isinstance(cursor.get("read_ids"), list):
+                    cursor["read_ids"] = []
+                _atomic_write_json(cursor_path, cursor)
+            return {"sent": True, "message": message}
+        finally:
+            _release_file_lock(lock_file)
+
+
+def poll_dialog_messages(agent_name="cryptopro"):
+    """Returns unread bus messages addressed to an agent and persists their message IDs."""
+    recipient = str(agent_name or "").strip().lower()
+    if not recipient:
+        raise ValueError("agent_name must not be empty")
+    bus_path = DIALOG_BUS_FILE
+    if not os.path.exists(bus_path):
+        return []
+
+    cursor_path = DIALOG_CURSOR_FILE
+    lock_path = bus_path + ".lock"
+    os.makedirs(ECOSYSTEM_DIR, exist_ok=True)
+    with _DIALOG_LOCK:
+        lock_file = _acquire_file_lock(lock_path)
+        try:
+            cursor = {"read_ids": [], "last_query_ts": 0.0}
+            if os.path.exists(cursor_path):
+                with open(cursor_path, "r", encoding="utf-8") as cursor_file:
+                    saved_cursor = json.load(cursor_file)
+                if not isinstance(saved_cursor, dict):
+                    raise ValueError("cryptopro_dialog_cursor.json must contain a JSON object")
+                cursor.update(saved_cursor)
+            read_ids = cursor.get("read_ids", [])
+            if not isinstance(read_ids, list):
+                raise ValueError("cryptopro_dialog_cursor.json read_ids must be an array")
+            seen_ids = {str(message_id) for message_id in read_ids}
+            new_messages = []
+            with open(bus_path, "r", encoding="utf-8") as bus_file:
+                for line_number, line in enumerate(bus_file, 1):
+                    if not line.strip():
+                        continue
+                    try:
+                        message = json.loads(line)
+                    except json.JSONDecodeError as err:
+                        print(f"AGENT_DIALOG_JSON_ERR line={line_number}: {err}", flush=True)
+                        continue
+                    if not isinstance(message, dict):
+                        continue
+                    if str(message.get("to_agent", "")).strip().lower() != recipient:
+                        continue
+                    message_id = str(message.get("id", message.get("message_id", "")) or "").strip()
+                    if not message_id:
+                        print(f"AGENT_DIALOG_ID_MISSING line={line_number}", flush=True)
+                        continue
+                    if message_id not in seen_ids:
+                        new_messages.append(message)
+                        seen_ids.add(message_id)
+            if new_messages:
+                cursor["read_ids"] = sorted(seen_ids)
+                _atomic_write_json(cursor_path, cursor)
+            return new_messages
+        finally:
+            _release_file_lock(lock_file)

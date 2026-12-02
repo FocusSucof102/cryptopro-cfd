@@ -55,7 +55,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 import chart_mod as cm
 #!/usr/bin/env python3
 import os, sys, io, csv, json, time, math, shutil, select, threading, requests
-from datetime import datetime
+from datetime import datetime, timezone
 from decimal import Decimal, ROUND_DOWN
 from statistics import mean
 from flask import Flask, render_template_string, jsonify, redirect, url_for
@@ -136,6 +136,80 @@ def get_effective_min_prob(tuner_params, macro_directive=None):
         print(f"GENESIS_MIN_PROB_ERR: {type(err).__name__}: {err}", flush=True)
         base_threshold, macro_boost = 58, 0
     return max(45, min(100, base_threshold + max(0, min(8, macro_boost))))
+
+
+def _record_genesis_dialog_notes(messages):
+    """Stores new GENESIS replies in a metadata section without changing forecast rows."""
+    incoming_notes = []
+    source_messages = messages if isinstance(messages, list) else []
+    for message in source_messages:
+        if not isinstance(message, dict):
+            continue
+        if str(message.get("from_agent", "")).strip().lower() != "genesis":
+            continue
+        message_id = str(message.get("id", message.get("message_id", "")) or "").strip()
+        if not message_id:
+            continue
+        payload = message.get("payload")
+        if isinstance(payload, dict):
+            insight = next(
+                (
+                    str(payload.get(key, "")).strip()
+                    for key in ("insight", "summary", "recommendation", "text", "message")
+                    if payload.get(key) is not None and str(payload.get(key)).strip()
+                ),
+                "",
+            )
+            if not insight:
+                insight = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+        else:
+            insight = str(payload or "").strip()
+        if not insight:
+            insight = "GENESIS sent an empty reply."
+        incoming_notes.append({
+            "message_id": message_id,
+            "timestamp_utc": str(
+                message.get("timestamp_utc") or datetime.now(timezone.utc).isoformat()
+            ),
+            "reply_to": message.get("reply_to"),
+            "insight": insight[:1200],
+        })
+    if not incoming_notes:
+        return []
+
+    ledger_path = self_learning_loop_mod.FORECAST_LEDGER_FILE
+    with self_learning_loop_mod._LOCK:
+        if os.path.exists(ledger_path):
+            with open(ledger_path, "r", encoding="utf-8") as ledger_file:
+                ledger = json.load(ledger_file)
+        else:
+            ledger = []
+        if not isinstance(ledger, list):
+            raise ValueError("forecast_ledger.json must contain a JSON list")
+
+        forecast_rows = []
+        notes = []
+        for row in ledger:
+            if isinstance(row, dict) and isinstance(row.get("ai_dialog_notes"), list):
+                notes.extend(note for note in row["ai_dialog_notes"] if isinstance(note, dict))
+            else:
+                forecast_rows.append(row)
+        known_ids = {str(note.get("message_id", "")) for note in notes}
+        saved_notes = [
+            note for note in incoming_notes
+            if note["message_id"] not in known_ids
+        ]
+        if not saved_notes:
+            return []
+        notes.extend(saved_notes)
+        metadata_row = {
+            "record_type": "metadata",
+            "ai_dialog_notes": notes[-100:],
+        }
+        bounded_ledger = forecast_rows[-499:] + [metadata_row]
+        self_learning_loop_mod._write_json_atomic(ledger_path, bounded_ledger)
+    return saved_notes
+
 
 def load_settings():
     """Realizuje logike: load settings."""
@@ -746,6 +820,7 @@ def _scan_one_coin(args):
         print(f"VPIN_ERR {sym}: {err}", flush=True)
 
     lead_lag_result = None
+    tail_correlation_result = None
     try:
         btc_15m = fetch_klines("BITGET", "BTCUSDT", "15m", 70)
         if not btc_15m:
@@ -761,6 +836,10 @@ def _scan_one_coin(args):
         ]
         lead_lag_result = quant_arsenal_mod.detect_lead_lag_decoupling(btc_returns, alt_returns)
         prob += round(lead_lag_result["alpha_bonus"])
+        tail_correlation_result = cluster_liquidation_mod.calc_asymmetric_tail_correlation(
+            btc_returns,
+            alt_returns,
+        )
     except (KeyError, TypeError, ValueError, ZeroDivisionError) as err:
         print(f"LEAD_LAG_ERR {sym}: {err}", flush=True)
 
@@ -778,7 +857,7 @@ def _scan_one_coin(args):
     funding_warning = apm.get_upcoming_funding_warning("LONG" if td == 1 else "SHORT", funding_pct)
     atr_baseline = mean(a_vals[max(0, i - 20):i]) or atr_val
     atr_ratio = atr_val / atr_baseline
-    return ("hit", {"win_prob": win_prob, "prob_tier": prob_tier, "adx": adx_val, "atr_ratio": atr_ratio, "calibration_regime": calibration_regime, "calibration_session": calibration_session, "vpin": vpin_result["vpin"] if vpin_result else None, "vpin_toxic": vpin_result["toxic"] if vpin_result else None, "lead_lag_corr": lead_lag_result["corr"] if lead_lag_result else None, "lead_lag_decoupled": lead_lag_result["decoupled"] if lead_lag_result else None, "slippage_pct": slippage_check["est_slippage_pct"], "cluster": cluster_check["cluster"], "vol_r": vol_mult_val, "symbol": sym, "side": "LONG" if td == 1 else "SHORT", "is_trig": is_trig, "price_ok": price_ok, "gap_pct": gap_pct, "max_dev": max_d, "price": price, "entry": entry, "stop": stop, "tp": tp, "dist_atr": round(dist_atr, 2), "dist_pct": round(dist_pct, 2), "eta_str": eta_str, "mom": mom, "qty": qty, "notional": round(notional, 1), "lev": lev, "req_cap": req_cap, "dev_pct": dev_pct, "atr_value": atr_val, "atr_pct": round(atr_val / price * 100.0, 4), "ema200_dist_pct": round(ema_dist_pct, 3), "hour": cur_h, "ts_epoch": int(time.time()), "funding_pct": funding_pct, "funding_warning": funding_warning})
+    return ("hit", {"win_prob": win_prob, "prob_tier": prob_tier, "adx": adx_val, "atr_ratio": atr_ratio, "calibration_regime": calibration_regime, "calibration_session": calibration_session, "vpin": vpin_result["vpin"] if vpin_result else None, "vpin_toxic": vpin_result["toxic"] if vpin_result else None, "lead_lag_corr": lead_lag_result["corr"] if lead_lag_result else None, "lead_lag_decoupled": lead_lag_result["decoupled"] if lead_lag_result else None, "tail_panic_spike": tail_correlation_result["panic_spike"] if tail_correlation_result else False, "tail_crash_corr": tail_correlation_result["crash_corr"] if tail_correlation_result else None, "slippage_pct": slippage_check["est_slippage_pct"], "cluster": cluster_check["cluster"], "vol_r": vol_mult_val, "symbol": sym, "side": "LONG" if td == 1 else "SHORT", "is_trig": is_trig, "price_ok": price_ok, "gap_pct": gap_pct, "max_dev": max_d, "price": price, "entry": entry, "stop": stop, "tp": tp, "dist_atr": round(dist_atr, 2), "dist_pct": round(dist_pct, 2), "eta_str": eta_str, "mom": mom, "qty": qty, "notional": round(notional, 1), "lev": lev, "req_cap": req_cap, "dev_pct": dev_pct, "atr_value": atr_val, "atr_pct": round(atr_val / price * 100.0, 4), "ema200_dist_pct": round(ema_dist_pct, 3), "hour": cur_h, "ts_epoch": int(time.time()), "funding_pct": funding_pct, "funding_warning": funding_warning})
 
 def apply_correlation_guard(hits, btc_1h_change_pct=None):
     """Splits candidates into direction-cap-eligible and blocked setups, reserving slots per scan."""
@@ -3058,6 +3137,15 @@ def cfd_live_bg_loop():
     canary_state_file = os.path.join(os.getcwd(), "canary_state.json")
     canary_startup_run = False
     canary_last_run_ts = 0.0
+    previous_vpin_symbols = set()
+    previous_panic_symbols = set()
+    last_regime_name = ""
+    try:
+        cached_regime = regime_predictor_mod.get_cached_regime()
+        if isinstance(cached_regime, dict):
+            last_regime_name = str(cached_regime.get("regime", "") or "")
+    except (OSError, TypeError, ValueError) as regime_err:
+        print(f"AGENT_DIALOG_REGIME_INIT_ERR: {type(regime_err).__name__}: {regime_err}", flush=True)
     while True:
         try:
             canary_now = time.time()
@@ -3209,7 +3297,91 @@ def cfd_live_bg_loop():
                 cnt_a = sum(1 for hit in raw_hits if hit.get("win_prob", 0) >= 75)
                 cnt_b = sum(1 for hit in raw_hits if 60 <= hit.get("win_prob", 0) < 75)
                 cnt_c = sum(1 for hit in raw_hits if 45 <= hit.get("win_prob", 0) < 60)
+                current_vpin = {}
+                current_panics = {}
+                for raw_hit in raw_hits:
+                    symbol = str(raw_hit.get("symbol", "") or "").upper()
+                    if not symbol:
+                        continue
+                    try:
+                        vpin_value = float(raw_hit.get("vpin"))
+                    except (TypeError, ValueError):
+                        vpin_value = 0.0
+                    if math.isfinite(vpin_value) and (
+                        raw_hit.get("vpin_toxic") is True or vpin_value >= 0.85
+                    ):
+                        current_vpin[symbol] = round(vpin_value, 4)
+                    if raw_hit.get("tail_panic_spike") is True:
+                        current_panics[symbol] = {
+                            "crash_corr": raw_hit.get("tail_crash_corr"),
+                            "lead_lag_corr": raw_hit.get("lead_lag_corr"),
+                        }
+                new_vpin_symbols = set(current_vpin) - previous_vpin_symbols
+                new_panic_symbols = set(current_panics) - previous_panic_symbols
                 apply_market_regime_to_hits(new_hits)
+                current_regime = LATEST.get("market_regime", {})
+                current_regime_name = (
+                    str(current_regime.get("regime", "") or "")
+                    if isinstance(current_regime, dict) else ""
+                )
+                regime_changed = bool(
+                    last_regime_name
+                    and current_regime_name
+                    and current_regime_name != last_regime_name
+                )
+                if new_vpin_symbols or new_panic_symbols or regime_changed:
+                    triggers = []
+                    if new_vpin_symbols:
+                        triggers.append({
+                            "type": "VPIN_SPIKE",
+                            "symbols": [
+                                {"symbol": symbol, "vpin": current_vpin[symbol]}
+                                for symbol in sorted(new_vpin_symbols)
+                            ],
+                        })
+                    if new_panic_symbols:
+                        triggers.append({
+                            "type": "PANIC_CORRELATION",
+                            "symbols": [
+                                {"symbol": symbol, **current_panics[symbol]}
+                                for symbol in sorted(new_panic_symbols)
+                            ],
+                        })
+                    if regime_changed:
+                        triggers.append({
+                            "type": "MARKET_REGIME_CHANGED",
+                            "from": last_regime_name,
+                            "to": current_regime_name,
+                            "risk_multiplier": current_regime.get("risk_multiplier"),
+                        })
+                    try:
+                        dialog_result = ecosystem_bridge_mod.send_dialog_message(
+                            "genesis",
+                            "query",
+                            {
+                                "event": "market_risk_review",
+                                "detected_at_utc": datetime.now(timezone.utc).isoformat(),
+                                "triggers": triggers,
+                                "question": "Assess the risk implications and return concise actionable observations.",
+                            },
+                        )
+                        if dialog_result.get("sent") is True:
+                            previous_vpin_symbols = set(current_vpin)
+                            previous_panic_symbols = set(current_panics)
+                            last_regime_name = current_regime_name
+                        else:
+                            print(
+                                "AGENT_DIALOG_QUERY_SKIPPED: "
+                                f"{dialog_result.get('reason', 'unknown')} "
+                                f"retry_after={dialog_result.get('retry_after_sec', 0)}s",
+                                flush=True,
+                            )
+                    except (OSError, RuntimeError, TypeError, ValueError) as dialog_err:
+                        print(f"AGENT_DIALOG_SEND_ERR: {type(dialog_err).__name__}: {dialog_err}", flush=True)
+                else:
+                    previous_vpin_symbols = set(current_vpin)
+                    previous_panic_symbols = set(current_panics)
+                    last_regime_name = current_regime_name
                 try:
                     hit_by_symbol = {str(hit.get("symbol", "")).upper(): hit for hit in new_hits}
                     top_hit_symbols = [
@@ -3369,6 +3541,49 @@ def cfd_live_bg_loop():
                 cycle_cnt += 1
         except Exception as err:
             print("CFD_LIVE_ERR:", err)
+        try:
+            dialog_messages = ecosystem_bridge_mod.poll_dialog_messages()
+            genesis_replies = [
+                message for message in dialog_messages
+                if isinstance(message, dict)
+                and str(message.get("from_agent", "")).strip().lower() == "genesis"
+            ]
+            if genesis_replies:
+                try:
+                    _record_genesis_dialog_notes(genesis_replies)
+                except (OSError, TypeError, ValueError) as ledger_err:
+                    print(
+                        f"AGENT_DIALOG_LEDGER_ERR: {type(ledger_err).__name__}: {ledger_err}",
+                        flush=True,
+                    )
+                from html import escape
+                summary_lines = []
+                for message in genesis_replies[-3:]:
+                    payload = message.get("payload")
+                    if isinstance(payload, dict):
+                        insight = next(
+                            (
+                                str(payload.get(key, "")).strip()
+                                for key in ("insight", "summary", "recommendation", "text", "message")
+                                if payload.get(key) is not None and str(payload.get(key)).strip()
+                            ),
+                            "",
+                        )
+                        if not insight:
+                            insight = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+                    else:
+                        insight = str(payload or "").strip()
+                    reply_to = str(message.get("reply_to", "") or "")
+                    reply_label = f" [odpowiedź: {escape(reply_to[:12])}]" if reply_to else ""
+                    summary_lines.append(f"• {escape(insight[:500])}{reply_label}")
+                telegram_summary = (
+                    "🤖 <b>GENESIS odpowiedział w szynie AI↔AI</b>\n"
+                    + "\n".join(summary_lines)
+                )
+                if not send_telegram(telegram_summary):
+                    print("AGENT_DIALOG_TELEGRAM_ERR: reply summary was not confirmed", flush=True)
+        except (OSError, TypeError, ValueError) as dialog_err:
+            print(f"AGENT_DIALOG_POLL_ERR: {type(dialog_err).__name__}: {dialog_err}", flush=True)
         wd.beat('cfd_live_scanner', f'Przeskanowano {len(top_cfd)} par')
         healed, crit = wd.check_and_heal_modules()
         if healed:
