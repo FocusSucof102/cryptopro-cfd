@@ -6,7 +6,7 @@ from unittest import mock
 def run_full_self_test():
     # 1. Skladnia wszystkich plikow .py
     """Realizuje logike: run full self test."""
-    req_files = ["crypto_pro.py", "alpha_pro_mod.py", "auto_tuner_mod.py", "portfolio_mod.py", "planner_mod.py", "chart_mod.py", "demo_sim_mod.py", "self_learning_loop_mod.py", "regime_predictor_mod.py", "quant_arsenal_mod.py", "cluster_liquidation_mod.py", "ecosystem_bridge_mod.py", "master_supervisor.py", "ai_evolution_agent.py", "backtest_2020.py", "report_24h_mod.py"]
+    req_files = ["crypto_pro.py", "alpha_pro_mod.py", "auto_tuner_mod.py", "auto_repair_mod.py", "portfolio_mod.py", "planner_mod.py", "chart_mod.py", "demo_sim_mod.py", "self_learning_loop_mod.py", "regime_predictor_mod.py", "quant_arsenal_mod.py", "cluster_liquidation_mod.py", "ecosystem_bridge_mod.py", "master_supervisor.py", "ai_evolution_agent.py", "backtest_2020.py", "report_24h_mod.py"]
     for fn in req_files:
         if not os.path.exists(fn):
             raise RuntimeError(f"Brak pliku: {fn}")
@@ -65,6 +65,45 @@ def run_full_self_test():
         )
     if restarted_service["state"] != "RESTARTED" or bootloop_blocked["state"] != "ANTI_BOOTLOOP_BLOCKED":
         raise RuntimeError("Nadzorca nie respektuje restartu po Grace Period lub Anti-Bootloop")
+
+    with tempfile.TemporaryDirectory() as tech_issue_test_dir:
+        tech_bus_path = os.path.join(tech_issue_test_dir, "tech_issues_bus.jsonl")
+        qa_history_path = os.path.join(tech_issue_test_dir, "qa_health_history.json")
+        with mock.patch.object(msp, "TECH_ISSUES_BUS_FILE", tech_bus_path), \
+             mock.patch.object(arm, "TECH_ISSUES_BUS_FILE", tech_bus_path), \
+             mock.patch.object(arm, "QA_HEALTH_HISTORY_FILE", qa_history_path):
+            written_issues = msp._record_tech_issues(
+                "cryptopro",
+                ["NameError: undefined_symbol is not defined"],
+            )
+            duplicate_issues = msp._record_tech_issues(
+                "cryptopro",
+                ["NameError: undefined_symbol is not defined"],
+            )
+            with open(tech_bus_path, "a", encoding="utf-8") as tech_bus_file:
+                tech_bus_file.write(json.dumps({
+                    "id": "other-service-issue",
+                    "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+                    "target_service": "genesis",
+                    "error_snippet": "SyntaxError: unrelated service",
+                    "status": "OPEN",
+                }) + "\n")
+            with mock.patch.object(aea, "get_api_key", return_value=""):
+                processed_issues = arm.poll_and_autofix_ecosystem_issues("cryptopro")
+            with open(tech_bus_path, "r", encoding="utf-8") as tech_bus_file:
+                tech_bus_rows = [json.loads(line) for line in tech_bus_file if line.strip()]
+            with open(qa_history_path, "r", encoding="utf-8") as qa_history_file:
+                tech_qa_history = json.load(qa_history_file)
+        if (
+            len(written_issues) != 1
+            or duplicate_issues
+            or len(processed_issues) != 1
+            or tech_bus_rows[0].get("status") != "ACKNOWLEDGED"
+            or tech_bus_rows[1].get("status") != "OPEN"
+            or tech_qa_history[0].get("tech_issue_id") != tech_bus_rows[0].get("id")
+            or tech_qa_history[0].get("status") != "ACKNOWLEDGED"
+        ):
+            raise RuntimeError("Technical issue bus duplicate suppression or QA acknowledgment failed")
 
     with tempfile.TemporaryDirectory() as ecosystem_test_dir:
         with mock.patch.object(ebm, "ECOSYSTEM_DIR", ecosystem_test_dir):

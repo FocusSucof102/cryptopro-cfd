@@ -4,6 +4,7 @@ import time
 import shutil
 import subprocess
 import math
+import re
 import walk_forward_mod as wf
 
 API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
@@ -12,6 +13,51 @@ JOURNAL_FILE = "EVOLUTION_JOURNAL.md"
 RAPORT_24H_FILE = "raport_24h_dla_ai.txt"
 TG_CONFIG_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tg_config.json")
 FORECAST_LEDGER_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "forecast_ledger.json")
+AI_CONFIG_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ai_config.json")
+
+
+def get_api_key():
+    """Returns the Gemini key from the environment, module state, or local AI config."""
+    environment_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if environment_key:
+        return environment_key
+    if API_KEY:
+        return API_KEY
+    if not os.path.exists(AI_CONFIG_FILE):
+        return ""
+    try:
+        with open(AI_CONFIG_FILE, "r", encoding="utf-8") as config_file:
+            config = json.load(config_file)
+    except (OSError, json.JSONDecodeError) as err:
+        print(f"EVOLUTION_AI_CONFIG_ERR: {type(err).__name__}", flush=True)
+        return ""
+    if not isinstance(config, dict):
+        print("EVOLUTION_AI_CONFIG_ERR: expected a JSON object", flush=True)
+        return ""
+    gemini_config = config.get("gemini", {})
+    gemini_config = gemini_config if isinstance(gemini_config, dict) else {}
+    key = (
+        config.get("GEMINI_API_KEY")
+        or config.get("gemini_api_key")
+        or config.get("api_key")
+        or gemini_config.get("api_key")
+        or ""
+    )
+    return str(key).strip()
+
+
+def _redact_autofix_diagnostic(value):
+    """Removes common credential formats before an issue description is sent to Gemini."""
+    diagnostic = str(value or "")[:2000]
+    diagnostic = re.sub(r"\b\d{6,10}:[A-Za-z0-9_-]{20,}\b", "[REDACTED_TELEGRAM_TOKEN]", diagnostic)
+    diagnostic = re.sub(r"\bAIza[0-9A-Za-z_-]{20,}\b", "[REDACTED_GEMINI_KEY]", diagnostic)
+    diagnostic = re.sub(
+        r"(?i)\b(api[_-]?key|token|secret|password|authorization)\b\s*[:=]\s*[\"']?[^,\s\"']+",
+        r"\1=[REDACTED]",
+        diagnostic,
+    )
+    diagnostic = re.sub(r"(?i)\bBearer\s+[A-Za-z0-9._~+/-]+=*", "Bearer [REDACTED]", diagnostic)
+    return diagnostic
 
 
 def _curl_config_value(value):
@@ -147,7 +193,8 @@ def _load_forecast_ledger_insights():
 
 def query_gemini_with_fallback(prompt):
     """Queries Gemini with the configured model fallback order using native curl."""
-    if not API_KEY:
+    api_key = get_api_key()
+    if not api_key:
         return "FAILED_ALL_MODELS: GEMINI_API_KEY is not configured", "NONE"
     api_host = "generativelanguage." + "googleapis." + "com"
     last_err = ""
@@ -157,7 +204,7 @@ def query_gemini_with_fallback(prompt):
             data = _curl_post_json(
                 url,
                 {"contents": [{"parts": [{"text": prompt}]}]},
-                {"x-goog-api-key": API_KEY},
+                {"x-goog-api-key": api_key},
             )
             candidates = data.get("candidates", [])
             if candidates:
@@ -168,6 +215,61 @@ def query_gemini_with_fallback(prompt):
         except (OSError, subprocess.TimeoutExpired, RuntimeError, ValueError, TypeError) as err:
             last_err = f"{model_name}: {type(err).__name__}: {err}"
     return f"FAILED_ALL_MODELS: {last_err}", "NONE"
+
+
+def propose_technical_patch(issue, target_file):
+    """Requests a minimal exact-text patch using only a redacted diagnostic, never source code."""
+    if not get_api_key():
+        raise RuntimeError("Gemini API key is not configured")
+    if not isinstance(issue, dict):
+        raise TypeError("issue must be a dictionary")
+    target_name = os.path.basename(str(target_file or "").strip())
+    if not target_name.endswith(".py"):
+        raise ValueError("target_file must be a Python file")
+    service_name = _redact_autofix_diagnostic(issue.get("target_service", ""))
+    error_snippet = _redact_autofix_diagnostic(issue.get("error_snippet", ""))
+    prompt = (
+        "Propose one minimal Python text replacement for this technical issue. "
+        "No repository source is provided: do not invent a full file. "
+        "Return only JSON with keys target_file, old_text, new_text, explanation. "
+        "old_text must be a short exact existing snippet that can be uniquely replaced; "
+        "new_text must be the replacement. Do not add imports, functions, or unrelated code.\n"
+        f"target_file: {target_name}\n"
+        f"target_service: {service_name}\n"
+        f"diagnostic: {error_snippet}\n"
+    )
+    response_text, used_model = query_gemini_with_fallback(prompt)
+    if used_model == "NONE":
+        raise RuntimeError(response_text[:500])
+    cleaned_response = response_text.strip()
+    if cleaned_response.startswith("```"):
+        response_lines = cleaned_response.splitlines()
+        if response_lines and response_lines[-1].strip().startswith("```"):
+            cleaned_response = "\n".join(response_lines[1:-1]).strip()
+    try:
+        patch = json.loads(cleaned_response)
+    except json.JSONDecodeError as err:
+        raise ValueError(f"Gemini returned invalid patch JSON: {err}") from err
+    if not isinstance(patch, dict):
+        raise ValueError("Gemini patch response must be a JSON object")
+    if os.path.basename(str(patch.get("target_file", ""))) != target_name:
+        raise ValueError("Gemini patch targeted a different file")
+    old_text = patch.get("old_text")
+    new_text = patch.get("new_text")
+    if not isinstance(old_text, str) or not isinstance(new_text, str):
+        raise ValueError("Gemini patch requires string old_text and new_text")
+    if not old_text.strip() or not new_text.strip() or old_text == new_text:
+        raise ValueError("Gemini patch must contain a non-empty change")
+    if len(old_text) > 4000 or len(new_text) > 4000:
+        raise ValueError("Gemini patch exceeds the 4000-character replacement limit")
+    return {
+        "target_file": target_name,
+        "old_text": old_text,
+        "new_text": new_text,
+        "explanation": _redact_autofix_diagnostic(patch.get("explanation", ""))[:1000],
+        "model": used_model,
+    }
+
 
 def run_evolution_cycle():
     """Wykonuje cykl ewolucji AI: czytanie raportu 24h, zapytanie LLM, test Walk-Forward i zapis."""

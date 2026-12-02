@@ -1,4 +1,12 @@
-import os, re, json, shutil, subprocess, py_compile
+import os, re, json, shutil, subprocess, py_compile, ast
+import tempfile, threading
+from datetime import datetime, timezone
+
+ECOSYSTEM_DIR = os.path.join(os.path.expanduser("~"), ".ecosystem")
+TECH_ISSUES_BUS_FILE = os.path.join(ECOSYSTEM_DIR, "tech_issues_bus.jsonl")
+QA_HEALTH_HISTORY_FILE = os.path.join(os.getcwd(), "qa_health_history.json")
+_TECH_ISSUES_LOCK = threading.RLock()
+AUTOFIX_TARGETS = {"cryptopro": "crypto_pro.py"}
 
 JSON_DEFAULTS = {
     "tuner_state.json": {"min_prob": 58, "scan_floor": 45, "sl_mult": 1.0, "active_tiers": ["PLATINUM", "GOLD"], "last_tune_ts": 0, "notes": "Auto-repaired"},
@@ -45,6 +53,447 @@ def heal_python_file(fn):
             open(fn, "w", encoding="utf-8").write(raw)
             fixed.append(f"import:{alias}->{fn}")
     return fixed
+
+
+def _acquire_tech_issues_lock(lock_path):
+    """Acquires the shared technical issue bus lock used by the supervisor."""
+    lock_file = open(lock_path, "a+b")
+    try:
+        if os.name == "nt":
+            import msvcrt
+            lock_file.seek(0)
+            if not lock_file.read(1):
+                lock_file.write(b"\0")
+                lock_file.flush()
+            lock_file.seek(0)
+            msvcrt.locking(lock_file.fileno(), msvcrt.LK_LOCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(lock_file.fileno(), fcntl.LOCK_EX)
+    except OSError:
+        lock_file.close()
+        raise
+    return lock_file
+
+
+def _release_tech_issues_lock(lock_file):
+    """Releases the shared technical issue bus lock."""
+    try:
+        if os.name == "nt":
+            import msvcrt
+            lock_file.seek(0)
+            msvcrt.locking(lock_file.fileno(), msvcrt.LK_UNLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(lock_file.fileno(), fcntl.LOCK_UN)
+    finally:
+        lock_file.close()
+
+
+def _atomic_write_tech_issue_bus(bus_path, issues):
+    """Atomically rewrites the technical issue bus as newline-delimited JSON."""
+    temporary_path = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w",
+            encoding="utf-8",
+            dir=os.path.dirname(os.path.abspath(bus_path)),
+            prefix=".tech-issues-",
+            suffix=".tmp",
+            delete=False,
+        ) as temporary_file:
+            temporary_path = temporary_file.name
+            for issue in issues:
+                temporary_file.write(json.dumps(issue, ensure_ascii=False, separators=(",", ":")) + "\n")
+            temporary_file.flush()
+            os.fsync(temporary_file.fileno())
+        os.replace(temporary_path, bus_path)
+    except (OSError, TypeError, ValueError):
+        if temporary_path and os.path.exists(temporary_path):
+            os.unlink(temporary_path)
+        raise
+
+
+def _load_tech_issue_rows(bus_path):
+    """Loads valid JSONL issue records and reports malformed lines without hiding them."""
+    issues = []
+    if not os.path.exists(bus_path):
+        return issues
+    with open(bus_path, "r", encoding="utf-8") as bus_file:
+        for line_number, line in enumerate(bus_file, 1):
+            if not line.strip():
+                continue
+            try:
+                issue = json.loads(line)
+            except json.JSONDecodeError as err:
+                print(f"TECH_ISSUES_BUS_JSON_ERR line={line_number}: {err}", flush=True)
+                continue
+            if isinstance(issue, dict):
+                issues.append(issue)
+    return issues
+
+
+def _atomic_write_source(source_path, source_text):
+    """Atomically replaces a Python source file with validated UTF-8 text."""
+    temporary_path = source_path + ".autofix.tmp"
+    try:
+        with open(temporary_path, "w", encoding="utf-8", newline="") as source_file:
+            source_file.write(source_text)
+            source_file.flush()
+            os.fsync(source_file.fileno())
+        os.replace(temporary_path, source_path)
+    finally:
+        if os.path.exists(temporary_path):
+            os.remove(temporary_path)
+
+
+def _record_autofix_qa_incident(issue, details):
+    """Persists a failed or unavailable autofix as an acknowledged QA incident."""
+    history_path = QA_HEALTH_HISTORY_FILE
+    if os.path.exists(history_path):
+        with open(history_path, "r", encoding="utf-8") as history_file:
+            history = json.load(history_file)
+        if not isinstance(history, list):
+            raise ValueError("qa_health_history.json must contain a JSON list")
+    else:
+        history = []
+    issue_id = str(issue.get("id", ""))
+    if any(
+        isinstance(entry, dict)
+        and str(entry.get("tech_issue_id", "")) == issue_id
+        for entry in history
+    ):
+        return False
+    history.append({
+        "ts": datetime.now(timezone.utc).isoformat(),
+        "status": "ACKNOWLEDGED",
+        "location": f"{str(issue.get('target_service', 'unknown'))}.tmux_session",
+        "error": str(issue.get("error_snippet", ""))[:1200],
+        "check": "ECOSYSTEM_AUTOFIX",
+        "source": "auto_repair_mod.poll_and_autofix_ecosystem_issues",
+        "tech_issue_id": issue_id,
+        "autofix_result": str(details or "")[:1200],
+    })
+    _atomic_write_qa_history(history_path, history)
+    return True
+
+
+def _set_tech_issue_status(issue_id, status, details=""):
+    """Updates one claimed issue status under the shared supervisor file lock."""
+    bus_path = TECH_ISSUES_BUS_FILE
+    lock_path = bus_path + ".lock"
+    with _TECH_ISSUES_LOCK:
+        lock_file = _acquire_tech_issues_lock(lock_path)
+        try:
+            issues = _load_tech_issue_rows(bus_path)
+            changed = False
+            timestamp_key = "resolved_at_utc" if status == "RESOLVED" else "acknowledged_at_utc"
+            for issue in issues:
+                if str(issue.get("id", "")) == str(issue_id) and issue.get("status") == "PROCESSING":
+                    issue["status"] = status
+                    issue[timestamp_key] = datetime.now(timezone.utc).isoformat()
+                    if details:
+                        issue["resolution_details"] = str(details)[:1200]
+                    changed = True
+                    break
+            if changed:
+                _atomic_write_tech_issue_bus(bus_path, issues)
+            return changed
+        finally:
+            _release_tech_issues_lock(lock_file)
+
+
+def _apply_autofix_patch(issue, service_name):
+    """Applies one narrowly scoped Gemini replacement and validates it with smart_verify."""
+    target_name = AUTOFIX_TARGETS.get(service_name)
+    if not target_name:
+        raise ValueError(f"No safe autofix target is configured for {service_name}")
+    target_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), target_name)
+    if not os.path.isfile(target_path):
+        raise FileNotFoundError(f"Autofix target does not exist: {target_name}")
+
+    import ai_evolution_agent
+    if not ai_evolution_agent.get_api_key():
+        raise RuntimeError("Gemini API key is not configured")
+    patch = ai_evolution_agent.propose_technical_patch(issue, target_name)
+    if patch.get("target_file") != target_name:
+        raise ValueError("Autofix proposal targeted a different source file")
+
+    with open(target_path, "r", encoding="utf-8") as source_file:
+        original_source = source_file.read()
+    old_text = patch["old_text"]
+    new_text = patch["new_text"]
+    if original_source.count(old_text) != 1:
+        raise ValueError("Autofix old_text must match exactly once in the target source")
+
+    original_tree = ast.parse(original_source, filename=target_name)
+    source_lines = original_source.splitlines(keepends=True)
+    line_offsets = [0]
+    for source_line in source_lines:
+        line_offsets.append(line_offsets[-1] + len(source_line))
+    replacement_start = original_source.index(old_text)
+    replacement_end = replacement_start + len(old_text)
+    inside_function_body = False
+    for node in original_tree.body:
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.body:
+            body_start = line_offsets[node.body[0].lineno - 1]
+            body_end = line_offsets[node.end_lineno] if node.end_lineno < len(line_offsets) else len(original_source)
+            if body_start <= replacement_start and replacement_end <= body_end:
+                inside_function_body = True
+                break
+    if not inside_function_body:
+        raise ValueError("Autofix replacement must stay inside an existing function body")
+
+    candidate_source = original_source.replace(old_text, new_text, 1)
+    candidate_tree = ast.parse(candidate_source, filename=target_name)
+    original_definitions = [
+        (type(node).__name__, node.name)
+        for node in original_tree.body
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))
+    ]
+    candidate_definitions = [
+        (type(node).__name__, node.name)
+        for node in candidate_tree.body
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))
+    ]
+    original_imports = [
+        ast.dump(node)
+        for node in original_tree.body
+        if isinstance(node, (ast.Import, ast.ImportFrom))
+    ]
+    candidate_imports = [
+        ast.dump(node)
+        for node in candidate_tree.body
+        if isinstance(node, (ast.Import, ast.ImportFrom))
+    ]
+    definition_names = [name for _, name in candidate_definitions]
+    if (
+        original_definitions != candidate_definitions
+        or original_imports != candidate_imports
+        or len(definition_names) != len(set(definition_names))
+    ):
+        raise ValueError("Autofix may not alter top-level definitions or imports")
+
+    backup_dir = os.path.join(os.path.dirname(target_path), ".autofix_backups")
+    os.makedirs(backup_dir, exist_ok=True)
+    backup_name = (
+        f"{target_name}.{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}."
+        f"{str(issue.get('id', 'issue'))[:8]}.bak"
+    )
+    backup_path = os.path.join(backup_dir, backup_name)
+    shutil.copy2(target_path, backup_path)
+    _atomic_write_source(target_path, candidate_source)
+    try:
+        import smart_verify
+        smart_verify.check_ast_and_scope(target_path)
+        with open(target_path, "r", encoding="utf-8") as updated_file:
+            if updated_file.read() != candidate_source:
+                raise RuntimeError("smart_verify changed the candidate source unexpectedly")
+    except (ImportError, OSError, RuntimeError, SyntaxError, TypeError, ValueError) as err:
+        try:
+            _atomic_write_source(target_path, original_source)
+        except OSError as rollback_error:
+            raise RuntimeError(
+                f"Autofix validation failed ({err}); rollback failed ({rollback_error})"
+            ) from rollback_error
+        raise RuntimeError(f"Autofix validation failed and was rolled back: {err}") from err
+    return {
+        "target_file": target_name,
+        "backup_file": backup_path,
+        "model": patch.get("model", ""),
+        "explanation": patch.get("explanation", ""),
+    }
+
+
+def _atomic_write_qa_history(history_path, history):
+    """Atomically persists QA incidents queued from ecosystem technical issues."""
+    temporary_path = history_path + ".tmp"
+    try:
+        with open(temporary_path, "w", encoding="utf-8") as history_file:
+            json.dump(history, history_file, ensure_ascii=False, indent=2)
+            history_file.write("\n")
+            history_file.flush()
+            os.fsync(history_file.fileno())
+        os.replace(temporary_path, history_path)
+    finally:
+        if os.path.exists(temporary_path):
+            os.remove(temporary_path)
+
+
+def poll_ecosystem_tech_issues(service_name="cryptopro"):
+    """Queues OPEN ecosystem issues into QA history, then marks them ACKNOWLEDGED."""
+    normalized_service = str(service_name or "").strip().casefold()
+    if not normalized_service:
+        raise ValueError("service_name must not be empty")
+    bus_path = TECH_ISSUES_BUS_FILE
+    if not os.path.exists(bus_path):
+        return []
+
+    os.makedirs(os.path.dirname(os.path.abspath(bus_path)), exist_ok=True)
+    lock_path = bus_path + ".lock"
+    with _TECH_ISSUES_LOCK:
+        lock_file = _acquire_tech_issues_lock(lock_path)
+        try:
+            issues = []
+            with open(bus_path, "r", encoding="utf-8") as bus_file:
+                for line_number, line in enumerate(bus_file, 1):
+                    if not line.strip():
+                        continue
+                    try:
+                        issue = json.loads(line)
+                    except json.JSONDecodeError as err:
+                        print(f"TECH_ISSUES_BUS_JSON_ERR line={line_number}: {err}", flush=True)
+                        continue
+                    if isinstance(issue, dict):
+                        issues.append(issue)
+
+            pending = [
+                issue for issue in issues
+                if str(issue.get("target_service", "")).strip().casefold() == normalized_service
+                and str(issue.get("status", "")).strip().upper() == "OPEN"
+                and str(issue.get("id", "")).strip()
+            ]
+            if not pending:
+                return []
+
+            history_path = QA_HEALTH_HISTORY_FILE
+            if os.path.exists(history_path):
+                with open(history_path, "r", encoding="utf-8") as history_file:
+                    history = json.load(history_file)
+                if not isinstance(history, list):
+                    raise ValueError("qa_health_history.json must contain a JSON list")
+            else:
+                history = []
+            known_issue_ids = {
+                str(entry.get("tech_issue_id", ""))
+                for entry in history
+                if isinstance(entry, dict)
+            }
+            added_incidents = []
+            for issue in pending:
+                issue_id = str(issue["id"])
+                if issue_id in known_issue_ids:
+                    continue
+                incident = {
+                    "ts": str(issue.get("timestamp_utc") or datetime.now(timezone.utc).isoformat()),
+                    "status": "UNRESOLVED",
+                    "location": f"{normalized_service}.tmux_session",
+                    "error": str(issue.get("error_snippet", ""))[:1200],
+                    "check": "ECOSYSTEM_TECH_ISSUE_BUS",
+                    "source": "master_supervisor",
+                    "target_service": normalized_service,
+                    "tech_issue_id": issue_id,
+                }
+                history.append(incident)
+                added_incidents.append(incident)
+                known_issue_ids.add(issue_id)
+            if added_incidents:
+                _atomic_write_qa_history(history_path, history)
+
+            acknowledged_at = datetime.now(timezone.utc).isoformat()
+            pending_ids = {str(issue["id"]) for issue in pending}
+            for issue in issues:
+                if str(issue.get("id", "")) in pending_ids:
+                    issue["status"] = "ACKNOWLEDGED"
+                    issue["acknowledged_at_utc"] = acknowledged_at
+            _atomic_write_tech_issue_bus(bus_path, issues)
+            return pending
+        finally:
+            _release_tech_issues_lock(lock_file)
+
+
+def poll_and_autofix_ecosystem_issues(service_name="cryptopro"):
+    """Claims OPEN issues, tests a minimal AI patch, and resolves or queues each issue."""
+    normalized_service = str(service_name or "").strip().casefold()
+    if not normalized_service:
+        raise ValueError("service_name must not be empty")
+    bus_path = TECH_ISSUES_BUS_FILE
+    if not os.path.exists(bus_path):
+        return []
+
+    os.makedirs(os.path.dirname(os.path.abspath(bus_path)), exist_ok=True)
+    lock_path = bus_path + ".lock"
+    now = datetime.now(timezone.utc)
+    with _TECH_ISSUES_LOCK:
+        lock_file = _acquire_tech_issues_lock(lock_path)
+        try:
+            issues = _load_tech_issue_rows(bus_path)
+            changed = False
+            for issue in issues:
+                if str(issue.get("status", "")).upper() != "PROCESSING":
+                    continue
+                try:
+                    processing_at = datetime.fromisoformat(
+                        str(issue.get("processing_at_utc", "")).replace("Z", "+00:00")
+                    )
+                    if processing_at.tzinfo is None:
+                        processing_at = processing_at.replace(tzinfo=timezone.utc)
+                    stale = (now - processing_at).total_seconds() > 3600.0
+                except (TypeError, ValueError, OverflowError):
+                    stale = True
+                if stale:
+                    issue["status"] = "OPEN"
+                    issue.pop("processing_at_utc", None)
+                    changed = True
+
+            pending = [
+                issue for issue in issues
+                if str(issue.get("target_service", "")).strip().casefold() == normalized_service
+                and str(issue.get("status", "")).strip().upper() == "OPEN"
+                and str(issue.get("id", "")).strip()
+            ]
+            for issue in pending:
+                issue["status"] = "PROCESSING"
+                issue["processing_at_utc"] = now.isoformat()
+                changed = True
+            if changed:
+                _atomic_write_tech_issue_bus(bus_path, issues)
+        finally:
+            _release_tech_issues_lock(lock_file)
+
+    results = []
+    for issue in pending:
+        issue_id = str(issue["id"])
+        try:
+            patch_result = _apply_autofix_patch(issue, normalized_service)
+            final_status = "RESOLVED"
+            details = (
+                f"Validated {patch_result['target_file']} with ast.parse and "
+                f"smart_verify.check_ast_and_scope; backup={patch_result['backup_file']}"
+            )
+            if patch_result.get("explanation"):
+                details += f"; {patch_result['explanation']}"
+        except (ImportError, OSError, RuntimeError, SyntaxError, TypeError, ValueError) as err:
+            final_status = "ACKNOWLEDGED"
+            details = f"{type(err).__name__}: {err}"
+            try:
+                _record_autofix_qa_incident(issue, details)
+            except (OSError, TypeError, ValueError) as qa_err:
+                print(
+                    f"ECOSYSTEM_AUTOFIX_QA_ERR {issue_id}: "
+                    f"{type(qa_err).__name__}: {qa_err}",
+                    flush=True,
+                )
+                continue
+        try:
+            status_updated = _set_tech_issue_status(issue_id, final_status, details)
+        except (OSError, TypeError, ValueError) as bus_err:
+            print(
+                f"ECOSYSTEM_AUTOFIX_STATUS_ERR {issue_id}: "
+                f"{type(bus_err).__name__}: {bus_err}",
+                flush=True,
+            )
+            continue
+        if not status_updated:
+            print(f"ECOSYSTEM_AUTOFIX_STATUS_MISSING: {issue_id}", flush=True)
+            continue
+        results.append({
+            "id": issue_id,
+            "status": final_status,
+            "details": details[:1200],
+        })
+    return results
+
 
 def run_synthetic_pipeline_canary():
     """Runs read-only synthetic checks across risk modules and records failures in QA history."""

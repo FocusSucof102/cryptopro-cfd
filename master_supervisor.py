@@ -3,19 +3,33 @@
 import errno
 import json
 import os
+import re
 import subprocess
 import tempfile
+import threading
 import time
+import uuid
 from datetime import datetime, timezone
 
 ECOSYSTEM_DIR = os.path.join(os.path.expanduser("~"), ".ecosystem")
 REGISTRY_FILE = os.path.join(ECOSYSTEM_DIR, "services_registry.json")
 STATUS_FILE = os.path.join(ECOSYSTEM_DIR, "ecosystem_status.json")
 LOCK_FILE = os.path.join(ECOSYSTEM_DIR, "master_supervisor.lock")
+TECH_ISSUES_BUS_FILE = os.path.join(ECOSYSTEM_DIR, "tech_issues_bus.jsonl")
 POLL_INTERVAL_SEC = 180
 GRACE_PERIOD_SEC = 300
 RESTART_WINDOW_SEC = 1800
 MAX_RESTARTS_PER_WINDOW = 3
+TECH_ISSUE_DEDUPE_SEC = 6 * 60 * 60
+TECH_ERROR_MARKERS = (
+    "traceback",
+    "[warn]",
+    "nameerror",
+    "syntaxerror",
+    "is not defined",
+    "expecting property name",
+)
+_TECH_BUS_LOCK = threading.RLock()
 
 
 def _default_cryptopro_service():
@@ -142,6 +156,164 @@ def _check_tmux_session(session_name):
     except (OSError, subprocess.TimeoutExpired) as err:
         return False, f"{type(err).__name__}: {err}"
     return result.returncode == 0, result.stderr.strip()
+
+
+def _capture_tmux_tail(session_name):
+    """Captures the newest 25 pane lines for one tmux session."""
+    if not session_name:
+        return [], "tmux session name is missing"
+    try:
+        result = subprocess.run(
+            ["tmux", "capture-pane", "-pt", str(session_name)],
+            capture_output=True,
+            text=True,
+            timeout=8,
+            check=False,
+        )
+    except (OSError, subprocess.TimeoutExpired) as err:
+        return [], f"{type(err).__name__}: {err}"
+    if result.returncode != 0:
+        return [], result.stderr.strip() or f"tmux exited with {result.returncode}"
+    return result.stdout.splitlines()[-25:], ""
+
+
+def _acquire_tech_bus_lock(lock_path):
+    """Acquires the cross-process lock guarding technical issue bus updates."""
+    lock_file = open(lock_path, "a+b")
+    try:
+        if os.name == "nt":
+            import msvcrt
+            lock_file.seek(0)
+            if not lock_file.read(1):
+                lock_file.write(b"\0")
+                lock_file.flush()
+            lock_file.seek(0)
+            msvcrt.locking(lock_file.fileno(), msvcrt.LK_LOCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(lock_file.fileno(), fcntl.LOCK_EX)
+    except OSError:
+        lock_file.close()
+        raise
+    return lock_file
+
+
+def _release_tech_bus_lock(lock_file):
+    """Releases the cross-process technical issue bus lock."""
+    try:
+        if os.name == "nt":
+            import msvcrt
+            lock_file.seek(0)
+            msvcrt.locking(lock_file.fileno(), msvcrt.LK_UNLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(lock_file.fileno(), fcntl.LOCK_UN)
+    finally:
+        lock_file.close()
+
+
+def _normalize_tech_error(error_line):
+    """Removes terminal styling and normalizes whitespace for duplicate detection."""
+    plain_line = re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", str(error_line or ""))
+    return " ".join(plain_line.split())[:1200]
+
+
+def _record_tech_issues(service_name, error_lines, bus_path=None):
+    """Atomically records distinct service errors, suppressing duplicates for six hours."""
+    issue_path = bus_path or TECH_ISSUES_BUS_FILE
+    normalized_service = str(service_name or "").strip()
+    if not normalized_service:
+        raise ValueError("service_name must not be empty")
+    normalized_lines = []
+    for error_line in error_lines:
+        normalized_line = _normalize_tech_error(error_line)
+        if normalized_line and any(
+            marker.casefold() in normalized_line.casefold()
+            for marker in TECH_ERROR_MARKERS
+        ):
+            normalized_lines.append(normalized_line)
+    if not normalized_lines:
+        return []
+
+    os.makedirs(os.path.dirname(os.path.abspath(issue_path)), exist_ok=True)
+    lock_path = issue_path + ".lock"
+    now = datetime.now(timezone.utc)
+    now_epoch = now.timestamp()
+    with _TECH_BUS_LOCK:
+        lock_file = _acquire_tech_bus_lock(lock_path)
+        try:
+            existing = []
+            if os.path.exists(issue_path):
+                with open(issue_path, "r", encoding="utf-8") as issue_file:
+                    for line_number, line in enumerate(issue_file, 1):
+                        if not line.strip():
+                            continue
+                        try:
+                            issue = json.loads(line)
+                        except json.JSONDecodeError as err:
+                            print(f"TECH_ISSUES_BUS_JSON_ERR line={line_number}: {err}", flush=True)
+                            continue
+                        if isinstance(issue, dict):
+                            existing.append(issue)
+
+            recent_keys = set()
+            for issue in existing:
+                try:
+                    timestamp = datetime.fromisoformat(
+                        str(issue.get("timestamp_utc", "")).replace("Z", "+00:00")
+                    )
+                    if timestamp.tzinfo is None:
+                        timestamp = timestamp.replace(tzinfo=timezone.utc)
+                    recent = 0.0 <= now_epoch - timestamp.timestamp() <= TECH_ISSUE_DEDUPE_SEC
+                except (TypeError, ValueError, OverflowError):
+                    recent = False
+                if recent:
+                    recent_keys.add((
+                        str(issue.get("target_service", "")),
+                        _normalize_tech_error(issue.get("error_snippet", "")).casefold(),
+                    ))
+
+            added = []
+            for snippet in normalized_lines:
+                duplicate_key = (normalized_service, snippet.casefold())
+                if duplicate_key in recent_keys:
+                    continue
+                issue = {
+                    "id": uuid.uuid4().hex,
+                    "timestamp_utc": now.isoformat(),
+                    "target_service": normalized_service,
+                    "error_snippet": snippet,
+                    "status": "OPEN",
+                }
+                existing.append(issue)
+                added.append(issue)
+                recent_keys.add(duplicate_key)
+            if added:
+                temporary_path = None
+                try:
+                    with tempfile.NamedTemporaryFile(
+                        mode="w",
+                        encoding="utf-8",
+                        dir=os.path.dirname(os.path.abspath(issue_path)),
+                        prefix=".tech-issues-",
+                        suffix=".tmp",
+                        delete=False,
+                    ) as temporary_file:
+                        temporary_path = temporary_file.name
+                        for issue in existing:
+                            temporary_file.write(
+                                json.dumps(issue, ensure_ascii=False, separators=(",", ":")) + "\n"
+                            )
+                        temporary_file.flush()
+                        os.fsync(temporary_file.fileno())
+                    os.replace(temporary_path, issue_path)
+                except (OSError, TypeError, ValueError):
+                    if temporary_path and os.path.exists(temporary_path):
+                        os.unlink(temporary_path)
+                    raise
+            return added
+        finally:
+            _release_tech_bus_lock(lock_file)
 
 
 def check_service_health(service_config, now_ts=None):
@@ -466,6 +638,23 @@ def run_supervisor_cycle(registry_path=REGISTRY_FILE, status_path=STATUS_FILE, n
     for service_name, service_config in services.items():
         if not isinstance(service_config, dict):
             raise ValueError(f"Service {service_name!r} configuration must be an object")
+        session_name = str(service_config.get("session", "") or "").strip()
+        if session_name:
+            pane_lines, capture_error = _capture_tmux_tail(session_name)
+            if capture_error:
+                print(
+                    f"TECH_ISSUES_CAPTURE_ERR {service_name}: {capture_error}",
+                    flush=True,
+                )
+            else:
+                try:
+                    _record_tech_issues(service_name, pane_lines)
+                except (OSError, TypeError, ValueError) as issue_err:
+                    print(
+                        f"TECH_ISSUES_WRITE_ERR {service_name}: "
+                        f"{type(issue_err).__name__}: {issue_err}",
+                        flush=True,
+                    )
         service_state = supervise_service(
             service_name,
             service_config,
@@ -483,6 +672,19 @@ def run_supervisor_cycle(registry_path=REGISTRY_FILE, status_path=STATUS_FILE, n
         "services": current_services,
     }
     _write_status(status_path, status)
+    try:
+        import auto_repair_mod
+        autofix_results = auto_repair_mod.poll_and_autofix_ecosystem_issues("cryptopro")
+        for result in autofix_results:
+            print(
+                f"ECOSYSTEM_AUTOFIX {result['id']}: {result['status']}",
+                flush=True,
+            )
+    except (ImportError, OSError, RuntimeError, TypeError, ValueError) as autofix_err:
+        print(
+            f"ECOSYSTEM_AUTOFIX_CYCLE_ERR: {type(autofix_err).__name__}: {autofix_err}",
+            flush=True,
+        )
     if alerts:
         send_telegram_alert("🛡️ Ecosystem Supervisor\n" + "\n".join(alerts))
     return status
