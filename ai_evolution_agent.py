@@ -2,15 +2,60 @@ import os
 import json
 import time
 import shutil
-import urllib.request
-import requests
+import subprocess
+import math
 import walk_forward_mod as wf
 
 API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
-FALLBACK_MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"]
+FALLBACK_MODELS = ["gemini-3.8-flash", "gemini-3.8-flash-lite", "gemini-3.5-flash-lite"]
 JOURNAL_FILE = "EVOLUTION_JOURNAL.md"
 RAPORT_24H_FILE = "raport_24h_dla_ai.txt"
 TG_CONFIG_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tg_config.json")
+FORECAST_LEDGER_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "forecast_ledger.json")
+
+
+def _curl_config_value(value):
+    """Escapes a value for curl's stdin-based config file."""
+    return '"' + str(value).replace("\\", "\\\\").replace('"', '\\"').replace("\r", "\\r").replace("\n", "\\n") + '"'
+
+
+def _curl_post_json(url, payload, headers=None):
+    """Posts JSON with curl while keeping credentials and request data out of argv."""
+    config_lines = [
+        f"url = {_curl_config_value(url)}",
+        'request = "POST"',
+        "max-time = 30",
+    ]
+    for header_name, header_value in (headers or {}).items():
+        config_lines.append(
+            f"header = {_curl_config_value(f'{header_name}: {header_value}')}"
+        )
+    config_lines.append('header = "Content-Type: application/json"')
+    config_lines.append(
+        f"data = {_curl_config_value(json.dumps(payload, ensure_ascii=False))}"
+    )
+    result = subprocess.run(
+        ["curl", "-sS", "--write-out", "\n%{http_code}", "--config", "-"],
+        input="\n".join(config_lines) + "\n",
+        capture_output=True,
+        text=True,
+        timeout=30,
+        check=False,
+    )
+    if result.returncode != 0:
+        raise RuntimeError(f"curl failed ({result.returncode}): {result.stderr.strip()[:300]}")
+    if "\n" not in result.stdout:
+        raise RuntimeError("curl returned no HTTP status code")
+    response_text, status_text = result.stdout.rsplit("\n", 1)
+    if not status_text.isdigit() or not 200 <= int(status_text) < 300:
+        raise RuntimeError(f"HTTP {status_text or 'unknown'}: {response_text[:300]}")
+    try:
+        response = json.loads(response_text)
+    except json.JSONDecodeError as err:
+        raise RuntimeError(f"curl returned invalid JSON: {err}") from err
+    if not isinstance(response, dict):
+        raise RuntimeError("curl returned a non-object JSON response")
+    return response
 
 def send_tg(txt):
     """Wysyla raport z cyklu ewolucji na Telegrama."""
@@ -22,47 +67,106 @@ def send_tg(txt):
         if not (tk and cid):
             return
         u = f"https://api.telegram.org/bot{tk}/sendMessage"
-        b = json.dumps({"chat_id": cid, "text": txt, "parse_mode": "HTML"}).encode("utf-8")
-        for _ in range(3):
-            try:
-                urllib.request.urlopen(urllib.request.Request(u, data=b, headers={"Content-Type": "application/json"}), timeout=15)
-                return
-            except Exception:
-                time.sleep(2)
-    except Exception:
-        pass
+        response = _curl_post_json(
+            u,
+            {"chat_id": cid, "text": txt, "parse_mode": "HTML"},
+        )
+        if response.get("ok") is not True:
+            raise RuntimeError("Telegram API rejected the evolution alert")
+    except (OSError, subprocess.TimeoutExpired, RuntimeError, ValueError) as err:
+        print(f"EVOLUTION_TELEGRAM_ERR: {type(err).__name__}: {err}", flush=True)
+
+
+def _load_forecast_ledger_insights():
+    """Returns bounded aggregate calibration insights without symbols or trade identifiers."""
+    if not os.path.exists(FORECAST_LEDGER_FILE):
+        return "forecast ledger unavailable: file missing"
+    try:
+        with open(FORECAST_LEDGER_FILE, "r", encoding="utf-8") as ledger_file:
+            ledger = json.load(ledger_file)
+    except (OSError, json.JSONDecodeError) as err:
+        print(f"EVOLUTION_LEDGER_ERR: {type(err).__name__}: {err}", flush=True)
+        return "forecast ledger unavailable: read or JSON error"
+    if not isinstance(ledger, list):
+        return "forecast ledger unavailable: invalid format"
+
+    audited = []
+    open_count = 0
+    for row in ledger:
+        if not isinstance(row, dict):
+            continue
+        status = str(row.get("status", "")).upper()
+        if status == "OPEN":
+            open_count += 1
+        elif status == "AUDITED" and isinstance(row.get("won"), bool):
+            audited.append(row)
+
+    wins = sum(1 for row in audited if row["won"])
+    predicted_probabilities = []
+    net_results = []
+    regimes = {}
+    for row in audited:
+        try:
+            probability = float(row.get("pred_win_prob", 0.0) or 0.0)
+            if probability > 1.0:
+                probability /= 100.0
+            net_r = float(row.get("net_r", 0.0) or 0.0)
+        except (TypeError, ValueError):
+            continue
+        if not (0.0 <= probability <= 1.0) or not math.isfinite(net_r):
+            continue
+        predicted_probabilities.append(probability)
+        net_results.append(net_r)
+        regime = str(row.get("regime", "UNKNOWN") or "UNKNOWN")[:32]
+        group = regimes.setdefault(regime, {"n": 0, "wins": 0, "net_r": 0.0})
+        group["n"] += 1
+        group["wins"] += int(row["won"])
+        group["net_r"] += net_r
+
+    regime_summary = [
+        {
+            "regime": name,
+            "n": values["n"],
+            "win_rate_pct": round(values["wins"] / values["n"] * 100.0, 1),
+            "net_r": round(values["net_r"], 3),
+        }
+        for name, values in sorted(regimes.items(), key=lambda item: (-item[1]["n"], item[0]))[:5]
+    ]
+    insight = {
+        "open_forecasts": open_count,
+        "audited_forecasts": len(audited),
+        "win_rate_pct": round(wins / len(audited) * 100.0, 1) if audited else None,
+        "avg_predicted_win_pct": round(
+            sum(predicted_probabilities) / len(predicted_probabilities) * 100.0,
+            1,
+        ) if predicted_probabilities else None,
+        "avg_net_r": round(sum(net_results) / len(net_results), 3) if net_results else None,
+        "by_regime": regime_summary,
+    }
+    return json.dumps(insight, ensure_ascii=False, separators=(",", ":"))
 
 def query_gemini_with_fallback(prompt):
-    """Odpytuje API Gemini z lista modeli fallback i 3 probami retry/backoff dla 404/503."""
-    h = "generativelanguage." + "googleapis." + "com"
+    """Queries Gemini with the configured model fallback order using native curl."""
+    if not API_KEY:
+        return "FAILED_ALL_MODELS: GEMINI_API_KEY is not configured", "NONE"
+    api_host = "generativelanguage." + "googleapis." + "com"
     last_err = ""
     for model_name in FALLBACK_MODELS:
-        url = f"https://{h}/v1beta/models/{model_name}:generateContent?key={API_KEY}"
-        for attempt in range(1, 4):
-            try:
-                resp = requests.post(
-                    url,
-                    json={"contents": [{"parts": [{"text": prompt}]}]},
-                    timeout=45
-                )
-                if resp.status_code == 200:
-                    data = resp.json()
-                    cands = data.get("candidates", [])
-                    if cands:
-                        parts = cands[0].get("content", {}).get("parts", [])
-                        if parts:
-                            return parts[0].get("text", ""), model_name
-                    return str(data), model_name
-                elif resp.status_code in (404, 503, 429):
-                    last_err = f"{model_name} HTTP {resp.status_code}: {resp.text[:120]}"
-                    time.sleep(attempt * 2)
-                    continue
-                else:
-                    last_err = f"{model_name} HTTP {resp.status_code}: {resp.text[:120]}"
-                    break
-            except Exception as exc:
-                last_err = f"{model_name} Exception: {exc}"
-                time.sleep(attempt * 2)
+        url = f"https://{api_host}/v1beta/models/{model_name}:generateContent"
+        try:
+            data = _curl_post_json(
+                url,
+                {"contents": [{"parts": [{"text": prompt}]}]},
+                {"x-goog-api-key": API_KEY},
+            )
+            candidates = data.get("candidates", [])
+            if candidates:
+                parts = candidates[0].get("content", {}).get("parts", [])
+                if parts:
+                    return str(parts[0].get("text", "")), model_name
+            last_err = f"{model_name} returned no candidate text"
+        except (OSError, subprocess.TimeoutExpired, RuntimeError, ValueError, TypeError) as err:
+            last_err = f"{model_name}: {type(err).__name__}: {err}"
     return f"FAILED_ALL_MODELS: {last_err}", "NONE"
 
 def run_evolution_cycle():
@@ -101,6 +205,7 @@ def run_evolution_cycle():
         "Przeanalizuj poniższy raport 24H oraz stan tunera i zaproponuj mikro-korektę parametrów (JSON: hypothesis, changes, why):\n"
         f"--- RAPORT 24H SNIPPET ---\n{rep_24h_snippet}\n"
         f"--- TUNER STATE ---\n{tuner_raw}\n"
+        f"--- ANONYMIZED FORECAST LEDGER INSIGHTS ---\n{_load_forecast_ledger_insights()}\n"
     )
 
     llm_txt, used_model = query_gemini_with_fallback(prompt)

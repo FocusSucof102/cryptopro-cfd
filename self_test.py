@@ -6,7 +6,7 @@ from unittest import mock
 def run_full_self_test():
     # 1. Skladnia wszystkich plikow .py
     """Realizuje logike: run full self test."""
-    req_files = ["crypto_pro.py", "alpha_pro_mod.py", "auto_tuner_mod.py", "portfolio_mod.py", "planner_mod.py", "chart_mod.py", "demo_sim_mod.py", "self_learning_loop_mod.py", "regime_predictor_mod.py", "quant_arsenal_mod.py", "cluster_liquidation_mod.py", "backtest_2020.py", "report_24h_mod.py"]
+    req_files = ["crypto_pro.py", "alpha_pro_mod.py", "auto_tuner_mod.py", "portfolio_mod.py", "planner_mod.py", "chart_mod.py", "demo_sim_mod.py", "self_learning_loop_mod.py", "regime_predictor_mod.py", "quant_arsenal_mod.py", "cluster_liquidation_mod.py", "ecosystem_bridge_mod.py", "master_supervisor.py", "ai_evolution_agent.py", "backtest_2020.py", "report_24h_mod.py"]
     for fn in req_files:
         if not os.path.exists(fn):
             raise RuntimeError(f"Brak pliku: {fn}")
@@ -14,13 +14,127 @@ def run_full_self_test():
 
     # 2. Importy i podpiecie modulow w rdzeniu
     cp_src = open("crypto_pro.py", encoding="utf-8").read()
-    for mod_name in ["alpha_pro_mod", "auto_tuner_mod", "portfolio_mod", "planner_mod", "chart_mod", "demo_sim_mod", "self_learning_loop_mod", "regime_predictor_mod", "quant_arsenal_mod", "cluster_liquidation_mod"]:
+    for mod_name in ["alpha_pro_mod", "auto_tuner_mod", "portfolio_mod", "planner_mod", "chart_mod", "demo_sim_mod", "self_learning_loop_mod", "regime_predictor_mod", "quant_arsenal_mod", "cluster_liquidation_mod", "ecosystem_bridge_mod"]:
         if mod_name not in cp_src:
             raise RuntimeError(f"Brak podpiecia modulu {mod_name} w crypto_pro.py")
     planner_src = open("planner_mod.py", encoding="utf-8").read()
     if "import cluster_liquidation_mod" not in planner_src:
         raise RuntimeError("Brak podpiecia cluster_liquidation_mod w planner_mod.py")
-    import alpha_pro_mod as apm, auto_tuner_mod as atm, portfolio_mod as pf, planner_mod as plm, crypto_pro as cp, auto_repair_mod as arm, self_learning_loop_mod as slm, regime_predictor_mod as rpm, quant_arsenal_mod as qam, cluster_liquidation_mod as clm
+    import alpha_pro_mod as apm, auto_tuner_mod as atm, portfolio_mod as pf, planner_mod as plm, crypto_pro as cp, auto_repair_mod as arm, self_learning_loop_mod as slm, regime_predictor_mod as rpm, quant_arsenal_mod as qam, cluster_liquidation_mod as clm, ecosystem_bridge_mod as ebm, master_supervisor as msp, ai_evolution_agent as aea
+
+    with tempfile.TemporaryDirectory() as ecosystem_test_dir:
+        registry_path = os.path.join(ecosystem_test_dir, "services_registry.json")
+        original_services = {
+            "genesis": {"enabled": True, "session": "genesis"},
+            "genesis_gui": {"enabled": False, "session": "genesis-gui"},
+        }
+        with open(registry_path, "w", encoding="utf-8") as registry_file:
+            json.dump({"services": original_services}, registry_file)
+        registered_services = msp.ensure_services_registry(registry_path)
+        if (
+            registered_services.get("genesis") != original_services["genesis"]
+            or registered_services.get("genesis_gui") != original_services["genesis_gui"]
+            or registered_services.get("cryptopro", {}).get("send_keys") != "2"
+            or registered_services.get("cryptopro", {}).get("max_age_sec") != 1080
+            or registered_services.get("cryptopro", {}).get("heartbeat_file") != "~/downloads/market_regime_state.json"
+        ):
+            raise RuntimeError("Nadzorca nie zachował usług Genesis lub brak wpisu Crypto Pro")
+    mocked_health = {
+        "healthy": False,
+        "session_present": True,
+        "health_url_ok": False,
+        "heartbeat_ok": False,
+        "heartbeat_age_sec": 2000.0,
+        "details": "synthetic unhealthy service",
+    }
+    with mock.patch.object(msp, "check_service_health", return_value=mocked_health), \
+         mock.patch.object(msp, "_network_available", return_value=True), \
+         mock.patch.object(msp, "_stop_service", return_value=(True, "")), \
+         mock.patch.object(msp, "_start_service", return_value=(True, "synthetic restart")):
+        restarted_service = msp.supervise_service(
+            "cryptopro",
+            {"enabled": True, "session": "synthetic", "grace_period_sec": 300},
+            {"started_at": 100.0, "restart_timestamps": []},
+            now_ts=500.0,
+        )
+        bootloop_blocked = msp.supervise_service(
+            "cryptopro",
+            {"enabled": True, "session": "synthetic", "grace_period_sec": 300},
+            {"started_at": 100.0, "restart_timestamps": [100.0, 200.0, 300.0]},
+            now_ts=500.0,
+        )
+    if restarted_service["state"] != "RESTARTED" or bootloop_blocked["state"] != "ANTI_BOOTLOOP_BLOCKED":
+        raise RuntimeError("Nadzorca nie respektuje restartu po Grace Period lub Anti-Bootloop")
+
+    with tempfile.TemporaryDirectory() as ecosystem_test_dir:
+        with mock.patch.object(ebm, "ECOSYSTEM_DIR", ecosystem_test_dir):
+            directive_path = os.path.join(ecosystem_test_dir, "market_signals_bridge.json")
+            directive_data = {
+                "valid_until_utc": (datetime.now(timezone.utc) + timedelta(hours=1)).isoformat(),
+                "macro_risk_index": 0.42,
+                "trading_directive": {
+                    "action": "SCALE_RISK",
+                    "risk_multiplier": 0.85,
+                    "min_prob_boost": 2,
+                    "reason": "test directive",
+                },
+            }
+            with open(directive_path, "w", encoding="utf-8") as directive_file:
+                json.dump(directive_data, directive_file)
+            directive = ebm.get_genesis_macro_directive()
+            if not directive["active"] or directive["risk_multiplier"] != 0.85 or directive["min_prob_boost"] != 2:
+                raise RuntimeError("Most ekosystemu nie odczytał aktywnej dyrektywy makro")
+            directive_data["valid_until_utc"] = (datetime.now(timezone.utc) - timedelta(minutes=1)).isoformat()
+            with open(directive_path, "w", encoding="utf-8") as directive_file:
+                json.dump(directive_data, directive_file)
+            expired_directive = ebm.get_genesis_macro_directive()
+            if expired_directive["active"] or expired_directive["risk_multiplier"] != 1.0:
+                raise RuntimeError("Most ekosystemu nie zastosował fail-open dla dyrektywy wygasłej")
+            feedback_path = os.path.join(ecosystem_test_dir, "cfd_feedback_loop.json")
+            with open(feedback_path, "w", encoding="utf-8") as feedback_file:
+                json.dump([{"sequence": index} for index in range(500)], feedback_file)
+            feedback_result = ebm.push_cfd_feedback_event("MAJORS", "LONG", 0.5, 1.2, 0.42)
+            with open(feedback_path, "r", encoding="utf-8") as feedback_file:
+                feedback_events = json.load(feedback_file)
+            if (
+                feedback_result.get("saved") is not True
+                or len(feedback_events) != 500
+                or "symbol" in feedback_events[-1]
+                or feedback_events[-1]["cluster"] != "MAJORS"
+            ):
+                raise RuntimeError("Most ekosystemu nie zapisał anonimowej pętli zwrotnej")
+
+    if cp.get_effective_min_prob({"min_prob": 58}, {"min_prob_boost": 2}) != 60:
+        raise RuntimeError("Dyrektywa GENESIS nie podniosła efektywnego progu Auto-Tunera")
+    with tempfile.TemporaryDirectory() as ledger_test_dir:
+        ledger_path = os.path.join(ledger_test_dir, "forecast_ledger.json")
+        with open(ledger_path, "w", encoding="utf-8") as ledger_file:
+            json.dump([
+                {"status": "OPEN"},
+                {"status": "AUDITED", "won": True, "pred_win_prob": 0.7, "net_r": 0.93, "regime": "TREND_BULL", "symbol": "PRIVATEUSDT"},
+                {"status": "AUDITED", "won": False, "pred_win_prob": 0.6, "net_r": -1.07, "regime": "TREND_BULL", "symbol": "PRIVATE2USDT"},
+            ], ledger_file)
+        with mock.patch.object(aea, "FORECAST_LEDGER_FILE", ledger_path):
+            ledger_insights = json.loads(aea._load_forecast_ledger_insights())
+        if (
+            ledger_insights["open_forecasts"] != 1
+            or ledger_insights["audited_forecasts"] != 2
+            or ledger_insights["by_regime"][0]["n"] != 2
+            or "PRIVATEUSDT" in json.dumps(ledger_insights)
+        ):
+            raise RuntimeError("Agent ewolucji nie tworzy anonimowych wniosków z rejestru prognoz")
+    with mock.patch.object(aea, "API_KEY", "test-key"), mock.patch.object(
+        aea,
+        "_curl_post_json",
+        side_effect=[
+            RuntimeError("first model unavailable"),
+            RuntimeError("second model unavailable"),
+            {"candidates": [{"content": {"parts": [{"text": "fallback-ok"}]}}]},
+        ],
+    ):
+        fallback_text, fallback_model = aea.query_gemini_with_fallback("test")
+    if fallback_text != "fallback-ok" or fallback_model != "gemini-3.5-flash-lite":
+        raise RuntimeError("Agent ewolucji nie zastosował fallbacku modeli Gemini")
 
     regime_state = rpm.compute_market_regime(75.0, -0.0002, 0.8, 1.2)
     if (

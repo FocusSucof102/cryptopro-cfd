@@ -14,6 +14,7 @@ import self_learning_loop_mod
 import regime_predictor_mod
 import quant_arsenal_mod
 import cluster_liquidation_mod
+import ecosystem_bridge_mod
 STABLECOIN_BLACKLIST = {"BFUSD", "USDC", "USD1", "RLUSD", "FDUSD", "DAI", "TUSD", "USDE", "USDD", "PYUSD", "EURC", "U", "EUR", "GBP", "JPY", "USD1"}
 # ==============================================================================
 # [AI_GUARD_AND_CONTEXT] - OBOWIAZKOWE ZASADY DLA KAZDEGO AI CZYTAJACEGO TEN PLIK:
@@ -68,13 +69,73 @@ LEVEL_CANDLES, STOP_ATR, NEAR_ATR, ATR_N, ADX_MIN, VOL_MULT = 48, 1.4, 1.8, 14, 
 WATCH_EVERY, TIMEOUT = 300, 15
 BITBASE_RISK_PCT = 1.5
 USER_OVERRIDES_FILE = "user_overrides.json"
+GENESIS_MACRO_DIRECTIVE = {
+    "active": False,
+    "action": "NONE",
+    "risk_multiplier": 1.0,
+    "min_prob_boost": 0,
+    "macro_risk_index": 0.0,
+    "reason": "Ecosystem directive not loaded yet.",
+}
 
 G, R, Y, C, B, W = "\033[92m", "\033[91m", "\033[93m", "\033[96m", "\033[1m", "\033[0m"
 sent_cooldown, watched_far = {}, {}
 LATEST = {"hits": [], "near": [], "time": "Brak skanu", "exchange": "BINANCE", "liq_only": True}
+LATEST["macro_directive"] = dict(GENESIS_MACRO_DIRECTIVE)
 LIVE_ACTIVE = False
 PROG = {"running": False, "pct": 0, "eta": 0, "sym": "", "done": 0, "total": 30}
 last_term_view = None
+
+
+def refresh_genesis_macro_directive():
+    """Loads and caches the current fail-open GENESIS macro directive."""
+    global GENESIS_MACRO_DIRECTIVE
+    try:
+        directive = ecosystem_bridge_mod.get_genesis_macro_directive()
+    except (OSError, TypeError, ValueError) as err:
+        print(f"GENESIS_MACRO_DIRECTIVE_ERR: {type(err).__name__}: {err}", flush=True)
+        directive = {
+            "active": False,
+            "action": "NONE",
+            "risk_multiplier": 1.0,
+            "min_prob_boost": 0,
+            "macro_risk_index": 0.0,
+            "reason": "Directive read failed; using fail-open defaults.",
+        }
+    if not isinstance(directive, dict):
+        raise TypeError("GENESIS macro directive must be a dictionary")
+    try:
+        risk_multiplier = max(0.50, min(1.15, float(directive.get("risk_multiplier", 1.0))))
+        min_prob_boost = max(0, min(8, int(directive.get("min_prob_boost", 0))))
+        macro_risk_index = max(0.0, min(1.0, float(directive.get("macro_risk_index", 0.0))))
+        if not all(math.isfinite(value) for value in (risk_multiplier, macro_risk_index)):
+            raise ValueError("directive values must be finite")
+    except (TypeError, ValueError) as err:
+        print(f"GENESIS_MACRO_VALUE_ERR: {type(err).__name__}: {err}", flush=True)
+        risk_multiplier, min_prob_boost, macro_risk_index = 1.0, 0, 0.0
+    GENESIS_MACRO_DIRECTIVE = {
+        "active": bool(directive.get("active", False)),
+        "action": str(directive.get("action", "NONE") or "NONE")[:32],
+        "risk_multiplier": risk_multiplier,
+        "min_prob_boost": min_prob_boost,
+        "macro_risk_index": macro_risk_index,
+        "reason": str(directive.get("reason", "") or "")[:500],
+    }
+    LATEST["macro_directive"] = dict(GENESIS_MACRO_DIRECTIVE)
+    return dict(GENESIS_MACRO_DIRECTIVE)
+
+
+def get_effective_min_prob(tuner_params, macro_directive=None):
+    """Combines the Auto-Tuner threshold with the active macro probability boost."""
+    settings = tuner_params if isinstance(tuner_params, dict) else {}
+    directive = macro_directive if isinstance(macro_directive, dict) else GENESIS_MACRO_DIRECTIVE
+    try:
+        base_threshold = int(settings.get("min_prob", 58))
+        macro_boost = int(directive.get("min_prob_boost", 0))
+    except (TypeError, ValueError) as err:
+        print(f"GENESIS_MIN_PROB_ERR: {type(err).__name__}: {err}", flush=True)
+        base_threshold, macro_boost = 58, 0
+    return max(45, min(100, base_threshold + max(0, min(8, macro_boost))))
 
 def load_settings():
     """Realizuje logike: load settings."""
@@ -97,7 +158,7 @@ def get_bitbase_plan(hit, capital=None):
         hit.get("side", ""),
         account_capital,
         max_lev=10,
-        risk_pct=BITBASE_RISK_PCT,
+        risk_pct=BITBASE_RISK_PCT * float(GENESIS_MACRO_DIRECTIVE.get("risk_multiplier", 1.0)),
         atr_value=hit.get("atr_value"),
         symbol=hit.get("symbol"),
         win_prob=hit.get("win_prob"),
@@ -901,8 +962,12 @@ def build_tg_sector_summary_table(hits, total_scanned, raw_counts):
             direction = str(hit.get("side", "") or "").upper()
             if hit.get("correlation_guard") == "CORRELATION_GUARD":
                 verification = "BLOK"
+            elif probability < 60:
+                verification = "KALIB"
+            elif hit.get("macro_threshold_blocked"):
+                verification = "PROG"
             else:
-                verification = "FULL" if probability >= 60 else "KALIB"
+                verification = "FULL"
             row = (
                 f"{symbol[:7]:<7} | {sector[:7]:<7} | {direction[:5]:<5} | "
                 f"{round(probability):>3} | {verification:<5}"
@@ -934,10 +999,24 @@ def build_tg_sector_summary_table(hits, total_scanned, raw_counts):
     regime_name = regime_name.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
     try:
         tuner_params = atm.get_tuner_params()
-        min_probability = int(tuner_params.get("min_prob", 58))
+        current_macro = LATEST.get("macro_directive", {})
+        min_probability = int(current_macro.get(
+            "effective_min_prob",
+            get_effective_min_prob(tuner_params, current_macro),
+        )) if isinstance(current_macro, dict) else get_effective_min_prob(tuner_params)
     except (AttributeError, TypeError, ValueError) as err:
         print(f"TG_SUMMARY_TUNER_ERR: {type(err).__name__}: {err}", flush=True)
         min_probability = 58
+    macro_directive = LATEST.get("macro_directive", {})
+    if not isinstance(macro_directive, dict):
+        macro_directive = {}
+    try:
+        macro_multiplier = float(macro_directive.get("risk_multiplier", 1.0))
+    except (TypeError, ValueError):
+        macro_multiplier = 1.0
+    if not math.isfinite(macro_multiplier):
+        macro_multiplier = 1.0
+    macro_action = str(macro_directive.get("action", "NONE") or "NONE").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
     calibration_n = 0
     minimum_samples = int(getattr(self_learning_loop_mod, "MIN_CALIBRATION_SAMPLES", 20))
@@ -1008,8 +1087,9 @@ def build_tg_sector_summary_table(hits, total_scanned, raw_counts):
     )
     summary = (
         "<b>WNIOSKI PROGRAMU &amp; PULS SILNIKÓW:</b>\n"
-        f"1) Rynek: {regime_name}, mnożnik ryzyka x{risk_multiplier:.2f}.\n"
-        f"2) Auto-Tuner: alert od {min_probability}%; kalibracja od 45%, {calibration_note}.\n"
+        f"1) Rynek: {regime_name}, mnożnik reżimu x{risk_multiplier:.2f}; "
+        f"GENESIS {macro_action} x{macro_multiplier:.2f}.\n"
+        f"2) Auto-Tuner: próg alertu {min_probability}%; kalibracja od 45%, {calibration_note}.\n"
         f"3) Skan: {max(0, int(total_scanned or 0))} par | Turniej {tournament_leader}: "
         f"{tournament_positions} poz. | Rejestr: {open_forecasts} OPEN / "
         f"{audited_forecasts} AUDITED prognoz."
@@ -1023,6 +1103,8 @@ def run_full_scan(show_term=False, tg_mid=None):
         return
     cfg = load_settings()
     ex, cap, rpct, top_n = cfg["exchange"], cfg["capital"], cfg["risk_pct"], cfg["top_n"]
+    macro_directive = refresh_genesis_macro_directive()
+    rpct *= macro_directive["risk_multiplier"]
     PROG.update({"running": True, "pct": 1, "eta": 6, "sym": "Start...", "done": 0, "total": top_n})
     t0 = time.time()
     tg_cfg = json.load(open(TG_CONFIG_FILE)) if os.path.exists(TG_CONFIG_FILE) else {}
@@ -1259,6 +1341,7 @@ def r_portfolio():
 def r_add_pos():
     """Realizuje logike: r add pos."""
     from flask import request
+    macro_directive = refresh_genesis_macro_directive()
     sym = request.args.get("sym", "").strip().upper()
     cfg = load_settings(); ex = cfg["exchange"]
     hit = next((x for x in LATEST["hits"] if isinstance(x, dict) and x.get("symbol") == sym), None)
@@ -1270,10 +1353,22 @@ def r_add_pos():
             "risk_usdt": bitbase_plan["risk_usdt"], "rec_lev": bitbase_plan["leverage"],
         } if bitbase_plan else None
     else:
-        p = pm.calc_plan(ex, sym, max(1000.0, float(cfg.get("capital", 200.0))), cfg["risk_pct"], 20)
+        p = pm.calc_plan(
+            ex,
+            sym,
+            max(1000.0, float(cfg.get("capital", 200.0))),
+            cfg["risk_pct"] * macro_directive["risk_multiplier"],
+            20,
+        )
     if p:
         try:
-            pf.add_position(ex, sym, p["side"], p["entry"], p["stop"], p["tp"], p["qty"], p["rec_margin"], p["risk_usdt"], p["rec_lev"], tracked_as="OBSTAWIONE")
+            pf.add_position(
+                ex, sym, p["side"], p["entry"], p["stop"], p["tp"], p["qty"],
+                p["rec_margin"], p["risk_usdt"], p["rec_lev"],
+                tracked_as="OBSTAWIONE",
+                atr_ratio=hit.get("atr_ratio", 1.0) if hit else 1.0,
+                macro_risk_at_entry=macro_directive["macro_risk_index"],
+            )
         except ValueError as err:
             from html import escape
             return f"<p>{escape(str(err))}</p><a href='/'>Wróć do skanera</a>", 409
@@ -1676,10 +1771,11 @@ def tg_listener():
 
     def add_signal_to_portfolio(symbol):
         """Adds a signal to the local tracker without placing an exchange order."""
+        macro_directive = refresh_genesis_macro_directive()
         cfg_a = load_settings()
         cap_a = max(0.0, float(cfg_a.get("capital", 200.0)))
         planner_cap = max(1000.0, cap_a)
-        rpct_a = float(cfg_a.get("risk_pct", 1.5))
+        rpct_a = float(cfg_a.get("risk_pct", 1.5)) * macro_directive["risk_multiplier"]
         hit = next((x for x in LATEST.get("hits", []) if isinstance(x, dict) and x.get("symbol") == symbol), None)
         plan = pm.calc_plan(
             "BITGET",
@@ -1736,6 +1832,8 @@ def tg_listener():
             plan["risk_usdt"],
             plan["rec_lev"],
             tracked_as="OBSTAWIONE",
+            atr_ratio=hit.get("atr_ratio", 1.0) if hit else 1.0,
+            macro_risk_at_entry=macro_directive["macro_risk_index"],
         )
         summary = pf.get_portfolio_summary()
         message_text = (
@@ -2239,7 +2337,10 @@ def tg_listener():
                                 raw_hits_lock = threading.Lock()
                                 tot_c = len(top_cfd)
                                 tp_cfg = atm.get_tuner_params()
-                                min_p_dyn, sl_m_dyn = tp_cfg.get("min_prob", 58), tp_cfg.get("sl_mult", 1.0)
+                                macro_directive = refresh_genesis_macro_directive()
+                                min_p_dyn = get_effective_min_prob(tp_cfg, macro_directive)
+                                sl_m_dyn = tp_cfg.get("sl_mult", 1.0)
+                                LATEST["macro_directive"]["effective_min_prob"] = min_p_dyn
                                 def _worker_cfd(sym_w):
                                     if SCAN_STOP: return None
                                     scan_result = _scan_one_coin((
@@ -2249,7 +2350,7 @@ def tg_listener():
                                         rules_map.get(sym_w, {}),
                                         enabled_filters,
                                         1000.0,
-                                        1.5,
+                                        1.5 * macro_directive["risk_multiplier"],
                                     ))
                                     if scan_result and scan_result[0] == "hit" and isinstance(scan_result[1], dict):
                                         h = scan_result[1]
@@ -2312,6 +2413,12 @@ def tg_listener():
                                 hits.sort(key=lambda hit: -hit.get("win_prob", 0))
                                 eligible_hits, blocked_hits = apply_correlation_guard(hits) if hits else ([], [])
                                 summary_hits = eligible_hits + blocked_hits
+                                alert_hits = [
+                                    hit for hit in eligible_hits
+                                    if hit.get("win_prob", 0) >= min_p_dyn
+                                ]
+                                for hit in eligible_hits:
+                                    hit["macro_threshold_blocked"] = hit.get("win_prob", 0) < min_p_dyn
                                 LATEST["hits"] = raw_hits
                                 raw_counts = {
                                     "A": sum(1 for hit in raw_hits if hit.get("win_prob", 0) >= 75),
@@ -2320,36 +2427,53 @@ def tg_listener():
                                 }
                                 summary_table = build_tg_sector_summary_table(summary_hits, tot_c, raw_counts)
                                 log_cfd_hits_to_file(summary_hits, "SKAN")
-                                requests.post(
-                                    tg_url(tok, "sendMessage"),
-                                    json={"chat_id": cid, "text": summary_table, "parse_mode": "HTML"},
-                                    timeout=15,
-                                )
                                 if mid:
                                     try:
                                         requests.post(tg_url(tok, "editMessageText"), json={"chat_id": cid, "message_id": mid, "text": "✅ <b>Skan CFD TOP-100 zakonczony!</b>\n<code>[██████████] 100%</code>", "parse_mode": "HTML"}, timeout=15)
                                     except Exception as err:
                                         log_listener_error("TG_LISTENER_SCAN_COMPLETE_ERR", err)
                                 btc_cm = str(btc_lbl).replace("<", "&lt;").replace(">", "&gt;")
-                                if not eligible_hits:
-                                    nh_txt = f"⠀⠀🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥\n⛔ <b>BRAK AKTYWNYCH SYGNAŁÓW</b> ⛔\n⠀⠀🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥\n⚡ <b>CFD TOP-100</b> ({btc_cm})\nBrak wejścia po filtrach (kalibracja od 45%, alert Auto-Tunera: <b>{min_p_dyn}%</b>)."
-                                    requests.post(tg_url(tok, "sendMessage"), json={"chat_id": cid, "text": nh_txt, "parse_mode": "HTML", "reply_markup": {"inline_keyboard": [[{"text": "🔄 Skanuj ponownie", "callback_data": "scan_cfd10"}, {"text": "⬅ Menu", "callback_data": "back_menu"}]]}}, timeout=15)
-                                    if blocked_hits:
-                                        send_telegram(f"🟡 CORRELATION_GUARD: {len(blocked_hits)} sygnałów przekroczyło limit kierunkowy; alerty wejścia pominięto.")
+                                daily_locked = pf.get_daily_guard_status()["locked"] if alert_hits else False
+                                if alert_hits and not daily_locked:
+                                    status_text = (
+                                        f"✅ <b>SKAN CFD TOP-100 — AKTYWNE OKAZJE</b> ({btc_cm})\n"
+                                        f"{len(alert_hits)} sygnałów spełnia próg alertu {min_p_dyn}%."
+                                    )
+                                elif daily_locked:
+                                    status_text = "🔴 <b>DAILY DRAWDOWN LOCK</b> — sygnały zapisano, otwarcia wstrzymane."
                                 else:
-                                    daily_locked = pf.get_daily_guard_status()["locked"]
-                                    if daily_locked:
-                                        send_telegram("🔴 DAILY DRAWDOWN LOCK AKTYWNY — skan zapisany, alerty wejścia są wstrzymane.")
-                                    else:
-                                        top2_m = eligible_hits.__getitem__(slice(0, 2))
-                                        requests.post(tg_url(tok, "sendMessage"), json={"chat_id": cid, "text": f"⠀⠀🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩\n✅ <b>SĄ AKTYWNE OKAZJE!</b> ✅\n⠀⠀🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩\n⚡ <b>SYGNALY CFD TOP-100</b> | {btc_cm}\nZnaleziono <b>{len(top2_m)}</b> najlepsze okazje:", "parse_mode": "HTML"}, timeout=15)
-                                        for h in top2_m:
-                                            card_m = format_tg_card(h, "BITBASE")
-                                            kb_m = {"inline_keyboard": [
-                                                [{"text": f"✅ Obstawiłem {h['symbol']}", "callback_data": f"addp_{h['symbol']}"}],
-                                                [{"text": f"🧮 Plan ({h['symbol']})", "callback_data": f"plan_{h['symbol']}"}, {"text": "📈 Wykres", "callback_data": f"ch_{h['symbol']}"}, {"text": "🛡️ Audyt", "callback_data": f"aud_{h['symbol']}"}],
-                                            ]}
-                                            requests.post(tg_url(tok, "sendMessage"), json={"chat_id": cid, "text": card_m, "parse_mode": "HTML", "reply_markup": kb_m}, timeout=15)
+                                    status_text = (
+                                        "⛔ <b>BRAK PEŁNYCH ALERTÓW</b> — sygnały od 45% zapisano do kalibracji; "
+                                        f"próg alertu: {min_p_dyn}%."
+                                    )
+                                if blocked_hits:
+                                    status_text += f"\n🟡 CORRELATION_GUARD: blokada {len(blocked_hits)} sygnałów."
+                                reply_markup = None
+                                if not alert_hits:
+                                    reply_markup = {"inline_keyboard": [[
+                                        {"text": "🔄 Skanuj ponownie", "callback_data": "scan_cfd10"},
+                                        {"text": "⬅ Menu", "callback_data": "back_menu"},
+                                    ]]}
+                                summary_payload = {
+                                    "chat_id": cid,
+                                    "text": status_text + "\n" + summary_table,
+                                    "parse_mode": "HTML",
+                                }
+                                if reply_markup is not None:
+                                    summary_payload["reply_markup"] = reply_markup
+                                requests.post(
+                                    tg_url(tok, "sendMessage"),
+                                    json=summary_payload,
+                                    timeout=15,
+                                )
+                                if alert_hits and not daily_locked:
+                                    for h in sorted(alert_hits, key=lambda hit: -hit.get("win_prob", 0))[:2]:
+                                        card_m = format_tg_card(h, "BITBASE")
+                                        kb_m = {"inline_keyboard": [
+                                            [{"text": f"✅ Obstawiłem {h['symbol']}", "callback_data": f"addp_{h['symbol']}"}],
+                                            [{"text": f"🧮 Plan ({h['symbol']})", "callback_data": f"plan_{h['symbol']}"}, {"text": "📈 Wykres", "callback_data": f"ch_{h['symbol']}"}, {"text": "🛡️ Audyt", "callback_data": f"aud_{h['symbol']}"}],
+                                        ]}
+                                        requests.post(tg_url(tok, "sendMessage"), json={"chat_id": cid, "text": card_m, "parse_mode": "HTML", "reply_markup": kb_m}, timeout=15)
                             except Exception as err:
                                 error_text = log_listener_error("TG_LISTENER_SCAN_ERR", err)
                                 requests.post(tg_url(tok, "sendMessage"), json={"chat_id": cid, "text": f"⚠️ Blad skanu CFD: <code>{error_text}</code>", "parse_mode": "HTML"}, timeout=15)
@@ -2816,10 +2940,22 @@ def main():
                     if not asym.endswith("USDT"): asym += "USDT"
                     ex_a = "BITGET"
                     cfg_a = load_settings()
-                    p = pm.calc_plan(ex_a, asym, cfg_a["capital"], cfg_a["risk_pct"], 20)
+                    macro_directive = refresh_genesis_macro_directive()
+                    p = pm.calc_plan(
+                        ex_a,
+                        asym,
+                        cfg_a["capital"],
+                        cfg_a["risk_pct"] * macro_directive["risk_multiplier"],
+                        20,
+                    )
                     if p:
                         try:
-                            pf.add_position(ex_a, asym, p["side"], p["entry"], p["stop"], p["tp"], p["qty"], p["rec_margin"], p["risk_usdt"], p["rec_lev"])
+                            pf.add_position(
+                                ex_a, asym, p["side"], p["entry"], p["stop"], p["tp"],
+                                p["qty"], p["rec_margin"], p["risk_usdt"], p["rec_lev"],
+                                atr_ratio=1.0,
+                                macro_risk_at_entry=macro_directive["macro_risk_index"],
+                            )
                         except ValueError as err:
                             print(f"{Y}{err}{W}", flush=True)
                 elif cmd.startswith("T ") and len(cmd.split()) == 3:
@@ -2986,7 +3122,9 @@ def cfd_live_bg_loop():
                     tc_t = json.load(open(TG_CONFIG_FILE)) if os.path.exists(TG_CONFIG_FILE) else {}
                     if tc_t.get("token") and tc_t.get("chat_id"):
                         requests.post(tg_url(tc_t["token"].strip(), "sendMessage"), json={"chat_id": tc_t["chat_id"].strip(), "text": f"🧠 <b>AUTO-TUNER CFD:</b>\n{tune_msg}", "parse_mode": "HTML"}, timeout=15)
-                min_p_l, sl_m_l = t_cfg.get("min_prob", 58), t_cfg.get("sl_mult", 1.0)
+                sl_m_l = t_cfg.get("sl_mult", 1.0)
+                macro_directive = refresh_genesis_macro_directive()
+                min_p_l = get_effective_min_prob(t_cfg, macro_directive)
                 cur_h = datetime.now().hour
                 is_london = (8 <= cur_h < 13)
                 funnel_counts = {"quant_ok": 0, "smc_ok": 0}
@@ -2996,7 +3134,8 @@ def cfd_live_bg_loop():
                     with funnel_lock:
                         funnel_counts[stage] += 1
                 if is_london:
-                    min_p_l += int(t_cfg.get("london_prob_boost", 10))
+                    min_p_l = min(100, min_p_l + int(t_cfg.get("london_prob_boost", 10)))
+                LATEST["macro_directive"]["effective_min_prob"] = min_p_l
                 def _live_w(sym_l):
                     try:
                         scan_result = _scan_one_coin((
@@ -3006,7 +3145,7 @@ def cfd_live_bg_loop():
                             rules_map.get(sym_l, {}),
                             enabled_filters,
                             1000.0,
-                            1.5,
+                            1.5 * macro_directive["risk_multiplier"],
                             _bump_funnel,
                         ))
                         if scan_result and scan_result[0] == "hit" and isinstance(scan_result[1], dict):
@@ -3152,6 +3291,12 @@ def cfd_live_bg_loop():
                 ]
                 eligible_hits, blocked_hits = apply_correlation_guard(new_hits)
                 summary_hits = eligible_hits + blocked_hits
+                alert_hits = [
+                    hit for hit in eligible_hits
+                    if hit.get("win_prob", 0) >= min_p_l
+                ]
+                for hit in eligible_hits:
+                    hit["macro_threshold_blocked"] = hit.get("win_prob", 0) < min_p_l
                 raw_counts = {"A": cnt_a, "B": cnt_b, "C": cnt_c}
                 summary_table = build_tg_sector_summary_table(summary_hits, len(top_cfd), raw_counts)
                 LATEST["hits"] = raw_hits
@@ -3159,7 +3304,7 @@ def cfd_live_bg_loop():
                 LATEST["time"] = datetime.now().strftime("%H:%M:%S (LIVE CFD)")
                 LATEST["exchange"] = "BITGET"
                 LATEST["ts"] = datetime.now().strftime("%H:%M:%S (LIVE CFD)")
-                new_hits = eligible_hits
+                new_hits = alert_hits
                 funnel_line = (
                     f"[LEJEK] Skan: {len(top_cfd)} -> Surowe grupy "
                     f"A:{cnt_a} B:{cnt_b} C:{cnt_c} -> "
@@ -3219,8 +3364,7 @@ def cfd_live_bg_loop():
                         tc_h = json.load(open(TG_CONFIG_FILE)) if os.path.exists(TG_CONFIG_FILE) else {}
                         tok_h, cid_h = tc_h.get("token", "").strip(), tc_h.get("chat_id", "").strip()
                         if tok_h and cid_h:
-                            tp_now = atm.get_tuner_params()
-                            tuner_line = f"\n<code>{funnel_line}</code>\n{r24.get_24h_countdown_line()}\n{nzt.get_nzt_status_line(sys.modules[__name__])}\n{mbm.get_brain_summary_line()}\n🧠 <b>Auto-Tuner (Alerty ≥{tp_now.get('min_prob', 58)}%; kalibracja od 45%):</b>\n📊 Poziomy: <code>{atm.get_all_tiers_summary()}</code>"
+                            tuner_line = f"\n<code>{funnel_line}</code>\n{r24.get_24h_countdown_line()}\n{nzt.get_nzt_status_line(sys.modules[__name__])}\n{mbm.get_brain_summary_line()}\n🧠 <b>Auto-Tuner (Alerty ≥{min_p_l}%; kalibracja od 45%):</b>\n📊 Poziomy: <code>{atm.get_all_tiers_summary()}</code>"
                             requests.post(tg_url(tok_h, "sendMessage"), json={"chat_id": cid_h, "text": f"⠀⠀🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥\n⛔ <b>BRAK AKTYWNYCH SYGNAŁÓW</b> ⛔\n⠀⠀🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥\n💓 <b>Puls CFD Live ({datetime.now().strftime('%H:%M')}):</b> Przeskanowano <b>{len(top_cfd)}</b> par | {btc_c} | Brak nowych okazji.\n{summary_table}{tuner_line}", "parse_mode": "HTML", "disable_notification": True}, timeout=15)
                 cycle_cnt += 1
         except Exception as err:

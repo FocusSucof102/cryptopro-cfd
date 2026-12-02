@@ -23,6 +23,8 @@ from datetime import datetime, date, time as datetime_time, timedelta, timezone
 import crypto_pro as cp
 import smart_sl_mod as ssl
 import self_learning_loop_mod
+import ecosystem_bridge_mod
+import cluster_liquidation_mod
 
 POS_FILE = "active_positions.json"
 DAILY_GUARD_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "daily_guard.json")
@@ -239,6 +241,22 @@ def record_closed_position(position, close_price=None, close_reason=None):
         self_learning_loop_mod.compute_calibration_weights()
     except Exception as err:
         print(f"FORECAST_EVALUATION_ERR: {type(err).__name__}: {err}", flush=True)
+    if net_pnl is not None and risk > 0:
+        try:
+            cluster = cluster_liquidation_mod._base_and_cluster(
+                position.get("symbol", "")
+            )[1]
+            feedback_result = ecosystem_bridge_mod.push_cfd_feedback_event(
+                cluster,
+                side,
+                net_pnl / risk,
+                position.get("atr_ratio_at_entry", 1.0),
+                position.get("macro_risk_at_entry", 0.0),
+            )
+            if not isinstance(feedback_result, dict) or feedback_result.get("saved") is not True:
+                raise RuntimeError("ecosystem feedback bridge did not confirm the event")
+        except (OSError, RuntimeError, TypeError, ValueError) as err:
+            print(f"ECOSYSTEM_FEEDBACK_ERR: {type(err).__name__}: {err}", flush=True)
 
     return {
         "recorded": True,
@@ -331,7 +349,7 @@ def save_positions(lst):
     """Realizuje logike: save positions. Parametry: lst."""
     json.dump(lst, open(POS_FILE, "w"), indent=2)
 
-def add_position(ex, sym, side, entry, stop, tp_list, qty, margin, risk_usdt, lev, tracked_as="OBSTAWIONE", btc_1h_change_pct=None):
+def add_position(ex, sym, side, entry, stop, tp_list, qty, margin, risk_usdt, lev, tracked_as="OBSTAWIONE", btc_1h_change_pct=None, atr_ratio=1.0, macro_risk_at_entry=0.0):
     """Adds a tracked position with optional OBSTAWIONE state and target weights."""
     lst = load_positions()
     if tracked_as == "OBSTAWIONE":
@@ -357,6 +375,12 @@ def add_position(ex, sym, side, entry, stop, tp_list, qty, margin, risk_usdt, le
     else:
         tp_r = [float(index + 1) for index in range(tp_count)]
         tp_weights = [1.0 / max(1, tp_count)] * tp_count
+    atr_ratio_at_entry = float(atr_ratio)
+    macro_risk_value = float(macro_risk_at_entry)
+    if not math.isfinite(atr_ratio_at_entry) or atr_ratio_at_entry < 0:
+        raise ValueError("atr_ratio must be finite and non-negative")
+    if not math.isfinite(macro_risk_value):
+        raise ValueError("macro_risk_at_entry must be finite")
     lst.append({
         "id": pid, "exchange": ex, "symbol": sym, "side": side,
         "entry": round(float(entry), 6), "stop": round(float(stop), 6),
@@ -365,6 +389,8 @@ def add_position(ex, sym, side, entry, stop, tp_list, qty, margin, risk_usdt, le
         "realized_pnl_usdt": 0.0,
         "qty": float(qty), "margin": round(float(margin), 2),
         "risk": round(float(risk_usdt), 2), "lev": int(lev),
+        "atr_ratio_at_entry": atr_ratio_at_entry,
+        "macro_risk_at_entry": max(0.0, min(1.0, macro_risk_value)),
         "hit_tps": [False] * tp_count
     })
     save_positions(lst)
