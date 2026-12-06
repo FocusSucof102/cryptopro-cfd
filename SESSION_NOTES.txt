@@ -1,0 +1,7 @@
+=== CRYPTO PRO CFD - SESSION NOTES (2026-12-06) ===
+1. Przywrocono poczekalnie RADAR / DALEKO (<= 6.0 ATR) z prognozowanym czasem dojscia (ETA) oraz czasem waznosci sygnalu (Wazn: 2h)zarowno w skanie recznym, jak i w automatycznym Pulsie CFD Live.
+2. Odblokowano przejscie setupow GOTOWY (<= 2.2 ATR, zgodnych z trendem makro 1D) do pelnego 11-stopniowego punktowania i kalibracji w Grupie C (45-59%) przed skokiem wolumenu, pozostawiajac pelny rygor dla TRIGG. oraz zielonych alertow wejscia (>= 58% + price_ok).
+3. Wdrozono pelny rejestrator lejka odrzucen (funnel_stats.json) dla kolejnych bramek skanera.
+4. Utworzono Audytor Cienia Odrzucen (shadow_audit_mod.py -> shadow_rejects.jsonl), ktory po 4-24h weryfikuje na realnych swiecach 1h z Bitget, czy zablokowany setup uratowal przed SL (SAVED_LOSS), czy odebral TP (MISSED_WIN).
+5. Rozszerzono raport_24h_dla_ai.txt o pelna telemetrie ekosystemu (FUNNEL_REJECT_STATS, SHADOW_REJECT_AUDIT, MODULE_HEARTBEATS, GENESIS_MACRO_BRIDGE, AI_DIALOG_BUS_TAIL oraz TMUX_CONSOLE_TAIL).
+6. Dodano archiwizacje raportow w czasie (archive_reports/ z retencja 365 dni), pelny zrzut rentgena ostatniego skanu (last_scan_full_xray.json) oraz przycisk w Telegramie: Paczka Archiwum (ZIP).

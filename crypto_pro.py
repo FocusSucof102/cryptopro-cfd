@@ -697,6 +697,30 @@ def format_tg_card(h, ex, tag=""):
     )
 
 
+
+def _save_full_xray_snapshot(raw_hits, near_hits, top_cfd):
+    """Saves a complete diagnostic snapshot of all scanned pairs and active filter thresholds."""
+    try:
+        snap = {
+            "ts": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+            "scanned_count": len(top_cfd),
+            "thresholds": {
+                "NEAR_ATR": NEAR_ATR,
+                "ADX_MIN": ADX_MIN,
+                "VOL_MULT": VOL_MULT,
+                "STOP_ATR": STOP_ATR,
+                "LEVEL_CANDLES": LEVEL_CANDLES,
+            },
+            "hits_full": raw_hits[:30],
+            "near_full": near_hits[:20],
+        }
+        tmp = "last_scan_full_xray.json.tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(snap, f, indent=2)
+        os.replace(tmp, "last_scan_full_xray.json")
+    except Exception:
+        pass
+
 def _bump_funnel_stat(reason_key):
     """Atomically increments a per-filter rejection or stage counter in funnel_stats.json."""
     try:
@@ -3531,6 +3555,7 @@ def cfd_live_bg_loop():
                 tok_l, cid_l = tc_l.get("token", "").strip(), str(tc_l.get("chat_id", "")).strip()
                 if new_hits:
                     SEEN_CFD_SIGS["__LAST_ANY_ALERT__"] = time.time()
+                _save_full_xray_snapshot(raw_hits, near_hits, top_cfd)
                 if summary_hits:
                     log_cfd_hits_to_file(summary_hits, "LIVE")
                 if new_hits:
@@ -3559,8 +3584,8 @@ def cfd_live_bg_loop():
                     # Co 2 cykle (co 30 min) wysylamy cichy Puls Zycia, zeby bylo wiadomo ze radar CFD pracuje
                     if cycle_cnt % 2 == 0:
                         try:
-                            if os.path.exists("qa_health_history.json"):
-                                qa_hist = json.load(open("qa_health_history.json", encoding="utf-8"))
+                            if os.path.exists("qa_health_history.json", "last_scan_full_xray.json"):
+                                qa_hist = json.load(open("qa_health_history.json", "last_scan_full_xray.json", encoding="utf-8"))
                                 if qa_hist and qa_hist[-1].get("status") == "UNRESOLVED" and tok_l and cid_l:
                                     lu = qa_hist[-1]
                                     requests.post(tg_url(tok_l, "sendMessage"), json={"chat_id": cid_l, "text": f"⚠️ <b>PRZYPOMNIENIE QA:</b> Nienaprawiony błąd z <code>{lu.get('ts')}</code> (<code>{lu.get('location')}</code>): <code>{str(lu.get('error'))[:160]}</code>", "parse_mode": "HTML"}, timeout=10)
@@ -3709,7 +3734,7 @@ def build_ai_context_bundle():
     out_paths = ["caly_projekt.txt", "/storage/emulated/0/Download/caly_projekt.txt"]
     files = sorted(glob.glob("*.py") + glob.glob("*.md")) + [
         "market_shadow_lab.json", "wild_market_lab.json",
-        "micro_market_lab.json", "tuner_state.json", "qa_health_history.json"
+        "micro_market_lab.json", "tuner_state.json", "qa_health_history.json", "last_scan_full_xray.json"
     ]
     parts = []
     for fn in files:
@@ -3747,7 +3772,7 @@ def github_auto_sync_loop():
                 research_sync_files = [
                     "*.py", "*.md", ".gitignore", "market_shadow_lab.json",
                     "wild_market_lab.json", "micro_market_lab.json", "cfd_live_history.json",
-                    "qa_health_history.json", "tuner_state.json", "meta_brain_weights.json",
+                    "qa_health_history.json", "last_scan_full_xray.json", "tuner_state.json", "meta_brain_weights.json",
                     "nzt_synapses.json", "evolution_champion.json", "raport_24h_dla_ai.txt",
                     "risk_config.json", "time_decay_state.json", "PROJECT_MASTER.md"
                 ]
