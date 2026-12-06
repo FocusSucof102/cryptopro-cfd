@@ -636,7 +636,7 @@ def analyze_trajectory(c, level, td, atr_val):
 def make_chart_png(exchange, symbol, entry=None, stop=None, tp_list=None):
     """Realizuje logike: make chart png. Parametry: exchange, symbol, entry, stop, tp_list."""
     h1 = fetch_klines(exchange, symbol, "1h", 80)
-    if not h1: return None
+    if not h1: _bump_funnel_stat("1_NO_H1_KLINES"); return None
     closes = [round(x, 4) for x in h1["c"][-45:]]
     labels = [str(i) for i in range(len(closes))]
     ds = [{"label": f"{symbol} ({exchange} 1H)", "data": closes, "borderColor": "#58a6ff", "backgroundColor": "rgba(88,166,255,0.12)", "borderWidth": 2, "pointRadius": 0, "fill": True}]
@@ -695,6 +695,22 @@ def format_tg_card(h, ex, tag=""):
         f"{funding_notice}{guard_notice}"
     )
 
+
+def _bump_funnel_stat(reason_key):
+    """Atomically increments a per-filter rejection or stage counter in funnel_stats.json."""
+    try:
+        fp = "funnel_stats.json"
+        d = json.load(open(fp, encoding="utf-8")) if os.path.exists(fp) else {}
+        if not isinstance(d, dict): d = {}
+        d[reason_key] = int(d.get(reason_key, 0)) + 1
+        d["updated_at"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        tmp = fp + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(d, f, indent=2)
+        os.replace(tmp, fp)
+    except Exception:
+        pass
+
 def _scan_one_coin(args):
     """Realizuje logike: scan one coin. Parametry: args."""
     ex, sym, price, rules, enabled, cap, rpct = args[:7]
@@ -741,9 +757,10 @@ def _scan_one_coin(args):
             side_n = "LONG" if td == 1 else "SHORT"
             ok_a, bonus_a, alpha_tag = apm.evaluate_alpha(sys.modules[__name__], sym, side_n, h1)
             win_prob = 55
-            if not ok_a: return None
+            if not ok_a: _bump_funnel_stat("6_ALPHA_GATE_REJECT"); return None
             win_prob = min(96, max(45, win_prob + bonus_a))
-            return ("near", {"symbol": sym, "side": "LONG" if td == 1 else "SHORT", "price": price, "dist_atr": round(dist_atr, 2), "dist_pct": round(dist_pct, 2), "eta_str": eta_str, "mom": mom, "missing": ",".join(missing) or "Blisko wybicia"})
+            _bump_funnel_stat("4_DALEKO_RADAR")
+        return ("near", {"symbol": sym, "side": "LONG" if td == 1 else "SHORT", "price": price, "dist_atr": round(dist_atr, 2), "dist_pct": round(dist_pct, 2), "eta_str": eta_str, "mom": mom, "missing": ",".join(missing) or "Blisko wybicia"})
         return None
 
     entry, stop_dist = (price if is_trig else level), min(STOP_ATR * atr_val, (price if is_trig else level) * 0.022)
