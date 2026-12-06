@@ -737,7 +737,7 @@ def _scan_one_coin(args):
     if beyond_now and beyond_15m and ext_atr <= NEAR_ATR and not missing: is_trig = True
     elif not beyond_now and dist_atr <= NEAR_ATR and not missing: is_trig = False
     else:
-        if not beyond_now and dist_atr <= 1.5:
+        if not beyond_now and dist_atr <= 6.0:
             side_n = "LONG" if td == 1 else "SHORT"
             ok_a, bonus_a, alpha_tag = apm.evaluate_alpha(sys.modules[__name__], sym, side_n, h1)
             win_prob = 55
