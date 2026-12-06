@@ -1841,7 +1841,8 @@ def tg_menu(cid=None, tok=None, notice=""):
         [{"text": "⚙️ Warstwy", "callback_data": "chart_layers"}, {"text": "🏆 Symulacja CFD PRO", "callback_data": "demo_pro"}],
         [{"text": "📜 Backtest do dziś", "callback_data": "bt_menu"}, {"text": "📊 Historia CSV", "callback_data": "csv"}],
         [{"text": "🩺 Diagnoza Konta", "callback_data": "doc_rep"}, {"text": "🚀 Pump & Dump", "callback_data": "scan_pd"}],
-        [{"text": "📊 Raport 24H Teraz", "callback_data": "force_r24"}, {"text": "🎭 Demo Okazji", "callback_data": "demo_preview"}]
+        [{"text": "📊 Raport 24H Teraz", "callback_data": "force_r24"}, {"text": "📦 Paczka Archiwum (ZIP)", "callback_data": "send_archive_zip"}],
+        [{"text": "🎭 Demo Okazji", "callback_data": "demo_preview"}]
     ]}
     head = f"{notice}\n\n" if notice else ""
     txt = f"{head}⚡ <b>PANEL CFD PRO (BITGET FUTURES / CFD)</b>\n{btc_lbl}\n{sess_lbl}\n<i>Gotowy do pracy — wybierz akcje:</i>"
@@ -2833,6 +2834,17 @@ def tg_listener():
                     elif cb == "clear_cfd_hist":
                         if os.path.exists(CFD_HIST_FILE): os.remove(CFD_HIST_FILE)
                         send_telegram("🗑️ <b>Historia trafien Live CFD zostala wyczyszczona!</b>")
+                    elif cb == "send_archive_zip":
+                        import zipfile
+                        zname = "archiwum_postepu_ai.zip"
+                        with zipfile.ZipFile(zname, "w", zipfile.ZIP_DEFLATED) as zf:
+                            for fn in ("raport_24h_dla_ai.txt", "funnel_stats.json", "shadow_rejects.jsonl", "forecast_ledger.json", "evolution_tournament.json", "tuner_state.json", "module_heartbeats.json", "qa_health_history.json", "last_scan_full_xray.json"):
+                                if os.path.exists(fn): zf.write(fn)
+                            if os.path.isdir("archive_reports"):
+                                for af in sorted(os.listdir("archive_reports"))[-30:]:
+                                    zf.write(os.path.join("archive_reports", af))
+                        with open(zname, "rb") as zf_bin:
+                            requests.post(tg_url(tok, "sendDocument"), data={"chat_id": cid, "caption": "📦 Pelna paczka archiwum i postepu w czasie (gotowa do analizy AI)"}, files={"document": zf_bin}, timeout=20)
                     elif cb == "force_r24":
                         r24.check_and_build_24h_report(sys.modules[__name__], force=True)
                     elif cb == "doc_rep":
@@ -3582,7 +3594,7 @@ def cfd_live_bg_loop():
                             requests.post(tg_url(tok_l, "sendMessage"), json={"chat_id": cid_l, "text": card_l, "parse_mode": "HTML", "reply_markup": kb_l}, timeout=15)
                 else:
                     # Co 2 cykle (co 30 min) wysylamy cichy Puls Zycia, zeby bylo wiadomo ze radar CFD pracuje
-                    if cycle_cnt % 2 == 0:
+                    if cycle_cnt % 16 == 0:
                         try:
                             if os.path.exists("qa_health_history.json", "last_scan_full_xray.json"):
                                 qa_hist = json.load(open("qa_health_history.json", "last_scan_full_xray.json", encoding="utf-8"))

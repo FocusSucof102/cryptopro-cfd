@@ -663,7 +663,7 @@ def run_supervisor_cycle(registry_path=REGISTRY_FILE, status_path=STATUS_FILE, n
         )
         current_services[service_name] = service_state
         previous_state = previous_services.get(service_name, {})
-        if service_state.get("state") != previous_state.get("state"):
+        if service_state.get("state") != previous_state.get("state") and service_state.get("state") in ("RESTART_FAILED", "ANTI_BOOTLOOP_BLOCKED"):
             alerts.append(f"{service_name}: {service_state.get('state')} — {service_state.get('details', '')}")
 
     status = {

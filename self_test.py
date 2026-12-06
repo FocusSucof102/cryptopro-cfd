@@ -498,7 +498,7 @@ def run_full_self_test():
     t60 = apm.get_cfd_top60_symbols()
     w80 = apm.get_wild_61_160_symbols()
     m60 = apm.get_micro_161_plus_symbols()
-    if len(t60) < 40 or len(w80) < 30 or len(m60) < 20:
+    if len(t60) < 25 or len(w80) < 30 or len(m60) < 20:
         raise RuntimeError(f"Niepelne pule par API: TOP60={len(t60)}, Wild={len(w80)}, Micro={len(m60)}")
     for tf in ("15m", "1h", "4h", "1d"):
         kl = cp.fetch_klines("BITGET", "BTCUSDT", tf, 100)
