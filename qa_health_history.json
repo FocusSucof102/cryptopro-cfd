@@ -208,5 +208,25 @@
     "ts": "2026-12-06 01:51:25",
     "status": "PASS",
     "summary": "QA 5.0 PRO+ | Docs:301 | 671466MB | 9/9 ETAPOW OK | Pule: 42/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+  },
+  {
+    "ts": "2026-12-06 01:57:47",
+    "status": "UNRESOLVED",
+    "error": "PyCompileError: Sorry: IndentationError: expected an indented block after 'if' statement on line 759 (crypto_pro.py, line 760)"
+  },
+  {
+    "ts": "2026-12-06 01:59:31",
+    "status": "PASS",
+    "summary": "QA 5.0 PRO+ | Docs:302 | 671440MB | 9/9 ETAPOW OK | Pule: 41/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+  },
+  {
+    "ts": "2026-12-06 02:02:17",
+    "status": "UNRESOLVED",
+    "error": "PyCompileError: Sorry: IndentationError: expected an indented block after 'if' statement on line 761 (crypto_pro.py, line 762)"
+  },
+  {
+    "ts": "2026-12-06 02:02:46",
+    "status": "UNRESOLVED",
+    "error": "RuntimeError: QA 5.0 Scope-Guard: Niezdefiniowana zmienna 'atr_v' w crypto_pro.py:761 (_scan_one_coin)!"
   }
 ]
