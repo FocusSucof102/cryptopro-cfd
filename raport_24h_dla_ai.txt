@@ -1,12 +1,12 @@
 === PODSUMOWANIE PO LUDZKU (DLA CIEBIE) ===
-Stan techniczny — 100% sprawny? TAK — Canary Test przeszedł; Canary Test: 00:10 UTC; QA: PASS, nierozwiązane: 0.
+Stan techniczny — 100% sprawny? NIE — wykryto nierozwiązany problem; Canary Test: 00:59 UTC; QA: PASS, nierozwiązane: 3.
 Pogoda na rynku: rynek boczny/konsolidacja (CHOP_RANGE); mnożnik stawki 0.85x.
-Turniej: prowadzi MUTANT_EXPLORER (930 rozlicz.); mutant 930/25 transakcji do awansu.
+Turniej: prowadzi MUTANT_EXPLORER (936 rozlicz.); mutant 936/25 transakcji do awansu.
 Samouczenie: brak danych (brak pliku).
 Sesje: najlepsza Azja (00-07) (+20.55R); najsłabsza Londyn (08-13) (-3.75R).
 
 # 🧠 PEŁNA CZARNA SKRZYNKA 24H DO DOGŁĘBNEJ ANALIZY AI
-Okres: 2026-11-22 22:41:59 -> 2026-12-06 01:11:28
+Okres: 2026-11-22 22:41:59 -> 2026-12-06 02:08:32
 
 === ANALITYKA SESJI DOBOWYCH ===
 {
@@ -33,7 +33,10 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-06 01:11:28
 }
 
 === funnel_stats.json ===
-{}
+{
+  "4_DALEKO_RADAR": 94,
+  "updated_at": "2026-12-06 02:05:37"
+}
 
 === ai_decisions_log.json ===
 []
@@ -76,7 +79,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-06 01:11:28
     "losses": 0,
     "label": "Quantum Wave Interference"
   },
-  "last_learn": "2026-12-06 01:09"
+  "last_learn": "2026-12-06 02:01"
 }
 
 === nzt_synapses.json ===
@@ -94,13 +97,13 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-06 01:11:28
   "side_bias": "BOTH",
   "net_r": 29.55,
   "samples": 45,
-  "ts": "2026-12-06 01:09"
+  "ts": "2026-12-06 02:00"
 }
 
 === evolution_tournament.json ===
 {
   "schema_version": 1,
-  "updated_at_utc": "2026-12-06T00:11:05.796427+00:00",
+  "updated_at_utc": "2026-12-06T01:00:02.210370+00:00",
   "leader": "MUTANT_EXPLORER",
   "active_weights": {
     "CHAMPION_LIVE": 0.9,
@@ -110,16 +113,16 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-06 01:11:28
     "MUTANT_EXPLORER": 1.1
   },
   "last_prices": {
-    "BTCUSDT": 43077.3,
-    "ETHUSDT": 1332.31,
-    "SOXLUSDT": 37.72,
+    "BTCUSDT": 43111.2,
+    "ETHUSDT": 1333.23,
+    "SOXLUSDT": 37.73,
     "XAUUSDT": 3791.82,
-    "ZECUSDT": 831.95,
+    "ZECUSDT": 824.71,
     "TSLAUSDT": 406.84,
     "ANTUSDT": 128.64,
     "SKHYNIXUSDT": 961.71,
-    "SOXSUSDT": 47.197,
-    "NVDAUSDT": 133.91,
+    "SOXSUSDT": 47.187,
+    "NVDAUSDT": 134.05,
     "MVLLUSDT": 8.99,
     "AMZNUSDT": 265.05,
     "LITEUSDT": 583.66,
@@ -221,10 +224,10 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-06 01:11:28
     "MANTAUSDT": 0.03112,
     "CRMUSDT": 173.37,
     "JTOUSDT": 0.1548,
-    "SOLUSDT": 56.644,
+    "SOLUSDT": 57.316,
     "XPLUSDT": 0.02513,
     "BILLUSDT": 0.003454,
-    "APEUSDT": 0.0335,
+    "APEUSDT": 0.0333,
     "AMDLUSDT": 36.069,
     "QNTSTOCKUSDT": 54.352,
     "1000BONKUSDT": 0.002072,
@@ -255,9 +258,9 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-06 01:11:28
     "FLOKIUSDT": 1.35e-05,
     "RAYUSDT": 1.0468,
     "APRUSDT": 0.028,
-    "XRPUSDT": 0.7368,
-    "ONDOUSDT": 0.2236,
-    "AVAXUSDT": 5.375,
+    "XRPUSDT": 0.7358,
+    "ONDOUSDT": 0.2222,
+    "AVAXUSDT": 5.384,
     "BCHUSDT": 155.5,
     "XLMUSDT": 0.11211,
     "COPPERUSDT": 5.667,
@@ -296,16 +299,16 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-06 01:11:28
     "MOVEUSDT": 0.003522,
     "LSKUSDT": 0.116,
     "STABLEUSDT": 0.01912,
-    "EVAAUSDT": 0.4184,
+    "EVAAUSDT": 0.4835,
     "SPACEUSDT": 0.006033,
     "STONKUSDT": 0.04361,
     "STRCUSDT": 92.4,
-    "ETHFIUSDT": 0.372,
+    "ETHFIUSDT": 0.3707,
     "CRDOUSDT": 102.77,
     "STXUSDT": 0.221,
     "MORPHOUSDT": 1.275,
     "UNIUSDT": 4.035,
-    "RAVEUSDT": 0.06232,
+    "RAVEUSDT": 0.06218,
     "PANWUSDT": 466.25,
     "CRWDUSDT": 265.98,
     "ASTSUSDT": 27.28,
@@ -313,7 +316,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-06 01:11:28
     "ICNTUSDT": 0.192,
     "NAORISUSDT": 0.02378,
     "BEATUSDT": 0.04966,
-    "CONLUSDT": 1.206,
+    "CONLUSDT": 1.044,
     "DEXEUSDT": 1.009,
     "TRUMPUSDT": 0.7706,
     "INJUSDT": 4.829,
@@ -321,7 +324,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-06 01:11:28
     "DOTUSDT": 0.512,
     "DASHUSDT": 28.05,
     "BOMEUSDT": 0.0003814,
-    "1MBABYDOGEUSDT": 0.000198,
+    "1MBABYDOGEUSDT": 0.0001979,
     "SKYAIUSDT": 0.0221,
     "UAIUSDT": 0.03998,
     "HBARUSDT": 0.04605,
@@ -329,15 +332,15 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-06 01:11:28
     "HUMAUSDT": 0.00503,
     "FILUSDT": 0.3908,
     "BSBUSDT": 0.05009,
-    "SHIBUSDT": 3.004e-06,
+    "SHIBUSDT": 2.999e-06,
     "MOVRUSDT": 0.6203,
-    "CYPHUSDT": 1.7749,
+    "CYPHUSDT": 1.757,
     "HOMEUSDT": 0.003165,
     "ASMLUSDT": 1312.65,
     "SAMSUNGUSDT": 145.73,
     "ZHIPUUSDT": 44.92,
-    "FIGHTUSDT": 0.021239,
-    "MRVLUSDT": 149.99,
+    "FIGHTUSDT": 0.021276,
+    "MRVLUSDT": 150.09,
     "BNCUSDT": 2.4339,
     "BITOUSDT": 11.845,
     "JCTUSDT": 0.00076,
@@ -349,7 +352,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-06 01:11:28
     "KAIAUSDT": 0.02387,
     "SUSHIUSDT": 0.117,
     "GWEIUSDT": 0.009,
-    "HYPEUSDT": 58.935,
+    "HYPEUSDT": 59.017,
     "AMATUSDT": 320.24,
     "OUSDT": 0.9458,
     "BZUSDT": 91.42,
@@ -362,13 +365,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-06 01:11:28
     "INTCUSDT": 57.01,
     "ZETAUSDT": 0.0294,
     "FARTCOINUSDT": 0.05456,
-    "POWERUSDT": 0.0653,
+    "POWERUSDT": 0.06465,
     "ALLOUSDT": 0.09246,
     "DOGEUSDT": 0.04413,
     "UNITREEUSDT": 108.07,
     "MSTRUSDT": 56.91,
     "GOOGLUSDT": 281.63,
-    "UBUSDT": 0.08699
+    "UBUSDT": 0.08699,
+    "KSTRUSDT": 18.915
   },
   "strategies": {
     "CHAMPION_LIVE": {
@@ -526,18 +530,6 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-06 01:11:28
           "win_prob": 55.0,
           "risk_weight": 1.0
         },
-        "ANTOUSDT": {
-          "symbol": "ANTOUSDT",
-          "side": "SHORT",
-          "entry": 29.495,
-          "stop": 29.937425,
-          "tp1": 29.052575,
-          "risk_distance": 0.442425,
-          "opened_at_utc": "2026-12-05T15:05:31.340548+00:00",
-          "source": "MICRO",
-          "win_prob": 55.0,
-          "risk_weight": 1.0
-        },
         "TSLAUSDT": {
           "symbol": "TSLAUSDT",
           "side": "LONG",
@@ -586,18 +578,6 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-06 01:11:28
           "win_prob": 55.0,
           "risk_weight": 1.0
         },
-        "ARBUSDT": {
-          "symbol": "ARBUSDT",
-          "side": "SHORT",
-          "entry": 0.10067,
-          "stop": 0.10218005,
-          "tp1": 0.09915995,
-          "risk_distance": 0.00151005,
-          "opened_at_utc": "2026-12-05T23:47:16.380866+00:00",
-          "source": "WILD",
-          "win_prob": 55.0,
-          "risk_weight": 1.0
-        },
         "SHIBUSDT": {
           "symbol": "SHIBUSDT",
           "side": "SHORT",
@@ -633,45 +613,33 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-06 01:11:28
           "source": "WILD",
           "win_prob": 55.0,
           "risk_weight": 1.0
+        },
+        "FIGHTUSDT": {
+          "symbol": "FIGHTUSDT",
+          "side": "SHORT",
+          "entry": 0.021557,
+          "stop": 0.021880355,
+          "tp1": 0.021233645,
+          "risk_distance": 0.000323355,
+          "opened_at_utc": "2026-12-06T00:31:42.024983+00:00",
+          "source": "WILD",
+          "win_prob": 55.0,
+          "risk_weight": 1.0
+        },
+        "CONLUSDT": {
+          "symbol": "CONLUSDT",
+          "side": "SHORT",
+          "entry": 1.045,
+          "stop": 1.060675,
+          "tp1": 1.0293249999999998,
+          "risk_distance": 0.015674999999999998,
+          "opened_at_utc": "2026-12-06T00:56:59.089586+00:00",
+          "source": "MICRO",
+          "win_prob": 55.0,
+          "risk_weight": 1.0
         }
       },
       "closed_trades": [
-        {
-          "symbol": "MARSCOINUSDT",
-          "side": "LONG",
-          "entry": 0.04174,
-          "exit": 0.04267,
-          "gross_r": 1.0,
-          "net_r": 0.93,
-          "weighted_net_r": 0.93,
-          "close_reason": "TP1",
-          "closed_at_utc": "2026-12-03T06:25:13.955131+00:00",
-          "source": "WILD"
-        },
-        {
-          "symbol": "PIEVERSEUSDT",
-          "side": "SHORT",
-          "entry": 2.85986,
-          "exit": 2.81341,
-          "gross_r": 1.0,
-          "net_r": 0.93,
-          "weighted_net_r": 0.93,
-          "close_reason": "TP1",
-          "closed_at_utc": "2026-12-03T06:38:24.088416+00:00",
-          "source": "WILD"
-        },
-        {
-          "symbol": "BILLUSDT",
-          "side": "SHORT",
-          "entry": 0.00519,
-          "exit": 0.005274,
-          "gross_r": -1.0,
-          "net_r": -1.07,
-          "weighted_net_r": -1.07,
-          "close_reason": "SL",
-          "closed_at_utc": "2026-12-03T06:38:24.088464+00:00",
-          "source": "WILD"
-        },
         {
           "symbol": "LITUSDT",
           "side": "SHORT",
@@ -6635,11 +6603,47 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-06 01:11:28
           "close_reason": "TP1",
           "closed_at_utc": "2026-12-06T00:08:33.537711+00:00",
           "source": "MICRO"
+        },
+        {
+          "symbol": "ARBUSDT",
+          "side": "SHORT",
+          "entry": 0.10067,
+          "exit": 0.10339,
+          "gross_r": -1.0,
+          "net_r": -1.07,
+          "weighted_net_r": -1.07,
+          "close_reason": "SL",
+          "closed_at_utc": "2026-12-06T00:24:50.050315+00:00",
+          "source": "WILD"
+        },
+        {
+          "symbol": "FIGHTUSDT",
+          "side": "LONG",
+          "entry": 0.021197,
+          "exit": 0.021557,
+          "gross_r": 1.0,
+          "net_r": 0.93,
+          "weighted_net_r": 0.93,
+          "close_reason": "TP1",
+          "closed_at_utc": "2026-12-06T00:31:42.024744+00:00",
+          "source": "WILD"
+        },
+        {
+          "symbol": "ANTOUSDT",
+          "side": "SHORT",
+          "entry": 29.495,
+          "exit": 29.943,
+          "gross_r": -1.0,
+          "net_r": -1.07,
+          "weighted_net_r": -1.07,
+          "close_reason": "SL",
+          "closed_at_utc": "2026-12-06T00:56:59.089351+00:00",
+          "source": "MICRO"
         }
       ],
-      "resolved_count": 689,
-      "net_r": -1.23,
-      "weighted_net_r": -1.23
+      "resolved_count": 692,
+      "net_r": -2.44,
+      "weighted_net_r": -2.44
     },
     "MUTANT_EXPLORER": {
       "open_positions": {
@@ -6763,18 +6767,6 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-06 01:11:28
           "win_prob": 55.0,
           "risk_weight": 1.1
         },
-        "SOLUSDT": {
-          "symbol": "SOLUSDT",
-          "side": "LONG",
-          "entry": 56.058,
-          "stop": 55.21713,
-          "tp1": 56.89887,
-          "risk_distance": 0.84087,
-          "opened_at_utc": "2026-12-05T22:59:25.309721+00:00",
-          "source": "TOP60",
-          "win_prob": 55.0,
-          "risk_weight": 1.1
-        },
         "HYPEUSDT": {
           "symbol": "HYPEUSDT",
           "side": "LONG",
@@ -6871,92 +6863,32 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-06 01:11:28
           "win_prob": 55.0,
           "risk_weight": 1.1
         },
+        "SOLUSDT": {
+          "symbol": "SOLUSDT",
+          "side": "SHORT",
+          "entry": 57.014,
+          "stop": 57.86921,
+          "tp1": 56.15879,
+          "risk_distance": 0.85521,
+          "opened_at_utc": "2026-12-06T00:24:50.050460+00:00",
+          "source": "TOP60",
+          "win_prob": 55.0,
+          "risk_weight": 1.1
+        },
         "EVAAUSDT": {
           "symbol": "EVAAUSDT",
           "side": "LONG",
-          "entry": 0.4164,
-          "stop": 0.410154,
-          "tp1": 0.42264599999999997,
-          "risk_distance": 0.006246,
-          "opened_at_utc": "2026-12-06T00:08:33.537875+00:00",
+          "entry": 0.4835,
+          "stop": 0.4762475,
+          "tp1": 0.4907525,
+          "risk_distance": 0.007252499999999999,
+          "opened_at_utc": "2026-12-06T01:00:02.210331+00:00",
           "source": "TOP60",
           "win_prob": 55.0,
           "risk_weight": 1.1
         }
       },
       "closed_trades": [
-        {
-          "symbol": "NIGHTUSDT",
-          "side": "SHORT",
-          "entry": 0.04852,
-          "exit": 0.04947,
-          "gross_r": -1.0,
-          "net_r": -1.07,
-          "weighted_net_r": -1.177,
-          "close_reason": "SL",
-          "closed_at_utc": "2026-12-04T06:44:34.993952+00:00",
-          "source": "MICRO"
-        },
-        {
-          "symbol": "ZECUSDT",
-          "side": "SHORT",
-          "entry": 922.83,
-          "exit": 908.84,
-          "gross_r": 1.0,
-          "net_r": 0.93,
-          "weighted_net_r": 1.023,
-          "close_reason": "TP1",
-          "closed_at_utc": "2026-12-04T06:59:56.093455+00:00",
-          "source": "TOP60"
-        },
-        {
-          "symbol": "BTCUSDT",
-          "side": "LONG",
-          "entry": 52192.0,
-          "exit": 51218.0,
-          "gross_r": -1.0,
-          "net_r": -1.07,
-          "weighted_net_r": -1.177,
-          "close_reason": "SL",
-          "closed_at_utc": "2026-12-04T07:16:12.729572+00:00",
-          "source": "TOP60"
-        },
-        {
-          "symbol": "XRPUSDT",
-          "side": "SHORT",
-          "entry": 0.8523,
-          "exit": 0.8385,
-          "gross_r": 1.0,
-          "net_r": 0.93,
-          "weighted_net_r": 1.023,
-          "close_reason": "TP1",
-          "closed_at_utc": "2026-12-04T07:16:12.729601+00:00",
-          "source": "TOP60"
-        },
-        {
-          "symbol": "SOXSUSDT",
-          "side": "LONG",
-          "entry": 44.059,
-          "exit": 44.731,
-          "gross_r": 1.0,
-          "net_r": 0.93,
-          "weighted_net_r": 1.023,
-          "close_reason": "TP1",
-          "closed_at_utc": "2026-12-04T07:31:30.877259+00:00",
-          "source": "TOP60"
-        },
-        {
-          "symbol": "ARBUSDT",
-          "side": "SHORT",
-          "entry": 0.12021,
-          "exit": 0.11837,
-          "gross_r": 1.0,
-          "net_r": 0.93,
-          "weighted_net_r": 1.023,
-          "close_reason": "TP1",
-          "closed_at_utc": "2026-12-04T07:31:30.877281+00:00",
-          "source": "WILD"
-        },
         {
           "symbol": "SOXLUSDT",
           "side": "SHORT",
@@ -12884,11 +12816,83 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-06 01:11:28
           "close_reason": "SL",
           "closed_at_utc": "2026-12-06T00:08:33.537775+00:00",
           "source": "TOP60"
+        },
+        {
+          "symbol": "EVAAUSDT",
+          "side": "LONG",
+          "entry": 0.4164,
+          "exit": 0.4083,
+          "gross_r": -1.0,
+          "net_r": -1.07,
+          "weighted_net_r": -1.177,
+          "close_reason": "SL",
+          "closed_at_utc": "2026-12-06T00:15:21.082968+00:00",
+          "source": "TOP60"
+        },
+        {
+          "symbol": "SOLUSDT",
+          "side": "LONG",
+          "entry": 56.058,
+          "exit": 57.014,
+          "gross_r": 1.0,
+          "net_r": 0.93,
+          "weighted_net_r": 1.023,
+          "close_reason": "TP1",
+          "closed_at_utc": "2026-12-06T00:24:50.050386+00:00",
+          "source": "TOP60"
+        },
+        {
+          "symbol": "EVAAUSDT",
+          "side": "LONG",
+          "entry": 0.4083,
+          "exit": 0.4405,
+          "gross_r": 1.0,
+          "net_r": 0.93,
+          "weighted_net_r": 1.023,
+          "close_reason": "TP1",
+          "closed_at_utc": "2026-12-06T00:40:06.761169+00:00",
+          "source": "TOP60"
+        },
+        {
+          "symbol": "EVAAUSDT",
+          "side": "SHORT",
+          "entry": 0.4405,
+          "exit": 0.4793,
+          "gross_r": -1.0,
+          "net_r": -1.07,
+          "weighted_net_r": -1.177,
+          "close_reason": "SL",
+          "closed_at_utc": "2026-12-06T00:47:01.394253+00:00",
+          "source": "TOP60"
+        },
+        {
+          "symbol": "EVAAUSDT",
+          "side": "SHORT",
+          "entry": 0.4793,
+          "exit": 0.4955,
+          "gross_r": -1.0,
+          "net_r": -1.07,
+          "weighted_net_r": -1.177,
+          "close_reason": "SL",
+          "closed_at_utc": "2026-12-06T00:56:59.089435+00:00",
+          "source": "TOP60"
+        },
+        {
+          "symbol": "EVAAUSDT",
+          "side": "SHORT",
+          "entry": 0.4955,
+          "exit": 0.4835,
+          "gross_r": 1.0,
+          "net_r": 0.93,
+          "weighted_net_r": 1.023,
+          "close_reason": "TP1",
+          "closed_at_utc": "2026-12-06T01:00:02.210253+00:00",
+          "source": "TOP60"
         }
       ],
-      "resolved_count": 930,
-      "net_r": -69.1,
-      "weighted_net_r": -75.953
+      "resolved_count": 936,
+      "net_r": -69.52,
+      "weighted_net_r": -76.415
     }
   }
 }
@@ -12897,7 +12901,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-06 01:11:28
 === market_regime_state.json ===
 {
   "regime": "CHOP_RANGE",
-  "confidence": 0.5245,
+  "confidence": 0.5324,
   "bias": "NEUTRAL",
   "risk_multiplier": 0.85,
   "notes": "Breadth and BTC momentum do not confirm a directional trend."
@@ -12906,7 +12910,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-06 01:11:28
 
 === canary_state.json ===
 {
-  "last_run_ts": 1796515844.9409878,
+  "last_run_ts": 1796518784.214095,
   "ok": true,
   "details": "SYNTH_CANARY_USDT: PASS; regime=CHOP_RANGE; vpin=0.5; slippage=0.098995%; corr=0.998261; kelly=1.2654; cluster=L1_ALT; magnet=LONG_LIQ; calibration=1.0"
 }
@@ -12921,7 +12925,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-06 01:11:28
     "PLATINUM",
     "GOLD"
   ],
-  "last_tune_ts": 1796514782.9711788,
+  "last_tune_ts": 1796518600.1877093,
   "notes": "Skan 45-100% (4 poziomy) | Alerty od 58%"
 }
 
@@ -14470,36 +14474,36 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-06 01:11:28
 === module_heartbeats.json ===
 {
   "cfd_live_scanner": {
-    "ts": 1796515844.934593,
-    "time_str": "2026-12-06 01:10:44",
-    "note": "Start systemu",
+    "ts": 1796518860.220892,
+    "time_str": "2026-12-06 02:01:00",
+    "note": "Przeskanowano 41 par",
     "misses": 0,
     "restarts": 0
   },
   "fast_guardian_60s": {
-    "ts": 1796515844.940578,
-    "time_str": "2026-12-06 01:10:44",
+    "ts": 1796519264.2435758,
+    "time_str": "2026-12-06 02:07:44",
     "note": "Pozycje: 0",
     "misses": 0,
     "restarts": 0
   },
   "market_labs_30m": {
-    "ts": 1796515866.1873045,
-    "time_str": "2026-12-06 01:11:06",
+    "ts": 1796518802.5545778,
+    "time_str": "2026-12-06 02:00:02",
     "note": "Start sondy Wild/Micro",
     "misses": 0,
     "restarts": 0
   },
   "macro_pump_dump_30m": {
-    "ts": 1796515844.9351072,
-    "time_str": "2026-12-06 01:10:44",
-    "note": "Start systemu",
+    "ts": 1796518826.5212843,
+    "time_str": "2026-12-06 02:00:26",
+    "note": "Skan 140 par P&D + Ewolucja",
     "misses": 0,
     "restarts": 0
   },
   "github_sync_5m": {
-    "ts": 1796515844.9363337,
-    "time_str": "2026-12-06 01:10:44",
+    "ts": 1796519281.8237393,
+    "time_str": "2026-12-06 02:08:01",
     "note": "Cykl kontrolny 5m",
     "misses": 0,
     "restarts": 0
@@ -14697,6 +14701,56 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-06 01:11:28
     "ts": "2026-12-06 01:10:31",
     "status": "PASS",
     "summary": "QA 5.0 PRO+ | Docs:301 | 671434MB | 9/9 ETAPOW OK | Pule: 43/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+  },
+  {
+    "ts": "2026-12-06 01:13:11",
+    "status": "PASS",
+    "summary": "QA 5.0 PRO+ | Docs:301 | 671416MB | 9/9 ETAPOW OK | Pule: 43/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+  },
+  {
+    "ts": "2026-12-06 01:14:42",
+    "status": "PASS",
+    "summary": "QA 5.0 PRO+ | Docs:301 | 671410MB | 9/9 ETAPOW OK | Pule: 43/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+  },
+  {
+    "ts": "2026-12-06 01:46:57",
+    "status": "PASS",
+    "summary": "QA 5.0 PRO+ | Docs:301 | 671330MB | 9/9 ETAPOW OK | Pule: 43/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+  },
+  {
+    "ts": "2026-12-06 01:51:25",
+    "status": "PASS",
+    "summary": "QA 5.0 PRO+ | Docs:301 | 671466MB | 9/9 ETAPOW OK | Pule: 42/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+  },
+  {
+    "ts": "2026-12-06 01:57:47",
+    "status": "UNRESOLVED",
+    "error": "PyCompileError: Sorry: IndentationError: expected an indented block after 'if' statement on line 759 (crypto_pro.py, line 760)"
+  },
+  {
+    "ts": "2026-12-06 01:59:31",
+    "status": "PASS",
+    "summary": "QA 5.0 PRO+ | Docs:302 | 671440MB | 9/9 ETAPOW OK | Pule: 41/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+  },
+  {
+    "ts": "2026-12-06 02:02:17",
+    "status": "UNRESOLVED",
+    "error": "PyCompileError: Sorry: IndentationError: expected an indented block after 'if' statement on line 761 (crypto_pro.py, line 762)"
+  },
+  {
+    "ts": "2026-12-06 02:02:46",
+    "status": "UNRESOLVED",
+    "error": "RuntimeError: QA 5.0 Scope-Guard: Niezdefiniowana zmienna 'atr_v' w crypto_pro.py:761 (_scan_one_coin)!"
+  },
+  {
+    "ts": "2026-12-06 02:04:35",
+    "status": "PASS",
+    "summary": "QA 5.0 PRO+ | Docs:304 | 671429MB | 9/9 ETAPOW OK | Pule: 42/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+  },
+  {
+    "ts": "2026-12-06 02:06:23",
+    "status": "PASS",
+    "summary": "QA 5.0 PRO+ | Docs:304 | 671425MB | 9/9 ETAPOW OK | Pule: 42/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
   }
 ]
 
