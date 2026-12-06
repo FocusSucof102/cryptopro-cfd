@@ -758,7 +758,7 @@ def _scan_one_coin(args):
             side_n = "LONG" if td == 1 else "SHORT"
             ok_a, bonus_a, alpha_tag = apm.evaluate_alpha(sys.modules[__name__], sym, side_n, h1)
             win_prob = 55
-            if not ok_a: _bump_funnel_stat("6_ALPHA_GATE_REJECT"); sam.log_shadow_reject(sym, "LONG" if td == 1 else "SHORT", price, price - 1.4*atr_v if td == 1 else price + 1.4*atr_v, price + 2.8*atr_v if td == 1 else price - 2.8*atr_v, "6_ALPHA_GATE_REJECT"); return None
+            if not ok_a: _bump_funnel_stat("6_ALPHA_GATE_REJECT"); sam.log_shadow_reject(sym, "LONG" if td == 1 else "SHORT", price, price - 1.4*atr_val if td == 1 else price + 1.4*atr_val, price + 2.8*atr_val if td == 1 else price - 2.8*atr_val, "6_ALPHA_GATE_REJECT"); return None
             win_prob = min(96, max(45, win_prob + bonus_a))
             _bump_funnel_stat("4_DALEKO_RADAR")
         return ("near", {"symbol": sym, "side": "LONG" if td == 1 else "SHORT", "price": price, "dist_atr": round(dist_atr, 2), "dist_pct": round(dist_pct, 2), "eta_str": eta_str, "mom": mom, "missing": ",".join(missing) or "Blisko wybicia"})
@@ -766,6 +766,8 @@ def _scan_one_coin(args):
 
     entry, stop_dist = (price if is_trig else level), min(STOP_ATR * atr_val, (price if is_trig else level) * 0.022)
     if stop_dist < 1.2 * atr_val:
+        _bump_funnel_stat("7_STOP_DIST_TOO_TIGHT")
+        sam.log_shadow_reject(sym, "LONG" if td == 1 else "SHORT", entry, entry - td * 1.4 * atr_val, entry + td * 2.8 * atr_val, "7_STOP_DIST_TOO_TIGHT")
         return None
     stop = entry - td * stop_dist
     tp = [entry + td * k * stop_dist for k in (1, 2, 3, 4, 5)]
