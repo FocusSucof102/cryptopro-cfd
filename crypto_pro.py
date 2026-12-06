@@ -3476,21 +3476,21 @@ def cfd_live_bg_loop():
                 audit_cfd_history_1m(SHADOW_LAB_FILE)
                 new_hits = [
                     x for x in new_hits
-                    if x.get("win_prob", 0) >= 45 and x.get("price_ok", False)
+                    if x.get("win_prob", 0) >= 45
                 ]
                 eligible_hits, blocked_hits = apply_correlation_guard(new_hits)
                 summary_hits = eligible_hits + blocked_hits
                 alert_hits = [
                     hit for hit in eligible_hits
-                    if hit.get("win_prob", 0) >= min_p_l
+                    if hit.get("win_prob", 0) >= min_p_l and hit.get("price_ok", False)
                 ]
                 for hit in eligible_hits:
                     hit["macro_threshold_blocked"] = hit.get("win_prob", 0) < min_p_l
                 raw_counts = {"A": cnt_a, "B": cnt_b, "C": cnt_c}
-                summary_table = build_tg_sector_summary_table(summary_hits, len(top_cfd), raw_counts)
                 LATEST["hits"] = raw_hits
                 near_hits.sort(key=lambda x: x.get("dist_atr", 99))
                 LATEST["near"] = near_hits[:8]
+                summary_table = build_tg_sector_summary_table(summary_hits, len(top_cfd), raw_counts)
                 LATEST["time"] = datetime.now().strftime("%H:%M:%S (LIVE CFD)")
                 LATEST["exchange"] = "BITGET"
                 LATEST["ts"] = datetime.now().strftime("%H:%M:%S (LIVE CFD)")
