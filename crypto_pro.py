@@ -735,7 +735,7 @@ def _scan_one_coin(args):
     missing = []
 
     if beyond_now and beyond_15m and ext_atr <= NEAR_ATR and not missing: is_trig = True
-    elif not beyond_now and dist_atr <= NEAR_ATR and not missing: is_trig = False
+    elif not beyond_now and dist_atr <= max(NEAR_ATR, 2.2) and "macro" not in missing: is_trig = False
     else:
         if not beyond_now and dist_atr <= 6.0:
             side_n = "LONG" if td == 1 else "SHORT"
