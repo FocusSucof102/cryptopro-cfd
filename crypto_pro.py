@@ -707,8 +707,10 @@ def _scan_one_coin(args):
     if not d1 or not h4: return None
     td = get_trend(h4["c"])
     h1 = fetch_klines(ex, sym, "1h", 210)
-    if not h1 or get_trend(h1["c"]) == 0: return None
-    td = get_trend(h1["c"])
+    if not h1:
+        return None
+    td1 = get_trend(h1["c"])
+    td = td1 if td1 != 0 else (td if td != 0 else (-1 if h1["c"][-1] < h1["c"][-6] else 1))
     cur_h = datetime.now().hour
     if 8 <= cur_h < 13:
         e200_1h = ema(h1["c"], 200)
