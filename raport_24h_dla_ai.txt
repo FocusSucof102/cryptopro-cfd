@@ -1,12 +1,12 @@
 === PODSUMOWANIE PO LUDZKU (DLA CIEBIE) ===
-Stan techniczny — 100% sprawny? TAK — Canary Test przeszedł; Canary Test: 00:02 UTC; QA: PASS, nierozwiązane: 0.
+Stan techniczny — 100% sprawny? TAK — Canary Test przeszedł; Canary Test: 00:10 UTC; QA: PASS, nierozwiązane: 0.
 Pogoda na rynku: rynek boczny/konsolidacja (CHOP_RANGE); mnożnik stawki 0.85x.
-Turniej: prowadzi MUTANT_EXPLORER (929 rozlicz.); mutant 929/25 transakcji do awansu.
+Turniej: prowadzi MUTANT_EXPLORER (930 rozlicz.); mutant 930/25 transakcji do awansu.
 Samouczenie: brak danych (brak pliku).
 Sesje: najlepsza Azja (00-07) (+20.55R); najsłabsza Londyn (08-13) (-3.75R).
 
 # 🧠 PEŁNA CZARNA SKRZYNKA 24H DO DOGŁĘBNEJ ANALIZY AI
-Okres: 2026-11-22 22:41:59 -> 2026-12-06 01:07:51
+Okres: 2026-11-22 22:41:59 -> 2026-12-06 01:11:28
 
 === ANALITYKA SESJI DOBOWYCH ===
 {
@@ -76,7 +76,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-06 01:07:51
     "losses": 0,
     "label": "Quantum Wave Interference"
   },
-  "last_learn": "2026-12-06 01:03"
+  "last_learn": "2026-12-06 01:09"
 }
 
 === nzt_synapses.json ===
@@ -94,13 +94,13 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-06 01:07:51
   "side_bias": "BOTH",
   "net_r": 29.55,
   "samples": 45,
-  "ts": "2026-12-06 01:03"
+  "ts": "2026-12-06 01:09"
 }
 
 === evolution_tournament.json ===
 {
   "schema_version": 1,
-  "updated_at_utc": "2026-12-06T00:02:32.802248+00:00",
+  "updated_at_utc": "2026-12-06T00:11:05.796427+00:00",
   "leader": "MUTANT_EXPLORER",
   "active_weights": {
     "CHAMPION_LIVE": 0.9,
@@ -110,16 +110,16 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-06 01:07:51
     "MUTANT_EXPLORER": 1.1
   },
   "last_prices": {
-    "BTCUSDT": 43260.7,
-    "ETHUSDT": 1336.61,
-    "SOXLUSDT": 37.93,
+    "BTCUSDT": 43077.3,
+    "ETHUSDT": 1332.31,
+    "SOXLUSDT": 37.72,
     "XAUUSDT": 3791.82,
-    "ZECUSDT": 832.0,
+    "ZECUSDT": 831.95,
     "TSLAUSDT": 406.84,
     "ANTUSDT": 128.64,
     "SKHYNIXUSDT": 961.71,
-    "SOXSUSDT": 46.956,
-    "NVDAUSDT": 133.94,
+    "SOXSUSDT": 47.197,
+    "NVDAUSDT": 133.91,
     "MVLLUSDT": 8.99,
     "AMZNUSDT": 265.05,
     "LITEUSDT": 583.66,
@@ -221,10 +221,10 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-06 01:07:51
     "MANTAUSDT": 0.03112,
     "CRMUSDT": 173.37,
     "JTOUSDT": 0.1548,
-    "SOLUSDT": 56.833,
+    "SOLUSDT": 56.644,
     "XPLUSDT": 0.02513,
     "BILLUSDT": 0.003454,
-    "APEUSDT": 0.0337,
+    "APEUSDT": 0.0335,
     "AMDLUSDT": 36.069,
     "QNTSTOCKUSDT": 54.352,
     "1000BONKUSDT": 0.002072,
@@ -255,9 +255,9 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-06 01:07:51
     "FLOKIUSDT": 1.35e-05,
     "RAYUSDT": 1.0468,
     "APRUSDT": 0.028,
-    "XRPUSDT": 0.7405,
-    "ONDOUSDT": 0.245,
-    "AVAXUSDT": 5.382,
+    "XRPUSDT": 0.7368,
+    "ONDOUSDT": 0.2236,
+    "AVAXUSDT": 5.375,
     "BCHUSDT": 155.5,
     "XLMUSDT": 0.11211,
     "COPPERUSDT": 5.667,
@@ -265,7 +265,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-06 01:07:51
     "LTCUSDT": 32.02,
     "BARDUSDT": 0.0674,
     "PENDLEUSDT": 0.9531,
-    "ARBUSDT": 0.10215,
+    "ARBUSDT": 0.10183,
     "ENSUSDT": 2.769,
     "AAVEUSDT": 76.37,
     "OPGUSDT": 0.137,
@@ -296,16 +296,16 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-06 01:07:51
     "MOVEUSDT": 0.003522,
     "LSKUSDT": 0.116,
     "STABLEUSDT": 0.01912,
-    "EVAAUSDT": 0.4295,
+    "EVAAUSDT": 0.4184,
     "SPACEUSDT": 0.006033,
     "STONKUSDT": 0.04361,
     "STRCUSDT": 92.4,
-    "ETHFIUSDT": 0.374,
+    "ETHFIUSDT": 0.372,
     "CRDOUSDT": 102.77,
     "STXUSDT": 0.221,
     "MORPHOUSDT": 1.275,
     "UNIUSDT": 4.035,
-    "RAVEUSDT": 0.06229,
+    "RAVEUSDT": 0.06232,
     "PANWUSDT": 466.25,
     "CRWDUSDT": 265.98,
     "ASTSUSDT": 27.28,
@@ -329,15 +329,15 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-06 01:07:51
     "HUMAUSDT": 0.00503,
     "FILUSDT": 0.3908,
     "BSBUSDT": 0.05009,
-    "SHIBUSDT": 3.009e-06,
+    "SHIBUSDT": 3.004e-06,
     "MOVRUSDT": 0.6203,
-    "CYPHUSDT": 1.7717,
+    "CYPHUSDT": 1.7749,
     "HOMEUSDT": 0.003165,
     "ASMLUSDT": 1312.65,
     "SAMSUNGUSDT": 145.73,
     "ZHIPUUSDT": 44.92,
     "FIGHTUSDT": 0.021239,
-    "MRVLUSDT": 150.31,
+    "MRVLUSDT": 149.99,
     "BNCUSDT": 2.4339,
     "BITOUSDT": 11.845,
     "JCTUSDT": 0.00076,
@@ -349,7 +349,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-06 01:07:51
     "KAIAUSDT": 0.02387,
     "SUSHIUSDT": 0.117,
     "GWEIUSDT": 0.009,
-    "HYPEUSDT": 59.049,
+    "HYPEUSDT": 58.935,
     "AMATUSDT": 320.24,
     "OUSDT": 0.9458,
     "BZUSDT": 91.42,
@@ -362,7 +362,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-06 01:07:51
     "INTCUSDT": 57.01,
     "ZETAUSDT": 0.0294,
     "FARTCOINUSDT": 0.05456,
-    "POWERUSDT": 0.06704,
+    "POWERUSDT": 0.0653,
     "ALLOUSDT": 0.09246,
     "DOGEUSDT": 0.04413,
     "UNITREEUSDT": 108.07,
@@ -574,18 +574,6 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-06 01:07:51
           "win_prob": 55.0,
           "risk_weight": 1.0
         },
-        "HUMAUSDT": {
-          "symbol": "HUMAUSDT",
-          "side": "LONG",
-          "entry": 0.00502,
-          "stop": 0.0049447,
-          "tp1": 0.0050953000000000005,
-          "risk_distance": 7.53e-05,
-          "opened_at_utc": "2026-12-05T18:37:10.618325+00:00",
-          "source": "MICRO",
-          "win_prob": 55.0,
-          "risk_weight": 1.0
-        },
         "LTCUSDT": {
           "symbol": "LTCUSDT",
           "side": "LONG",
@@ -633,21 +621,21 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-06 01:07:51
           "source": "WILD",
           "win_prob": 55.0,
           "risk_weight": 1.0
+        },
+        "ONDOUSDT": {
+          "symbol": "ONDOUSDT",
+          "side": "LONG",
+          "entry": 0.2237,
+          "stop": 0.2203445,
+          "tp1": 0.22705550000000002,
+          "risk_distance": 0.0033555,
+          "opened_at_utc": "2026-12-06T00:08:33.537972+00:00",
+          "source": "WILD",
+          "win_prob": 55.0,
+          "risk_weight": 1.0
         }
       },
       "closed_trades": [
-        {
-          "symbol": "PIUSDT",
-          "side": "LONG",
-          "entry": 0.04686,
-          "exit": 0.04759,
-          "gross_r": 1.0,
-          "net_r": 0.93,
-          "weighted_net_r": 0.93,
-          "close_reason": "TP1",
-          "closed_at_utc": "2026-12-03T06:22:14.033207+00:00",
-          "source": "MICRO"
-        },
         {
           "symbol": "MARSCOINUSDT",
           "side": "LONG",
@@ -6635,11 +6623,23 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-06 01:07:51
           "close_reason": "TP1",
           "closed_at_utc": "2026-12-06T00:02:32.801757+00:00",
           "source": "WILD"
+        },
+        {
+          "symbol": "HUMAUSDT",
+          "side": "LONG",
+          "entry": 0.00502,
+          "exit": 0.0051,
+          "gross_r": 1.0,
+          "net_r": 0.93,
+          "weighted_net_r": 0.93,
+          "close_reason": "TP1",
+          "closed_at_utc": "2026-12-06T00:08:33.537711+00:00",
+          "source": "MICRO"
         }
       ],
-      "resolved_count": 688,
-      "net_r": -2.16,
-      "weighted_net_r": -2.16
+      "resolved_count": 689,
+      "net_r": -1.23,
+      "weighted_net_r": -1.23
     },
     "MUTANT_EXPLORER": {
       "open_positions": {
@@ -6859,18 +6859,6 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-06 01:07:51
           "win_prob": 55.0,
           "risk_weight": 1.1
         },
-        "EVAAUSDT": {
-          "symbol": "EVAAUSDT",
-          "side": "LONG",
-          "entry": 0.4295,
-          "stop": 0.4230575,
-          "tp1": 0.4359425,
-          "risk_distance": 0.0064424999999999994,
-          "opened_at_utc": "2026-12-06T00:02:32.802093+00:00",
-          "source": "TOP60",
-          "win_prob": 55.0,
-          "risk_weight": 1.1
-        },
         "SHIBUSDT": {
           "symbol": "SHIBUSDT",
           "side": "SHORT",
@@ -6882,21 +6870,21 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-06 01:07:51
           "source": "WILD",
           "win_prob": 55.0,
           "risk_weight": 1.1
+        },
+        "EVAAUSDT": {
+          "symbol": "EVAAUSDT",
+          "side": "LONG",
+          "entry": 0.4164,
+          "stop": 0.410154,
+          "tp1": 0.42264599999999997,
+          "risk_distance": 0.006246,
+          "opened_at_utc": "2026-12-06T00:08:33.537875+00:00",
+          "source": "TOP60",
+          "win_prob": 55.0,
+          "risk_weight": 1.1
         }
       },
       "closed_trades": [
-        {
-          "symbol": "WLFIUSDT",
-          "side": "LONG",
-          "entry": 0.01054,
-          "exit": 0.01072,
-          "gross_r": 1.0,
-          "net_r": 0.93,
-          "weighted_net_r": 1.023,
-          "close_reason": "TP1",
-          "closed_at_utc": "2026-12-04T06:44:34.993936+00:00",
-          "source": "WILD"
-        },
         {
           "symbol": "NIGHTUSDT",
           "side": "SHORT",
@@ -12884,11 +12872,23 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-06 01:07:51
           "close_reason": "TP1",
           "closed_at_utc": "2026-12-06T00:02:32.801886+00:00",
           "source": "WILD"
+        },
+        {
+          "symbol": "EVAAUSDT",
+          "side": "LONG",
+          "entry": 0.4295,
+          "exit": 0.4164,
+          "gross_r": -1.0,
+          "net_r": -1.07,
+          "weighted_net_r": -1.177,
+          "close_reason": "SL",
+          "closed_at_utc": "2026-12-06T00:08:33.537775+00:00",
+          "source": "TOP60"
         }
       ],
-      "resolved_count": 929,
-      "net_r": -68.03,
-      "weighted_net_r": -74.776
+      "resolved_count": 930,
+      "net_r": -69.1,
+      "weighted_net_r": -75.953
     }
   }
 }
@@ -12897,7 +12897,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-06 01:07:51
 === market_regime_state.json ===
 {
   "regime": "CHOP_RANGE",
-  "confidence": 0.5523,
+  "confidence": 0.5245,
   "bias": "NEUTRAL",
   "risk_multiplier": 0.85,
   "notes": "Breadth and BTC momentum do not confirm a directional trend."
@@ -12906,7 +12906,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-06 01:07:51
 
 === canary_state.json ===
 {
-  "last_run_ts": 1796515336.7609987,
+  "last_run_ts": 1796515844.9409878,
   "ok": true,
   "details": "SYNTH_CANARY_USDT: PASS; regime=CHOP_RANGE; vpin=0.5; slippage=0.098995%; corr=0.998261; kelly=1.2654; cluster=L1_ALT; magnet=LONG_LIQ; calibration=1.0"
 }
@@ -14470,36 +14470,36 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-06 01:07:51
 === module_heartbeats.json ===
 {
   "cfd_live_scanner": {
-    "ts": 1796515406.196458,
-    "time_str": "2026-12-06 01:03:26",
-    "note": "Przeskanowano 45 par",
+    "ts": 1796515844.934593,
+    "time_str": "2026-12-06 01:10:44",
+    "note": "Start systemu",
     "misses": 0,
     "restarts": 0
   },
   "fast_guardian_60s": {
-    "ts": 1796515664.500916,
-    "time_str": "2026-12-06 01:07:44",
+    "ts": 1796515844.940578,
+    "time_str": "2026-12-06 01:10:44",
     "note": "Pozycje: 0",
     "misses": 0,
     "restarts": 0
   },
   "market_labs_30m": {
-    "ts": 1796515353.2593334,
-    "time_str": "2026-12-06 01:02:33",
+    "ts": 1796515866.1873045,
+    "time_str": "2026-12-06 01:11:06",
     "note": "Start sondy Wild/Micro",
     "misses": 0,
     "restarts": 0
   },
   "macro_pump_dump_30m": {
-    "ts": 1796515380.4290342,
-    "time_str": "2026-12-06 01:03:00",
-    "note": "Skan 140 par P&D + Ewolucja",
+    "ts": 1796515844.9351072,
+    "time_str": "2026-12-06 01:10:44",
+    "note": "Start systemu",
     "misses": 0,
     "restarts": 0
   },
   "github_sync_5m": {
-    "ts": 1796515640.8876953,
-    "time_str": "2026-12-06 01:07:20",
+    "ts": 1796515844.9363337,
+    "time_str": "2026-12-06 01:10:44",
     "note": "Cykl kontrolny 5m",
     "misses": 0,
     "restarts": 0
@@ -14692,6 +14692,11 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-06 01:07:51
     "ts": "2026-12-03 20:23:06",
     "status": "PASS",
     "summary": "QA 5.0 PRO+ | Docs:301 | 672810MB | 9/9 ETAPOW OK | Pule: 56/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+  },
+  {
+    "ts": "2026-12-06 01:10:31",
+    "status": "PASS",
+    "summary": "QA 5.0 PRO+ | Docs:301 | 671434MB | 9/9 ETAPOW OK | Pule: 43/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
   }
 ]
 
