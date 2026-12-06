@@ -228,5 +228,15 @@
     "ts": "2026-12-06 02:02:46",
     "status": "UNRESOLVED",
     "error": "RuntimeError: QA 5.0 Scope-Guard: Niezdefiniowana zmienna 'atr_v' w crypto_pro.py:761 (_scan_one_coin)!"
+  },
+  {
+    "ts": "2026-12-06 02:04:35",
+    "status": "PASS",
+    "summary": "QA 5.0 PRO+ | Docs:304 | 671429MB | 9/9 ETAPOW OK | Pule: 42/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+  },
+  {
+    "ts": "2026-12-06 02:06:23",
+    "status": "PASS",
+    "summary": "QA 5.0 PRO+ | Docs:304 | 671425MB | 9/9 ETAPOW OK | Pule: 42/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
   }
 ]
