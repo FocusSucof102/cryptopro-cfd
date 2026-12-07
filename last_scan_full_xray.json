@@ -1,0 +1,13 @@
+{
+  "ts": "2026-12-07 21:47:33",
+  "scanned_count": 0,
+  "thresholds": {
+    "NEAR_ATR": 1.8,
+    "ADX_MIN": 20,
+    "VOL_MULT": 1.5,
+    "STOP_ATR": 1.4,
+    "LEVEL_CANDLES": 48
+  },
+  "hits_full": [],
+  "near_full": []
+}
