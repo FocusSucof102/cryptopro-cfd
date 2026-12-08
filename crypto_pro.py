@@ -1,3 +1,4 @@
+import tradfi_scanner_mod as tsm
 import asset_catalog_mod as acm
 import shadow_audit_mod as sam
 import risk_guard_mod as rgm
@@ -756,7 +757,7 @@ def _scan_one_coin(args):
         return None
     d1 = fetch_klines(ex, sym, "1d", 220)
     h4 = fetch_klines(ex, sym, "4h", 80)
-    if not d1 or not h4: return None
+    if not d1 or not h4: _bump_funnel_stat("1_NO_1D_4H_DATA"); return None
     td = get_trend(h4["c"])
     h1 = fetch_klines(ex, sym, "1h", 210)
     if not h1:
@@ -770,7 +771,7 @@ def _scan_one_coin(args):
             if (td == 1 and h1["c"][-1] < e200_1h[-1]) or (td == -1 and h1["c"][-1] > e200_1h[-1]):
                 return None
     m15 = fetch_klines(ex, sym, "15m", 70)
-    if not m15: return None
+    if not m15: _bump_funnel_stat("1_NO_15M_DATA"); return None
 
     i = len(h1["c"]) - 1
     a_vals = atr(h1["h"], h1["l"], h1["c"]); atr_val = a_vals[i]
@@ -786,8 +787,8 @@ def _scan_one_coin(args):
     f_vals = {"adx": adx_v[i] >= ADX_MIN, "vol": h1["v"][i] >= VOL_MULT * mean(h1["v"][i - 20:i]), "macro": (d1["c"][-1] > e200[-1]) == (td == 1)}
     missing = []
 
-    if beyond_now and beyond_15m and ext_atr <= NEAR_ATR and not missing: is_trig = True
-    elif not beyond_now and dist_atr <= max(NEAR_ATR, 2.2) and "macro" not in missing: is_trig = False
+    if beyond_now and beyond_15m and ext_atr <= 2.8 and not missing: is_trig = True
+    elif not beyond_now and dist_atr <= 2.5: is_trig = False
     else:
         if not beyond_now and dist_atr <= 6.0:
             side_n = "LONG" if td == 1 else "SHORT"
@@ -829,7 +830,7 @@ def _scan_one_coin(args):
         )
         slippage_check = quant_arsenal_mod.check_orderbook_slippage(depth_usdt, notional)
         if not slippage_check["allowed"]:
-            return None
+            _bump_funnel_stat("8_ORDERBOOK_SLIPPAGE"); return None
     except (AttributeError, IndexError, KeyError, TypeError, ValueError, ZeroDivisionError) as err:
         print(f"ORDERBOOK_SLIPPAGE_ERR {sym}: {err}", flush=True)
         return None
@@ -839,7 +840,7 @@ def _scan_one_coin(args):
         projected_positions.append({"symbol": sym, "risk": qty * r_unit})
         cluster_check = cluster_liquidation_mod.check_cluster_risk_cap(sym, projected_positions)
         if not cluster_check["allowed"]:
-            return None
+            _bump_funnel_stat("9_CLUSTER_RISK_CAP"); return None
     except (AttributeError, OSError, TypeError, ValueError) as err:
         print(f"CLUSTER_RISK_ERR {sym}: {err}", flush=True)
         return None
@@ -1240,8 +1241,7 @@ def build_tg_sector_summary_table(hits, total_scanned, raw_counts):
             neta = str(nr.get("eta_str", "?"))[:6]
             ndst = f"{nr.get('dist_atr', 0):.1f}A"
             table_lines.append(f"{nsym:<7} | DALEKO | {ndir:<5} | {ndst:>4} | ETA:{neta} (Wazn:2h)")
-    tradfi_txt = acm.format_tradfi_telegram_block()
-    return "<pre>\n" + "\n".join(table_lines) + "\n</pre>\n" + summary + tradfi_txt
+    return "<pre>\n" + "\n".join(table_lines) + "\n</pre>\n" + summary
 
 def run_full_scan(show_term=False, tg_mid=None):
     """Realizuje logike: run full scan. Parametry: show_term, tg_mid."""
@@ -1853,7 +1853,8 @@ def tg_menu(cid=None, tok=None, notice=""):
         [{"text": "📜 Backtest do dziś", "callback_data": "bt_menu"}, {"text": "📊 Historia CSV", "callback_data": "csv"}],
         [{"text": "🩺 Diagnoza Konta", "callback_data": "doc_rep"}, {"text": "🚀 Pump & Dump", "callback_data": "scan_pd"}],
         [{"text": "📊 Raport 24H Teraz", "callback_data": "force_r24"}, {"text": "📦 Paczka Archiwum (ZIP)", "callback_data": "send_archive_zip"}],
-        [{"text": "🎭 Demo Okazji", "callback_data": "demo_preview"}, {"text": "📜 Eksport Kodu (TXT)", "callback_data": "export_all_code"}]
+        [{"text": "🏛️ Rynki TradFi", "callback_data": "scan_tradfi"}, {"text": "🎭 Demo Okazji", "callback_data": "demo_preview"}],
+        [{"text": "📜 Eksport Kodu (TXT)", "callback_data": "export_all_code"}]
     ]}
     head = f"{notice}\n\n" if notice else ""
     txt = f"{head}⚡ <b>PANEL CFD PRO (BITGET FUTURES / CFD)</b>\n{btc_lbl}\n{sess_lbl}\n<i>Gotowy do pracy — wybierz akcje:</i>"
@@ -2845,6 +2846,10 @@ def tg_listener():
                     elif cb == "clear_cfd_hist":
                         if os.path.exists(CFD_HIST_FILE): os.remove(CFD_HIST_FILE)
                         send_telegram("🗑️ <b>Historia trafien Live CFD zostala wyczyszczona!</b>")
+                    elif cb == "scan_tradfi":
+                        send_telegram("🏛️ <b>Skanuję osobny dział: Surowce, Indeksy/ETF, Tech/AI oraz Krypto-Spółki...</b>")
+                        rep_tf = tsm.run_tradfi_dedicated_scan(sys.modules[__name__], acm)
+                        requests.post(tg_url(tok, "sendMessage"), json={"chat_id": cid, "text": rep_tf[:4000], "parse_mode": "HTML"}, timeout=15)
                     elif cb == "export_all_code":
                         import glob as _gb
                         cname = "caly_kod_projektu.txt"
