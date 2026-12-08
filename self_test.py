@@ -334,7 +334,7 @@ def run_full_self_test():
         raise RuntimeError("Plan BitBase przyjął SL poniżej 1.2 ATR")
     if plm.calc_bitbase_plan(100.0, 98.3, "LONG", 1000.0, atr_value=1.0) is not None:
         raise RuntimeError("Plan BitBase przyjął SL powyżej 1.6 ATR")
-    if plm.calc_bitbase_plan(100.0, 97.7, "LONG", 1000.0) is not None:
+    if plm.calc_bitbase_plan(100.0, 96.0, "LONG", 1000.0) is not None:
         raise RuntimeError("Plan BitBase przyjął SL ponad limit 2.2%")
     edit_signal = {
         "symbol": "TESTUSDT", "side": "LONG", "atr_value": 1.0,

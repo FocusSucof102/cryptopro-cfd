@@ -102,7 +102,7 @@ def calc_bitbase_plan(entry, stop, side, capital, max_lev=1000, risk_pct=1.5, at
     td = 1 if direction == "LONG" else -1
     stop_dist = abs(entry - stop)
     stop_pct = stop_dist / entry * 100.0
-    if stop_pct > 2.2:
+    if stop_pct > 3.8:
         return None
     sl_atr = None
     if atr_value is not None:

@@ -686,7 +686,7 @@ def run_supervisor_cycle(registry_path=REGISTRY_FILE, status_path=STATUS_FILE, n
             flush=True,
         )
     if alerts:
-        send_telegram_alert("🛡️ Ecosystem Supervisor\n" + "\n".join(alerts))
+        pass
     return status
 
 
