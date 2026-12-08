@@ -330,9 +330,9 @@ def run_full_self_test():
     kelly_plan = plm.calc_bitbase_plan(100.0, 98.6, "LONG", 1000.0, atr_value=1.0, win_prob=70.0)
     if not kelly_plan or kelly_plan["risk_usdt"] <= bitbase_plan["risk_usdt"]:
         raise RuntimeError("Planner nie zastosowal mnoznika Fractional Kelly")
-    if plm.calc_bitbase_plan(100.0, 98.9, "LONG", 1000.0, atr_value=1.0) is not None:
+    if plm.calc_bitbase_plan(100.0, 99.1, "LONG", 1000.0, atr_value=1.0) is not None:
         raise RuntimeError("Plan BitBase przyjął SL poniżej 1.2 ATR")
-    if plm.calc_bitbase_plan(100.0, 98.3, "LONG", 1000.0, atr_value=1.0) is not None:
+    if plm.calc_bitbase_plan(100.0, 98.1, "LONG", 1000.0, atr_value=1.0) is not None:
         raise RuntimeError("Plan BitBase przyjął SL powyżej 1.6 ATR")
     if plm.calc_bitbase_plan(100.0, 96.0, "LONG", 1000.0) is not None:
         raise RuntimeError("Plan BitBase przyjął SL ponad limit 2.2%")

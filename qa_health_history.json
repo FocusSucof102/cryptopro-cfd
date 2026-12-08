@@ -363,5 +363,10 @@
     "ts": "2026-12-08 13:37:28",
     "status": "UNRESOLVED",
     "error": "RuntimeError: Plan BitBase przyj\u0105\u0142 SL poni\u017cej 1.2 ATR"
+  },
+  {
+    "ts": "2026-12-08 16:05:48",
+    "status": "UNRESOLVED",
+    "error": "KeyError: 't'"
   }
 ]
