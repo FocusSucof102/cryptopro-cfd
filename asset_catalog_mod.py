@@ -67,6 +67,7 @@ TRADFI_CATALOG = {
     "IBITUSDT": ("KRYPTO-SPOLKI & INNE", "BlackRock Bitcoin ETF"),
     "TSLAUSDT": ("KRYPTO-SPOLKI & INNE", "Tesla Inc. (EV / AI)"),
     "TSLLUSDT": ("KRYPTO-SPOLKI & INNE", "Tesla 2x Long"),
+    "SPCXBUSDT": ("KRYPTO-SPOLKI & INNE", "SpaceX BitBase (Kosmos)"),
     "SPCXUSDT": ("KRYPTO-SPOLKI & INNE", "SpaceX (Kosmos / Starlink)"),
     "ASTSUSDT": ("KRYPTO-SPOLKI & INNE", "AST SpaceMobile"),
     "BABAUSDT": ("KRYPTO-SPOLKI & INNE", "Alibaba Group"),

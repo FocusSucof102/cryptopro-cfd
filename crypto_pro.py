@@ -788,7 +788,7 @@ def _scan_one_coin(args):
     missing = []
 
     if beyond_now and beyond_15m and ext_atr <= 2.8 and not missing: is_trig = True
-    elif (not beyond_now and dist_atr <= 2.8) or (beyond_now and ext_atr <= 3.0): is_trig = False
+    elif (not beyond_now and dist_atr <= 3.2) or (beyond_now and ext_atr <= 3.2): is_trig = False
     else:
         if not beyond_now and dist_atr <= 6.0:
             side_n = "LONG" if td == 1 else "SHORT"
