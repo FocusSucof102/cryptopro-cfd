@@ -2835,16 +2835,20 @@ def tg_listener():
                         if os.path.exists(CFD_HIST_FILE): os.remove(CFD_HIST_FILE)
                         send_telegram("🗑️ <b>Historia trafien Live CFD zostala wyczyszczona!</b>")
                     elif cb == "send_archive_zip":
-                        import zipfile
-                        zname = "archiwum_postepu_ai.zip"
-                        with zipfile.ZipFile(zname, "w", zipfile.ZIP_DEFLATED) as zf:
-                            for fn in ("raport_24h_dla_ai.txt", "funnel_stats.json", "shadow_rejects.jsonl", "forecast_ledger.json", "evolution_tournament.json", "tuner_state.json", "module_heartbeats.json", "qa_health_history.json", "last_scan_full_xray.json"):
-                                if os.path.exists(fn): zf.write(fn)
-                            if os.path.isdir("archive_reports"):
-                                for af in sorted(os.listdir("archive_reports"))[-30:]:
-                                    zf.write(os.path.join("archive_reports", af))
+                        zname = "archiwum_postepu_ai.txt"
+                        parts = []
+                        for fn in ("raport_24h_dla_ai.txt", "funnel_stats.json", "shadow_rejects.jsonl", "forecast_ledger.json", "evolution_tournament.json", "tuner_state.json", "module_heartbeats.json", "qa_health_history.json", "last_scan_full_xray.json"):
+                            if os.path.exists(fn):
+                                parts.append(f"=== {fn} ===\n" + open(fn, encoding="utf-8", errors="ignore").read())
+                        if os.path.isdir("archive_reports"):
+                            for af in sorted(os.listdir("archive_reports"))[-15:]:
+                                parts.append(f"=== archive_reports/{af} ===\n" + open(os.path.join("archive_reports", af), encoding="utf-8", errors="ignore").read())
+                        full_arch = "\n\n".join(parts)
+                        open(zname, "w", encoding="utf-8").write(full_arch)
+                        try: open("/storage/emulated/0/Download/" + zname, "w", encoding="utf-8").write(full_arch)
+                        except Exception: pass
                         with open(zname, "rb") as zf_bin:
-                            requests.post(tg_url(tok, "sendDocument"), data={"chat_id": cid, "caption": "📦 Pelna paczka archiwum i postepu w czasie (gotowa do analizy AI)"}, files={"document": zf_bin}, timeout=20)
+                            requests.post(tg_url(tok, "sendDocument"), data={"chat_id": cid, "caption": "📦 Pelne archiwum postepu w formacie TXT (widoczne w Dodaj plik!)"}, files={"document": zf_bin}, timeout=20)
                     elif cb == "force_r24":
                         r24.check_and_build_24h_report(sys.modules[__name__], force=True)
                     elif cb == "doc_rep":
