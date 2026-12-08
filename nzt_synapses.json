@@ -1,224 +1,8 @@
 {
-  "iq_cycles": 118,
+  "iq_cycles": 122,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
-    {
-      "sym": "BTCUSDT",
-      "side": "SHORT",
-      "price": 46481.2,
-      "stop": 47303.22971854761,
-      "blocked_by": "KNN",
-      "ts": 1796742619.4281323,
-      "time_str": "08.12 16:10"
-    },
-    {
-      "sym": "ETHUSDT",
-      "side": "SHORT",
-      "price": 1413.78,
-      "stop": 1438.1292826076544,
-      "blocked_by": "KNN",
-      "ts": 1796742620.7350852,
-      "time_str": "08.12 16:10"
-    },
-    {
-      "sym": "SOLUSDT",
-      "side": "SHORT",
-      "price": 58.64,
-      "stop": 59.66338893801052,
-      "blocked_by": "KNN",
-      "ts": 1796742622.2410896,
-      "time_str": "08.12 16:10"
-    },
-    {
-      "sym": "DRAMUSDT",
-      "side": "SHORT",
-      "price": 39.02,
-      "stop": 39.64361871654651,
-      "blocked_by": "KNN",
-      "ts": 1796742624.901393,
-      "time_str": "08.12 16:10"
-    },
-    {
-      "sym": "DOGEUSDT",
-      "side": "SHORT",
-      "price": 0.04797,
-      "stop": 0.04873513438147951,
-      "blocked_by": "KNN",
-      "ts": 1796742625.3579779,
-      "time_str": "08.12 16:10"
-    },
-    {
-      "sym": "ADAUSDT",
-      "side": "SHORT",
-      "price": 0.1276,
-      "stop": 0.129392328593831,
-      "blocked_by": "KNN",
-      "ts": 1796742626.9052079,
-      "time_str": "08.12 16:10"
-    },
-    {
-      "sym": "XRPUSDT",
-      "side": "SHORT",
-      "price": 0.7804,
-      "stop": 0.7930273025173892,
-      "blocked_by": "KNN",
-      "ts": 1796742628.0744052,
-      "time_str": "08.12 16:10"
-    },
-    {
-      "sym": "SUIUSDT",
-      "side": "SHORT",
-      "price": 0.5771,
-      "stop": 0.5868087438798886,
-      "blocked_by": "KNN",
-      "ts": 1796742629.377967,
-      "time_str": "08.12 16:10"
-    },
-    {
-      "sym": "BNBUSDT",
-      "side": "SHORT",
-      "price": 438.3,
-      "stop": 444.47839155629674,
-      "blocked_by": "KNN",
-      "ts": 1796742631.955843,
-      "time_str": "08.12 16:10"
-    },
-    {
-      "sym": "WLDUSDT",
-      "side": "SHORT",
-      "price": 0.2007,
-      "stop": 0.20401193682714516,
-      "blocked_by": "KNN",
-      "ts": 1796742633.4779956,
-      "time_str": "08.12 16:10"
-    },
-    {
-      "sym": "ZHONGJIUSDT",
-      "side": "SHORT",
-      "price": 62.83,
-      "stop": 63.949402288999416,
-      "blocked_by": "KNN",
-      "ts": 1796742633.513096,
-      "time_str": "08.12 16:10"
-    },
-    {
-      "sym": "NATGASUSDT",
-      "side": "SHORT",
-      "price": 3.392,
-      "stop": 3.434075111257679,
-      "blocked_by": "KNN",
-      "ts": 1796743612.3141632,
-      "time_str": "08.12 16:26"
-    },
-    {
-      "sym": "SOLUSDT",
-      "side": "SHORT",
-      "price": 58.525,
-      "stop": 59.5260397617855,
-      "blocked_by": "KNN",
-      "ts": 1796746249.3319263,
-      "time_str": "08.12 17:10"
-    },
-    {
-      "sym": "BTCUSDT",
-      "side": "SHORT",
-      "price": 46350.0,
-      "stop": 47162.34334180612,
-      "blocked_by": "KNN",
-      "ts": 1796746252.0885596,
-      "time_str": "08.12 17:10"
-    },
-    {
-      "sym": "XRPUSDT",
-      "side": "SHORT",
-      "price": 0.7814,
-      "stop": 0.7937582097130133,
-      "blocked_by": "KNN",
-      "ts": 1796746252.4359286,
-      "time_str": "08.12 17:10"
-    },
-    {
-      "sym": "ETHUSDT",
-      "side": "SHORT",
-      "price": 1409.73,
-      "stop": 1433.6034776988688,
-      "blocked_by": "KNN",
-      "ts": 1796746255.4005435,
-      "time_str": "08.12 17:10"
-    },
-    {
-      "sym": "DRAMUSDT",
-      "side": "SHORT",
-      "price": 39.12,
-      "stop": 39.74843167743022,
-      "blocked_by": "KNN",
-      "ts": 1796746255.6113389,
-      "time_str": "08.12 17:10"
-    },
-    {
-      "sym": "DOGEUSDT",
-      "side": "SHORT",
-      "price": 0.04789,
-      "stop": 0.04861741052368008,
-      "blocked_by": "KNN",
-      "ts": 1796746255.8196974,
-      "time_str": "08.12 17:10"
-    },
-    {
-      "sym": "SUIUSDT",
-      "side": "SHORT",
-      "price": 0.5771,
-      "stop": 0.5865509768226584,
-      "blocked_by": "KNN",
-      "ts": 1796746259.9520683,
-      "time_str": "08.12 17:10"
-    },
-    {
-      "sym": "ADAUSDT",
-      "side": "SHORT",
-      "price": 0.1276,
-      "stop": 0.12931287663396868,
-      "blocked_by": "KNN",
-      "ts": 1796746260.5606523,
-      "time_str": "08.12 17:11"
-    },
-    {
-      "sym": "BNBUSDT",
-      "side": "SHORT",
-      "price": 437.07,
-      "stop": 443.1055781287488,
-      "blocked_by": "KNN",
-      "ts": 1796746260.6535358,
-      "time_str": "08.12 17:11"
-    },
-    {
-      "sym": "ZHONGJIUSDT",
-      "side": "SHORT",
-      "price": 62.95,
-      "stop": 64.03365908086344,
-      "blocked_by": "KNN",
-      "ts": 1796746263.0322793,
-      "time_str": "08.12 17:11"
-    },
-    {
-      "sym": "WLDUSDT",
-      "side": "SHORT",
-      "price": 0.2007,
-      "stop": 0.2038939415014251,
-      "blocked_by": "KNN",
-      "ts": 1796746263.0904095,
-      "time_str": "08.12 17:11"
-    },
-    {
-      "sym": "NATGASUSDT",
-      "side": "SHORT",
-      "price": 3.392,
-      "stop": 3.4367054626761706,
-      "blocked_by": "KNN",
-      "ts": 1796748111.8322937,
-      "time_str": "08.12 17:41"
-    },
     {
       "sym": "XRPUSDT",
       "side": "SHORT",
@@ -317,6 +101,33 @@
       "blocked_by": "KNN",
       "ts": 1796749957.5477335,
       "time_str": "08.12 18:12"
+    },
+    {
+      "sym": "ETHUSDT",
+      "side": "SHORT",
+      "price": 1406.28,
+      "stop": 1431.0161878204808,
+      "blocked_by": "KNN",
+      "ts": 1796753765.0463605,
+      "time_str": "08.12 19:16"
+    },
+    {
+      "sym": "DRAMUSDT",
+      "side": "SHORT",
+      "price": 39.12,
+      "stop": 39.752122216271424,
+      "blocked_by": "KNN",
+      "ts": 1796753789.9999018,
+      "time_str": "08.12 19:16"
+    },
+    {
+      "sym": "ZHONGJIUSDT",
+      "side": "SHORT",
+      "price": 63.08,
+      "stop": 64.10120598312041,
+      "blocked_by": "KNN",
+      "ts": 1796753792.9816782,
+      "time_str": "08.12 19:16"
     }
   ],
   "resolved_rejects": []
