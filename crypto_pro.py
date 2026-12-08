@@ -3015,7 +3015,10 @@ def main():
         os.system("termux-open-url http://127.0.0.1:5000")
         while True: time.sleep(60)
     elif mode == "live":
-        while True: run_full_scan(show_term=True); draw_term(); time.sleep(WATCH_EVERY)
+        while True:
+            try: run_full_scan(show_term=True); draw_term()
+            except Exception as _le: print("LIVE_SCAN_ERR:", _le, flush=True)
+            time.sleep(WATCH_EVERY)
 
     while True:
         s = load_settings()
