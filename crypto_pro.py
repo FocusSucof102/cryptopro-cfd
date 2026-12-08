@@ -788,7 +788,7 @@ def _scan_one_coin(args):
     missing = []
 
     if beyond_now and beyond_15m and ext_atr <= 2.8 and not missing: is_trig = True
-    elif not beyond_now and dist_atr <= 2.5: is_trig = False
+    elif (not beyond_now and dist_atr <= 2.5) or (beyond_now and ext_atr <= 2.8): is_trig = False
     else:
         if not beyond_now and dist_atr <= 6.0:
             side_n = "LONG" if td == 1 else "SHORT"
@@ -2476,7 +2476,7 @@ def tg_listener():
                             global SCAN_STOP
                             SCAN_STOP = False
                             try:
-                                top_cfd = apm.get_cfd_top60_symbols()
+                                top_cfd = get_market_meta("BITGET", 100)[0]
                                 _, rules_map, prices_map = get_market_meta("BITGET", 100)
                                 scan_settings = load_settings()
                                 enabled_filters = scan_settings.get("enabled", ["15m", "1h", "4h", "1d"])
@@ -3296,7 +3296,7 @@ def cfd_live_bg_loop():
                     except Exception as alert_err:
                         print(f"SYNTH_CANARY_ALERT_ERR: {alert_err}", flush=True)
             if CFD_LIVE_ACTIVE and time.time() >= CFD_SNOOZE_UNTIL:
-                top_cfd = apm.get_cfd_top60_symbols()
+                top_cfd = get_market_meta("BITGET", 100)[0]
                 _, rules_map, prices_map = get_market_meta("BITGET", 100)
                 scan_settings = load_settings()
                 enabled_filters = scan_settings.get("enabled", ["15m", "1h", "4h", "1d"])
