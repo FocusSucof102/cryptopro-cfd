@@ -616,6 +616,12 @@ def run_self_healing_repair():
             if resolved_count:
                 json.dump(qa_history, open(qa_history_file, "w", encoding="utf-8"), indent=2)
                 repairs.append(f"Rozwiazano stare wpisy QA: {resolved_count}")
+    if os.path.exists("crypto_pro.py"):
+        _cp_raw = open("crypto_pro.py", encoding="utf-8").read()
+        if "bar_t = int(kl1[\"t\"].__getitem__(i) / 1000)" in _cp_raw:
+            _cp_raw = _cp_raw.replace("bar_t = int(kl1[\"t\"].__getitem__(i) / 1000)", "bar_t = int(kl1[\"t\"].__getitem__(i) / 1000) if \"t\" in kl1 else t0 + i * (60 if tf_aud == \"1m\" else 300)")
+            open("crypto_pro.py", "w", encoding="utf-8").write(_cp_raw)
+            repairs.append("Naprawiono brak klucza t w audit_cfd_history_1m")
     for fn in sorted(os.listdir(".")):
         if fn.endswith(".py"):
             repairs.extend(heal_python_file(fn))

@@ -1717,7 +1717,7 @@ def audit_cfd_history_1m(hist_path=None):
         post_sl_reached_tp1 = False
 
         for i in range(len(kl1["c"])):
-            bar_t = int(kl1["t"].__getitem__(i) / 1000)
+            bar_t = int(kl1["t"].__getitem__(i) / 1000) if "t" in kl1 else t0 + i * (60 if tf_aud == "1m" else 300)
             if bar_t < t0: continue
             hi, lo = float(kl1["h"].__getitem__(i)), float(kl1["l"].__getitem__(i))
             fav_p = hi if td == 1 else lo
@@ -1755,7 +1755,7 @@ def audit_cfd_history_1m(hist_path=None):
                 break
 
         r["mfe_r"], r["mae_r"] = max_fav_r, max_adv_r
-        dur_m = max(1, (int(kl1["t"].__getitem__(hit_idx) / 1000) - t0) // 60)
+        dur_m = max(1, ((int(kl1["t"].__getitem__(hit_idx) / 1000) - t0) // 60) if "t" in kl1 else hit_idx * (1 if tf_aud == "1m" else 5))
         if final_st:
             if final_r > 0: reason = "CLEAN_WIN"
             elif post_sl_reached_tp1: reason = "SL_WICK_REVERSAL"
