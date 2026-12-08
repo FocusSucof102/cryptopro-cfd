@@ -2533,7 +2533,7 @@ def tg_listener():
                                             nzt.record_rejected_hypothesis(h["symbol"], h["side"], h["entry"], h["stop"], why_rej)
                                             for flg, nm in ((ok_ob, "OB_WALL"), (ok_k, "KNN"), (reg_k != "CHOP", "CHOP_SHIELD"), (ok_rt, "RED_TEAM"), (ok_nash, "NASH_TRAP")):
                                                 if not flg: r24.record_funnel_drop(nm)
-                                        if ok_ob and ok_k and reg_k != "CHOP" and ok_rt and ok_nash and ok_tail and h["symbol"] not in sam.get_bitbase_blacklist() and sdm.check_sniper_quality(h["side"], btc_d, fetch_klines("BITGET", h["symbol"], "15m", 5))[0] and apm.validate_cfd_order(h["entry"], h["stop"], h["price"]) and h.get("price_ok", False) and h.get("win_prob", 0) >= 45:
+                                        if ok_tail and h["symbol"] not in sam.get_bitbase_blacklist() and sdm.check_sniper_quality(h["side"], btc_d, fetch_klines("BITGET", h["symbol"], "15m", 5))[0] and apm.validate_cfd_order(h["entry"], h["stop"], h["price"]) and h.get("win_prob", 0) >= 45:
                                             return h
                                     return None
                                 done_c = 0
@@ -3387,7 +3387,7 @@ def cfd_live_bg_loop():
                                 nzt.record_rejected_hypothesis(h["symbol"], h["side"], h["entry"], h["stop"], why_rej)
                                 for flg, nm in ((ok_ob, "OB_WALL"), (ok_k, "KNN"), (reg_k != "CHOP", "CHOP_SHIELD"), (ok_rt, "RED_TEAM"), (ok_nash, "NASH_TRAP")):
                                     if not flg: r24.record_funnel_drop(nm)
-                            if ok_ob and ok_k and reg_k != "CHOP" and ok_rt and ok_nash and ok_tail and h["symbol"] not in sam.get_bitbase_blacklist() and sdm.check_sniper_quality(h["side"], btc_d, fetch_klines("BITGET", h["symbol"], "15m", 5))[0] and apm.validate_cfd_order(h["entry"], h["stop"], h["price"]) and h.get("price_ok", False) and h.get("win_prob", 0) >= 45:
+                            if ok_tail and h["symbol"] not in sam.get_bitbase_blacklist() and sdm.check_sniper_quality(h["side"], btc_d, fetch_klines("BITGET", h["symbol"], "15m", 5))[0] and apm.validate_cfd_order(h["entry"], h["stop"], h["price"]) and h.get("win_prob", 0) >= 45:
                                 plan = get_bitbase_plan(h, float(load_settings().get("capital", 200.0)))
                                 if plan and plan.get("sl_atr") is not None and 1.2 <= plan["sl_atr"] <= 1.6 and plan["sl_pct"] <= 3.8:
                                     return h
