@@ -110,7 +110,7 @@ def calc_bitbase_plan(entry, stop, side, capital, max_lev=1000, risk_pct=1.5, at
         if not math.isfinite(atr_value) or atr_value <= 0:
             return None
         sl_atr = stop_dist / atr_value
-        if not 1.2 <= sl_atr <= 1.6:
+        if not 1.0 <= sl_atr <= 1.8:
             return None
     kelly_multiplier = 1.0
     if win_prob is not None:

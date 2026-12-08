@@ -353,5 +353,15 @@
     "ts": "2026-12-08 13:32:16",
     "status": "PASS",
     "summary": "QA 5.0 PRO+ | Docs:310 | 669943MB | 9/9 ETAPOW OK | Pule: 71/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+  },
+  {
+    "ts": "2026-12-08 13:34:12",
+    "status": "PASS",
+    "summary": "QA 5.0 PRO+ | Docs:310 | 669946MB | 9/9 ETAPOW OK | Pule: 71/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+  },
+  {
+    "ts": "2026-12-08 13:37:28",
+    "status": "UNRESOLVED",
+    "error": "RuntimeError: Plan BitBase przyj\u0105\u0142 SL poni\u017cej 1.2 ATR"
   }
 ]

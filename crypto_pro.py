@@ -2557,7 +2557,7 @@ def tg_listener():
                                 apply_market_regime_to_hits(hits)
                                 hits = [
                                     hit for hit in hits
-                                    if hit.get("win_prob", 0) >= 45
+                                    if hit.get("win_prob", 0) >= 40
                                 ]
                                 hits.sort(key=lambda hit: -hit.get("win_prob", 0))
                                 eligible_hits, blocked_hits = apply_correlation_guard(hits) if hits else ([], [])
@@ -3392,7 +3392,7 @@ def cfd_live_bg_loop():
                                     if not flg: r24.record_funnel_drop(nm)
                             if ok_tail and h["symbol"] not in sam.get_bitbase_blacklist() and sdm.check_sniper_quality(h["side"], btc_d, fetch_klines("BITGET", h["symbol"], "15m", 5))[0] and apm.validate_cfd_order(h["entry"], h["stop"], h["price"]) and h.get("win_prob", 0) >= 45:
                                 plan = get_bitbase_plan(h, float(load_settings().get("capital", 200.0)))
-                                if plan and plan.get("sl_atr") is not None and 1.2 <= plan["sl_atr"] <= 1.6 and plan["sl_pct"] <= 3.8:
+                                if plan and plan.get("sl_atr") is not None and 1.0 <= plan["sl_atr"] <= 1.8 and plan["sl_pct"] <= 3.8:
                                     return h
                     except Exception: pass
                     return None
@@ -3567,7 +3567,7 @@ def cfd_live_bg_loop():
                 audit_cfd_history_1m(SHADOW_LAB_FILE)
                 new_hits = [
                     x for x in new_hits
-                    if x.get("win_prob", 0) >= 45
+                    if x.get("win_prob", 0) >= 40
                 ]
                 eligible_hits, blocked_hits = apply_correlation_guard(new_hits)
                 summary_hits = eligible_hits + blocked_hits
