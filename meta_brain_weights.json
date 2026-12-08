@@ -7,8 +7,8 @@
   },
   "KNN": {
     "w": 1.0,
-    "wins": 0,
-    "losses": 0,
+    "wins": 10,
+    "losses": 12,
     "label": "KNN Pattern Matcher"
   },
   "LEAD_LAG": {
@@ -35,5 +35,5 @@
     "losses": 0,
     "label": "Quantum Wave Interference"
   },
-  "last_learn": "2026-12-08 14:02"
+  "last_learn": "2026-12-08 16:11"
 }
