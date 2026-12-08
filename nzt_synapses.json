@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 94,
+  "iq_cycles": 106,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -218,6 +218,105 @@
       "blocked_by": "KNN",
       "ts": 1796748111.8322937,
       "time_str": "08.12 17:41"
+    },
+    {
+      "sym": "XRPUSDT",
+      "side": "SHORT",
+      "price": 0.7814,
+      "stop": 0.7935654802104548,
+      "blocked_by": "KNN",
+      "ts": 1796749944.586223,
+      "time_str": "08.12 18:12"
+    },
+    {
+      "sym": "BTCUSDT",
+      "side": "SHORT",
+      "price": 46173.5,
+      "stop": 46958.29454667498,
+      "blocked_by": "KNN",
+      "ts": 1796749946.8470845,
+      "time_str": "08.12 18:12"
+    },
+    {
+      "sym": "SOLUSDT",
+      "side": "SHORT",
+      "price": 58.525,
+      "stop": 59.52160122216849,
+      "blocked_by": "KNN",
+      "ts": 1796749946.8937502,
+      "time_str": "08.12 18:12"
+    },
+    {
+      "sym": "DRAMUSDT",
+      "side": "SHORT",
+      "price": 39.12,
+      "stop": 39.74690083213562,
+      "blocked_by": "KNN",
+      "ts": 1796749948.9285555,
+      "time_str": "08.12 18:12"
+    },
+    {
+      "sym": "ETHUSDT",
+      "side": "SHORT",
+      "price": 1406.28,
+      "stop": 1429.0545863884652,
+      "blocked_by": "KNN",
+      "ts": 1796749950.191119,
+      "time_str": "08.12 18:12"
+    },
+    {
+      "sym": "DOGEUSDT",
+      "side": "SHORT",
+      "price": 0.04786,
+      "stop": 0.04857123833397112,
+      "blocked_by": "KNN",
+      "ts": 1796749950.552986,
+      "time_str": "08.12 18:12"
+    },
+    {
+      "sym": "SUIUSDT",
+      "side": "SHORT",
+      "price": 0.5771,
+      "stop": 0.5863616213686649,
+      "blocked_by": "KNN",
+      "ts": 1796749950.753526,
+      "time_str": "08.12 18:12"
+    },
+    {
+      "sym": "BNBUSDT",
+      "side": "SHORT",
+      "price": 436.33,
+      "stop": 442.2106083513141,
+      "blocked_by": "KNN",
+      "ts": 1796749954.2892795,
+      "time_str": "08.12 18:12"
+    },
+    {
+      "sym": "ADAUSDT",
+      "side": "SHORT",
+      "price": 0.1276,
+      "stop": 0.1292776711180429,
+      "blocked_by": "KNN",
+      "ts": 1796749954.3637645,
+      "time_str": "08.12 18:12"
+    },
+    {
+      "sym": "ZHONGJIUSDT",
+      "side": "SHORT",
+      "price": 62.95,
+      "stop": 63.991683368489014,
+      "blocked_by": "KNN",
+      "ts": 1796749955.910759,
+      "time_str": "08.12 18:12"
+    },
+    {
+      "sym": "WLDUSDT",
+      "side": "SHORT",
+      "price": 0.2007,
+      "stop": 0.20381080272035296,
+      "blocked_by": "KNN",
+      "ts": 1796749957.5477335,
+      "time_str": "08.12 18:12"
     }
   ],
   "resolved_rejects": []
