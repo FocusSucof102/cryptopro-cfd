@@ -68,7 +68,7 @@ TG_CONFIG_FILE = os.path.join(os.path.dirname(os.path.abspath(globals().get("'cr
 EXCHANGES = ["BINANCE", "BYBIT", "BITGET", "WEEX", "BITBASE"]
 EX_MAX_DEV = {"BINANCE": 5.0, "BYBIT": 5.0, "BITGET": 5.0, "WEEX": 3.0, "BITBASE": 4.0}
 MAX_LEV, MAX_MARGIN_FRACTION, FEE_SIDE_PCT, SLIPPAGE_BPS = 100, 0.80, 0.05, 2.0
-LEVEL_CANDLES, STOP_ATR, NEAR_ATR, ATR_N, ADX_MIN, VOL_MULT = 48, 1.4, 1.8, 14, 20, 1.5
+LEVEL_CANDLES, STOP_ATR, NEAR_ATR, ATR_N, ADX_MIN, VOL_MULT = 24, 1.4, 1.8, 14, 20, 1.5
 WATCH_EVERY, TIMEOUT = 300, 15
 BITBASE_RISK_PCT = 1.5
 USER_OVERRIDES_FILE = "user_overrides.json"
@@ -3628,8 +3628,8 @@ def cfd_live_bg_loop():
                     # Co 2 cykle (co 30 min) wysylamy cichy Puls Zycia, zeby bylo wiadomo ze radar CFD pracuje
                     if cycle_cnt % 16 == 0:
                         try:
-                            if os.path.exists("qa_health_history.json", "last_scan_full_xray.json"):
-                                qa_hist = json.load(open("qa_health_history.json", "last_scan_full_xray.json", encoding="utf-8"))
+                            if os.path.exists("qa_health_history.json"):
+                                qa_hist = json.load(open("qa_health_history.json", encoding="utf-8"))
                                 if qa_hist and qa_hist[-1].get("status") == "UNRESOLVED" and tok_l and cid_l:
                                     lu = qa_hist[-1]
                                     requests.post(tg_url(tok_l, "sendMessage"), json={"chat_id": cid_l, "text": f"⚠️ <b>PRZYPOMNIENIE QA:</b> Nienaprawiony błąd z <code>{lu.get('ts')}</code> (<code>{lu.get('location')}</code>): <code>{str(lu.get('error'))[:160]}</code>", "parse_mode": "HTML"}, timeout=10)
