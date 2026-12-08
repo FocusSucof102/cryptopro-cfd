@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 122,
+  "iq_cycles": 130,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -128,6 +128,15 @@
       "blocked_by": "KNN",
       "ts": 1796753792.9816782,
       "time_str": "08.12 19:16"
+    },
+    {
+      "sym": "DOGEUSDT",
+      "side": "SHORT",
+      "price": 0.04786,
+      "stop": 0.04863950702884697,
+      "blocked_by": "KNN",
+      "ts": 1796754777.1843393,
+      "time_str": "08.12 19:32"
     }
   ],
   "resolved_rejects": []
