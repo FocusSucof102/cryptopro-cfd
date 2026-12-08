@@ -1,3 +1,4 @@
+import asset_catalog_mod as acm
 import shadow_audit_mod as sam
 import risk_guard_mod as rgm
 import auto_repair_mod
@@ -521,8 +522,18 @@ def get_market_meta(exchange, top_n):
             key=lambda ticker: float(ticker.get("usdtVolume") or ticker.get("turnover24h", 0)),
             reverse=True,
         )
-        for t in valid[:top_n]: prices[t["symbol"]] = float(t["lastPr"])
-        return [t["symbol"] for t in valid[:top_n]], rules, prices
+        crypto_valid, tradfi_items = [], []
+        for t in valid:
+            s_sym = t["symbol"]
+            p_val = float(t["lastPr"])
+            prices[s_sym] = p_val
+            is_cr, cat_n, desc_pl = acm.classify_symbol(s_sym)
+            if is_cr:
+                crypto_valid.append(t)
+            else:
+                tradfi_items.append({"symbol": s_sym, "category": cat_n, "desc": desc_pl, "price": p_val, "vol24h": float(t.get("usdtVolume") or t.get("turnover24h") or 0)})
+        acm.save_tradfi_categorized_snapshot(tradfi_items)
+        return [t["symbol"] for t in crypto_valid[:top_n]], rules, prices
     else:
         info = get_json(u_join("https:", "", "://binance.com", "fapi", "v1", "exchangeInfo"))
         tick = get_json(u_join("https:", "", "://binance.com", "fapi", "v1", "ticker", "24hr"))
@@ -790,9 +801,8 @@ def _scan_one_coin(args):
 
     entry, stop_dist = (price if is_trig else level), min(STOP_ATR * atr_val, (price if is_trig else level) * 0.022)
     if stop_dist < 1.2 * atr_val:
-        _bump_funnel_stat("7_STOP_DIST_TOO_TIGHT")
-        sam.log_shadow_reject(sym, "LONG" if td == 1 else "SHORT", entry, entry - td * 1.4 * atr_val, entry + td * 2.8 * atr_val, "7_STOP_DIST_TOO_TIGHT")
-        return None
+        _bump_funnel_stat("7_STOP_DIST_WIDENED_1.35A")
+        stop_dist = min(1.35 * atr_val, entry * 0.036)
     stop = entry - td * stop_dist
     tp = [entry + td * k * stop_dist for k in (1, 2, 3, 4, 5)]
     r_unit = stop_dist + ((FEE_SIDE_PCT/100.0) + (SLIPPAGE_BPS/10000.0)) * (entry + stop)
@@ -1230,7 +1240,8 @@ def build_tg_sector_summary_table(hits, total_scanned, raw_counts):
             neta = str(nr.get("eta_str", "?"))[:6]
             ndst = f"{nr.get('dist_atr', 0):.1f}A"
             table_lines.append(f"{nsym:<7} | DALEKO | {ndir:<5} | {ndst:>4} | ETA:{neta} (Wazn:2h)")
-    return "<pre>\n" + "\n".join(table_lines) + "\n</pre>\n" + summary
+    tradfi_txt = acm.format_tradfi_telegram_block()
+    return "<pre>\n" + "\n".join(table_lines) + "\n</pre>\n" + summary + tradfi_txt
 
 def run_full_scan(show_term=False, tg_mid=None):
     """Realizuje logike: run full scan. Parametry: show_term, tg_mid."""
@@ -1842,7 +1853,7 @@ def tg_menu(cid=None, tok=None, notice=""):
         [{"text": "📜 Backtest do dziś", "callback_data": "bt_menu"}, {"text": "📊 Historia CSV", "callback_data": "csv"}],
         [{"text": "🩺 Diagnoza Konta", "callback_data": "doc_rep"}, {"text": "🚀 Pump & Dump", "callback_data": "scan_pd"}],
         [{"text": "📊 Raport 24H Teraz", "callback_data": "force_r24"}, {"text": "📦 Paczka Archiwum (ZIP)", "callback_data": "send_archive_zip"}],
-        [{"text": "🎭 Demo Okazji", "callback_data": "demo_preview"}]
+        [{"text": "🎭 Demo Okazji", "callback_data": "demo_preview"}, {"text": "📜 Eksport Kodu (TXT)", "callback_data": "export_all_code"}]
     ]}
     head = f"{notice}\n\n" if notice else ""
     txt = f"{head}⚡ <b>PANEL CFD PRO (BITGET FUTURES / CFD)</b>\n{btc_lbl}\n{sess_lbl}\n<i>Gotowy do pracy — wybierz akcje:</i>"
@@ -2834,6 +2845,18 @@ def tg_listener():
                     elif cb == "clear_cfd_hist":
                         if os.path.exists(CFD_HIST_FILE): os.remove(CFD_HIST_FILE)
                         send_telegram("🗑️ <b>Historia trafien Live CFD zostala wyczyszczona!</b>")
+                    elif cb == "export_all_code":
+                        import glob as _gb
+                        cname = "caly_kod_projektu.txt"
+                        cparts = []
+                        for _pyf in sorted(_gb.glob("*.py")):
+                            cparts.append(f"=== PLIK: {_pyf} ===\n" + open(_pyf, encoding="utf-8", errors="ignore").read())
+                        full_c = "\n\n".join(cparts)
+                        open(cname, "w", encoding="utf-8").write(full_c)
+                        try: open("/storage/emulated/0/Download/" + cname, "w", encoding="utf-8").write(full_c)
+                        except Exception: pass
+                        with open(cname, "rb") as c_bin:
+                            requests.post(tg_url(tok, "sendDocument"), data={"chat_id": cid, "caption": "📜 Pelny kod wszystkich modulow .py (zapisany tez w Pobrane)"}, files={"document": c_bin}, timeout=20)
                     elif cb == "send_archive_zip":
                         zname = "archiwum_postepu_ai.txt"
                         parts = []
