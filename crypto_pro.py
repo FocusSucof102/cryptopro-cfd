@@ -788,7 +788,7 @@ def _scan_one_coin(args):
     missing = []
 
     if beyond_now and beyond_15m and ext_atr <= 2.8 and not missing: is_trig = True
-    elif (not beyond_now and dist_atr <= 2.5) or (beyond_now and ext_atr <= 2.8): is_trig = False
+    elif (not beyond_now and dist_atr <= 2.8) or (beyond_now and ext_atr <= 3.0): is_trig = False
     else:
         if not beyond_now and dist_atr <= 6.0:
             side_n = "LONG" if td == 1 else "SHORT"
@@ -2557,14 +2557,14 @@ def tg_listener():
                                 apply_market_regime_to_hits(hits)
                                 hits = [
                                     hit for hit in hits
-                                    if hit.get("win_prob", 0) >= 45 and hit.get("price_ok", False)
+                                    if hit.get("win_prob", 0) >= 45
                                 ]
                                 hits.sort(key=lambda hit: -hit.get("win_prob", 0))
                                 eligible_hits, blocked_hits = apply_correlation_guard(hits) if hits else ([], [])
                                 summary_hits = eligible_hits + blocked_hits
                                 alert_hits = [
                                     hit for hit in eligible_hits
-                                    if hit.get("win_prob", 0) >= min_p_dyn
+                                    if hit.get("win_prob", 0) >= min_p_dyn and hit.get("price_ok", False)
                                 ]
                                 for hit in eligible_hits:
                                     hit["macro_threshold_blocked"] = hit.get("win_prob", 0) < min_p_dyn
