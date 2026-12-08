@@ -146,7 +146,7 @@ def detect_ttm_squeeze(kl):
     return 0
 
 CACHE_TOP60 = {"ts": 0, "syms": []}
-MIN_LIQUIDITY_24H_USDT = 15000000.0
+MIN_LIQUIDITY_24H_USDT = 5000000.0
 
 def is_liquid_24h_volume(volume_usdt):
     """Returns whether a futures pair meets the fixed 15M USDT 24h turnover floor."""

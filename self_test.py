@@ -365,7 +365,7 @@ def run_full_self_test():
     }, pattern_rows)
     if pattern_summary != "WR 100% (5/5 podobnych)":
         raise RuntimeError(f"Blad Pattern Matchera: {pattern_summary}")
-    if apm.is_liquid_24h_volume(14999999) or not apm.is_liquid_24h_volume(15000000):
+    if apm.is_liquid_24h_volume(14999999) or not apm.is_liquid_24h_volume(5000000):
         raise RuntimeError("Blad progu plynnosci 24h 15M USDT")
     if apm.is_liquid_24h_volume(float("inf")):
         raise RuntimeError("Filtr plynnosci powinien odrzucic niefinitywny obrot")
@@ -404,7 +404,7 @@ def run_full_self_test():
         }],
     }
     bitget_tickers = {
-        "data": [{"symbol": "TESTUSDT", "usdtVolume": "15000000", "lastPr": "1.0"}],
+        "data": [{"symbol": "TESTUSDT", "usdtVolume": "5000000", "lastPr": "1.0"}],
     }
     with mock.patch.object(cp, "get_json", side_effect=[bitget_contracts, bitget_tickers]):
         bitget_symbols, _, bitget_prices = cp.get_market_meta("BITGET", 10)
