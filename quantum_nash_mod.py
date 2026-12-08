@@ -41,5 +41,7 @@ def liquid_decay_weight(sample_ts, half_life_hours=36.0):
     """Neuropamiec z zanikiem wykladniczym (Liquid Time-Constant): swieze wyniki maja 5x wieksza wage."""
     if not sample_ts:
         return 0.35
-    age_h = max(0.0, (time.time() - float(sample_ts)) / 3600.0)
+    try: _ts_f = float(sample_ts)
+    except Exception: return 0.35
+    age_h = max(0.0, (time.time() - _ts_f) / 3600.0)
     return round(max(0.15, math.pow(0.5, age_h / max(1.0, half_life_hours))), 3)
