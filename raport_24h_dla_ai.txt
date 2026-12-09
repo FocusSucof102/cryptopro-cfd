@@ -1,12 +1,12 @@
 === PODSUMOWANIE PO LUDZKU (DLA CIEBIE) ===
-Stan techniczny — 100% sprawny? TAK — Canary Test przeszedł; Canary Test: 08:44 UTC; QA: PASS, nierozwiązane: 0.
+Stan techniczny — 100% sprawny? TAK — Canary Test przeszedł; Canary Test: 10:30 UTC; QA: PASS, nierozwiązane: 0.
 Pogoda na rynku: rynek boczny/konsolidacja (CHOP_RANGE); mnożnik stawki 0.85x.
-Turniej: prowadzi MUTANT_EXPLORER (1495 rozlicz.); mutant 1495/25 transakcji do awansu.
-Samouczenie: 4 prognoz czeka (OPEN); 117 ma już wynik (AUDITED).
-Sesje: najlepsza Azja (00-07) (+20.55R); najsłabsza Londyn (08-13) (-44.75R).
+Turniej: prowadzi MUTANT_EXPLORER (1514 rozlicz.); mutant 1514/25 transakcji do awansu.
+Samouczenie: 0 prognoz czeka (OPEN); 121 ma już wynik (AUDITED).
+Sesje: najlepsza Azja (00-07) (+20.55R); najsłabsza Londyn (08-13) (-95.93R).
 
 # 🧠 PEŁNA CZARNA SKRZYNKA 24H DO DOGŁĘBNEJ ANALIZY AI
-Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
+Okres: 2026-11-22 22:41:59 -> 2026-12-09 11:32:21
 
 === ANALITYKA SESJI DOBOWYCH ===
 {
@@ -16,9 +16,9 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "net_r": 20.55
   },
   "Londyn (08-13)": {
-    "count": 65,
-    "wr": 16.9,
-    "net_r": -44.75
+    "count": 115,
+    "wr": 10.4,
+    "net_r": -95.93
   },
   "Nowy Jork (14-19)": {
     "count": 0,
@@ -34,15 +34,15 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
 
 === funnel_stats.json ===
 {
-  "4_DALEKO_RADAR": 13303,
-  "updated_at": "2026-12-09 09:44:43",
+  "4_DALEKO_RADAR": 13330,
+  "updated_at": "2026-12-09 11:30:45",
   "7_STOP_DIST_TOO_TIGHT": 4006,
-  "6_ALPHA_GATE_REJECT": 373,
-  "7_STOP_DIST_WIDENED_1.35A": 2413,
+  "6_ALPHA_GATE_REJECT": 374,
+  "7_STOP_DIST_WIDENED_1.35A": 2794,
   "9_CLUSTER_RISK_CAP": 571,
-  "1_NO_1D_4H_DATA": 48,
+  "1_NO_1D_4H_DATA": 49,
   "1_NO_15M_DATA": 21,
-  "KNN": 350
+  "KNN": 540
 }
 
 === ai_decisions_log.json ===
@@ -57,9 +57,9 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "label": "Orderbook Imbalance"
   },
   "KNN": {
-    "w": 0.98,
-    "wins": 8,
-    "losses": 10,
+    "w": 1.04,
+    "wins": 4,
+    "losses": 4,
     "label": "KNN Pattern Matcher"
   },
   "LEAD_LAG": {
@@ -86,248 +86,95 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "losses": 0,
     "label": "Quantum Wave Interference"
   },
-  "last_learn": "2026-12-09 09:23"
+  "last_learn": "2026-12-09 11:31"
 }
 
 === nzt_synapses.json ===
 {
-  "iq_cycles": 349,
+  "iq_cycles": 77,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
     {
-      "sym": "HYPEUSDT",
-      "side": "SHORT",
-      "price": 57.707,
-      "stop": 58.83288003988607,
-      "blocked_by": "KNN",
-      "ts": 1796800781.2079353,
-      "time_str": "09.12 08:19"
-    },
-    {
-      "sym": "SOLUSDT",
-      "side": "SHORT",
-      "price": 58.525,
-      "stop": 59.498664918353626,
-      "blocked_by": "KNN",
-      "ts": 1796800781.386967,
-      "time_str": "09.12 08:19"
-    },
-    {
-      "sym": "ETHUSDT",
-      "side": "SHORT",
-      "price": 1401.67,
-      "stop": 1423.2819926881627,
-      "blocked_by": "KNN",
-      "ts": 1796800781.4061346,
-      "time_str": "09.12 08:19"
-    },
-    {
-      "sym": "DRAMUSDT",
-      "side": "SHORT",
-      "price": 39.11,
-      "stop": 39.62029440199256,
-      "blocked_by": "KNN",
-      "ts": 1796800782.2140305,
-      "time_str": "09.12 08:19"
-    },
-    {
       "sym": "NATGASUSDT",
       "side": "SHORT",
       "price": 3.354,
-      "stop": 3.3912285444875163,
+      "stop": 3.3894955333800105,
       "blocked_by": "KNN",
-      "ts": 1796800789.4382796,
-      "time_str": "09.12 08:19"
-    },
-    {
-      "sym": "SUIUSDT",
-      "side": "SHORT",
-      "price": 0.5787,
-      "stop": 0.587316491808602,
-      "blocked_by": "KNN",
-      "ts": 1796800789.5660093,
-      "time_str": "09.12 08:19"
-    },
-    {
-      "sym": "WLDUSDT",
-      "side": "SHORT",
-      "price": 0.1995,
-      "stop": 0.2026166185809634,
-      "blocked_by": "KNN",
-      "ts": 1796800790.3585901,
-      "time_str": "09.12 08:19"
-    },
-    {
-      "sym": "DOGEUSDT",
-      "side": "SHORT",
-      "price": 0.04769,
-      "stop": 0.0483734588889166,
-      "blocked_by": "KNN",
-      "ts": 1796800791.3989947,
-      "time_str": "09.12 08:19"
+      "ts": 1796809399.9515874,
+      "time_str": "09.12 10:43"
     },
     {
       "sym": "ADAUSDT",
       "side": "SHORT",
       "price": 0.1257,
-      "stop": 0.12743887630520792,
+      "stop": 0.12744933686967816,
       "blocked_by": "KNN",
-      "ts": 1796800791.4470599,
-      "time_str": "09.12 08:19"
-    },
-    {
-      "sym": "TAOUSDT",
-      "side": "SHORT",
-      "price": 146.83,
-      "stop": 149.04210655332002,
-      "blocked_by": "KNN",
-      "ts": 1796801830.038004,
-      "time_str": "09.12 08:37"
-    },
-    {
-      "sym": "ZECUSDT",
-      "side": "SHORT",
-      "price": 727.59,
-      "stop": 746.5716209925915,
-      "blocked_by": "KNN",
-      "ts": 1796804075.505203,
-      "time_str": "09.12 09:14"
-    },
-    {
-      "sym": "NEARUSDT",
-      "side": "SHORT",
-      "price": 2.814,
-      "stop": 2.875908,
-      "blocked_by": "KNN",
-      "ts": 1796804078.2483206,
-      "time_str": "09.12 09:14"
-    },
-    {
-      "sym": "FETUSDT",
-      "side": "SHORT",
-      "price": 0.0776,
-      "stop": 0.0800806602281015,
-      "blocked_by": "KNN",
-      "ts": 1796804084.4557145,
-      "time_str": "09.12 09:14"
-    },
-    {
-      "sym": "SOLUSDT",
-      "side": "SHORT",
-      "price": 58.525,
-      "stop": 59.461817454643224,
-      "blocked_by": "KNN",
-      "ts": 1796804548.8722286,
-      "time_str": "09.12 09:22"
-    },
-    {
-      "sym": "ETHUSDT",
-      "side": "SHORT",
-      "price": 1401.67,
-      "stop": 1422.4632796953338,
-      "blocked_by": "KNN",
-      "ts": 1796804548.9082556,
-      "time_str": "09.12 09:22"
-    },
-    {
-      "sym": "DOGEUSDT",
-      "side": "SHORT",
-      "price": 0.04769,
-      "stop": 0.048346640413600095,
-      "blocked_by": "KNN",
-      "ts": 1796804552.8288085,
-      "time_str": "09.12 09:22"
-    },
-    {
-      "sym": "DRAMUSDT",
-      "side": "SHORT",
-      "price": 39.11,
-      "stop": 39.604559088040794,
-      "blocked_by": "KNN",
-      "ts": 1796804553.1165037,
-      "time_str": "09.12 09:22"
-    },
-    {
-      "sym": "ADAUSDT",
-      "side": "SHORT",
-      "price": 0.1257,
-      "stop": 0.12737467083578496,
-      "blocked_by": "KNN",
-      "ts": 1796804554.235509,
-      "time_str": "09.12 09:22"
-    },
-    {
-      "sym": "SUIUSDT",
-      "side": "SHORT",
-      "price": 0.5787,
-      "stop": 0.5870410284223283,
-      "blocked_by": "KNN",
-      "ts": 1796804556.2621696,
-      "time_str": "09.12 09:22"
-    },
-    {
-      "sym": "NATGASUSDT",
-      "side": "SHORT",
-      "price": 3.354,
-      "stop": 3.390933650135528,
-      "blocked_by": "KNN",
-      "ts": 1796804558.2164488,
-      "time_str": "09.12 09:22"
-    },
-    {
-      "sym": "WLDUSDT",
-      "side": "SHORT",
-      "price": 0.1995,
-      "stop": 0.2024940031109196,
-      "blocked_by": "KNN",
-      "ts": 1796804560.2685945,
-      "time_str": "09.12 09:22"
-    },
-    {
-      "sym": "STRKUSDT",
-      "side": "SHORT",
-      "price": 0.044106,
-      "stop": 0.045693816,
-      "blocked_by": "KNN",
-      "ts": 1796804568.3199065,
-      "time_str": "09.12 09:22"
-    },
-    {
-      "sym": "POWERUSDT",
-      "side": "SHORT",
-      "price": 0.08143,
-      "stop": 0.08436148,
-      "blocked_by": "KNN",
-      "ts": 1796804568.697394,
-      "time_str": "09.12 09:22"
+      "ts": 1796809400.6493616,
+      "time_str": "09.12 10:43"
     },
     {
       "sym": "ALGOUSDT",
       "side": "SHORT",
       "price": 0.09236,
-      "stop": 0.09522200160250048,
+      "stop": 0.09519135087480382,
       "blocked_by": "KNN",
-      "ts": 1796804573.2165346,
-      "time_str": "09.12 09:22"
+      "ts": 1796809400.7234879,
+      "time_str": "09.12 10:43"
     },
     {
-      "sym": "MUUUSDT",
+      "sym": "SUIUSDT",
       "side": "SHORT",
-      "price": 10.682,
-      "stop": 11.008313215663064,
+      "price": 0.5787,
+      "stop": 0.5874188106315862,
       "blocked_by": "KNN",
-      "ts": 1796804575.0283883,
-      "time_str": "09.12 09:22"
+      "ts": 1796809401.2633922,
+      "time_str": "09.12 10:43"
     },
     {
-      "sym": "BTWUSDT",
+      "sym": "WLDUSDT",
       "side": "SHORT",
-      "price": 1.65802,
-      "stop": 1.71770872,
+      "price": 0.1995,
+      "stop": 0.2026265737378159,
       "blocked_by": "KNN",
-      "ts": 1796804577.3392608,
-      "time_str": "09.12 09:22"
+      "ts": 1796809401.800884,
+      "time_str": "09.12 10:43"
+    },
+    {
+      "sym": "FETUSDT",
+      "side": "SHORT",
+      "price": 0.0775,
+      "stop": 0.0801285720421288,
+      "blocked_by": "KNN",
+      "ts": 1796809403.5438943,
+      "time_str": "09.12 10:43"
+    },
+    {
+      "sym": "SOLUSDT",
+      "side": "SHORT",
+      "price": 58.525,
+      "stop": 59.49018749256413,
+      "blocked_by": "KNN",
+      "ts": 1796809683.0038188,
+      "time_str": "09.12 10:48"
+    },
+    {
+      "sym": "ETHUSDT",
+      "side": "SHORT",
+      "price": 1401.67,
+      "stop": 1422.791042456892,
+      "blocked_by": "KNN",
+      "ts": 1796809683.0050094,
+      "time_str": "09.12 10:48"
+    },
+    {
+      "sym": "DRAMUSDT",
+      "side": "SHORT",
+      "price": 39.11,
+      "stop": 39.60059052182103,
+      "blocked_by": "KNN",
+      "ts": 1796809684.234089,
+      "time_str": "09.12 10:48"
     },
     {
       "sym": "ANTUSDT",
@@ -335,8 +182,53 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
       "price": 110.47,
       "stop": 112.90034,
       "blocked_by": "KNN",
-      "ts": 1796804659.0209482,
-      "time_str": "09.12 09:24"
+      "ts": 1796809686.362879,
+      "time_str": "09.12 10:48"
+    },
+    {
+      "sym": "NEARUSDT",
+      "side": "SHORT",
+      "price": 2.7823,
+      "stop": 2.8435106,
+      "blocked_by": "KNN",
+      "ts": 1796809686.470163,
+      "time_str": "09.12 10:48"
+    },
+    {
+      "sym": "MUUUSDT",
+      "side": "SHORT",
+      "price": 10.682,
+      "stop": 11.010097191189619,
+      "blocked_by": "KNN",
+      "ts": 1796809688.6399121,
+      "time_str": "09.12 10:48"
+    },
+    {
+      "sym": "ZECUSDT",
+      "side": "SHORT",
+      "price": 727.59,
+      "stop": 746.5827320894318,
+      "blocked_by": "KNN",
+      "ts": 1796809689.4942482,
+      "time_str": "09.12 10:48"
+    },
+    {
+      "sym": "DOGEUSDT",
+      "side": "SHORT",
+      "price": 0.04769,
+      "stop": 0.04836909454728975,
+      "blocked_by": "KNN",
+      "ts": 1796809690.435176,
+      "time_str": "09.12 10:48"
+    },
+    {
+      "sym": "TAOUSDT",
+      "side": "SHORT",
+      "price": 146.83,
+      "stop": 149.03932492754674,
+      "blocked_by": "KNN",
+      "ts": 1796811270.908048,
+      "time_str": "09.12 11:14"
     }
   ],
   "resolved_rejects": []
@@ -346,15 +238,15 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
 {
   "min_prob": 55,
   "side_bias": "BOTH",
-  "net_r": 29.73,
+  "net_r": 27.41,
   "samples": 47,
-  "ts": "2026-12-09 09:23"
+  "ts": "2026-12-09 11:31"
 }
 
 === evolution_tournament.json ===
 {
   "schema_version": 1,
-  "updated_at_utc": "2026-12-09T08:40:15.165793+00:00",
+  "updated_at_utc": "2026-12-09T10:30:51.184019+00:00",
   "leader": "MUTANT_EXPLORER",
   "active_weights": {
     "CHAMPION_LIVE": 0.9,
@@ -364,13 +256,13 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "MUTANT_EXPLORER": 1.1
   },
   "last_prices": {
-    "BTCUSDT": 48266.2,
-    "ETHUSDT": 1441.88,
+    "BTCUSDT": 48629.6,
+    "ETHUSDT": 1445.45,
     "SOXLUSDT": 34.98,
     "XAUUSDT": 3773.21,
-    "ZECUSDT": 767.39,
+    "ZECUSDT": 765.09,
     "TSLAUSDT": 406.84,
-    "ANTUSDT": 115.34,
+    "ANTUSDT": 115.37,
     "SKHYNIXUSDT": 980.31,
     "SOXSUSDT": 49.953,
     "NVDAUSDT": 132.67,
@@ -382,13 +274,13 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "PROMUSDT": 4.8233,
     "MONUSDT": 0.00731,
     "NOKSTOCKUSDT": 8.08,
-    "ETCUSDT": 4.637,
+    "ETCUSDT": 4.633,
     "TWASXUSDT": 16.36,
     "PIEVERSEUSDT": 4.16434,
     "SKDDUSDT": 7.572,
     "LABUSDT": 0.02244,
     "WALSINUSDT": 7.458,
-    "RUNEUSDT": 0.4659,
+    "RUNEUSDT": 0.455,
     "SSPCUSDT": 9.536,
     "ORCAUSDT": 1.227,
     "WLDUSDT": 0.205,
@@ -409,7 +301,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "TIAUSDT": 0.2531,
     "BNBUSDT": 450.34,
     "MSFTUSDT": 449.85,
-    "BGBUSDT": 1.2938,
+    "BGBUSDT": 1.2952,
     "TRBUSDT": 10.919,
     "ARIAUSDT": 0.20325,
     "CSOPSS2LHKDUSDT": 35.05,
@@ -429,7 +321,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "BLESSUSDT": 0.01699,
     "METUSDT": 0.1623,
     "EULUSDT": 0.781,
-    "ASTERUSDT": 0.3886,
+    "ASTERUSDT": 0.3885,
     "XANUSDT": 0.00886,
     "XPTUSDT": 1369.71,
     "POLUSDT": 0.06229,
@@ -440,7 +332,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "CRVUSDT": 0.1286,
     "BEUSDT": 232.23,
     "OKTAUSDT": 233.2,
-    "NDX100USDT": 26689.0,
+    "NDX100USDT": 26421.0,
     "XPDUSDT": 963.39,
     "KAITOUSDT": 0.1262,
     "CBRSUSDT": 120.5,
@@ -471,11 +363,11 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "VIRTUALUSDT": 0.2642,
     "ACEUSDT": 0.0762,
     "1000RATSUSDT": 0.01059,
-    "INITUSDT": 0.13365,
+    "INITUSDT": 0.14266,
     "MANTAUSDT": 0.03112,
     "CRMUSDT": 173.37,
     "JTOUSDT": 0.1548,
-    "SOLUSDT": 60.367,
+    "SOLUSDT": 60.571,
     "XPLUSDT": 0.02513,
     "BILLUSDT": 0.003454,
     "APEUSDT": 0.0465,
@@ -499,17 +391,17 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "PAXGUSDT": 3759.08,
     "GIGADEVICEUSDT": 32.35,
     "LISTAUSDT": 0.07967,
-    "BTWUSDT": 2.08097,
+    "BTWUSDT": 1.74365,
     "IONQUSDT": 33.18,
     "RESOLVUSDT": 0.01353,
     "ZKUSDT": 0.00602,
     "LINKUSDT": 7.66,
-    "QNTUSDT": 118.28,
+    "QNTUSDT": 118.99,
     "BIGTIMEUSDT": 0.004211,
     "FLOKIUSDT": 1.35e-05,
     "RAYUSDT": 1.2091,
     "APRUSDT": 0.0239,
-    "XRPUSDT": 0.7986,
+    "XRPUSDT": 0.8017,
     "ONDOUSDT": 0.2242,
     "AVAXUSDT": 5.414,
     "BCHUSDT": 155.5,
@@ -556,7 +448,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "STRCUSDT": 91.19,
     "ETHFIUSDT": 0.3648,
     "CRDOUSDT": 94.28,
-    "STXUSDT": 0.2062,
+    "STXUSDT": 0.2065,
     "MORPHOUSDT": 1.2014,
     "UNIUSDT": 3.797,
     "RAVEUSDT": 0.08021,
@@ -571,7 +463,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "DEXEUSDT": 0.849,
     "TRUMPUSDT": 0.7283,
     "INJUSDT": 4.829,
-    "QUSDT": 0.025945,
+    "QUSDT": 0.025862,
     "DOTUSDT": 0.512,
     "DASHUSDT": 28.05,
     "BOMEUSDT": 0.0003814,
@@ -590,20 +482,20 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "ASMLUSDT": 1312.65,
     "SAMSUNGUSDT": 138.9,
     "ZHIPUUSDT": 47.44,
-    "FIGHTUSDT": 0.020786,
+    "FIGHTUSDT": 0.02753,
     "MRVLUSDT": 150.49,
     "BNCUSDT": 2.5766,
     "BITOUSDT": 12.657,
     "JCTUSDT": 0.000704,
     "ARQQUSDT": 23.792,
     "MEGAUSDT": 0.03889,
-    "RIVERUSDT": 0.626,
+    "RIVERUSDT": 0.637,
     "IRYSUSDT": 0.01082,
     "IBITUSDT": 26.328,
     "KAIAUSDT": 0.02387,
     "SUSHIUSDT": 0.117,
     "GWEIUSDT": 0.009,
-    "HYPEUSDT": 60.63,
+    "HYPEUSDT": 60.72,
     "AMATUSDT": 320.84,
     "OUSDT": 0.8614,
     "BZUSDT": 92.15,
@@ -614,7 +506,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "GUSDT": 0.002309,
     "THETAUSDT": 0.1074,
     "INTCUSDT": 55.19,
-    "ZETAUSDT": 0.04618,
+    "ZETAUSDT": 0.03135,
     "FARTCOINUSDT": 0.05456,
     "POWERUSDT": 0.1143,
     "ALLOUSDT": 0.09246,
@@ -634,11 +526,11 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "STRKUSDT": 0.048463,
     "CSOPSK2LHKDUSDT": 16.144,
     "MERLUSDT": 0.02673,
-    "HUSDT": 0.00582,
+    "HUSDT": 0.00437,
     "龙虾USDT": 0.008085,
     "SIRENUSDT": 0.0207,
     "ARUSDT": 1.903,
-    "SNXXUSDT": 15.271,
+    "SNXXUSDT": 14.75,
     "PEPEUSDT": 3.5026e-06,
     "ONGUSDT": 0.04256,
     "SPCXUSDT": 131.13,
@@ -652,13 +544,13 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "MINIMAXUSDT": 22.976,
     "OPUSDT": 0.0661,
     "FFUSDT": 0.06388,
-    "ESPUSDT": 0.100952,
+    "ESPUSDT": 0.093612,
     "CLUSDT": 84.465,
     "AUSDT": 0.05555,
     "THEUSDT": 0.02046,
     "ARXUSDT": 0.18218,
     "SOPHUSDT": 0.000674,
-    "JUPUSDT": 0.198,
+    "JUPUSDT": 0.1986,
     "TSLLUSDT": 9.276,
     "MUSDT": 0.6515,
     "SP500USDT": 7254.2,
@@ -668,15 +560,15 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "AZTECUSDT": 0.00964,
     "ARCUSDT": 0.02935,
     "NMRUSDT": 7.752,
-    "ENAUSDT": 0.10369,
+    "ENAUSDT": 0.1037,
     "BBUSDT": 0.004069,
     "LPTUSDT": 1.035,
-    "NATGASUSDT": 3.369,
+    "NATGASUSDT": 3.355,
     "BANUSDT": 0.04803,
     "ERAUSDT": 0.04812,
-    "LYNUSDT": 0.01865,
+    "LYNUSDT": 0.02168,
     "APPUSDT": 397.07,
-    "SUIUSDT": 0.5874
+    "SUIUSDT": 0.5905
   },
   "strategies": {
     "CHAMPION_LIVE": {
@@ -786,42 +678,6 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
           "win_prob": 55.0,
           "risk_weight": 1.0
         },
-        "SOPHUSDT": {
-          "symbol": "SOPHUSDT",
-          "side": "SHORT",
-          "entry": 0.000667,
-          "stop": 0.000677005,
-          "tp1": 0.000656995,
-          "risk_distance": 1.0004999999999998e-05,
-          "opened_at_utc": "2026-12-08T15:54:49.418661+00:00",
-          "source": "MICRO",
-          "win_prob": 55.0,
-          "risk_weight": 1.0
-        },
-        "1000BONKUSDT": {
-          "symbol": "1000BONKUSDT",
-          "side": "SHORT",
-          "entry": 0.001908,
-          "stop": 0.00193662,
-          "tp1": 0.00187938,
-          "risk_distance": 2.8619999999999997e-05,
-          "opened_at_utc": "2026-12-08T15:54:49.418679+00:00",
-          "source": "MICRO",
-          "win_prob": 55.0,
-          "risk_weight": 1.0
-        },
-        "FTNTUSDT": {
-          "symbol": "FTNTUSDT",
-          "side": "SHORT",
-          "entry": 185.03,
-          "stop": 187.80545,
-          "tp1": 182.25455,
-          "risk_distance": 2.7754499999999998,
-          "opened_at_utc": "2026-12-08T18:16:34.674342+00:00",
-          "source": "MICRO",
-          "win_prob": 55.0,
-          "risk_weight": 1.0
-        },
         "NATGASUSDT": {
           "symbol": "NATGASUSDT",
           "side": "LONG",
@@ -830,30 +686,6 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
           "tp1": 3.42055,
           "risk_distance": 0.05055,
           "opened_at_utc": "2026-12-09T07:19:55.968217+00:00",
-          "source": "WILD",
-          "win_prob": 55.0,
-          "risk_weight": 1.0
-        },
-        "RIVERUSDT": {
-          "symbol": "RIVERUSDT",
-          "side": "LONG",
-          "entry": 0.618,
-          "stop": 0.60873,
-          "tp1": 0.62727,
-          "risk_distance": 0.009269999999999999,
-          "opened_at_utc": "2026-12-09T07:19:55.968244+00:00",
-          "source": "WILD",
-          "win_prob": 55.0,
-          "risk_weight": 1.0
-        },
-        "INITUSDT": {
-          "symbol": "INITUSDT",
-          "side": "LONG",
-          "entry": 0.13403,
-          "stop": 0.13201955,
-          "tp1": 0.13604045,
-          "risk_distance": 0.00201045,
-          "opened_at_utc": "2026-12-09T07:19:55.968276+00:00",
           "source": "WILD",
           "win_prob": 55.0,
           "risk_weight": 1.0
@@ -941,201 +773,69 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
           "source": "MICRO",
           "win_prob": 55.0,
           "risk_weight": 1.0
+        },
+        "ESPUSDT": {
+          "symbol": "ESPUSDT",
+          "side": "LONG",
+          "entry": 0.093155,
+          "stop": 0.091757675,
+          "tp1": 0.094552325,
+          "risk_distance": 0.001397325,
+          "opened_at_utc": "2026-12-09T09:58:58.670470+00:00",
+          "source": "MICRO",
+          "win_prob": 55.0,
+          "risk_weight": 1.0
+        },
+        "BTWUSDT": {
+          "symbol": "BTWUSDT",
+          "side": "LONG",
+          "entry": 1.74753,
+          "stop": 1.7213170500000001,
+          "tp1": 1.77374295,
+          "risk_distance": 0.02621295,
+          "opened_at_utc": "2026-12-09T10:03:39.561659+00:00",
+          "source": "WILD",
+          "win_prob": 55.0,
+          "risk_weight": 1.0
+        },
+        "INITUSDT": {
+          "symbol": "INITUSDT",
+          "side": "SHORT",
+          "entry": 0.14426,
+          "stop": 0.1464239,
+          "tp1": 0.1420961,
+          "risk_distance": 0.0021639,
+          "opened_at_utc": "2026-12-09T10:30:04.887566+00:00",
+          "source": "WILD",
+          "win_prob": 55.0,
+          "risk_weight": 1.0
+        },
+        "RIVERUSDT": {
+          "symbol": "RIVERUSDT",
+          "side": "SHORT",
+          "entry": 0.638,
+          "stop": 0.64757,
+          "tp1": 0.62843,
+          "risk_distance": 0.00957,
+          "opened_at_utc": "2026-12-09T10:30:04.887585+00:00",
+          "source": "WILD",
+          "win_prob": 55.0,
+          "risk_weight": 1.0
+        },
+        "FIGHTUSDT": {
+          "symbol": "FIGHTUSDT",
+          "side": "SHORT",
+          "entry": 0.02785,
+          "stop": 0.02826775,
+          "tp1": 0.02743225,
+          "risk_distance": 0.00041775,
+          "opened_at_utc": "2026-12-09T10:30:04.887598+00:00",
+          "source": "WILD",
+          "win_prob": 55.0,
+          "risk_weight": 1.0
         }
       },
       "closed_trades": [
-        {
-          "symbol": "AAVEUSDT",
-          "side": "LONG",
-          "entry": 75.8,
-          "exit": 74.39,
-          "gross_r": -1.0,
-          "net_r": -1.07,
-          "weighted_net_r": -1.07,
-          "close_reason": "SL",
-          "closed_at_utc": "2026-12-05T01:27:09.082338+00:00",
-          "source": "WILD"
-        },
-        {
-          "symbol": "ICNTUSDT",
-          "side": "SHORT",
-          "entry": 0.1925,
-          "exit": 0.1956,
-          "gross_r": -1.0,
-          "net_r": -1.07,
-          "weighted_net_r": -1.07,
-          "close_reason": "SL",
-          "closed_at_utc": "2026-12-05T01:39:07.953488+00:00",
-          "source": "MICRO"
-        },
-        {
-          "symbol": "DOTUSDT",
-          "side": "LONG",
-          "entry": 0.5,
-          "exit": 0.49,
-          "gross_r": -1.0,
-          "net_r": -1.07,
-          "weighted_net_r": -1.07,
-          "close_reason": "SL",
-          "closed_at_utc": "2026-12-05T01:43:33.688095+00:00",
-          "source": "WILD"
-        },
-        {
-          "symbol": "1MBABYDOGEUSDT",
-          "side": "SHORT",
-          "entry": 0.0001983,
-          "exit": 0.0001953,
-          "gross_r": 1.0,
-          "net_r": 0.93,
-          "weighted_net_r": 0.93,
-          "close_reason": "TP1",
-          "closed_at_utc": "2026-12-05T01:43:33.688146+00:00",
-          "source": "MICRO"
-        },
-        {
-          "symbol": "HBARUSDT",
-          "side": "LONG",
-          "entry": 0.04355,
-          "exit": 0.0426,
-          "gross_r": -1.0,
-          "net_r": -1.07,
-          "weighted_net_r": -1.07,
-          "close_reason": "SL",
-          "closed_at_utc": "2026-12-05T01:43:33.688167+00:00",
-          "source": "WILD"
-        },
-        {
-          "symbol": "ENSUSDT",
-          "side": "LONG",
-          "entry": 2.679,
-          "exit": 2.631,
-          "gross_r": -1.0,
-          "net_r": -1.07,
-          "weighted_net_r": -1.07,
-          "close_reason": "SL",
-          "closed_at_utc": "2026-12-05T01:43:33.688185+00:00",
-          "source": "MICRO"
-        },
-        {
-          "symbol": "FILUSDT",
-          "side": "SHORT",
-          "entry": 0.3956,
-          "exit": 0.385,
-          "gross_r": 1.0,
-          "net_r": 0.93,
-          "weighted_net_r": 0.93,
-          "close_reason": "TP1",
-          "closed_at_utc": "2026-12-05T01:43:33.688202+00:00",
-          "source": "WILD"
-        },
-        {
-          "symbol": "BSBUSDT",
-          "side": "SHORT",
-          "entry": 0.05022,
-          "exit": 0.04937,
-          "gross_r": 1.0,
-          "net_r": 0.93,
-          "weighted_net_r": 0.93,
-          "close_reason": "TP1",
-          "closed_at_utc": "2026-12-05T01:43:33.688218+00:00",
-          "source": "MICRO"
-        },
-        {
-          "symbol": "BERAUSDT",
-          "side": "LONG",
-          "entry": 0.0603,
-          "exit": 0.0593,
-          "gross_r": -1.0,
-          "net_r": -1.07,
-          "weighted_net_r": -1.07,
-          "close_reason": "SL",
-          "closed_at_utc": "2026-12-05T01:54:29.572280+00:00",
-          "source": "MICRO"
-        },
-        {
-          "symbol": "HUMAUSDT",
-          "side": "SHORT",
-          "entry": 0.00485,
-          "exit": 0.00477,
-          "gross_r": 1.0,
-          "net_r": 0.93,
-          "weighted_net_r": 0.93,
-          "close_reason": "TP1",
-          "closed_at_utc": "2026-12-05T01:54:29.572334+00:00",
-          "source": "MICRO"
-        },
-        {
-          "symbol": "AAVEUSDT",
-          "side": "LONG",
-          "entry": 74.39,
-          "exit": 73.22,
-          "gross_r": -1.0,
-          "net_r": -1.07,
-          "weighted_net_r": -1.07,
-          "close_reason": "SL",
-          "closed_at_utc": "2026-12-05T01:54:29.572355+00:00",
-          "source": "WILD"
-        },
-        {
-          "symbol": "DOSUSDT",
-          "side": "LONG",
-          "entry": 0.04721,
-          "exit": 0.0465,
-          "gross_r": -1.0,
-          "net_r": -1.07,
-          "weighted_net_r": -1.07,
-          "close_reason": "SL",
-          "closed_at_utc": "2026-12-05T01:54:29.572378+00:00",
-          "source": "MICRO"
-        },
-        {
-          "symbol": "ICNTUSDT",
-          "side": "LONG",
-          "entry": 0.1953,
-          "exit": 0.1923,
-          "gross_r": -1.0,
-          "net_r": -1.07,
-          "weighted_net_r": -1.07,
-          "close_reason": "SL",
-          "closed_at_utc": "2026-12-05T02:10:44.343095+00:00",
-          "source": "MICRO"
-        },
-        {
-          "symbol": "AAVEUSDT",
-          "side": "LONG",
-          "entry": 73.22,
-          "exit": 74.43,
-          "gross_r": 1.0,
-          "net_r": 0.93,
-          "weighted_net_r": 0.93,
-          "close_reason": "TP1",
-          "closed_at_utc": "2026-12-05T02:10:44.343138+00:00",
-          "source": "WILD"
-        },
-        {
-          "symbol": "FILUSDT",
-          "side": "LONG",
-          "entry": 0.3823,
-          "exit": 0.3893,
-          "gross_r": 1.0,
-          "net_r": 0.93,
-          "weighted_net_r": 0.93,
-          "close_reason": "TP1",
-          "closed_at_utc": "2026-12-05T02:10:44.343153+00:00",
-          "source": "WILD"
-        },
-        {
-          "symbol": "SKYAIUSDT",
-          "side": "LONG",
-          "entry": 0.02229,
-          "exit": 0.02271,
-          "gross_r": 1.0,
-          "net_r": 0.93,
-          "weighted_net_r": 0.93,
-          "close_reason": "TP1",
-          "closed_at_utc": "2026-12-05T02:15:19.249804+00:00",
-          "source": "MICRO"
-        },
         {
           "symbol": "ZHONGJIUSDT",
           "side": "LONG",
@@ -6943,11 +6643,203 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
           "close_reason": "TP1",
           "closed_at_utc": "2026-12-09T08:14:46.297717+00:00",
           "source": "WILD"
+        },
+        {
+          "symbol": "FTNTUSDT",
+          "side": "SHORT",
+          "entry": 185.03,
+          "exit": 182.24,
+          "gross_r": 1.0,
+          "net_r": 0.93,
+          "weighted_net_r": 0.93,
+          "close_reason": "TP1",
+          "closed_at_utc": "2026-12-09T09:12:04.153589+00:00",
+          "source": "MICRO"
+        },
+        {
+          "symbol": "BTWUSDT",
+          "side": "SHORT",
+          "entry": 1.82514,
+          "exit": 1.85511,
+          "gross_r": -1.0,
+          "net_r": -1.07,
+          "weighted_net_r": -1.07,
+          "close_reason": "SL",
+          "closed_at_utc": "2026-12-09T09:17:16.481369+00:00",
+          "source": "WILD"
+        },
+        {
+          "symbol": "1000BONKUSDT",
+          "side": "SHORT",
+          "entry": 0.001908,
+          "exit": 0.001878,
+          "gross_r": 1.0,
+          "net_r": 0.93,
+          "weighted_net_r": 0.93,
+          "close_reason": "TP1",
+          "closed_at_utc": "2026-12-09T09:27:44.335948+00:00",
+          "source": "MICRO"
+        },
+        {
+          "symbol": "RIVERUSDT",
+          "side": "LONG",
+          "entry": 0.618,
+          "exit": 0.605,
+          "gross_r": -1.0,
+          "net_r": -1.07,
+          "weighted_net_r": -1.07,
+          "close_reason": "SL",
+          "closed_at_utc": "2026-12-09T09:27:44.336008+00:00",
+          "source": "WILD"
+        },
+        {
+          "symbol": "BTWUSDT",
+          "side": "SHORT",
+          "entry": 1.85511,
+          "exit": 1.77961,
+          "gross_r": 1.0,
+          "net_r": 0.93,
+          "weighted_net_r": 0.93,
+          "close_reason": "TP1",
+          "closed_at_utc": "2026-12-09T09:27:44.336047+00:00",
+          "source": "WILD"
+        },
+        {
+          "symbol": "SOPHUSDT",
+          "side": "SHORT",
+          "entry": 0.000667,
+          "exit": 0.000683,
+          "gross_r": -1.0,
+          "net_r": -1.07,
+          "weighted_net_r": -1.07,
+          "close_reason": "SL",
+          "closed_at_utc": "2026-12-09T09:32:51.453330+00:00",
+          "source": "MICRO"
+        },
+        {
+          "symbol": "BTWUSDT",
+          "side": "LONG",
+          "entry": 1.77961,
+          "exit": 1.75242,
+          "gross_r": -1.0,
+          "net_r": -1.07,
+          "weighted_net_r": -1.07,
+          "close_reason": "SL",
+          "closed_at_utc": "2026-12-09T09:48:15.721660+00:00",
+          "source": "WILD"
+        },
+        {
+          "symbol": "BTWUSDT",
+          "side": "LONG",
+          "entry": 1.75242,
+          "exit": 1.7957,
+          "gross_r": 1.0,
+          "net_r": 0.93,
+          "weighted_net_r": 0.93,
+          "close_reason": "TP1",
+          "closed_at_utc": "2026-12-09T09:58:58.670220+00:00",
+          "source": "WILD"
+        },
+        {
+          "symbol": "INITUSDT",
+          "side": "LONG",
+          "entry": 0.13403,
+          "exit": 0.13108,
+          "gross_r": -1.0,
+          "net_r": -1.07,
+          "weighted_net_r": -1.07,
+          "close_reason": "SL",
+          "closed_at_utc": "2026-12-09T10:03:39.561270+00:00",
+          "source": "WILD"
+        },
+        {
+          "symbol": "RIVERUSDT",
+          "side": "LONG",
+          "entry": 0.605,
+          "exit": 0.616,
+          "gross_r": 1.0,
+          "net_r": 0.93,
+          "weighted_net_r": 0.93,
+          "close_reason": "TP1",
+          "closed_at_utc": "2026-12-09T10:03:39.561329+00:00",
+          "source": "WILD"
+        },
+        {
+          "symbol": "BTWUSDT",
+          "side": "SHORT",
+          "entry": 1.7957,
+          "exit": 1.74753,
+          "gross_r": 1.0,
+          "net_r": 0.93,
+          "weighted_net_r": 0.93,
+          "close_reason": "TP1",
+          "closed_at_utc": "2026-12-09T10:03:39.561353+00:00",
+          "source": "WILD"
+        },
+        {
+          "symbol": "INITUSDT",
+          "side": "LONG",
+          "entry": 0.13108,
+          "exit": 0.13621,
+          "gross_r": 1.0,
+          "net_r": 0.93,
+          "weighted_net_r": 0.93,
+          "close_reason": "TP1",
+          "closed_at_utc": "2026-12-09T10:14:32.923411+00:00",
+          "source": "WILD"
+        },
+        {
+          "symbol": "INITUSDT",
+          "side": "SHORT",
+          "entry": 0.13621,
+          "exit": 0.13863,
+          "gross_r": -1.0,
+          "net_r": -1.07,
+          "weighted_net_r": -1.07,
+          "close_reason": "SL",
+          "closed_at_utc": "2026-12-09T10:19:00.954942+00:00",
+          "source": "WILD"
+        },
+        {
+          "symbol": "QNTUSDT",
+          "side": "LONG",
+          "entry": 117.45,
+          "exit": 119.74,
+          "gross_r": 1.0,
+          "net_r": 0.93,
+          "weighted_net_r": 0.93,
+          "close_reason": "TP1",
+          "closed_at_utc": "2026-12-09T10:30:04.887453+00:00",
+          "source": "MICRO"
+        },
+        {
+          "symbol": "RIVERUSDT",
+          "side": "SHORT",
+          "entry": 0.616,
+          "exit": 0.638,
+          "gross_r": -1.0,
+          "net_r": -1.07,
+          "weighted_net_r": -1.07,
+          "close_reason": "SL",
+          "closed_at_utc": "2026-12-09T10:30:04.887474+00:00",
+          "source": "WILD"
+        },
+        {
+          "symbol": "INITUSDT",
+          "side": "SHORT",
+          "entry": 0.13863,
+          "exit": 0.14426,
+          "gross_r": -1.0,
+          "net_r": -1.07,
+          "weighted_net_r": -1.07,
+          "close_reason": "SL",
+          "closed_at_utc": "2026-12-09T10:30:04.887482+00:00",
+          "source": "WILD"
         }
       ],
-      "resolved_count": 1026,
-      "net_r": -11.82,
-      "weighted_net_r": -11.82
+      "resolved_count": 1042,
+      "net_r": -12.94,
+      "weighted_net_r": -12.94
     },
     "MUTANT_EXPLORER": {
       "open_positions": {
@@ -7071,18 +6963,6 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
           "win_prob": 55.0,
           "risk_weight": 1.1
         },
-        "SNXXUSDT": {
-          "symbol": "SNXXUSDT",
-          "side": "LONG",
-          "entry": 15.3,
-          "stop": 15.070500000000001,
-          "tp1": 15.5295,
-          "risk_distance": 0.2295,
-          "opened_at_utc": "2026-12-09T07:19:55.968140+00:00",
-          "source": "TOP60",
-          "win_prob": 55.0,
-          "risk_weight": 1.1
-        },
         "NATGASUSDT": {
           "symbol": "NATGASUSDT",
           "side": "LONG",
@@ -7091,30 +6971,6 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
           "tp1": 3.42055,
           "risk_distance": 0.05055,
           "opened_at_utc": "2026-12-09T07:19:55.968228+00:00",
-          "source": "WILD",
-          "win_prob": 55.0,
-          "risk_weight": 1.1
-        },
-        "RIVERUSDT": {
-          "symbol": "RIVERUSDT",
-          "side": "LONG",
-          "entry": 0.618,
-          "stop": 0.60873,
-          "tp1": 0.62727,
-          "risk_distance": 0.009269999999999999,
-          "opened_at_utc": "2026-12-09T07:19:55.968254+00:00",
-          "source": "WILD",
-          "win_prob": 55.0,
-          "risk_weight": 1.1
-        },
-        "INITUSDT": {
-          "symbol": "INITUSDT",
-          "side": "LONG",
-          "entry": 0.13403,
-          "stop": 0.13201955,
-          "tp1": 0.13604045,
-          "risk_distance": 0.00201045,
-          "opened_at_utc": "2026-12-09T07:19:55.968286+00:00",
           "source": "WILD",
           "win_prob": 55.0,
           "risk_weight": 1.1
@@ -7179,248 +7035,56 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
           "win_prob": 55.0,
           "risk_weight": 1.1
         },
+        "SNXXUSDT": {
+          "symbol": "SNXXUSDT",
+          "side": "LONG",
+          "entry": 14.796,
+          "stop": 14.57406,
+          "tp1": 15.01794,
+          "risk_distance": 0.22193999999999997,
+          "opened_at_utc": "2026-12-09T09:27:44.336286+00:00",
+          "source": "TOP60",
+          "win_prob": 55.0,
+          "risk_weight": 1.1
+        },
         "ZETAUSDT": {
           "symbol": "ZETAUSDT",
           "side": "LONG",
-          "entry": 0.04559,
-          "stop": 0.04490615,
-          "tp1": 0.04627385,
-          "risk_distance": 0.00068385,
-          "opened_at_utc": "2026-12-09T08:39:29.904937+00:00",
+          "entry": 0.03094,
+          "stop": 0.0304759,
+          "tp1": 0.0314041,
+          "risk_distance": 0.00046409999999999995,
+          "opened_at_utc": "2026-12-09T10:30:04.887532+00:00",
           "source": "TOP60",
+          "win_prob": 55.0,
+          "risk_weight": 1.1
+        },
+        "INITUSDT": {
+          "symbol": "INITUSDT",
+          "side": "SHORT",
+          "entry": 0.14426,
+          "stop": 0.1464239,
+          "tp1": 0.1420961,
+          "risk_distance": 0.0021639,
+          "opened_at_utc": "2026-12-09T10:30:04.887570+00:00",
+          "source": "WILD",
+          "win_prob": 55.0,
+          "risk_weight": 1.1
+        },
+        "RIVERUSDT": {
+          "symbol": "RIVERUSDT",
+          "side": "SHORT",
+          "entry": 0.638,
+          "stop": 0.64757,
+          "tp1": 0.62843,
+          "risk_distance": 0.00957,
+          "opened_at_utc": "2026-12-09T10:30:04.887590+00:00",
+          "source": "WILD",
           "win_prob": 55.0,
           "risk_weight": 1.1
         }
       },
       "closed_trades": [
-        {
-          "symbol": "STRKUSDT",
-          "side": "SHORT",
-          "entry": 0.065882,
-          "exit": 0.069968,
-          "gross_r": -1.0,
-          "net_r": -1.07,
-          "weighted_net_r": -1.177,
-          "close_reason": "SL",
-          "closed_at_utc": "2026-12-06T10:23:41.300012+00:00",
-          "source": "TOP60"
-        },
-        {
-          "symbol": "PUMPUSDT",
-          "side": "SHORT",
-          "entry": 0.00222,
-          "exit": 0.002258,
-          "gross_r": -1.0,
-          "net_r": -1.07,
-          "weighted_net_r": -1.177,
-          "close_reason": "SL",
-          "closed_at_utc": "2026-12-06T10:25:39.074806+00:00",
-          "source": "WILD"
-        },
-        {
-          "symbol": "STRKUSDT",
-          "side": "SHORT",
-          "entry": 0.069968,
-          "exit": 0.068583,
-          "gross_r": 1.0,
-          "net_r": 0.93,
-          "weighted_net_r": 1.023,
-          "close_reason": "TP1",
-          "closed_at_utc": "2026-12-06T10:31:40.407025+00:00",
-          "source": "TOP60"
-        },
-        {
-          "symbol": "STRKUSDT",
-          "side": "LONG",
-          "entry": 0.068583,
-          "exit": 0.065084,
-          "gross_r": -1.0,
-          "net_r": -1.07,
-          "weighted_net_r": -1.177,
-          "close_reason": "SL",
-          "closed_at_utc": "2026-12-06T10:37:45.438189+00:00",
-          "source": "TOP60"
-        },
-        {
-          "symbol": "CSOPSK2LHKDUSDT",
-          "side": "LONG",
-          "entry": 16.387,
-          "exit": 16.814,
-          "gross_r": 1.0,
-          "net_r": 0.93,
-          "weighted_net_r": 1.023,
-          "close_reason": "TP1",
-          "closed_at_utc": "2026-12-06T10:55:01.309884+00:00",
-          "source": "WILD"
-        },
-        {
-          "symbol": "STRKUSDT",
-          "side": "LONG",
-          "entry": 0.065084,
-          "exit": 0.063716,
-          "gross_r": -1.0,
-          "net_r": -1.07,
-          "weighted_net_r": -1.177,
-          "close_reason": "SL",
-          "closed_at_utc": "2026-12-06T10:55:01.309907+00:00",
-          "source": "TOP60"
-        },
-        {
-          "symbol": "HYPEUSDT",
-          "side": "SHORT",
-          "entry": 61.46,
-          "exit": 62.418,
-          "gross_r": -1.0,
-          "net_r": -1.07,
-          "weighted_net_r": -1.177,
-          "close_reason": "SL",
-          "closed_at_utc": "2026-12-06T10:55:51.155187+00:00",
-          "source": "TOP60"
-        },
-        {
-          "symbol": "NVDAUSDT",
-          "side": "SHORT",
-          "entry": 133.31,
-          "exit": 135.32,
-          "gross_r": -1.0,
-          "net_r": -1.07,
-          "weighted_net_r": -1.177,
-          "close_reason": "SL",
-          "closed_at_utc": "2026-12-06T11:07:54.210011+00:00",
-          "source": "TOP60"
-        },
-        {
-          "symbol": "XRPUSDT",
-          "side": "SHORT",
-          "entry": 0.7405,
-          "exit": 0.7541,
-          "gross_r": -1.0,
-          "net_r": -1.07,
-          "weighted_net_r": -1.177,
-          "close_reason": "SL",
-          "closed_at_utc": "2026-12-06T11:07:54.210032+00:00",
-          "source": "TOP60"
-        },
-        {
-          "symbol": "STRKUSDT",
-          "side": "LONG",
-          "entry": 0.063716,
-          "exit": 0.062692,
-          "gross_r": -1.0,
-          "net_r": -1.07,
-          "weighted_net_r": -1.177,
-          "close_reason": "SL",
-          "closed_at_utc": "2026-12-06T11:07:54.210054+00:00",
-          "source": "TOP60"
-        },
-        {
-          "symbol": "STRKUSDT",
-          "side": "LONG",
-          "entry": 0.062692,
-          "exit": 0.06397,
-          "gross_r": 1.0,
-          "net_r": 0.93,
-          "weighted_net_r": 1.023,
-          "close_reason": "TP1",
-          "closed_at_utc": "2026-12-06T11:25:56.729991+00:00",
-          "source": "TOP60"
-        },
-        {
-          "symbol": "PUMPUSDT",
-          "side": "SHORT",
-          "entry": 0.002258,
-          "exit": 0.002317,
-          "gross_r": -1.0,
-          "net_r": -1.07,
-          "weighted_net_r": -1.177,
-          "close_reason": "SL",
-          "closed_at_utc": "2026-12-06T11:31:59.047588+00:00",
-          "source": "WILD"
-        },
-        {
-          "symbol": "STRKUSDT",
-          "side": "SHORT",
-          "entry": 0.06397,
-          "exit": 0.062523,
-          "gross_r": 1.0,
-          "net_r": 0.93,
-          "weighted_net_r": 1.023,
-          "close_reason": "TP1",
-          "closed_at_utc": "2026-12-06T11:39:23.789086+00:00",
-          "source": "TOP60"
-        },
-        {
-          "symbol": "STRKUSDT",
-          "side": "LONG",
-          "entry": 0.062523,
-          "exit": 0.063779,
-          "gross_r": 1.0,
-          "net_r": 0.93,
-          "weighted_net_r": 1.023,
-          "close_reason": "TP1",
-          "closed_at_utc": "2026-12-06T11:41:37.156211+00:00",
-          "source": "TOP60"
-        },
-        {
-          "symbol": "STRKUSDT",
-          "side": "SHORT",
-          "entry": 0.063779,
-          "exit": 0.065994,
-          "gross_r": -1.0,
-          "net_r": -1.07,
-          "weighted_net_r": -1.177,
-          "close_reason": "SL",
-          "closed_at_utc": "2026-12-06T11:57:29.125803+00:00",
-          "source": "TOP60"
-        },
-        {
-          "symbol": "STRKUSDT",
-          "side": "SHORT",
-          "entry": 0.065994,
-          "exit": 0.067087,
-          "gross_r": -1.0,
-          "net_r": -1.07,
-          "weighted_net_r": -1.177,
-          "close_reason": "SL",
-          "closed_at_utc": "2026-12-06T11:57:51.930677+00:00",
-          "source": "TOP60"
-        },
-        {
-          "symbol": "STRKUSDT",
-          "side": "SHORT",
-          "entry": 0.067087,
-          "exit": 0.069557,
-          "gross_r": -1.0,
-          "net_r": -1.07,
-          "weighted_net_r": -1.177,
-          "close_reason": "SL",
-          "closed_at_utc": "2026-12-06T12:03:33.110118+00:00",
-          "source": "TOP60"
-        },
-        {
-          "symbol": "MEMEUSDT",
-          "side": "SHORT",
-          "entry": 0.0004023,
-          "exit": 0.0004089,
-          "gross_r": -1.0,
-          "net_r": -1.07,
-          "weighted_net_r": -1.177,
-          "close_reason": "SL",
-          "closed_at_utc": "2026-12-06T12:13:05.048001+00:00",
-          "source": "WILD"
-        },
-        {
-          "symbol": "BTCUSDT",
-          "side": "SHORT",
-          "entry": 44864.6,
-          "exit": 45697.6,
-          "gross_r": -1.0,
-          "net_r": -1.07,
-          "weighted_net_r": -1.177,
-          "close_reason": "SL",
-          "closed_at_utc": "2026-12-06T12:29:23.704426+00:00",
-          "source": "TOP60"
-        },
         {
           "symbol": "ZECUSDT",
           "side": "SHORT",
@@ -13192,11 +12856,239 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
           "close_reason": "SL",
           "closed_at_utc": "2026-12-09T08:39:29.904837+00:00",
           "source": "TOP60"
+        },
+        {
+          "symbol": "ZETAUSDT",
+          "side": "LONG",
+          "entry": 0.04559,
+          "exit": 0.04268,
+          "gross_r": -1.0,
+          "net_r": -1.07,
+          "weighted_net_r": -1.177,
+          "close_reason": "SL",
+          "closed_at_utc": "2026-12-09T08:45:17.575846+00:00",
+          "source": "TOP60"
+        },
+        {
+          "symbol": "SNXXUSDT",
+          "side": "LONG",
+          "entry": 15.3,
+          "exit": 15.052,
+          "gross_r": -1.0,
+          "net_r": -1.07,
+          "weighted_net_r": -1.177,
+          "close_reason": "SL",
+          "closed_at_utc": "2026-12-09T09:01:44.747899+00:00",
+          "source": "TOP60"
+        },
+        {
+          "symbol": "ZETAUSDT",
+          "side": "LONG",
+          "entry": 0.04268,
+          "exit": 0.04081,
+          "gross_r": -1.0,
+          "net_r": -1.07,
+          "weighted_net_r": -1.177,
+          "close_reason": "SL",
+          "closed_at_utc": "2026-12-09T09:01:44.747954+00:00",
+          "source": "TOP60"
+        },
+        {
+          "symbol": "ZETAUSDT",
+          "side": "LONG",
+          "entry": 0.04081,
+          "exit": 0.04178,
+          "gross_r": 1.0,
+          "net_r": 0.93,
+          "weighted_net_r": 1.023,
+          "close_reason": "TP1",
+          "closed_at_utc": "2026-12-09T09:12:04.153652+00:00",
+          "source": "TOP60"
+        },
+        {
+          "symbol": "ZETAUSDT",
+          "side": "SHORT",
+          "entry": 0.04178,
+          "exit": 0.04019,
+          "gross_r": 1.0,
+          "net_r": 0.93,
+          "weighted_net_r": 1.023,
+          "close_reason": "TP1",
+          "closed_at_utc": "2026-12-09T09:17:16.481431+00:00",
+          "source": "TOP60"
+        },
+        {
+          "symbol": "RIVERUSDT",
+          "side": "LONG",
+          "entry": 0.618,
+          "exit": 0.605,
+          "gross_r": -1.0,
+          "net_r": -1.07,
+          "weighted_net_r": -1.177,
+          "close_reason": "SL",
+          "closed_at_utc": "2026-12-09T09:27:44.336091+00:00",
+          "source": "WILD"
+        },
+        {
+          "symbol": "SNXXUSDT",
+          "side": "LONG",
+          "entry": 15.052,
+          "exit": 14.796,
+          "gross_r": -1.0,
+          "net_r": -1.07,
+          "weighted_net_r": -1.177,
+          "close_reason": "SL",
+          "closed_at_utc": "2026-12-09T09:27:44.336122+00:00",
+          "source": "TOP60"
+        },
+        {
+          "symbol": "ZETAUSDT",
+          "side": "LONG",
+          "entry": 0.04019,
+          "exit": 0.03949,
+          "gross_r": -1.0,
+          "net_r": -1.07,
+          "weighted_net_r": -1.177,
+          "close_reason": "SL",
+          "closed_at_utc": "2026-12-09T09:27:44.336143+00:00",
+          "source": "TOP60"
+        },
+        {
+          "symbol": "ZETAUSDT",
+          "side": "LONG",
+          "entry": 0.03949,
+          "exit": 0.04019,
+          "gross_r": 1.0,
+          "net_r": 0.93,
+          "weighted_net_r": 1.023,
+          "close_reason": "TP1",
+          "closed_at_utc": "2026-12-09T09:43:25.569092+00:00",
+          "source": "TOP60"
+        },
+        {
+          "symbol": "ZETAUSDT",
+          "side": "SHORT",
+          "entry": 0.04019,
+          "exit": 0.03807,
+          "gross_r": 1.0,
+          "net_r": 0.93,
+          "weighted_net_r": 1.023,
+          "close_reason": "TP1",
+          "closed_at_utc": "2026-12-09T09:48:15.721738+00:00",
+          "source": "TOP60"
+        },
+        {
+          "symbol": "INITUSDT",
+          "side": "LONG",
+          "entry": 0.13403,
+          "exit": 0.13108,
+          "gross_r": -1.0,
+          "net_r": -1.07,
+          "weighted_net_r": -1.177,
+          "close_reason": "SL",
+          "closed_at_utc": "2026-12-09T10:03:39.561392+00:00",
+          "source": "WILD"
+        },
+        {
+          "symbol": "RIVERUSDT",
+          "side": "LONG",
+          "entry": 0.605,
+          "exit": 0.616,
+          "gross_r": 1.0,
+          "net_r": 0.93,
+          "weighted_net_r": 1.023,
+          "close_reason": "TP1",
+          "closed_at_utc": "2026-12-09T10:03:39.561419+00:00",
+          "source": "WILD"
+        },
+        {
+          "symbol": "ZETAUSDT",
+          "side": "LONG",
+          "entry": 0.03807,
+          "exit": 0.03586,
+          "gross_r": -1.0,
+          "net_r": -1.07,
+          "weighted_net_r": -1.177,
+          "close_reason": "SL",
+          "closed_at_utc": "2026-12-09T10:03:39.561436+00:00",
+          "source": "TOP60"
+        },
+        {
+          "symbol": "ZETAUSDT",
+          "side": "LONG",
+          "entry": 0.03586,
+          "exit": 0.03383,
+          "gross_r": -1.0,
+          "net_r": -1.07,
+          "weighted_net_r": -1.177,
+          "close_reason": "SL",
+          "closed_at_utc": "2026-12-09T10:14:32.923478+00:00",
+          "source": "TOP60"
+        },
+        {
+          "symbol": "INITUSDT",
+          "side": "LONG",
+          "entry": 0.13108,
+          "exit": 0.13621,
+          "gross_r": 1.0,
+          "net_r": 0.93,
+          "weighted_net_r": 1.023,
+          "close_reason": "TP1",
+          "closed_at_utc": "2026-12-09T10:14:32.923501+00:00",
+          "source": "WILD"
+        },
+        {
+          "symbol": "INITUSDT",
+          "side": "SHORT",
+          "entry": 0.13621,
+          "exit": 0.13863,
+          "gross_r": -1.0,
+          "net_r": -1.07,
+          "weighted_net_r": -1.177,
+          "close_reason": "SL",
+          "closed_at_utc": "2026-12-09T10:19:00.955005+00:00",
+          "source": "WILD"
+        },
+        {
+          "symbol": "RIVERUSDT",
+          "side": "SHORT",
+          "entry": 0.616,
+          "exit": 0.638,
+          "gross_r": -1.0,
+          "net_r": -1.07,
+          "weighted_net_r": -1.177,
+          "close_reason": "SL",
+          "closed_at_utc": "2026-12-09T10:30:04.887496+00:00",
+          "source": "WILD"
+        },
+        {
+          "symbol": "ZETAUSDT",
+          "side": "LONG",
+          "entry": 0.03383,
+          "exit": 0.03094,
+          "gross_r": -1.0,
+          "net_r": -1.07,
+          "weighted_net_r": -1.177,
+          "close_reason": "SL",
+          "closed_at_utc": "2026-12-09T10:30:04.887503+00:00",
+          "source": "TOP60"
+        },
+        {
+          "symbol": "INITUSDT",
+          "side": "SHORT",
+          "entry": 0.13863,
+          "exit": 0.14426,
+          "gross_r": -1.0,
+          "net_r": -1.07,
+          "weighted_net_r": -1.177,
+          "close_reason": "SL",
+          "closed_at_utc": "2026-12-09T10:30:04.887509+00:00",
+          "source": "WILD"
         }
       ],
-      "resolved_count": 1495,
-      "net_r": -55.65,
-      "weighted_net_r": -61.158
+      "resolved_count": 1514,
+      "net_r": -63.98,
+      "weighted_net_r": -70.321
     }
   }
 }
@@ -13205,7 +13097,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
 === market_regime_state.json ===
 {
   "regime": "CHOP_RANGE",
-  "confidence": 0.641,
+  "confidence": 0.6188,
   "bias": "NEUTRAL",
   "risk_multiplier": 0.85,
   "notes": "Breadth and BTC momentum do not confirm a directional trend."
@@ -14498,10 +14390,13 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "regime": "TREND_BEAR",
     "session": "🔥 SESJA LONDYN (Wysoka plynnosc)",
     "rr_target": 2.9999999999999947,
-    "status": "OPEN",
+    "status": "AUDITED",
     "entry_price": 0.593,
     "stop_loss": 0.614348,
-    "take_profit": 0.528956
+    "take_profit": 0.528956,
+    "net_r": 1.255,
+    "won": true,
+    "closed_at_utc": "2026-12-09T09:16:58.216852+00:00"
   },
   {
     "forecast_id": "23767b3113ab4123a9c7d67deb197479",
@@ -14682,10 +14577,13 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "regime": "TREND_BEAR",
     "session": "🔥 SESJA LONDYN (Wysoka plynnosc)",
     "rr_target": 3.0000000000000058,
-    "status": "OPEN",
+    "status": "AUDITED",
     "entry_price": 0.0776,
     "stop_loss": 0.0800806602281015,
-    "take_profit": 0.07015801931569551
+    "take_profit": 0.07015801931569551,
+    "net_r": -1.07,
+    "won": false,
+    "closed_at_utc": "2026-12-09T09:16:58.217107+00:00"
   },
   {
     "forecast_id": "d6affa1695114a37afc4a2cf9a28653a",
@@ -14951,10 +14849,13 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "regime": "TREND_BEAR",
     "session": "🔥 SESJA LONDYN (Wysoka plynnosc)",
     "rr_target": 3.0000000000000058,
-    "status": "OPEN",
+    "status": "AUDITED",
     "entry_price": 0.0776,
     "stop_loss": 0.0800806602281015,
-    "take_profit": 0.07015801931569551
+    "take_profit": 0.07015801931569551,
+    "net_r": -1.07,
+    "won": false,
+    "closed_at_utc": "2026-12-09T09:16:58.217394+00:00"
   },
   {
     "forecast_id": "2c2c54f7d2b841fb827a4ef77a6ac202",
@@ -15203,10 +15104,13 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "regime": "CHOP_RANGE",
     "session": "🔥 SESJA LONDYN (Wysoka plynnosc)",
     "rr_target": 3.0000000000000058,
-    "status": "OPEN",
+    "status": "AUDITED",
     "entry_price": 0.0776,
     "stop_loss": 0.0800806602281015,
-    "take_profit": 0.07015801931569551
+    "take_profit": 0.07015801931569551,
+    "net_r": -1.07,
+    "won": false,
+    "closed_at_utc": "2026-12-09T09:32:24.279529+00:00"
   },
   {
     "forecast_id": "322dbf36605047cba3750f9ae8366b28",
@@ -15264,7 +15168,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
 
 === canary_state.json ===
 {
-  "last_run_ts": 1796805873.5605192,
+  "last_run_ts": 1796812221.7380817,
   "ok": true,
   "details": "SYNTH_CANARY_USDT: PASS; regime=CHOP_RANGE; vpin=0.5; slippage=0.098995%; corr=0.998261; kelly=1.2654; cluster=L1_ALT; magnet=LONG_LIQ; calibration=1.0"
 }
@@ -15279,7 +15183,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "PLATINUM",
     "GOLD"
   ],
-  "last_tune_ts": 1796804559.8803725,
+  "last_tune_ts": 1796812184.2655406,
   "notes": "Skan 45-100% (4 poziomy) | Alerty od 58%"
 }
 
@@ -17061,13 +16965,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "tp1_f": 0.07849852,
     "tp2_f": 0.07556704,
     "tp3_f": 0.07263556,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
-    "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
+    "mfe_r": 0.49,
+    "mae_r": -46.22,
+    "fail_reason": "DIRECT_STOPOUT",
+    "closed_final": true,
+    "exit_price_f": 0.08436148
   },
   {
     "ts": "09.12 09:17",
@@ -17095,13 +17000,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "tp1_f": 10.355686784336937,
     "tp2_f": 10.029373568673876,
     "tp3_f": 9.703060353010812,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
     "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "mae_r": -7.83,
+    "fail_reason": "DIRECT_STOPOUT",
+    "closed_final": true,
+    "exit_price_f": 11.008313215663064
   },
   {
     "ts": "09.12 09:17",
@@ -17129,13 +17035,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "tp1_f": 0.08949799839749951,
     "tp2_f": 0.08663599679499903,
     "tp3_f": 0.08377399519249855,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
     "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "mae_r": -11.92,
+    "fail_reason": "DIRECT_STOPOUT",
+    "closed_final": true,
+    "exit_price_f": 0.09522200160250048
   },
   {
     "ts": "09.12 09:17",
@@ -17163,13 +17070,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "tp1_f": 0.042518184,
     "tp2_f": 0.040930368,
     "tp3_f": 0.039342552,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
     "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "mae_r": -15.43,
+    "fail_reason": "DIRECT_STOPOUT",
+    "closed_final": true,
+    "exit_price_f": 0.045693816
   },
   {
     "ts": "09.12 09:17",
@@ -17197,13 +17105,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "tp1_f": 0.5716519999999999,
     "tp2_f": 0.550304,
     "tp3_f": 0.528956,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
-    "mfe_r": 0.0,
+    "status": "\ud83c\udfc6 TP3",
+    "res_r": 1.325,
+    "dur_str": "1m",
+    "mfe_r": 4.54,
     "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "fail_reason": "CLEAN_WIN",
+    "closed_final": true,
+    "exit_price_f": 0.528956
   },
   {
     "ts": "09.12 09:17",
@@ -17231,13 +17140,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "tp1_f": 1.59833128,
     "tp2_f": 1.53864256,
     "tp3_f": 1.47895384,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
     "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "mae_r": -13.69,
+    "fail_reason": "DIRECT_STOPOUT",
+    "closed_final": true,
+    "exit_price_f": 1.71770872
   },
   {
     "ts": "09.12 09:17",
@@ -17265,13 +17175,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "tp1_f": 3.317066349864472,
     "tp2_f": 3.2801326997289437,
     "tp3_f": 3.2431990495934158,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
     "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "mae_r": -4.44,
+    "fail_reason": "DIRECT_STOPOUT",
+    "closed_final": true,
+    "exit_price_f": 3.390933650135528
   },
   {
     "ts": "09.12 09:17",
@@ -17299,13 +17210,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "tp1_f": 38.615440911959205,
     "tp2_f": 38.12088182391842,
     "tp3_f": 37.62632273587762,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
-    "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
+    "mfe_r": 0.81,
+    "mae_r": -5.38,
+    "fail_reason": "MISSED_TP_REVERSAL",
+    "closed_final": true,
+    "exit_price_f": 39.604559088040794
   },
   {
     "ts": "09.12 09:17",
@@ -17333,13 +17245,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "tp1_f": 0.04703335958639991,
     "tp2_f": 0.04637671917279981,
     "tp3_f": 0.045720078759199714,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
     "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "mae_r": -4.69,
+    "fail_reason": "DIRECT_STOPOUT",
+    "closed_final": true,
+    "exit_price_f": 0.048346640413600095
   },
   {
     "ts": "09.12 09:17",
@@ -17367,13 +17280,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "tp1_f": 0.12402532916421505,
     "tp2_f": 0.12235065832843009,
     "tp3_f": 0.12067598749264513,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
     "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "mae_r": -4.0,
+    "fail_reason": "DIRECT_STOPOUT",
+    "closed_final": true,
+    "exit_price_f": 0.12737467083578496
   },
   {
     "ts": "09.12 09:17",
@@ -17401,13 +17315,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "tp1_f": 0.5703589715776717,
     "tp2_f": 0.5620179431553433,
     "tp3_f": 0.553676914733015,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
-    "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
+    "mfe_r": 0.68,
+    "mae_r": -3.09,
+    "fail_reason": "DIRECT_STOPOUT",
+    "closed_final": true,
+    "exit_price_f": 0.5870410284223283
   },
   {
     "ts": "09.12 09:17",
@@ -17435,13 +17350,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "tp1_f": 57.58818254535677,
     "tp2_f": 56.651365090713554,
     "tp3_f": 55.71454763607033,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
     "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "mae_r": -4.7,
+    "fail_reason": "DIRECT_STOPOUT",
+    "closed_final": true,
+    "exit_price_f": 59.461817454643224
   },
   {
     "ts": "09.12 09:17",
@@ -17469,13 +17385,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "tp1_f": 0.1965359968890804,
     "tp2_f": 0.19357199377816084,
     "tp3_f": 0.19060799066724124,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
     "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "mae_r": -4.22,
+    "fail_reason": "DIRECT_STOPOUT",
+    "closed_final": true,
+    "exit_price_f": 0.2024640031109196
   },
   {
     "ts": "09.12 09:17",
@@ -17503,13 +17420,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "tp1_f": 2.752092,
     "tp2_f": 2.690184,
     "tp3_f": 2.628276,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
-    "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
+    "mfe_r": 1.67,
+    "mae_r": -3.65,
+    "fail_reason": "SL_WICK_REVERSAL",
+    "closed_final": true,
+    "exit_price_f": 2.875908
   },
   {
     "ts": "09.12 09:17",
@@ -17537,13 +17455,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "tp1_f": 708.6083790074085,
     "tp2_f": 689.6267580148169,
     "tp3_f": 670.6451370222254,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
-    "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
+    "mfe_r": 0.32,
+    "mae_r": -5.64,
+    "fail_reason": "DIRECT_STOPOUT",
+    "closed_final": true,
+    "exit_price_f": 746.5716209925915
   },
   {
     "ts": "09.12 09:17",
@@ -17571,13 +17490,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "tp1_f": 0.07511933977189851,
     "tp2_f": 0.072638679543797,
     "tp3_f": 0.07015801931569551,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
-    "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
+    "mfe_r": 0.04,
+    "mae_r": -7.42,
+    "fail_reason": "DIRECT_STOPOUT",
+    "closed_final": true,
+    "exit_price_f": 0.0800806602281015
   },
   {
     "ts": "09.12 09:17",
@@ -17605,13 +17525,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "tp1_f": 1380.8767203046664,
     "tp2_f": 1360.0834406093327,
     "tp3_f": 1339.290160913999,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
     "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "mae_r": -5.58,
+    "fail_reason": "DIRECT_STOPOUT",
+    "closed_final": true,
+    "exit_price_f": 1422.4632796953338
   },
   {
     "ts": "09.12 09:22",
@@ -17639,13 +17560,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "tp1_f": 0.07849852,
     "tp2_f": 0.07556704,
     "tp3_f": 0.07263556,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
-    "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
+    "mfe_r": 0.49,
+    "mae_r": -46.22,
+    "fail_reason": "DIRECT_STOPOUT",
+    "closed_final": true,
+    "exit_price_f": 0.08436148
   },
   {
     "ts": "09.12 09:22",
@@ -17673,13 +17595,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "tp1_f": 10.355686784336937,
     "tp2_f": 10.029373568673876,
     "tp3_f": 9.703060353010812,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
     "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "mae_r": -8.29,
+    "fail_reason": "DIRECT_STOPOUT",
+    "closed_final": true,
+    "exit_price_f": 11.008313215663064
   },
   {
     "ts": "09.12 09:22",
@@ -17707,13 +17630,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "tp1_f": 0.08949799839749951,
     "tp2_f": 0.08663599679499903,
     "tp3_f": 0.08377399519249855,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
     "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "mae_r": -11.92,
+    "fail_reason": "DIRECT_STOPOUT",
+    "closed_final": true,
+    "exit_price_f": 0.09522200160250048
   },
   {
     "ts": "09.12 09:22",
@@ -17741,13 +17665,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "tp1_f": 0.042518184,
     "tp2_f": 0.040930368,
     "tp3_f": 0.039342552,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
-    "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
+    "mfe_r": 0.32,
+    "mae_r": -15.43,
+    "fail_reason": "DIRECT_STOPOUT",
+    "closed_final": true,
+    "exit_price_f": 0.045693816
   },
   {
     "ts": "09.12 09:22",
@@ -17775,13 +17700,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "tp1_f": 1.59833128,
     "tp2_f": 1.53864256,
     "tp3_f": 1.47895384,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
     "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "mae_r": -14.59,
+    "fail_reason": "DIRECT_STOPOUT",
+    "closed_final": true,
+    "exit_price_f": 1.71770872
   },
   {
     "ts": "09.12 09:22",
@@ -17809,13 +17735,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "tp1_f": 3.317066349864472,
     "tp2_f": 3.2801326997289437,
     "tp3_f": 3.2431990495934158,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
     "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "mae_r": -4.44,
+    "fail_reason": "DIRECT_STOPOUT",
+    "closed_final": true,
+    "exit_price_f": 3.390933650135528
   },
   {
     "ts": "09.12 09:22",
@@ -17843,13 +17770,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "tp1_f": 0.04703335958639991,
     "tp2_f": 0.04637671917279981,
     "tp3_f": 0.045720078759199714,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
     "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "mae_r": -4.69,
+    "fail_reason": "DIRECT_STOPOUT",
+    "closed_final": true,
+    "exit_price_f": 0.048346640413600095
   },
   {
     "ts": "09.12 09:22",
@@ -17877,13 +17805,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "tp1_f": 0.12402532916421505,
     "tp2_f": 0.12235065832843009,
     "tp3_f": 0.12067598749264513,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
     "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "mae_r": -4.0,
+    "fail_reason": "DIRECT_STOPOUT",
+    "closed_final": true,
+    "exit_price_f": 0.12737467083578496
   },
   {
     "ts": "09.12 09:22",
@@ -17911,13 +17840,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "tp1_f": 0.5703589715776717,
     "tp2_f": 0.5620179431553433,
     "tp3_f": 0.553676914733015,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
-    "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
+    "mfe_r": 0.68,
+    "mae_r": -3.09,
+    "fail_reason": "DIRECT_STOPOUT",
+    "closed_final": true,
+    "exit_price_f": 0.5870410284223283
   },
   {
     "ts": "09.12 09:22",
@@ -17945,13 +17875,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "tp1_f": 38.615440911959205,
     "tp2_f": 38.12088182391842,
     "tp3_f": 37.62632273587762,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
-    "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
+    "mfe_r": 0.81,
+    "mae_r": -5.38,
+    "fail_reason": "MISSED_TP_REVERSAL",
+    "closed_final": true,
+    "exit_price_f": 39.604559088040794
   },
   {
     "ts": "09.12 09:22",
@@ -17979,13 +17910,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "tp1_f": 57.58818254535677,
     "tp2_f": 56.651365090713554,
     "tp3_f": 55.71454763607033,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
     "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "mae_r": -4.7,
+    "fail_reason": "DIRECT_STOPOUT",
+    "closed_final": true,
+    "exit_price_f": 59.461817454643224
   },
   {
     "ts": "09.12 09:22",
@@ -18013,13 +17945,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "tp1_f": 0.1965059968890804,
     "tp2_f": 0.19351199377816083,
     "tp3_f": 0.19051799066724123,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
     "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "mae_r": -4.18,
+    "fail_reason": "DIRECT_STOPOUT",
+    "closed_final": true,
+    "exit_price_f": 0.2024940031109196
   },
   {
     "ts": "09.12 09:22",
@@ -18047,13 +17980,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "tp1_f": 2.7474954,
     "tp2_f": 2.6856907999999997,
     "tp3_f": 2.6238862,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
-    "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
+    "mfe_r": 1.6,
+    "mae_r": -3.73,
+    "fail_reason": "SL_WICK_REVERSAL",
+    "closed_final": true,
+    "exit_price_f": 2.8711046
   },
   {
     "ts": "09.12 09:22",
@@ -18081,13 +18015,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "tp1_f": 708.6083790074085,
     "tp2_f": 689.6267580148169,
     "tp3_f": 670.6451370222254,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
-    "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
+    "mfe_r": 0.32,
+    "mae_r": -5.64,
+    "fail_reason": "DIRECT_STOPOUT",
+    "closed_final": true,
+    "exit_price_f": 746.5716209925915
   },
   {
     "ts": "09.12 09:22",
@@ -18115,13 +18050,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "tp1_f": 0.07511933977189851,
     "tp2_f": 0.072638679543797,
     "tp3_f": 0.07015801931569551,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
-    "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
+    "mfe_r": 0.04,
+    "mae_r": -7.42,
+    "fail_reason": "DIRECT_STOPOUT",
+    "closed_final": true,
+    "exit_price_f": 0.0800806602281015
   },
   {
     "ts": "09.12 09:22",
@@ -18149,13 +18085,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "tp1_f": 1380.8767203046664,
     "tp2_f": 1360.0834406093327,
     "tp3_f": 1339.290160913999,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
     "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "mae_r": -5.58,
+    "fail_reason": "DIRECT_STOPOUT",
+    "closed_final": true,
+    "exit_price_f": 1422.4632796953338
   },
   {
     "ts": "09.12 09:40",
@@ -18183,13 +18120,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "tp1_f": 0.07849852,
     "tp2_f": 0.07556704,
     "tp3_f": 0.07263556,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
-    "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
+    "mfe_r": 0.49,
+    "mae_r": -47.15,
+    "fail_reason": "DIRECT_STOPOUT",
+    "closed_final": true,
+    "exit_price_f": 0.08436148
   },
   {
     "ts": "09.12 09:40",
@@ -18217,13 +18155,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "tp1_f": 3.317066349864472,
     "tp2_f": 3.2801326997289437,
     "tp3_f": 3.2431990495934158,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
     "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "mae_r": -5.28,
+    "fail_reason": "DIRECT_STOPOUT",
+    "closed_final": true,
+    "exit_price_f": 3.390933650135528
   },
   {
     "ts": "09.12 09:40",
@@ -18251,13 +18190,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "tp1_f": 38.609440911959204,
     "tp2_f": 38.108881823918416,
     "tp3_f": 37.60832273587762,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
-    "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
+    "mfe_r": 0.8,
+    "mae_r": -8.41,
+    "fail_reason": "MISSED_TP_REVERSAL",
+    "closed_final": true,
+    "exit_price_f": 39.610559088040795
   },
   {
     "ts": "09.12 09:40",
@@ -18285,13 +18225,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "tp1_f": 0.047014359586399906,
     "tp2_f": 0.04633871917279981,
     "tp3_f": 0.04566307875919972,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
     "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "mae_r": -4.56,
+    "fail_reason": "DIRECT_STOPOUT",
+    "closed_final": true,
+    "exit_price_f": 0.0483656404136001
   },
   {
     "ts": "09.12 09:40",
@@ -18319,13 +18260,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "tp1_f": 0.12398532916421505,
     "tp2_f": 0.12227065832843009,
     "tp3_f": 0.12055598749264514,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
     "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "mae_r": -3.91,
+    "fail_reason": "DIRECT_STOPOUT",
+    "closed_final": true,
+    "exit_price_f": 0.12741467083578498
   },
   {
     "ts": "09.12 09:40",
@@ -18353,13 +18295,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "tp1_f": 0.5701589715776716,
     "tp2_f": 0.5616179431553433,
     "tp3_f": 0.5530769147330149,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
-    "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
+    "mfe_r": 0.67,
+    "mae_r": -3.02,
+    "fail_reason": "DIRECT_STOPOUT",
+    "closed_final": true,
+    "exit_price_f": 0.5872410284223284
   },
   {
     "ts": "09.12 09:40",
@@ -18387,13 +18330,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "tp1_f": 57.569382545356774,
     "tp2_f": 56.61376509071355,
     "tp3_f": 55.658147636070325,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
     "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "mae_r": -4.61,
+    "fail_reason": "DIRECT_STOPOUT",
+    "closed_final": true,
+    "exit_price_f": 59.48061745464322
   },
   {
     "ts": "09.12 09:40",
@@ -18421,13 +18365,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "tp1_f": 0.19643599688908042,
     "tp2_f": 0.19337199377816083,
     "tp3_f": 0.19030799066724124,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
     "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "mae_r": -4.08,
+    "fail_reason": "DIRECT_STOPOUT",
+    "closed_final": true,
+    "exit_price_f": 0.2025640031109196
   },
   {
     "ts": "09.12 09:40",
@@ -18455,13 +18400,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "tp1_f": 108.03966,
     "tp2_f": 105.60932,
     "tp3_f": 103.17898,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
     "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "mae_r": -7.16,
+    "fail_reason": "DIRECT_STOPOUT",
+    "closed_final": true,
+    "exit_price_f": 112.90034
   },
   {
     "ts": "09.12 09:40",
@@ -18489,13 +18435,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "tp1_f": 2.747202,
     "tp2_f": 2.685404,
     "tp3_f": 2.623606,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
-    "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
+    "mfe_r": 1.6,
+    "mae_r": -3.74,
+    "fail_reason": "SL_WICK_REVERSAL",
+    "closed_final": true,
+    "exit_price_f": 2.870798
   },
   {
     "ts": "09.12 09:40",
@@ -18523,13 +18470,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "tp1_f": 708.3595932931228,
     "tp2_f": 689.1291865862455,
     "tp3_f": 669.8987798793682,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
-    "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
+    "mfe_r": 0.32,
+    "mae_r": -6.4,
+    "fail_reason": "DIRECT_STOPOUT",
+    "closed_final": true,
+    "exit_price_f": 746.8204067068773
   },
   {
     "ts": "09.12 09:40",
@@ -18557,13 +18505,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "tp1_f": 10.353854641479796,
     "tp2_f": 10.025709282959589,
     "tp3_f": 9.697563924439384,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
     "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "mae_r": -11.53,
+    "fail_reason": "DIRECT_STOPOUT",
+    "closed_final": true,
+    "exit_price_f": 11.010145358520205
   },
   {
     "ts": "09.12 09:40",
@@ -18591,13 +18540,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "tp1_f": 0.08946906982607095,
     "tp2_f": 0.0865781396521419,
     "tp3_f": 0.08368720947821283,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
     "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "mae_r": -15.87,
+    "fail_reason": "DIRECT_STOPOUT",
+    "closed_final": true,
+    "exit_price_f": 0.09525093017392905
   },
   {
     "ts": "09.12 09:40",
@@ -18625,13 +18575,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "tp1_f": 0.07511933977189851,
     "tp2_f": 0.072638679543797,
     "tp3_f": 0.07015801931569551,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
-    "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
+    "mfe_r": 0.04,
+    "mae_r": -7.82,
+    "fail_reason": "DIRECT_STOPOUT",
+    "closed_final": true,
+    "exit_price_f": 0.0800806602281015
   },
   {
     "ts": "09.12 09:40",
@@ -18659,13 +18610,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "tp1_f": 0.042518184,
     "tp2_f": 0.040930368,
     "tp3_f": 0.039342552,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
-    "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
+    "mfe_r": 0.46,
+    "mae_r": -15.43,
+    "fail_reason": "DIRECT_STOPOUT",
+    "closed_final": true,
+    "exit_price_f": 0.045693816
   },
   {
     "ts": "09.12 09:40",
@@ -18693,13 +18645,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "tp1_f": 1380.1917203046664,
     "tp2_f": 1358.7134406093328,
     "tp3_f": 1337.2351609139992,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
     "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "mae_r": -5.4,
+    "fail_reason": "DIRECT_STOPOUT",
+    "closed_final": true,
+    "exit_price_f": 1423.1482796953337
   },
   {
     "ts": "09.12 09:40",
@@ -18727,13 +18680,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
     "tp1_f": 1.59833128,
     "tp2_f": 1.53864256,
     "tp3_f": 1.47895384,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
     "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "mae_r": -21.23,
+    "fail_reason": "DIRECT_STOPOUT",
+    "closed_final": true,
+    "exit_price_f": 1.71770872
   }
 ]
 
@@ -20282,36 +20236,36 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
 === module_heartbeats.json ===
 {
   "fast_guardian_60s": {
-    "ts": 1796805873.5615985,
-    "time_str": "2026-12-09 09:44:33",
+    "ts": 1796812341.7508516,
+    "time_str": "2026-12-09 11:32:21",
     "note": "Pozycje: 0",
     "misses": 0,
     "restarts": 0
   },
   "cfd_live_scanner": {
-    "ts": 1796805873.5546968,
-    "time_str": "2026-12-09 09:44:33",
-    "note": "Start systemu",
+    "ts": 1796812303.361798,
+    "time_str": "2026-12-09 11:31:43",
+    "note": "Przeskanowano 35 par",
     "misses": 0,
     "restarts": 0
   },
   "market_labs_30m": {
-    "ts": 1796805873.5551286,
-    "time_str": "2026-12-09 09:44:33",
-    "note": "Start systemu",
+    "ts": 1796812251.525635,
+    "time_str": "2026-12-09 11:30:51",
+    "note": "Start sondy Wild/Micro",
     "misses": 0,
     "restarts": 0
   },
   "macro_pump_dump_30m": {
-    "ts": 1796805873.5552866,
-    "time_str": "2026-12-09 09:44:33",
-    "note": "Start systemu",
+    "ts": 1796812277.3204513,
+    "time_str": "2026-12-09 11:31:17",
+    "note": "Skan 140 par P&D + Ewolucja",
     "misses": 0,
     "restarts": 0
   },
   "github_sync_5m": {
-    "ts": 1796805873.5577185,
-    "time_str": "2026-12-09 09:44:33",
+    "ts": 1796812318.9749355,
+    "time_str": "2026-12-09 11:31:58",
     "note": "Cykl kontrolny 5m",
     "misses": 0,
     "restarts": 0
