@@ -2348,7 +2348,7 @@ def tg_listener():
                         os.system(f'termux-clipboard-set "{val_cp}" >/dev/null 2>&1')
                         send_telegram(f"📋 Skopiowano do schowka: <code>{val_cp}</code>")
                     elif cb == "tg_plan_menu":
-                        cands = [x["symbol"] for x in LATEST.get("hits", []) if isinstance(x, dict)] + apm.get_cfd_top60_symbols()
+                        cands = [x["symbol"] for x in LATEST.get("hits", []) if isinstance(x, dict)] + [x for x in apm.get_cfd_top60_symbols() if acm.classify_symbol(x)[0]]
                         kb = {"inline_keyboard": [[{"text": f"🧮 Plan CFD: {sym}", "callback_data": f"plan_{sym}"}] for sym in list(dict.fromkeys(cands)).__getitem__(slice(0, 7))] + [[{"text": "⬅ Menu", "callback_data": "back_menu"}]]}
                         requests.post(tg_url(tok, "sendMessage"), json={"chat_id": cid, "text": "🧮 <b>Wybierz monete do obliczenia planu:</b>", "parse_mode": "HTML", "reply_markup": kb})
                     elif cb == "tg_pf":
@@ -2790,7 +2790,7 @@ def tg_listener():
                                     try: requests.post(tg_url(tok, "editMessageText"), json={"chat_id": cid, "message_id": mid, "text": f"⏳ <b>{info}</b>\n<code>[{bar}] {p}%</code>", "parse_mode": "HTML", "reply_markup": {"inline_keyboard": [[{"text": "🛑 STOP / Reset", "callback_data": "bt_stop"}]]}}, timeout=5)
                                     except Exception as err: log_listener_error("TG_LISTENER_BACKTEST_PROGRESS_ERR", err)
                             t20 = ["BTCUSDT","ETHUSDT","SOLUSDT","BNBUSDT","XRPUSDT","ADAUSDT","DOGEUSDT","AVAXUSDT","LINKUSDT","DOTUSDT","TRXUSDT","LTCUSDT","BCHUSDT","ATOMUSDT","UNIUSDT","NEARUSDT","APTUSDT","FILUSDT","INJUSDT","OPUSDT"]
-                            res = bt20.run_multi_backtest_2020(t20.__getitem__(slice(0, 10)), 2020, 1000.0, ub) if bsym=="M10" else (bt20.run_cfd_turbo_2020(apm.get_cfd_top60_symbols(), 2020, 1000.0) if bsym=="CFD" else (bt20.run_rotation_top3_2020(["BTCUSDT","DOTUSDT","LINKUSDT","TRXUSDT","ADAUSDT","DOGEUSDT","INJUSDT","BCHUSDT"], 2020, 1000.0) if bsym=="ROT3" else (bt20.run_multi_backtest_2020(t20, 2020, 1000.0, ub) if bsym=="M20" else bt20.run_backtest_2020(bsym, 2020, 1000.0, 1.0, ub))))
+                            res = bt20.run_multi_backtest_2020(t20.__getitem__(slice(0, 10)), 2020, 1000.0, ub) if bsym=="M10" else (bt20.run_cfd_turbo_2020([x for x in apm.get_cfd_top60_symbols() if acm.classify_symbol(x)[0]], 2020, 1000.0) if bsym=="CFD" else (bt20.run_rotation_top3_2020(["BTCUSDT","DOTUSDT","LINKUSDT","TRXUSDT","ADAUSDT","DOGEUSDT","INJUSDT","BCHUSDT"], 2020, 1000.0) if bsym=="ROT3" else (bt20.run_multi_backtest_2020(t20, 2020, 1000.0, ub) if bsym=="M20" else bt20.run_backtest_2020(bsym, 2020, 1000.0, 1.0, ub))))
                             if mid:
                                 try: requests.post(tg_url(tok, "editMessageText"), json={"chat_id": cid, "message_id": mid, "text": f"✅ <b>Zakonczono analizę {bsym}!</b>\n<code>[██████████] 100%</code>", "parse_mode": "HTML"}, timeout=5)
                                 except Exception as err: log_listener_error("TG_LISTENER_BACKTEST_COMPLETE_ERR", err)
