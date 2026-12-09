@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 166,
+  "iq_cycles": 173,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -164,6 +164,24 @@
       "blocked_by": "KNN",
       "ts": 1796816956.5508478,
       "time_str": "09.12 12:49"
+    },
+    {
+      "sym": "DOGEUSDT",
+      "side": "SHORT",
+      "price": 0.04769,
+      "stop": 0.04834843938028726,
+      "blocked_by": "KNN",
+      "ts": 1796817671.1331975,
+      "time_str": "09.12 13:01"
+    },
+    {
+      "sym": "DRAMUSDT",
+      "side": "SHORT",
+      "price": 39.05,
+      "stop": 39.488064619637285,
+      "blocked_by": "KNN",
+      "ts": 1796817671.258493,
+      "time_str": "09.12 13:01"
     }
   ],
   "resolved_rejects": []
