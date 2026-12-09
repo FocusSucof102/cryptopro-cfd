@@ -1865,8 +1865,12 @@ def tg_menu(cid=None, tok=None, notice=""):
     _, btc_lbl = get_live_btc_regime() if "get_live_btc_regime" in globals() else (0, "NEUTRALNY")
     sess_lbl = apm.get_session_badge() if "apm" in globals() else ""
     live_txt = "🟢 Live CFD: ON (15m)" if CFD_LIVE_ACTIVE else "⚪ Live CFD: OFF"
+    is_muted = time.time() < CFD_SNOOZE_UNTIL
+    mute_txt = f"🔔 Wyciszone do {datetime.fromtimestamp(CFD_SNOOZE_UNTIL).strftime('%H:%M')} (Zmień / Włącz)" if is_muted else "🔕 Wycisz alerty (wybierz czas)"
     kb = {"inline_keyboard": [
-        [{"text": "⚡ 🌐 Otwórz Pulpit Chrome (2.0)", "callback_data": "open_chrome_ui"}], [{"text": "⚡ Skanuj CFD (Long/Short)", "callback_data": "scan_cfd10"}, {"text": live_txt, "callback_data": "tgl_cfd_live"}],
+        [{"text": "⚡ 🌐 Otwórz Pulpit Chrome (2.0)", "callback_data": "open_chrome_ui"}],
+        [{"text": mute_txt, "callback_data": "mute_menu"}],
+        [{"text": "⚡ Skanuj CFD (Long/Short)", "callback_data": "scan_cfd10"}, {"text": live_txt, "callback_data": "tgl_cfd_live"}],
         [{"text": "💼 Portfel CFD", "callback_data": "tg_pf"}, {"text": "🧮 Planner", "callback_data": "tg_plan_menu"}, {"text": "📈 Wykresy", "callback_data": "prop_charts"}],
         [{"text": "⚙️ Warstwy", "callback_data": "chart_layers"}, {"text": "🏆 Symulacja CFD PRO", "callback_data": "demo_pro"}],
         [{"text": "📜 Backtest do dziś", "callback_data": "bt_menu"}, {"text": "📊 Historia CSV", "callback_data": "csv"}],
@@ -1884,7 +1888,7 @@ def tg_menu(cid=None, tok=None, notice=""):
 
 def tg_listener():
     """Realizuje logike: tg listener."""
-    global CFD_LIVE_ACTIVE, LIVE_ACTIVE
+    global CFD_LIVE_ACTIVE, LIVE_ACTIVE, CFD_SNOOZE_UNTIL
     print(f"TG_LISTENER_START: script={os.path.abspath(globals().get("'crypto_pro.py'", "crypto_pro.py"))} config={TG_CONFIG_FILE}", flush=True)
     if not os.path.exists(TG_CONFIG_FILE):
         print(f"TG_LISTENER_CONFIG_ERR: missing file: {TG_CONFIG_FILE}", flush=True)
@@ -2387,12 +2391,25 @@ def tg_listener():
                     elif cb.startswith("tp_"):
                         _, pid, tidx = cb.split("_"); pf.toggle_tp_hit(pid, int(tidx))
                         send_telegram(f"🎯 TP{int(tidx)+1} zaktualizowany! Kapital: <b>{pf.get_portfolio_summary()['capital']}$</b>")
+                    elif cb == "mute_menu":
+                        is_m = time.time() < CFD_SNOOZE_UNTIL
+                        st_m = f"🔕 Obecnie wyciszone do <b>{datetime.fromtimestamp(CFD_SNOOZE_UNTIL).strftime('%H:%M')}</b>." if is_m else "🔔 Powiadomienia są obecnie <b>AKTYWNE</b>."
+                        kb_m = {"inline_keyboard": [
+                            [{"text": "🔕 1h", "callback_data": "snooze_60"}, {"text": "🔕 2h", "callback_data": "snooze_120"}],
+                            [{"text": "🔕 4h", "callback_data": "snooze_240"}, {"text": "🌙 8h (Cała noc)", "callback_data": "snooze_480"}],
+                            [{"text": "🔔 Włącz alerty teraz", "callback_data": "snooze_0"}, {"text": "⬅ Menu", "callback_data": "back_menu"}]
+                        ]}
+                        requests.post(tg_url(tok, "sendMessage"), json={"chat_id": cid, "text": f"{st_m}\nWybierz czas wyciszenia wiadomości (skaner i nauka w tle pracują nadal 24/7):", "parse_mode": "HTML", "reply_markup": kb_m}, timeout=15)
                     elif cb.startswith("snooze_"):
                         mins = int(cb.replace("snooze_", ""))
-                        global CFD_SNOOZE_UNTIL
-                        CFD_SNOOZE_UNTIL = time.time() + mins * 60
-                        until_str = datetime.fromtimestamp(CFD_SNOOZE_UNTIL).strftime("%H:%M")
-                        send_telegram(f"🔕 <b>Wyciszono alerty CFD na {mins} min</b> (do godz. <b>{until_str}</b>). Dobry moment na przerwe od wykresow!")
+                        if mins <= 0:
+                            CFD_SNOOZE_UNTIL = 0
+                            tg_menu(cid, tok, "🔔 <b>Alerty Telegram ponownie WŁĄCZONE!</b>")
+                        else:
+                            CFD_SNOOZE_UNTIL = time.time() + mins * 60
+                            until_str = datetime.fromtimestamp(CFD_SNOOZE_UNTIL).strftime("%H:%M")
+                            hrs_lbl = f"{mins // 60}h" if mins >= 60 else f"{mins} min"
+                            tg_menu(cid, tok, f"🔕 <b>Wyciszono alerty na {hrs_lbl}</b> (do godz. <b>{until_str}</b>).\n🧠 <i>Skanowanie, audyt 1m i samouczenie działają dalej w tle.</i>")
                     elif cb == "snooze_off":
                         send_telegram("🔔 <b>Alerty CFD pozostaja aktywne.</b> Pilnuj niskiego ryzyka!")
                     elif cb.startswith("rmp_"):
@@ -3276,7 +3293,8 @@ def run_bg_macro_pump_dump():
         for res in pool.map(apm.scan_macro_pump_dump_coin, syms):
             if res and time.time() - SEEN_CFD_SIGS.get(f"PD_{res['symbol']}", 0) >= 14400:
                 SEEN_CFD_SIGS[f"PD_{res['symbol']}"] = time.time()
-                send_telegram(f"{res['mode']} — <b>{res['symbol']} ({res['side']})</b>\n🎯 Szansa: <b>{res['win_prob']}%</b> | 🧬 <i>{res['alpha_tag']}</i>\n💵 Cena: <code>{res['price']}</code> | 🛑 SL: <code>{res['stop']}</code>")
+                if time.time() >= CFD_SNOOZE_UNTIL:
+                    send_telegram(f"{res['mode']} — <b>{res['symbol']} ({res['side']})</b>\n🎯 Szansa: <b>{res['win_prob']}%</b> | 🧬 <i>{res['alpha_tag']}</i>\n💵 Cena: <code>{res['price']}</code> | 🛑 SL: <code>{res['stop']}</code>")
 
 def cfd_live_bg_loop():
     """Realizuje logike: cfd live bg loop."""
@@ -3342,7 +3360,7 @@ def cfd_live_bg_loop():
                         send_telegram(f"✅ <b>CANARY 24H OK:</b> {canary_details[:1200]}")
                     except Exception as alert_err:
                         print(f"SYNTH_CANARY_ALERT_ERR: {alert_err}", flush=True)
-            if CFD_LIVE_ACTIVE and time.time() >= CFD_SNOOZE_UNTIL:
+            if CFD_LIVE_ACTIVE:
                 top_cfd = get_market_meta("BITGET", 100)[0]
                 _, rules_map, prices_map = get_market_meta("BITGET", 100)
                 scan_settings = load_settings()
@@ -3655,7 +3673,9 @@ def cfd_live_bg_loop():
                     new_hits.sort(key=lambda x: -x.get("win_prob", 0))
                     top3_live = new_hits.__getitem__(slice(0, 2))
                     daily_guard = pf.get_daily_guard_status()
-                    if daily_guard["locked"]:
+                    if time.time() < CFD_SNOOZE_UNTIL:
+                        print("SNOOZE active: scan & learning completed, Telegram alert muted", flush=True)
+                    elif daily_guard["locked"]:
                         print("DAILY_LOCK active: suppressing automatic Telegram entry alerts", flush=True)
                         if tok_l and cid_l:
                             requests.post(
@@ -3691,7 +3711,7 @@ def cfd_live_bg_loop():
                         btc_c = str(btc_lbl).replace("<", "&lt;").replace(">", "&gt;")
                         tc_h = json.load(open(TG_CONFIG_FILE)) if os.path.exists(TG_CONFIG_FILE) else {}
                         tok_h, cid_h = tc_h.get("token", "").strip(), tc_h.get("chat_id", "").strip()
-                        if tok_h and cid_h:
+                        if tok_h and cid_h and time.time() >= CFD_SNOOZE_UNTIL:
                             tuner_line = f"\n<code>{funnel_line}</code>\n{r24.get_24h_countdown_line()}\n{nzt.get_nzt_status_line(sys.modules[__name__])}\n{mbm.get_brain_summary_line()}\n🧠 <b>Auto-Tuner (Alerty ≥{min_p_l}%; kalibracja od 45%):</b>\n📊 Poziomy: <code>{atm.get_all_tiers_summary()}</code>"
                             requests.post(tg_url(tok_h, "sendMessage"), json={"chat_id": cid_h, "text": f"⠀⠀🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥\n⛔ <b>BRAK AKTYWNYCH SYGNAŁÓW</b> ⛔\n⠀⠀🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥\n💓 <b>Puls CFD Live ({datetime.now().strftime('%H:%M')}):</b> Przeskanowano <b>{len(top_cfd)}</b> par | {btc_c} | Brak nowych okazji.\n{summary_table}{tuner_line}", "parse_mode": "HTML", "disable_notification": True}, timeout=15)
                 cycle_cnt += 1
