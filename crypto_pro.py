@@ -2578,7 +2578,7 @@ def tg_listener():
                                 apply_market_regime_to_hits(hits)
                                 hits = [
                                     hit for hit in hits
-                                    if hit.get("win_prob", 0) >= 40
+                                    if hit.get("win_prob", 0) >= 45
                                 ]
                                 hits.sort(key=lambda hit: -hit.get("win_prob", 0))
                                 eligible_hits, blocked_hits = apply_correlation_guard(hits) if hits else ([], [])
