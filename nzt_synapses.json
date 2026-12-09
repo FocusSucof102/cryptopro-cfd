@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 243,
+  "iq_cycles": 244,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -56,6 +56,15 @@
       "blocked_by": "KNN",
       "ts": 1796836817.5516815,
       "time_str": "09.12 18:20"
+    },
+    {
+      "sym": "NATGASUSDT",
+      "side": "SHORT",
+      "price": 3.306,
+      "stop": 3.3523628953869387,
+      "blocked_by": "KNN",
+      "ts": 1796837753.5292196,
+      "time_str": "09.12 18:35"
     }
   ],
   "resolved_rejects": []
