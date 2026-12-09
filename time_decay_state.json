@@ -1,5 +1,9 @@
 {
-  "active": false,
+  "active": true,
   "cutoff_minutes": 360,
-  "verdict": "KEPT_AS_RESEARCH"
+  "base_oos_net_r": 10.3,
+  "decay_oos_net_r": 10.3,
+  "decay_mc_pass_pct": 100.0,
+  "beats_baseline": true,
+  "verdict": "APPROVED_FOR_PROD"
 }

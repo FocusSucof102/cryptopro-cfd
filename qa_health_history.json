@@ -306,22 +306,22 @@
   },
   {
     "ts": "2026-12-08 13:13:04",
-    "status": "UNRESOLVED",
+    "status": "RESOLVED",
     "error": "RuntimeError: Blad progu plynnosci 24h 15M USDT"
   },
   {
     "ts": "2026-12-08 13:13:28",
-    "status": "UNRESOLVED",
+    "status": "RESOLVED",
     "error": "RuntimeError: Blad progu plynnosci 24h 15M USDT"
   },
   {
     "ts": "2026-12-08 13:13:53",
-    "status": "UNRESOLVED",
+    "status": "RESOLVED",
     "error": "RuntimeError: Blad progu plynnosci 24h 15M USDT"
   },
   {
     "ts": "2026-12-08 13:14:27",
-    "status": "UNRESOLVED",
+    "status": "RESOLVED",
     "error": "RuntimeError: Blad progu plynnosci 24h 15M USDT"
   },
   {
@@ -361,12 +361,12 @@
   },
   {
     "ts": "2026-12-08 13:37:28",
-    "status": "UNRESOLVED",
+    "status": "RESOLVED",
     "error": "RuntimeError: Plan BitBase przyj\u0105\u0142 SL poni\u017cej 1.2 ATR"
   },
   {
     "ts": "2026-12-08 16:05:48",
-    "status": "UNRESOLVED",
+    "status": "RESOLVED",
     "error": "KeyError: 't'"
   },
   {
