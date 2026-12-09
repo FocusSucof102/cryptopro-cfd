@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 180,
+  "iq_cycles": 189,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -83,6 +83,15 @@
       "blocked_by": "KNN",
       "ts": 1796800791.4470599,
       "time_str": "09.12 08:19"
+    },
+    {
+      "sym": "TAOUSDT",
+      "side": "SHORT",
+      "price": 146.83,
+      "stop": 149.04210655332002,
+      "blocked_by": "KNN",
+      "ts": 1796801830.038004,
+      "time_str": "09.12 08:37"
     }
   ],
   "resolved_rejects": []
