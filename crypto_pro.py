@@ -2870,17 +2870,37 @@ def tg_listener():
                         rep_tf = tsm.run_tradfi_dedicated_scan(sys.modules[__name__], acm)
                         requests.post(tg_url(tok, "sendMessage"), json={"chat_id": cid, "text": rep_tf[:4000], "parse_mode": "HTML"}, timeout=15)
                     elif cb == "export_all_code":
-                        import glob as _gb
-                        cname = "caly_kod_projektu.txt"
-                        cparts = []
-                        for _pyf in sorted(_gb.glob("*.py")):
-                            cparts.append(f"=== PLIK: {_pyf} ===\n" + open(_pyf, encoding="utf-8", errors="ignore").read())
-                        full_c = "\n\n".join(cparts)
-                        open(cname, "w", encoding="utf-8").write(full_c)
-                        try: open("/storage/emulated/0/Download/" + cname, "w", encoding="utf-8").write(full_c)
-                        except Exception: pass
-                        with open(cname, "rb") as c_bin:
-                            requests.post(tg_url(tok, "sendDocument"), data={"chat_id": cid, "caption": "📜 Pelny kod wszystkich modulow .py (zapisany tez w Pobrane)"}, files={"document": c_bin}, timeout=20)
+                        import glob as _gb, subprocess as _sp
+                        send_telegram("⏳ <b>Pakuję wszystkie moduły .py do pliku TXT...</b>")
+                        try:
+                            cname = "caly_kod_projektu.txt"
+                            py_files = sorted(_gb.glob("*.py"))
+                            cparts = [
+                                f"=== PLIK: {_pyf} ===\n" + open(_pyf, encoding="utf-8", errors="ignore").read()
+                                for _pyf in py_files
+                            ]
+                            full_c = "\n\n".join(cparts)
+                            with open(cname, "w", encoding="utf-8") as out_f:
+                                out_f.write(full_c)
+                            dl_path = "/storage/emulated/0/Download/" + cname
+                            try:
+                                with open(dl_path, "w", encoding="utf-8") as dl_f:
+                                    dl_f.write(full_c)
+                                _sp.run(["termux-media-scan", dl_path], stdout=_sp.DEVNULL, stderr=_sp.DEVNULL)
+                            except Exception:
+                                pass
+                            with open(cname, "rb") as c_bin:
+                                resp_doc = requests.post(
+                                    tg_url(tok, "sendDocument"),
+                                    data={"chat_id": cid, "caption": f"📜 Pełny kod ({len(py_files)} plików .py, {len(full_c)//1024} KB)"},
+                                    files={"document": (cname, c_bin, "text/plain")},
+                                    timeout=60,
+                                )
+                            if not resp_doc.ok:
+                                send_telegram(f"⚠️ Telegram odrzucił plik (HTTP {resp_doc.status_code}), ale zapisano go w <code>Pobrane/{cname}</code>.")
+                        except Exception as exp_err:
+                            err_clean = log_listener_error("TG_EXPORT_CODE_ERR", exp_err)
+                            send_telegram(f"⚠️ Błąd eksportu kodu: <code>{err_clean}</code>")
                     elif cb == "send_archive_zip":
                         zname = "archiwum_postepu_ai.txt"
                         parts = []

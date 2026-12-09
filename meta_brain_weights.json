@@ -6,9 +6,9 @@
     "label": "Orderbook Imbalance"
   },
   "KNN": {
-    "w": 1.0,
-    "wins": 10,
-    "losses": 12,
+    "w": 0.98,
+    "wins": 8,
+    "losses": 10,
     "label": "KNN Pattern Matcher"
   },
   "LEAD_LAG": {
@@ -35,5 +35,5 @@
     "losses": 0,
     "label": "Quantum Wave Interference"
   },
-  "last_learn": "2026-12-09 09:18"
+  "last_learn": "2026-12-09 09:23"
 }
