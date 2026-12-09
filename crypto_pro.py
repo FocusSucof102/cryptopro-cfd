@@ -1780,16 +1780,16 @@ def audit_cfd_history_1m(hist_path=None):
         changed = True
     if changed:
         json.dump(rows, open(target_f, "w"), indent=2)
-        newly_closed = [
-            {"symbol": r.get("sym", ""), "side": r.get("side", ""), "entry_price": r.get("en_f"), "res_r": r.get("res_r", 0.0), "closed_final": True}
-            for r in rows if r.get("closed_final")
-        ]
-        if newly_closed:
-            try:
-                self_learning_loop_mod.evaluate_closed_forecasts(newly_closed)
-                self_learning_loop_mod.compute_calibration_weights()
-            except Exception as err:
-                print(f"AUTO_FORECAST_AUDIT_ERR: {type(err).__name__}: {err}", flush=True)
+    newly_closed = [
+        {"symbol": r.get("sym", ""), "side": r.get("side", ""), "entry_price": r.get("en_f"), "res_r": r.get("res_r", 0.0), "closed_final": True}
+        for r in rows if r.get("closed_final")
+    ]
+    if newly_closed:
+        try:
+            self_learning_loop_mod.evaluate_closed_forecasts(newly_closed)
+            self_learning_loop_mod.compute_calibration_weights()
+        except Exception as err:
+            print(f"AUTO_FORECAST_AUDIT_ERR: {type(err).__name__}: {err}", flush=True)
     return rows
 
 def render_cfd_history_table():
@@ -2505,6 +2505,8 @@ def tg_listener():
                                 tp_cfg = atm.get_tuner_params()
                                 macro_directive = refresh_genesis_macro_directive()
                                 min_p_dyn = get_effective_min_prob(tp_cfg, macro_directive)
+                                if 8 <= datetime.now().hour < 13:
+                                    min_p_dyn = min(100, min_p_dyn + int(tp_cfg.get("london_prob_boost", 10)))
                                 sl_m_dyn = tp_cfg.get("sl_mult", 1.0)
                                 LATEST["macro_directive"]["effective_min_prob"] = min_p_dyn
                                 def _worker_cfd(sym_w):
@@ -3018,7 +3020,10 @@ def fast_loop():
             cp = pmap.get(info["sym"], 0)
             if cp > 0 and abs(info["entry"] - cp)/cp * 100.0 <= info["max_dev"]:
                 del watched_far[k]
-                send_telegram(f"✅ <b>W ZASIEGU GIELDY! | {info['sym']} ({info['ex']})</b>\nCena w limicie — mozna skladac zlecenie!")
+                cd_key = f"FAR_OK_{k}"
+                if time.time() - sent_cooldown.get(cd_key, 0) > 14400:
+                    sent_cooldown[cd_key] = time.time()
+                    send_telegram(f"✅ <b>W ZASIEGU GIELDY! | {info['sym']} ({info['ex']})</b>\nCena w limicie — mozna skladac zlecenie!")
 
 def main():
     """Realizuje logike: main."""
