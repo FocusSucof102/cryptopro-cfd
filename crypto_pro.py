@@ -2558,7 +2558,7 @@ def tg_listener():
                                             return h
                                     return None
                                 done_c = 0
-                                with ThreadPoolExecutor(max_workers=12) as ex_pool:
+                                with ThreadPoolExecutor(max_workers=6) as ex_pool:
                                     futs = {ex_pool.submit(_worker_cfd, sym): sym for sym in top_cfd}
                                     for fut in as_completed(futs):
                                         if SCAN_STOP: break
@@ -3272,7 +3272,7 @@ def run_bg_macro_pump_dump():
     mbm.learn_from_closed_history()
     wd.beat('macro_pump_dump_30m', 'Skan 140 par P&D + Ewolucja')
     syms = apm.get_all_futures_symbols()[:140]
-    with ThreadPoolExecutor(max_workers=12) as pool:
+    with ThreadPoolExecutor(max_workers=6) as pool:
         for res in pool.map(apm.scan_macro_pump_dump_coin, syms):
             if res and time.time() - SEEN_CFD_SIGS.get(f"PD_{res['symbol']}", 0) >= 14400:
                 SEEN_CFD_SIGS[f"PD_{res['symbol']}"] = time.time()
@@ -3440,7 +3440,7 @@ def cfd_live_bg_loop():
                                     return h
                     except Exception: pass
                     return None
-                with ThreadPoolExecutor(max_workers=12) as l_pool:
+                with ThreadPoolExecutor(max_workers=6) as l_pool:
                     for h in l_pool.map(_live_w, top_cfd):
                         if h and now_t - SEEN_CFD_SIGS.get(f"{h['symbol']}_{h['side']}", 0) >= 7200:
                             SEEN_CFD_SIGS[f"{h['symbol']}_{h['side']}"] = now_t

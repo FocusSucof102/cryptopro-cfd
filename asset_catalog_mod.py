@@ -76,6 +76,8 @@ TRADFI_CATALOG = {
     "BRKBUSDT": ("KRYPTO-SPOLKI & INNE", "Berkshire Hathaway B"),
     "UNHUSDT": ("KRYPTO-SPOLKI & INNE", "UnitedHealth Group"),
     "USDBRLUSDT": ("KRYPTO-SPOLKI & INNE", "Para Walutowa USD/BRL"),
+    "AAPLUSDT": ("TECH & AI (AKCJE)", "Apple Inc."),
+    "NATGASUSDT": ("SUROWCE & METALE", "Gaz Ziemny (Natural Gas)"),
 }
 
 _NON_CRYPTO_HINTS = ("STOCK", "HKD", "2L", "3L", "3S", "ETF", "INDEX", "NDX", "SP500", "XAU", "XAG", "XPT", "XPD")
