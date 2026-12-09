@@ -21,6 +21,7 @@ TRADFI_CATALOG = {
     "SPYUSDT": ("INDEKSY & ETF-Y", "ETF SPDR S&P 500"),
     "EWYUSDT": ("INDEKSY & ETF-Y", "ETF Korea Pld. (MSCI)"),
     "KORUUSDT": ("INDEKSY & ETF-Y", "ETF Korea 3x Bull"),
+    "SOXXUSDT": ("TECH & AI (AKCJE)", "iShares Semiconductor ETF"),
     "SOXLUSDT": ("INDEKSY & ETF-Y", "ETF Polprzewodniki 3x Long"),
     "SOXSUSDT": ("INDEKSY & ETF-Y", "ETF Polprzewodniki 3x Short"),
     "UVXYUSDT": ("INDEKSY & ETF-Y", "Indeks Zmiennosci VIX 1.5x"),
