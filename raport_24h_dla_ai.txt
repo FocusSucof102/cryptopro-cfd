@@ -1,12 +1,12 @@
 === PODSUMOWANIE PO LUDZKU (DLA CIEBIE) ===
-Stan techniczny — 100% sprawny? NIE — wykryto nierozwiązany problem; Canary Test: 08:22 UTC; QA: PASS, nierozwiązane: 6.
+Stan techniczny — 100% sprawny? TAK — Canary Test przeszedł; Canary Test: 08:44 UTC; QA: PASS, nierozwiązane: 0.
 Pogoda na rynku: rynek boczny/konsolidacja (CHOP_RANGE); mnożnik stawki 0.85x.
 Turniej: prowadzi MUTANT_EXPLORER (1495 rozlicz.); mutant 1495/25 transakcji do awansu.
-Samouczenie: 20 prognoz czeka (OPEN); 101 ma już wynik (AUDITED).
+Samouczenie: 4 prognoz czeka (OPEN); 117 ma już wynik (AUDITED).
 Sesje: najlepsza Azja (00-07) (+20.55R); najsłabsza Londyn (08-13) (-44.75R).
 
 # 🧠 PEŁNA CZARNA SKRZYNKA 24H DO DOGŁĘBNEJ ANALIZY AI
-Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:41:32
+Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:44:46
 
 === ANALITYKA SESJI DOBOWYCH ===
 {
@@ -35,10 +35,10 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:41:32
 === funnel_stats.json ===
 {
   "4_DALEKO_RADAR": 13303,
-  "updated_at": "2026-12-09 09:40:42",
+  "updated_at": "2026-12-09 09:44:43",
   "7_STOP_DIST_TOO_TIGHT": 4006,
   "6_ALPHA_GATE_REJECT": 373,
-  "7_STOP_DIST_WIDENED_1.35A": 2392,
+  "7_STOP_DIST_WIDENED_1.35A": 2413,
   "9_CLUSTER_RISK_CAP": 571,
   "1_NO_1D_4H_DATA": 48,
   "1_NO_15M_DATA": 21,
@@ -13205,7 +13205,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:41:32
 === market_regime_state.json ===
 {
   "regime": "CHOP_RANGE",
-  "confidence": 0.7327,
+  "confidence": 0.641,
   "bias": "NEUTRAL",
   "risk_multiplier": 0.85,
   "notes": "Breadth and BTC momentum do not confirm a directional trend."
@@ -14982,10 +14982,13 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:41:32
     "regime": "CHOP_RANGE",
     "session": "🔥 SESJA LONDYN (Wysoka plynnosc)",
     "rr_target": 3.0,
-    "status": "OPEN",
+    "status": "AUDITED",
     "entry_price": 0.08143,
     "stop_loss": 0.08436148,
-    "take_profit": 0.07263556
+    "take_profit": 0.07263556,
+    "net_r": -1.07,
+    "won": false,
+    "closed_at_utc": "2026-12-09T08:44:09.705848+00:00"
   },
   {
     "forecast_id": "a9ce7431a9044dc08df2af22c73079df",
@@ -14996,10 +14999,13 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:41:32
     "regime": "CHOP_RANGE",
     "session": "🔥 SESJA LONDYN (Wysoka plynnosc)",
     "rr_target": 3.000000000000012,
-    "status": "OPEN",
+    "status": "AUDITED",
     "entry_price": 3.354,
     "stop_loss": 3.390933650135528,
-    "take_profit": 3.2431990495934158
+    "take_profit": 3.2431990495934158,
+    "net_r": -1.07,
+    "won": false,
+    "closed_at_utc": "2026-12-09T08:44:09.705479+00:00"
   },
   {
     "forecast_id": "614d0ebd0e1c4db59db69b495d43b87e",
@@ -15010,10 +15016,13 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:41:32
     "regime": "CHOP_RANGE",
     "session": "🔥 SESJA LONDYN (Wysoka plynnosc)",
     "rr_target": 2.999999999999986,
-    "status": "OPEN",
+    "status": "AUDITED",
     "entry_price": 39.11,
     "stop_loss": 39.610559088040795,
-    "take_profit": 37.60832273587762
+    "take_profit": 37.60832273587762,
+    "net_r": -1.07,
+    "won": false,
+    "closed_at_utc": "2026-12-09T08:44:09.706410+00:00"
   },
   {
     "forecast_id": "684bdea0032d4b7db4436b8a27d3334f",
@@ -15024,10 +15033,13 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:41:32
     "regime": "CHOP_RANGE",
     "session": "🔥 SESJA LONDYN (Wysoka plynnosc)",
     "rr_target": 2.99999999999999,
-    "status": "OPEN",
+    "status": "AUDITED",
     "entry_price": 0.04769,
     "stop_loss": 0.0483656404136001,
-    "take_profit": 0.04566307875919972
+    "take_profit": 0.04566307875919972,
+    "net_r": -1.07,
+    "won": false,
+    "closed_at_utc": "2026-12-09T08:44:09.706349+00:00"
   },
   {
     "forecast_id": "98fa9f0f3e8749b0a830d154fd536c74",
@@ -15038,10 +15050,13 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:41:32
     "regime": "CHOP_RANGE",
     "session": "🔥 SESJA LONDYN (Wysoka plynnosc)",
     "rr_target": 2.9999999999999756,
-    "status": "OPEN",
+    "status": "AUDITED",
     "entry_price": 0.1257,
     "stop_loss": 0.12741467083578498,
-    "take_profit": 0.12055598749264514
+    "take_profit": 0.12055598749264514,
+    "net_r": -1.07,
+    "won": false,
+    "closed_at_utc": "2026-12-09T08:44:09.706287+00:00"
   },
   {
     "forecast_id": "f63691d225464cb5861b4a3b69462970",
@@ -15052,10 +15067,13 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:41:32
     "regime": "CHOP_RANGE",
     "session": "🔥 SESJA LONDYN (Wysoka plynnosc)",
     "rr_target": 2.999999999999987,
-    "status": "OPEN",
+    "status": "AUDITED",
     "entry_price": 0.5787,
     "stop_loss": 0.5872410284223284,
-    "take_profit": 0.5530769147330149
+    "take_profit": 0.5530769147330149,
+    "net_r": -1.07,
+    "won": false,
+    "closed_at_utc": "2026-12-09T08:44:09.706529+00:00"
   },
   {
     "forecast_id": "40bd83daf2c94e468c2cd2fa4d9d3d3e",
@@ -15066,10 +15084,13 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:41:32
     "regime": "CHOP_RANGE",
     "session": "🔥 SESJA LONDYN (Wysoka plynnosc)",
     "rr_target": 3.0,
-    "status": "OPEN",
+    "status": "AUDITED",
     "entry_price": 58.525,
     "stop_loss": 59.48061745464322,
-    "take_profit": 55.658147636070325
+    "take_profit": 55.658147636070325,
+    "net_r": -1.07,
+    "won": false,
+    "closed_at_utc": "2026-12-09T08:44:09.704466+00:00"
   },
   {
     "forecast_id": "7d4cc345fe314bfab9da0f296b7a1db5",
@@ -15080,10 +15101,13 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:41:32
     "regime": "CHOP_RANGE",
     "session": "🔥 SESJA LONDYN (Wysoka plynnosc)",
     "rr_target": 3.0,
-    "status": "OPEN",
+    "status": "AUDITED",
     "entry_price": 0.1995,
     "stop_loss": 0.2025640031109196,
-    "take_profit": 0.19030799066724124
+    "take_profit": 0.19030799066724124,
+    "net_r": -1.07,
+    "won": false,
+    "closed_at_utc": "2026-12-09T08:44:09.706471+00:00"
   },
   {
     "forecast_id": "e341195bb66d4fa2a04abc1626d7a7c1",
@@ -15094,10 +15118,13 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:41:32
     "regime": "CHOP_RANGE",
     "session": "🔥 SESJA LONDYN (Wysoka plynnosc)",
     "rr_target": 3.0,
-    "status": "OPEN",
+    "status": "AUDITED",
     "entry_price": 110.47,
     "stop_loss": 112.90034,
-    "take_profit": 103.17898
+    "take_profit": 103.17898,
+    "net_r": 0.7549999999999999,
+    "won": true,
+    "closed_at_utc": "2026-12-09T08:44:09.704693+00:00"
   },
   {
     "forecast_id": "fcfa12beca83471b97af86af320e6d46",
@@ -15108,10 +15135,13 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:41:32
     "regime": "CHOP_RANGE",
     "session": "🔥 SESJA LONDYN (Wysoka plynnosc)",
     "rr_target": 3.0,
-    "status": "OPEN",
+    "status": "AUDITED",
     "entry_price": 2.809,
     "stop_loss": 2.870798,
-    "take_profit": 2.623606
+    "take_profit": 2.623606,
+    "net_r": -1.07,
+    "won": false,
+    "closed_at_utc": "2026-12-09T08:44:09.705964+00:00"
   },
   {
     "forecast_id": "08f922a1b0f5463b8adbb3f9eca81567",
@@ -15122,10 +15152,13 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:41:32
     "regime": "CHOP_RANGE",
     "session": "🔥 SESJA LONDYN (Wysoka plynnosc)",
     "rr_target": 3.0,
-    "status": "OPEN",
+    "status": "AUDITED",
     "entry_price": 727.59,
     "stop_loss": 746.8204067068773,
-    "take_profit": 669.8987798793682
+    "take_profit": 669.8987798793682,
+    "net_r": -1.07,
+    "won": false,
+    "closed_at_utc": "2026-12-09T08:44:09.704888+00:00"
   },
   {
     "forecast_id": "cec710dbf06c444993a5ddadde0731be",
@@ -15136,10 +15169,13 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:41:32
     "regime": "CHOP_RANGE",
     "session": "🔥 SESJA LONDYN (Wysoka plynnosc)",
     "rr_target": 3.0000000000000053,
-    "status": "OPEN",
+    "status": "AUDITED",
     "entry_price": 10.682,
     "stop_loss": 11.010145358520205,
-    "take_profit": 9.697563924439384
+    "take_profit": 9.697563924439384,
+    "net_r": -1.07,
+    "won": false,
+    "closed_at_utc": "2026-12-09T08:44:09.706078+00:00"
   },
   {
     "forecast_id": "d828bc9d15ff48b19038bca628b9fcd0",
@@ -15150,10 +15186,13 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:41:32
     "regime": "CHOP_RANGE",
     "session": "🔥 SESJA LONDYN (Wysoka plynnosc)",
     "rr_target": 3.000000000000005,
-    "status": "OPEN",
+    "status": "AUDITED",
     "entry_price": 0.09236,
     "stop_loss": 0.09525093017392905,
-    "take_profit": 0.08368720947821283
+    "take_profit": 0.08368720947821283,
+    "net_r": 1.255,
+    "won": true,
+    "closed_at_utc": "2026-12-09T08:44:09.705135+00:00"
   },
   {
     "forecast_id": "3c46f319a25c460393ea733801e3f67d",
@@ -15178,10 +15217,13 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:41:32
     "regime": "CHOP_RANGE",
     "session": "🔥 SESJA LONDYN (Wysoka plynnosc)",
     "rr_target": 3.0,
-    "status": "OPEN",
+    "status": "AUDITED",
     "entry_price": 0.044106,
     "stop_loss": 0.045693816,
-    "take_profit": 0.039342552
+    "take_profit": 0.039342552,
+    "net_r": 1.255,
+    "won": true,
+    "closed_at_utc": "2026-12-09T08:44:09.705038+00:00"
   },
   {
     "forecast_id": "40f05ddb0228487eb7662846a031f27f",
@@ -15192,10 +15234,13 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:41:32
     "regime": "CHOP_RANGE",
     "session": "🔥 SESJA LONDYN (Wysoka plynnosc)",
     "rr_target": 3.0,
-    "status": "OPEN",
+    "status": "AUDITED",
     "entry_price": 1401.67,
     "stop_loss": 1423.1482796953337,
-    "take_profit": 1337.2351609139992
+    "take_profit": 1337.2351609139992,
+    "net_r": -1.07,
+    "won": false,
+    "closed_at_utc": "2026-12-09T08:44:09.706689+00:00"
   },
   {
     "forecast_id": "de09202df13a451a9742b0996b7a5640",
@@ -15206,17 +15251,20 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:41:32
     "regime": "CHOP_RANGE",
     "session": "🔥 SESJA LONDYN (Wysoka plynnosc)",
     "rr_target": 3.0,
-    "status": "OPEN",
+    "status": "AUDITED",
     "entry_price": 1.65802,
     "stop_loss": 1.71770872,
-    "take_profit": 1.47895384
+    "take_profit": 1.47895384,
+    "net_r": -1.07,
+    "won": false,
+    "closed_at_utc": "2026-12-09T08:44:09.705411+00:00"
   }
 ]
 
 
 === canary_state.json ===
 {
-  "last_run_ts": 1796804538.317209,
+  "last_run_ts": 1796805873.5605192,
   "ok": true,
   "details": "SYNTH_CANARY_USDT: PASS; regime=CHOP_RANGE; vpin=0.5; slippage=0.098995%; corr=0.998261; kelly=1.2654; cluster=L1_ALT; magnet=LONG_LIQ; calibration=1.0"
 }
@@ -20233,42 +20281,40 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:41:32
 
 === module_heartbeats.json ===
 {
-  "cfd_live_scanner": {
-    "ts": 1796591772.4850101,
-    "time_str": "2026-12-06 22:16:12",
-    "note": "Start systemu",
-    "misses": 0,
-    "restarts": 0
-  },
   "fast_guardian_60s": {
-    "ts": 1796591772.4927611,
-    "time_str": "2026-12-06 22:16:12",
+    "ts": 1796805873.5615985,
+    "time_str": "2026-12-09 09:44:33",
     "note": "Pozycje: 0",
     "misses": 0,
     "restarts": 0
   },
+  "cfd_live_scanner": {
+    "ts": 1796805873.5546968,
+    "time_str": "2026-12-09 09:44:33",
+    "note": "Start systemu",
+    "misses": 0,
+    "restarts": 0
+  },
   "market_labs_30m": {
-    "ts": 1796591772.4859712,
-    "time_str": "2026-12-06 22:16:12",
+    "ts": 1796805873.5551286,
+    "time_str": "2026-12-09 09:44:33",
     "note": "Start systemu",
     "misses": 0,
     "restarts": 0
   },
   "macro_pump_dump_30m": {
-    "ts": 1796591772.486247,
-    "time_str": "2026-12-06 22:16:12",
+    "ts": 1796805873.5552866,
+    "time_str": "2026-12-09 09:44:33",
     "note": "Start systemu",
     "misses": 0,
     "restarts": 0
   },
   "github_sync_5m": {
-    "ts": 1796591772.4872081,
-    "time_str": "2026-12-06 22:16:12",
-    "note": "Start systemu",
+    "ts": 1796805873.5577185,
+    "time_str": "2026-12-09 09:44:33",
+    "note": "Cykl kontrolny 5m",
     "misses": 0,
     "restarts": 0
-  }
-}0
   }
 }
 
@@ -20581,22 +20627,22 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:41:32
   },
   {
     "ts": "2026-12-08 13:13:04",
-    "status": "UNRESOLVED",
+    "status": "RESOLVED",
     "error": "RuntimeError: Blad progu plynnosci 24h 15M USDT"
   },
   {
     "ts": "2026-12-08 13:13:28",
-    "status": "UNRESOLVED",
+    "status": "RESOLVED",
     "error": "RuntimeError: Blad progu plynnosci 24h 15M USDT"
   },
   {
     "ts": "2026-12-08 13:13:53",
-    "status": "UNRESOLVED",
+    "status": "RESOLVED",
     "error": "RuntimeError: Blad progu plynnosci 24h 15M USDT"
   },
   {
     "ts": "2026-12-08 13:14:27",
-    "status": "UNRESOLVED",
+    "status": "RESOLVED",
     "error": "RuntimeError: Blad progu plynnosci 24h 15M USDT"
   },
   {
@@ -20636,12 +20682,12 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-09 09:41:32
   },
   {
     "ts": "2026-12-08 13:37:28",
-    "status": "UNRESOLVED",
+    "status": "RESOLVED",
     "error": "RuntimeError: Plan BitBase przyj\u0105\u0142 SL poni\u017cej 1.2 ATR"
   },
   {
     "ts": "2026-12-08 16:05:48",
-    "status": "UNRESOLVED",
+    "status": "RESOLVED",
     "error": "KeyError: 't'"
   },
   {

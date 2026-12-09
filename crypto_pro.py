@@ -1627,6 +1627,8 @@ MICRO_LAB_FILE = "micro_market_lab.json"
 def log_cfd_hits_to_file(hits_list, src="LIVE"):
     """Realizuje logike: log cfd hits to file. Parametry: hits_list, src."""
     if not hits_list: return
+    hits_list = [h for h in hits_list if isinstance(h, dict) and "KNN Blokada" not in str(h.get("alpha_tag", ""))]
+    if not hits_list: return
     try:
         cur_h = json.load(open(CFD_HIST_FILE)) if os.path.exists(CFD_HIST_FILE) else []
         now_dt = datetime.now()
@@ -1724,7 +1726,7 @@ def audit_cfd_history_1m(hist_path=None):
         post_sl_reached_tp1 = False
 
         for i in range(len(kl1["c"])):
-            bar_t = int(kl1["t"].__getitem__(i) / 1000) if "t" in kl1 else t0 + i * (60 if tf_aud == "1m" else 300)
+            bar_t = int(kl1["t"].__getitem__(i) / 1000) if "t" in kl1 else t0 + i * (60 if tf_aud == "1m" else 300) if "t" in kl1 else t0 + i * (60 if tf_aud == "1m" else 300)
             if bar_t < t0: continue
             hi, lo = float(kl1["h"].__getitem__(i)), float(kl1["l"].__getitem__(i))
             fav_p = hi if td == 1 else lo
@@ -3550,6 +3552,8 @@ def cfd_live_bg_loop():
                         for symbol in source_symbols:
                             normalized_symbol = str(symbol).upper()
                             if normalized_symbol[:-4] in apm.STABLECOIN_BLACKLIST:
+                                continue
+                            if not acm.classify_symbol(normalized_symbol)[0]:
                                 continue
                             if normalized_symbol in selected_symbols and source_name != "TOP60":
                                 continue
