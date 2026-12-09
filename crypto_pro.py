@@ -790,14 +790,19 @@ def _scan_one_coin(args):
     if beyond_now and beyond_15m and ext_atr <= 2.8 and not missing: is_trig = True
     elif (not beyond_now and dist_atr <= 3.2) or (beyond_now and ext_atr <= 3.2): is_trig = False
     else:
-        if not beyond_now and dist_atr <= 6.0:
+        if not beyond_now and dist_atr <= 3.5:
             side_n = "LONG" if td == 1 else "SHORT"
+            btc_dir_n, _ = get_live_btc_regime() if "get_live_btc_regime" in globals() else (0, "")
+            if btc_dir_n != 0 and ((side_n == "LONG" and btc_dir_n == -1) or (side_n == "SHORT" and btc_dir_n == 1)):
+                return None
+            if eta_str == ">24h" or (eta_str.endswith("h") and float(eta_str.strip("~h") or 99) > 4.0):
+                return None
             ok_a, bonus_a, alpha_tag = apm.evaluate_alpha(sys.modules[__name__], sym, side_n, h1)
             win_prob = 55
-            if not ok_a: _bump_funnel_stat("6_ALPHA_GATE_REJECT"); sam.log_shadow_reject(sym, "LONG" if td == 1 else "SHORT", price, price - 1.4*atr_val if td == 1 else price + 1.4*atr_val, price + 2.8*atr_val if td == 1 else price - 2.8*atr_val, "6_ALPHA_GATE_REJECT"); return None
+            if not ok_a: _bump_funnel_stat("6_ALPHA_GATE_REJECT"); sam.log_shadow_reject(sym, side_n, price, price - 1.4*atr_val if td == 1 else price + 1.4*atr_val, price + 2.8*atr_val if td == 1 else price - 2.8*atr_val, "6_ALPHA_GATE_REJECT"); return None
             win_prob = min(96, max(45, win_prob + bonus_a))
             _bump_funnel_stat("4_DALEKO_RADAR")
-        return ("near", {"symbol": sym, "side": "LONG" if td == 1 else "SHORT", "price": price, "dist_atr": round(dist_atr, 2), "dist_pct": round(dist_pct, 2), "eta_str": eta_str, "mom": mom, "missing": ",".join(missing) or "Blisko wybicia"})
+            return ("near", {"symbol": sym, "side": side_n, "price": price, "dist_atr": round(dist_atr, 2), "dist_pct": round(dist_pct, 2), "eta_str": eta_str, "mom": mom, "missing": ",".join(missing) or "Blisko wybicia"})
         return None
 
     entry, stop_dist = (price if is_trig else level), min(STOP_ATR * atr_val, (price if is_trig else level) * 0.022)
@@ -1136,10 +1141,12 @@ def build_tg_sector_summary_table(hits, total_scanned, raw_counts):
     try:
         tuner_params = atm.get_tuner_params()
         current_macro = LATEST.get("macro_directive", {})
-        min_probability = int(current_macro.get(
-            "effective_min_prob",
-            get_effective_min_prob(tuner_params, current_macro),
-        )) if isinstance(current_macro, dict) else get_effective_min_prob(tuner_params)
+        if isinstance(current_macro, dict) and "effective_min_prob" in current_macro:
+            min_probability = int(current_macro["effective_min_prob"])
+        else:
+            min_probability = get_effective_min_prob(tuner_params, current_macro)
+            if 8 <= datetime.now().hour < 13:
+                min_probability = min(100, min_probability + int(tuner_params.get("london_prob_boost", 10)))
     except (AttributeError, TypeError, ValueError) as err:
         print(f"TG_SUMMARY_TUNER_ERR: {type(err).__name__}: {err}", flush=True)
         min_probability = 58
@@ -1773,6 +1780,16 @@ def audit_cfd_history_1m(hist_path=None):
         changed = True
     if changed:
         json.dump(rows, open(target_f, "w"), indent=2)
+        newly_closed = [
+            {"symbol": r.get("sym", ""), "side": r.get("side", ""), "entry_price": r.get("en_f"), "res_r": r.get("res_r", 0.0), "closed_final": True}
+            for r in rows if r.get("closed_final")
+        ]
+        if newly_closed:
+            try:
+                self_learning_loop_mod.evaluate_closed_forecasts(newly_closed)
+                self_learning_loop_mod.compute_calibration_weights()
+            except Exception as err:
+                print(f"AUTO_FORECAST_AUDIT_ERR: {type(err).__name__}: {err}", flush=True)
     return rows
 
 def render_cfd_history_table():

@@ -279,9 +279,8 @@ def get_24h_countdown_line():
         if el_h > 24.5 and not st.get("reported"):
             return f"🚨 <b>ALARM ZEGARA 24H:</b> Minęło {el_h:.1f}h bez raportu — sprawdź Watchdog!"
         if st.get("reported"):
-            if st.get("telegram_attachment_sent"):
-                return "✅ <b>System pracuje w trybie ciągłym 24/7.</b> Pełny raport został załączony bezpośrednio nad wiadomością raportową w Telegramie."
-            return "✅ <b>System pracuje w trybie ciągłym 24/7.</b> Raport jest zapisany lokalnie jako <code>raport_24h_dla_ai.txt</code>; nie potwierdzono wysłania załącznika Telegram."
+            end_s = st.get("end_str", "ostatnim cyklu")
+            return f"✅ <b>System pracuje w trybie ciągłym 24/7.</b> Ostatni raport 24H wygenerowano ({end_s}) -> <code>raport_24h_dla_ai.txt</code>."
         return f"⏳ <b>Monitoring 24/7:</b> <code>[{bar}] {pct}%</code> (kolejny raport za <b>{rem_h:.1f}h</b>)"
     except Exception:
         return "⚠️ Błąd odczytu zegara 24H"
