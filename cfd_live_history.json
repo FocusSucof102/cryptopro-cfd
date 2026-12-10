@@ -3385,13 +3385,14 @@
     "tp1_f": 0.067721,
     "tp2_f": 0.065192,
     "tp3_f": 0.06266300000000001,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
     "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "mae_r": -54.18,
+    "fail_reason": "DIRECT_STOPOUT",
+    "closed_final": true,
+    "exit_price_f": 0.07277900000000001
   },
   {
     "ts": "10.12 10:19",
@@ -3419,13 +3420,14 @@
     "tp1_f": 0.028197000000000003,
     "tp2_f": 0.027144,
     "tp3_f": 0.026091000000000003,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
     "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "mae_r": -63.39,
+    "fail_reason": "DIRECT_STOPOUT",
+    "closed_final": true,
+    "exit_price_f": 0.030303
   },
   {
     "ts": "10.12 10:19",
@@ -3453,13 +3455,14 @@
     "tp1_f": 0.039107552,
     "tp2_f": 0.037647104,
     "tp3_f": 0.036186656,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
-    "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
+    "mfe_r": 0.69,
+    "mae_r": -15.78,
+    "fail_reason": "DIRECT_STOPOUT",
+    "closed_final": true,
+    "exit_price_f": 0.042028448
   },
   {
     "ts": "10.12 10:19",
@@ -3487,12 +3490,13 @@
     "tp1_f": 4.3370359999999994,
     "tp2_f": 4.175072,
     "tp3_f": 4.013108,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
     "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "mae_r": -5.59,
+    "fail_reason": "DIRECT_STOPOUT",
+    "closed_final": true,
+    "exit_price_f": 4.660964
   }
 ]
