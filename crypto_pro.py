@@ -1300,7 +1300,9 @@ def run_full_scan(show_term=False, tg_mid=None):
                     if not obj["price_ok"]:
                         if key_f not in watched_far:
                             pass
-                        watched_far[key_f] = {"ex": ex, "sym": obj["symbol"], "entry": obj["entry"], "max_dev": obj["max_dev"], "side": obj["side"]}
+                        _pl_wf = get_bitbase_plan(obj) or {}
+                        _pl=get_bitbase_plan(obj) or {}
+                        watched_far[key_f]={"ex":ex,"sym":obj["symbol"],"entry":obj["entry"],"max_dev":obj["max_dev"],"side":obj["side"],"sl":obj.get("stop",0),"tps":_pl.get("targets") or obj.get("tp",[])[:3],"qty":_pl.get("qty",obj.get("qty",0)),"lev":_pl.get("leverage",obj.get("lev",1)),"margin":_pl.get("margin",0),"risk":_pl.get("risk_usdt",0),"prob":obj.get("win_prob",0)}
                     elif key_f in watched_far:
                         del watched_far[key_f]
                         pass
@@ -3064,7 +3066,21 @@ def fast_loop():
                 cd_key = f"FAR_OK_{k}"
                 if time.time() - sent_cooldown.get(cd_key, 0) > 14400:
                     sent_cooldown[cd_key] = time.time()
-                    send_telegram(f"✅ <b>W ZASIEGU GIELDY! | {info['sym']} ({info['ex']})</b>\nCena w limicie — mozna skladac zlecenie!")
+                    s_dir = info.get("side", "?")
+                    ic_d = "🟢" if s_dir == "LONG" else "🔴"
+                    en_v = float(info.get("entry", 0) or 0)
+                    sl_v = float(info.get("sl", 0) or 0)
+                    tps_v = info.get("tps") or []
+                    sl_p = round(abs(en_v - sl_v) / max(1e-9, en_v) * 100.0, 2) if en_v and sl_v else 0.0
+                    tp_str = " / ".join(fmt_p(x).strip() for x in tps_v) if tps_v else "brak"
+                    send_telegram(
+                        f"✅ <b>W ZASIEGU GIELDY! | {info['sym']} ({info['ex']})</b>\n"
+                        f"{ic_d} Kierunek: <b>{s_dir}</b> (Szansa: <b>{info.get('prob', 0)}%</b>)\n"
+                        f"🎯 Cena teraz: <code>{fmt_p(cp).strip()}</code> | Entry: <code>{fmt_p(en_v).strip()}</code>\n"
+                        f"🛑 SL: <code>{fmt_p(sl_v).strip()}</code> (<b>-{sl_p}%</b>)\n"
+                        f"💰 TP1/2/3: <code>{tp_str}</code>\n"
+                        f"📐 Ilość: <b>{info.get('qty', 0)}</b> | Lev: <b>{info.get('lev', 1)}x</b> | Margin: <b>{info.get('margin', 0)}$</b> (Ryzyko: {info.get('risk', 0)}$)"
+                    )
 
 def main():
     """Realizuje logike: main."""
