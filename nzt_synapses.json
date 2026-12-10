@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 19,
+  "iq_cycles": 39,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -173,6 +173,60 @@
       "blocked_by": "KNN",
       "ts": 1796916636.3174176,
       "time_str": "10.12 16:30"
+    },
+    {
+      "sym": "SOLUSDT",
+      "side": "SHORT",
+      "price": 59.427,
+      "stop": 60.50774163926034,
+      "blocked_by": "KNN",
+      "ts": 1796917544.82904,
+      "time_str": "10.12 16:45"
+    },
+    {
+      "sym": "BTCUSDT",
+      "side": "SHORT",
+      "price": 47471.1,
+      "stop": 48369.96207374953,
+      "blocked_by": "KNN",
+      "ts": 1796917544.84249,
+      "time_str": "10.12 16:45"
+    },
+    {
+      "sym": "ETHUSDT",
+      "side": "SHORT",
+      "price": 1450.0,
+      "stop": 1475.7288464673852,
+      "blocked_by": "KNN",
+      "ts": 1796917544.8477507,
+      "time_str": "10.12 16:45"
+    },
+    {
+      "sym": "ZECUSDT",
+      "side": "SHORT",
+      "price": 729.49,
+      "stop": 754.0115691824333,
+      "blocked_by": "KNN",
+      "ts": 1796917545.8285427,
+      "time_str": "10.12 16:45"
+    },
+    {
+      "sym": "DOGEUSDT",
+      "side": "SHORT",
+      "price": 0.04786,
+      "stop": 0.04870684467374057,
+      "blocked_by": "KNN",
+      "ts": 1796917552.760657,
+      "time_str": "10.12 16:45"
+    },
+    {
+      "sym": "TSMUSDT",
+      "side": "SHORT",
+      "price": 332.56,
+      "stop": 338.0059073196105,
+      "blocked_by": "KNN",
+      "ts": 1796917566.1554322,
+      "time_str": "10.12 16:46"
     }
   ],
   "resolved_rejects": []
