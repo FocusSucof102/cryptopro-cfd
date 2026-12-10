@@ -1,53 +1,8 @@
 {
-  "iq_cycles": 846,
+  "iq_cycles": 860,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
-    {
-      "sym": "UNIUSDT",
-      "side": "LONG",
-      "price": 4.018,
-      "stop": 3.9312383814554996,
-      "blocked_by": "KNN",
-      "ts": 1796859805.732049,
-      "time_str": "10.12 00:43"
-    },
-    {
-      "sym": "ONDOUSDT",
-      "side": "LONG",
-      "price": 0.2389,
-      "stop": 0.23371539682582892,
-      "blocked_by": "KNN",
-      "ts": 1796859806.7042983,
-      "time_str": "10.12 00:43"
-    },
-    {
-      "sym": "TSMUSDT",
-      "side": "LONG",
-      "price": 348.81,
-      "stop": 343.71060771943587,
-      "blocked_by": "KNN",
-      "ts": 1796859808.5739663,
-      "time_str": "10.12 00:43"
-    },
-    {
-      "sym": "AAVEUSDT",
-      "side": "LONG",
-      "price": 94.08,
-      "stop": 92.02569189802395,
-      "blocked_by": "KNN",
-      "ts": 1796859809.322537,
-      "time_str": "10.12 00:43"
-    },
-    {
-      "sym": "SOXXUSDT",
-      "side": "LONG",
-      "price": 138.48,
-      "stop": 135.87349394680353,
-      "blocked_by": "KNN",
-      "ts": 1796860198.484309,
-      "time_str": "10.12 00:49"
-    },
     {
       "sym": "SOLUSDT",
       "side": "LONG",
@@ -722,6 +677,51 @@
       "blocked_by": "KNN",
       "ts": 1796875681.204581,
       "time_str": "10.12 05:08"
+    },
+    {
+      "sym": "ADAUSDT",
+      "side": "SHORT",
+      "price": 0.1265,
+      "stop": 0.12868875161902757,
+      "blocked_by": "KNN",
+      "ts": 1796876023.924865,
+      "time_str": "10.12 05:13"
+    },
+    {
+      "sym": "AAPLUSDT",
+      "side": "SHORT",
+      "price": 346.47,
+      "stop": 348.54035020485924,
+      "blocked_by": "KNN",
+      "ts": 1796876024.200191,
+      "time_str": "10.12 05:13"
+    },
+    {
+      "sym": "LINKUSDT",
+      "side": "SHORT",
+      "price": 7.139,
+      "stop": 7.277655812472923,
+      "blocked_by": "KNN",
+      "ts": 1796876029.0781984,
+      "time_str": "10.12 05:13"
+    },
+    {
+      "sym": "NATGASUSDT",
+      "side": "SHORT",
+      "price": 3.306,
+      "stop": 3.34054020728166,
+      "blocked_by": "KNN",
+      "ts": 1796876032.1481628,
+      "time_str": "10.12 05:13"
+    },
+    {
+      "sym": "ONDOUSDT",
+      "side": "SHORT",
+      "price": 0.2231,
+      "stop": 0.22792211075500396,
+      "blocked_by": "KNN",
+      "ts": 1796876032.330434,
+      "time_str": "10.12 05:13"
     }
   ],
   "resolved_rejects": []
