@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 1021,
+  "iq_cycles": 1036,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -506,6 +506,96 @@
       "blocked_by": "KNN",
       "ts": 1796889089.3420804,
       "time_str": "10.12 08:51"
+    },
+    {
+      "sym": "BTCUSDT",
+      "side": "SHORT",
+      "price": 47954.4,
+      "stop": 48821.59292478415,
+      "blocked_by": "KNN",
+      "ts": 1796890714.2070105,
+      "time_str": "10.12 09:18"
+    },
+    {
+      "sym": "XRPUSDT",
+      "side": "SHORT",
+      "price": 0.7917,
+      "stop": 0.8051894166218824,
+      "blocked_by": "KNN",
+      "ts": 1796890717.9659843,
+      "time_str": "10.12 09:18"
+    },
+    {
+      "sym": "ETHUSDT",
+      "side": "SHORT",
+      "price": 1430.37,
+      "stop": 1455.101971541839,
+      "blocked_by": "KNN",
+      "ts": 1796890718.5171466,
+      "time_str": "10.12 09:18"
+    },
+    {
+      "sym": "DOGEUSDT",
+      "side": "SHORT",
+      "price": 0.04786,
+      "stop": 0.04866732821187897,
+      "blocked_by": "KNN",
+      "ts": 1796890719.402755,
+      "time_str": "10.12 09:18"
+    },
+    {
+      "sym": "AAPLUSDT",
+      "side": "SHORT",
+      "price": 346.47,
+      "stop": 348.311470242841,
+      "blocked_by": "KNN",
+      "ts": 1796890720.4189537,
+      "time_str": "10.12 09:18"
+    },
+    {
+      "sym": "AAPUUSDT",
+      "side": "SHORT",
+      "price": 40.254,
+      "stop": 41.54779948807032,
+      "blocked_by": "KNN",
+      "ts": 1796890725.9675813,
+      "time_str": "10.12 09:18"
+    },
+    {
+      "sym": "LINKUSDT",
+      "side": "SHORT",
+      "price": 7.209,
+      "stop": 7.336860665443569,
+      "blocked_by": "KNN",
+      "ts": 1796890727.2120018,
+      "time_str": "10.12 09:18"
+    },
+    {
+      "sym": "MSFUUSDT",
+      "side": "SHORT",
+      "price": 27.639,
+      "stop": 28.247058,
+      "blocked_by": "KNN",
+      "ts": 1796890728.5111048,
+      "time_str": "10.12 09:18"
+    },
+    {
+      "sym": "SOXXUSDT",
+      "side": "SHORT",
+      "price": 128.28,
+      "stop": 130.57380618799613,
+      "blocked_by": "KNN",
+      "ts": 1796890729.9170823,
+      "time_str": "10.12 09:18"
+    },
+    {
+      "sym": "NATGASUSDT",
+      "side": "SHORT",
+      "price": 3.288,
+      "stop": 3.323616327362879,
+      "blocked_by": "KNN",
+      "ts": 1796890730.8014257,
+      "time_str": "10.12 09:18"
     }
   ],
   "resolved_rejects": []
