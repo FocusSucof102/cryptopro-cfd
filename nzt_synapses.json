@@ -1,17 +1,8 @@
 {
-  "iq_cycles": 761,
+  "iq_cycles": 776,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
-    {
-      "sym": "DOGEUSDT",
-      "side": "LONG",
-      "price": 0.05104,
-      "stop": 0.050078604260173035,
-      "blocked_by": "KNN",
-      "ts": 1796859793.2472305,
-      "time_str": "10.12 00:43"
-    },
     {
       "sym": "DRAMUSDT",
       "side": "LONG",
@@ -722,6 +713,15 @@
       "blocked_by": "KNN",
       "ts": 1796871915.1885545,
       "time_str": "10.12 04:05"
+    },
+    {
+      "sym": "NATGASUSDT",
+      "side": "SHORT",
+      "price": 3.306,
+      "stop": 3.341112530534028,
+      "blocked_by": "KNN",
+      "ts": 1796872320.7684593,
+      "time_str": "10.12 04:12"
     }
   ],
   "resolved_rejects": []
