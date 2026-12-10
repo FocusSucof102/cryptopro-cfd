@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 164,
+  "iq_cycles": 166,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -208,6 +208,24 @@
       "stop": 1492.1891094303132,
       "blocked_by": "KNN",
       "ts": 1796934396.8044565,
+      "time_str": "10.12 21:26"
+    },
+    {
+      "sym": "ZHIPUUSDT",
+      "side": "LONG",
+      "price": 54.31,
+      "stop": 53.11518,
+      "blocked_by": "KNN",
+      "ts": 1796934409.8165712,
+      "time_str": "10.12 21:26"
+    },
+    {
+      "sym": "MINIMAXUSDT",
+      "side": "LONG",
+      "price": 25.192,
+      "stop": 24.637776,
+      "blocked_by": "KNN",
+      "ts": 1796934410.2215645,
       "time_str": "10.12 21:26"
     }
   ],
