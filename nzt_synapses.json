@@ -1,26 +1,8 @@
 {
-  "iq_cycles": 817,
+  "iq_cycles": 827,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
-    {
-      "sym": "DRAMUSDT",
-      "side": "LONG",
-      "price": 42.84,
-      "stop": 41.94363191880313,
-      "blocked_by": "KNN",
-      "ts": 1796859796.2935054,
-      "time_str": "10.12 00:43"
-    },
-    {
-      "sym": "ADAUSDT",
-      "side": "LONG",
-      "price": 0.1335,
-      "stop": 0.13111448235734993,
-      "blocked_by": "KNN",
-      "ts": 1796859796.5785735,
-      "time_str": "10.12 00:43"
-    },
     {
       "sym": "MINIMAXUSDT",
       "side": "LONG",
@@ -722,6 +704,24 @@
       "blocked_by": "KNN",
       "ts": 1796872320.7684593,
       "time_str": "10.12 04:12"
+    },
+    {
+      "sym": "SOLUSDT",
+      "side": "SHORT",
+      "price": 58.845,
+      "stop": 60.07817960600694,
+      "blocked_by": "KNN",
+      "ts": 1796874733.862139,
+      "time_str": "10.12 04:52"
+    },
+    {
+      "sym": "BTCUSDT",
+      "side": "SHORT",
+      "price": 46814.3,
+      "stop": 47808.63456546687,
+      "blocked_by": "KNN",
+      "ts": 1796874736.939423,
+      "time_str": "10.12 04:52"
     }
   ],
   "resolved_rejects": []
