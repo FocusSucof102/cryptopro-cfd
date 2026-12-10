@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 65,
+  "iq_cycles": 82,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -155,6 +155,15 @@
       "blocked_by": "KNN",
       "ts": 1796908298.888905,
       "time_str": "10.12 14:11"
+    },
+    {
+      "sym": "ZETAUSDT",
+      "side": "SHORT",
+      "price": 0.02925,
+      "stop": 0.030303,
+      "blocked_by": "KNN",
+      "ts": 1796909993.384029,
+      "time_str": "10.12 14:39"
     }
   ],
   "resolved_rejects": []
