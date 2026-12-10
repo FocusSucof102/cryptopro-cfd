@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 725,
+  "iq_cycles": 730,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -694,6 +694,15 @@
       "stop": 7.541201542636218,
       "blocked_by": "KNN",
       "ts": 1796870979.1466775,
+      "time_str": "10.12 03:49"
+    },
+    {
+      "sym": "AAVEUSDT",
+      "side": "LONG",
+      "price": 94.08,
+      "stop": 92.01024,
+      "blocked_by": "KNN",
+      "ts": 1796870985.895799,
       "time_str": "10.12 03:49"
     }
   ],
