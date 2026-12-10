@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 995,
+  "iq_cycles": 1003,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -434,6 +434,33 @@
       "blocked_by": "KNN",
       "ts": 1796885116.8914528,
       "time_str": "10.12 07:45"
+    },
+    {
+      "sym": "BTCUSDT",
+      "side": "SHORT",
+      "price": 47575.8,
+      "stop": 48424.308511974734,
+      "blocked_by": "KNN",
+      "ts": 1796886773.530472,
+      "time_str": "10.12 08:12"
+    },
+    {
+      "sym": "AAPUUSDT",
+      "side": "SHORT",
+      "price": 40.254,
+      "stop": 41.61883900336043,
+      "blocked_by": "KNN",
+      "ts": 1796886782.8121986,
+      "time_str": "10.12 08:13"
+    },
+    {
+      "sym": "MSFUUSDT",
+      "side": "SHORT",
+      "price": 27.639,
+      "stop": 28.247058,
+      "blocked_by": "KNN",
+      "ts": 1796886790.4943898,
+      "time_str": "10.12 08:13"
     }
   ],
   "resolved_rejects": []
