@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 979,
+  "iq_cycles": 980,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -425,6 +425,15 @@
       "blocked_by": "KNN",
       "ts": 1796883928.7522929,
       "time_str": "10.12 07:25"
+    },
+    {
+      "sym": "SOLUSDT",
+      "side": "SHORT",
+      "price": 59.301,
+      "stop": 60.41425641350188,
+      "blocked_by": "KNN",
+      "ts": 1796885116.8914528,
+      "time_str": "10.12 07:45"
     }
   ],
   "resolved_rejects": []
