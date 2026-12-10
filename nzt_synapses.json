@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 163,
+  "iq_cycles": 164,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -200,6 +200,15 @@
       "blocked_by": "KNN",
       "ts": 1796930694.655544,
       "time_str": "10.12 20:24"
+    },
+    {
+      "sym": "ETHUSDT",
+      "side": "LONG",
+      "price": 1515.82,
+      "stop": 1492.1891094303132,
+      "blocked_by": "KNN",
+      "ts": 1796934396.8044565,
+      "time_str": "10.12 21:26"
     }
   ],
   "resolved_rejects": []
