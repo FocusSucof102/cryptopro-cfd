@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 118,
+  "iq_cycles": 136,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -200,6 +200,15 @@
       "blocked_by": "KNN",
       "ts": 1796910941.8208416,
       "time_str": "10.12 14:55"
+    },
+    {
+      "sym": "SOXXUSDT",
+      "side": "SHORT",
+      "price": 130.25,
+      "stop": 132.4281247485402,
+      "blocked_by": "KNN",
+      "ts": 1796911242.3008325,
+      "time_str": "10.12 15:00"
     }
   ],
   "resolved_rejects": []
