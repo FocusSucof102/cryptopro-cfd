@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 712,
+  "iq_cycles": 725,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -605,6 +605,96 @@
       "blocked_by": "KNN",
       "ts": 1796868615.2706096,
       "time_str": "10.12 03:10"
+    },
+    {
+      "sym": "SOLUSDT",
+      "side": "SHORT",
+      "price": 58.845,
+      "stop": 60.12221647753367,
+      "blocked_by": "KNN",
+      "ts": 1796870964.7859437,
+      "time_str": "10.12 03:49"
+    },
+    {
+      "sym": "BTCUSDT",
+      "side": "SHORT",
+      "price": 46814.3,
+      "stop": 47839.64797094412,
+      "blocked_by": "KNN",
+      "ts": 1796870964.7907665,
+      "time_str": "10.12 03:49"
+    },
+    {
+      "sym": "XRPUSDT",
+      "side": "SHORT",
+      "price": 0.7794,
+      "stop": 0.7945433113239647,
+      "blocked_by": "KNN",
+      "ts": 1796870965.5319042,
+      "time_str": "10.12 03:49"
+    },
+    {
+      "sym": "ANTUSDT",
+      "side": "SHORT",
+      "price": 113.56,
+      "stop": 116.05832000000001,
+      "blocked_by": "KNN",
+      "ts": 1796870967.8113203,
+      "time_str": "10.12 03:49"
+    },
+    {
+      "sym": "HYPEUSDT",
+      "side": "LONG",
+      "price": 64.948,
+      "stop": 63.519144,
+      "blocked_by": "KNN",
+      "ts": 1796870968.1814694,
+      "time_str": "10.12 03:49"
+    },
+    {
+      "sym": "DRAMUSDT",
+      "side": "LONG",
+      "price": 42.84,
+      "stop": 41.89752,
+      "blocked_by": "KNN",
+      "ts": 1796870971.698668,
+      "time_str": "10.12 03:49"
+    },
+    {
+      "sym": "AVGOUSDT",
+      "side": "LONG",
+      "price": 332.61,
+      "stop": 325.3471147680701,
+      "blocked_by": "KNN",
+      "ts": 1796870974.7234035,
+      "time_str": "10.12 03:49"
+    },
+    {
+      "sym": "SUIUSDT",
+      "side": "SHORT",
+      "price": 0.5787,
+      "stop": 0.5901995325077826,
+      "blocked_by": "KNN",
+      "ts": 1796870975.218681,
+      "time_str": "10.12 03:49"
+    },
+    {
+      "sym": "WLDUSDT",
+      "side": "LONG",
+      "price": 0.2126,
+      "stop": 0.2080646976941549,
+      "blocked_by": "KNN",
+      "ts": 1796870978.9869473,
+      "time_str": "10.12 03:49"
+    },
+    {
+      "sym": "LINKUSDT",
+      "side": "LONG",
+      "price": 7.692,
+      "stop": 7.541201542636218,
+      "blocked_by": "KNN",
+      "ts": 1796870979.1466775,
+      "time_str": "10.12 03:49"
     }
   ],
   "resolved_rejects": []
