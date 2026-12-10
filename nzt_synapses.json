@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 136,
+  "iq_cycles": 140,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -389,6 +389,15 @@
       "blocked_by": "KNN",
       "ts": 1796924101.2101545,
       "time_str": "10.12 18:35"
+    },
+    {
+      "sym": "FETUSDT",
+      "side": "LONG",
+      "price": 0.094,
+      "stop": 0.09117840704630138,
+      "blocked_by": "KNN",
+      "ts": 1796925972.7719364,
+      "time_str": "10.12 19:06"
     }
   ],
   "resolved_rejects": []
