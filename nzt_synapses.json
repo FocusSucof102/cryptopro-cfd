@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 98,
+  "iq_cycles": 100,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -254,6 +254,24 @@
       "blocked_by": "KNN",
       "ts": 1796920373.2677886,
       "time_str": "10.12 17:32"
+    },
+    {
+      "sym": "TRUMPUSDT",
+      "side": "SHORT",
+      "price": 0.725,
+      "stop": 0.74095,
+      "blocked_by": "KNN",
+      "ts": 1796922242.3022015,
+      "time_str": "10.12 18:04"
+    },
+    {
+      "sym": "LITEUSDT",
+      "side": "LONG",
+      "price": 603.95,
+      "stop": 590.6631000000001,
+      "blocked_by": "KNN",
+      "ts": 1796922242.7834365,
+      "time_str": "10.12 18:04"
     }
   ],
   "resolved_rejects": []
