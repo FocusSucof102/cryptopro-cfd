@@ -2566,7 +2566,9 @@ def tg_listener():
                                         h["win_prob"] = max(45, min(96, int(h.get("win_prob", 55)) + ai_pts))
                                         extra_tags = [x for x in (ob_tag, kt, lt if lb else "", reg_tag, ent_tag, rt_tag, qw_tag, nash_tag, fp_tag, bn_tag if bn_b else "") if x]
                                         h["alpha_tag"] = " | ".join(([h["alpha_tag"]] if h.get("alpha_tag") else []) + extra_tags)
-                                        if not (ok_ob and ok_k and reg_k != "CHOP" and ok_rt and ok_nash):
+                                        knn_veto_on = float(mbm.load_brain().get("KNN", {}).get("w", 1.0)) > 0.30
+                                        ok_k_eff = ok_k or (not knn_veto_on)
+                                        if not (ok_ob and ok_k_eff and reg_k != "CHOP" and ok_rt and ok_nash):
                                             why_rej = "+".join([nm for flg, nm in ((ok_ob, "OB_WALL"), (ok_k, "KNN"), (reg_k != "CHOP", "CHOP_SHIELD"), (ok_rt, "RED_TEAM"), (ok_nash, "NASH_TRAP"), (ok_tail, "TAIL_LOCK")) if not flg]) or "SNIPER_FILTER"
                                             nzt.record_rejected_hypothesis(h["symbol"], h["side"], h["entry"], h["stop"], why_rej)
                                             for flg, nm in ((ok_ob, "OB_WALL"), (ok_k, "KNN"), (reg_k != "CHOP", "CHOP_SHIELD"), (ok_rt, "RED_TEAM"), (ok_nash, "NASH_TRAP")):

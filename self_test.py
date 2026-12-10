@@ -496,6 +496,8 @@ def run_full_self_test():
 
     # 4. API Bitget: wszystkie 3 koszyki par + swiece 4 interwalow (limit 100)
     t60 = apm.get_cfd_top60_symbols()
+    if not t60:
+        import time as _tm; _tm.sleep(2); t60 = apm.get_cfd_top60_symbols()
     w80 = apm.get_wild_61_160_symbols()
     m60 = apm.get_micro_161_plus_symbols()
     if len(t60) < 25 or len(w80) < 30 or len(m60) < 20:
