@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 926,
+  "iq_cycles": 937,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -299,6 +299,24 @@
       "blocked_by": "KNN",
       "ts": 1796879411.4055498,
       "time_str": "10.12 06:10"
+    },
+    {
+      "sym": "AAPLUSDT",
+      "side": "SHORT",
+      "price": 346.47,
+      "stop": 348.50232515847483,
+      "blocked_by": "KNN",
+      "ts": 1796879814.1174922,
+      "time_str": "10.12 06:16"
+    },
+    {
+      "sym": "NATGASUSDT",
+      "side": "SHORT",
+      "price": 3.306,
+      "stop": 3.338373050722052,
+      "blocked_by": "KNN",
+      "ts": 1796879825.6100705,
+      "time_str": "10.12 06:17"
     }
   ],
   "resolved_rejects": []
