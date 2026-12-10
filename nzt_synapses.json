@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 190,
+  "iq_cycles": 207,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -326,6 +326,33 @@
       "blocked_by": "KNN",
       "ts": 1796913814.5848274,
       "time_str": "10.12 15:43"
+    },
+    {
+      "sym": "MINIMAXUSDT",
+      "side": "LONG",
+      "price": 24.95,
+      "stop": 24.289845795586963,
+      "blocked_by": "KNN",
+      "ts": 1796914755.949378,
+      "time_str": "10.12 15:59"
+    },
+    {
+      "sym": "TAOUSDT",
+      "side": "SHORT",
+      "price": 146.12,
+      "stop": 149.1769853137011,
+      "blocked_by": "KNN",
+      "ts": 1796914760.129614,
+      "time_str": "10.12 15:59"
+    },
+    {
+      "sym": "ALGOUSDT",
+      "side": "SHORT",
+      "price": 0.09074,
+      "stop": 0.09273628,
+      "blocked_by": "KNN",
+      "ts": 1796914766.6545098,
+      "time_str": "10.12 15:59"
     }
   ],
   "resolved_rejects": []
