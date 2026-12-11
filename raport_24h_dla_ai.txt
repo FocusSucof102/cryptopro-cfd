@@ -1,12 +1,12 @@
 === PODSUMOWANIE PO LUDZKU (DLA CIEBIE) ===
-Stan techniczny — 100% sprawny? TAK — Canary Test przeszedł; Canary Test: 14:39 UTC; QA: PASS, nierozwiązane: 0.
+Stan techniczny — 100% sprawny? TAK — Canary Test przeszedł; Canary Test: 19:08 UTC; QA: PASS, nierozwiązane: 0.
 Pogoda na rynku: rynek boczny/konsolidacja (CHOP_RANGE); mnożnik stawki 0.85x.
-Turniej: prowadzi MUTANT_EXPLORER (2036 rozlicz.); mutant 2036/25 transakcji do awansu.
-Samouczenie: 3 prognoz czeka (OPEN); 176 ma już wynik (AUDITED).
-Sesje: najlepsza Azja (00-07) (+20.55R); najsłabsza Londyn (08-13) (-62.60R).
+Turniej: prowadzi MUTANT_EXPLORER (2037 rozlicz.); mutant 2037/25 transakcji do awansu.
+Samouczenie: 5 prognoz czeka (OPEN); 176 ma już wynik (AUDITED).
+Sesje: najlepsza Azja (00-07) (+20.55R); najsłabsza Londyn (08-13) (-60.46R).
 
 # 🧠 PEŁNA CZARNA SKRZYNKA 24H DO DOGŁĘBNEJ ANALIZY AI
-Okres: 2026-11-22 22:41:59 -> 2026-12-11 20:01:00
+Okres: 2026-11-22 22:41:59 -> 2026-12-11 20:10:04
 
 === ANALITYKA SESJI DOBOWYCH ===
 {
@@ -16,9 +16,9 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-11 20:01:00
     "net_r": 20.55
   },
   "Londyn (08-13)": {
-    "count": 70,
-    "wr": 7.1,
-    "net_r": -62.6
+    "count": 68,
+    "wr": 7.4,
+    "net_r": -60.46
   },
   "Nowy Jork (14-19)": {
     "count": 2,
@@ -35,14 +35,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-11 20:01:00
 === funnel_stats.json ===
 {
   "4_DALEKO_RADAR": 13660,
-  "updated_at": "2026-12-11 19:57:08",
+  "updated_at": "2026-12-11 20:09:46",
   "7_STOP_DIST_TOO_TIGHT": 4006,
   "6_ALPHA_GATE_REJECT": 424,
-  "7_STOP_DIST_WIDENED_1.35A": 16302,
+  "7_STOP_DIST_WIDENED_1.35A": 16394,
   "9_CLUSTER_RISK_CAP": 571,
   "1_NO_1D_4H_DATA": 506,
   "1_NO_15M_DATA": 33,
-  "KNN": 3553
+  "KNN": 3558
 }
 
 === ai_decisions_log.json ===
@@ -86,12 +86,12 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-11 20:01:00
     "losses": 0,
     "label": "Quantum Wave Interference"
   },
-  "last_learn": "2026-12-11 16:29"
+  "last_learn": "2026-12-11 20:09"
 }
 
 === nzt_synapses.json ===
 {
-  "iq_cycles": 694,
+  "iq_cycles": 699,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -616,6 +616,24 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-11 20:01:00
       "blocked_by": "KNN",
       "ts": 1797015055.840468,
       "time_str": "11.12 19:50"
+    },
+    {
+      "sym": "DRAMUSDT",
+      "side": "LONG",
+      "price": 40.79,
+      "stop": 40.05265796389625,
+      "blocked_by": "KNN",
+      "ts": 1797015999.054742,
+      "time_str": "11.12 20:06"
+    },
+    {
+      "sym": "ZHIPUUSDT",
+      "side": "LONG",
+      "price": 56.45,
+      "stop": 54.70757273043557,
+      "blocked_by": "KNN",
+      "ts": 1797016000.0104868,
+      "time_str": "11.12 20:06"
     }
   ],
   "resolved_rejects": []
@@ -625,15 +643,15 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-11 20:01:00
 {
   "min_prob": 53,
   "side_bias": "BOTH",
-  "net_r": 19.92,
-  "samples": 54,
-  "ts": "2026-12-11 16:28"
+  "net_r": 20.99,
+  "samples": 53,
+  "ts": "2026-12-11 20:09"
 }
 
 === evolution_tournament.json ===
 {
   "schema_version": 1,
-  "updated_at_utc": "2026-12-11T18:51:19.153211+00:00",
+  "updated_at_utc": "2026-12-11T19:09:20.853760+00:00",
   "leader": "MUTANT_EXPLORER",
   "active_weights": {
     "CHAMPION_LIVE": 0.9,
@@ -643,17 +661,17 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-11 20:01:00
     "MUTANT_EXPLORER": 1.1
   },
   "last_prices": {
-    "BTCUSDT": 46781.6,
-    "ETHUSDT": 1446.45,
+    "BTCUSDT": 46867.9,
+    "ETHUSDT": 1448.46,
     "SOXLUSDT": 34.98,
     "XAUUSDT": 3773.21,
-    "ZECUSDT": 703.75,
+    "ZECUSDT": 703.58,
     "TSLAUSDT": 406.84,
-    "ANTUSDT": 119.67,
+    "ANTUSDT": 119.61,
     "SKHYNIXUSDT": 980.31,
     "SOXSUSDT": 49.953,
     "NVDAUSDT": 132.67,
-    "MVLLUSDT": 8.52,
+    "MVLLUSDT": 8.46,
     "AMZNUSDT": 255.59,
     "LITEUSDT": 583.66,
     "PUMPUSDT": 0.002254,
@@ -693,7 +711,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-11 20:01:00
     "ARIAUSDT": 0.20325,
     "CSOPSS2LHKDUSDT": 35.05,
     "AEROUSDT": 0.3197,
-    "TRXUSDT": 0.26821,
+    "TRXUSDT": 0.26828,
     "CRWVUSDT": 45.36,
     "MUUUSDT": 11.869,
     "SSVUSDT": 1.849,
@@ -703,7 +721,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-11 20:01:00
     "PCVXUSDT": 50.02,
     "VELVETUSDT": 0.09292,
     "SNDKUSDT": 104.17,
-    "ATUSDT": 0.1494,
+    "ATUSDT": 0.1508,
     "ANIMEUSDT": 0.002405,
     "BLESSUSDT": 0.01699,
     "METUSDT": 0.1623,
@@ -754,7 +772,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-11 20:01:00
     "MANTAUSDT": 0.03112,
     "CRMUSDT": 173.37,
     "JTOUSDT": 0.1688,
-    "SOLUSDT": 56.733,
+    "SOLUSDT": 56.633,
     "XPLUSDT": 0.02513,
     "BILLUSDT": 0.003454,
     "APEUSDT": 0.0465,
@@ -778,7 +796,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-11 20:01:00
     "PAXGUSDT": 3706.64,
     "GIGADEVICEUSDT": 32.35,
     "LISTAUSDT": 0.07967,
-    "BTWUSDT": 4.1446,
+    "BTWUSDT": 4.18152,
     "IONQUSDT": 31.37,
     "RESOLVUSDT": 0.01353,
     "ZKUSDT": 0.00583,
@@ -788,7 +806,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-11 20:01:00
     "FLOKIUSDT": 1.35e-05,
     "RAYUSDT": 1.2091,
     "APRUSDT": 0.02226,
-    "XRPUSDT": 0.7707,
+    "XRPUSDT": 0.7716,
     "ONDOUSDT": 0.2242,
     "AVAXUSDT": 5.414,
     "BCHUSDT": 155.5,
@@ -829,7 +847,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-11 20:01:00
     "MOVEUSDT": 0.003522,
     "LSKUSDT": 0.104,
     "STABLEUSDT": 0.01912,
-    "EVAAUSDT": 0.7041,
+    "EVAAUSDT": 0.7038,
     "SPACEUSDT": 0.006033,
     "STONKUSDT": 0.04361,
     "STRCUSDT": 91.19,
@@ -910,14 +928,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-11 20:01:00
     "DRAMUSDT": 41.43,
     "CXMTUSDT": 5.941,
     "NBISUSDT": 97.38,
-    "STRKUSDT": 0.040583,
+    "STRKUSDT": 0.040487,
     "CSOPSK2LHKDUSDT": 17.479,
     "MERLUSDT": 0.02673,
     "HUSDT": 0.00437,
     "龙虾USDT": 0.008085,
     "SIRENUSDT": 0.0207,
     "ARUSDT": 1.999,
-    "SNXXUSDT": 14.873,
+    "SNXXUSDT": 14.786,
     "PEPEUSDT": 3.5026e-06,
     "ONGUSDT": 0.04256,
     "SPCXUSDT": 131.13,
@@ -937,7 +955,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-11 20:01:00
     "THEUSDT": 0.02046,
     "ARXUSDT": 0.18218,
     "SOPHUSDT": 0.000674,
-    "JUPUSDT": 0.1919,
+    "JUPUSDT": 0.191,
     "TSLLUSDT": 9.276,
     "MUSDT": 0.6515,
     "SP500USDT": 7260.0,
@@ -958,7 +976,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-11 20:01:00
     "SUIUSDT": 0.5816,
     "WETUSDT": 0.03249,
     "TRUSTUSDT": 0.07901,
-    "IOTXUSDT": 0.003412,
+    "IOTXUSDT": 0.00344,
     "KATUSDT": 0.002507,
     "SOMIUSDT": 0.1468,
     "USARUSDT": 6.5,
@@ -981,16 +999,16 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-11 20:01:00
     "NEARUSDT": 2.6549,
     "ADAUSDT": 0.1255,
     "MSFUUSDT": 26.409,
-    "WOOUSDT": 0.0127,
+    "WOOUSDT": 0.0129,
     "SHELLUSDT": 0.03822,
-    "MRNAUSDT": 244.47,
+    "MRNAUSDT": 242.89,
     "RENDERUSDT": 1.0756,
     "BABYUSDT": 0.00581,
     "GMEUSDT": 22.01,
-    "PROSUSDT": 0.7246,
+    "PROSUSDT": 0.7292,
     "WIFUSDT": 0.1149,
     "ZKCUSDT": 0.02153,
-    "BLURUSDT": 0.00347,
+    "BLURUSDT": 0.00345,
     "GIGGLEUSDT": 18.92
   },
   "strategies": {
@@ -1173,18 +1191,6 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-11 20:01:00
           "win_prob": 55.0,
           "risk_weight": 1.0
         },
-        "WOOUSDT": {
-          "symbol": "WOOUSDT",
-          "side": "SHORT",
-          "entry": 0.01262,
-          "stop": 0.0128093,
-          "tp1": 0.0124307,
-          "risk_distance": 0.0001893,
-          "opened_at_utc": "2026-12-11T18:35:43.068619+00:00",
-          "source": "WILD",
-          "win_prob": 55.0,
-          "risk_weight": 1.0
-        },
         "CTUSDT": {
           "symbol": "CTUSDT",
           "side": "SHORT",
@@ -1196,21 +1202,33 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-11 20:01:00
           "source": "MICRO",
           "win_prob": 55.0,
           "risk_weight": 1.0
+        },
+        "WOOUSDT": {
+          "symbol": "WOOUSDT",
+          "side": "SHORT",
+          "entry": 0.01282,
+          "stop": 0.0130123,
+          "tp1": 0.0126277,
+          "risk_distance": 0.00019229999999999999,
+          "opened_at_utc": "2026-12-11T19:06:55.540461+00:00",
+          "source": "WILD",
+          "win_prob": 55.0,
+          "risk_weight": 1.0
+        },
+        "BLURUSDT": {
+          "symbol": "BLURUSDT",
+          "side": "LONG",
+          "entry": 0.00345,
+          "stop": 0.00339825,
+          "tp1": 0.00350175,
+          "risk_distance": 5.175e-05,
+          "opened_at_utc": "2026-12-11T19:06:55.540490+00:00",
+          "source": "MICRO",
+          "win_prob": 55.0,
+          "risk_weight": 1.0
         }
       },
       "closed_trades": [
-        {
-          "symbol": "SSPCUSDT",
-          "side": "SHORT",
-          "entry": 9.492,
-          "exit": 9.338,
-          "gross_r": 1.0,
-          "net_r": 0.93,
-          "weighted_net_r": 0.93,
-          "close_reason": "TP1",
-          "closed_at_utc": "2026-12-08T02:29:26.011333+00:00",
-          "source": "MICRO"
-        },
         {
           "symbol": "NANYAUSDT",
           "side": "SHORT",
@@ -7198,11 +7216,23 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-11 20:01:00
           "close_reason": "SL",
           "closed_at_utc": "2026-12-11T18:51:19.152872+00:00",
           "source": "MICRO"
+        },
+        {
+          "symbol": "WOOUSDT",
+          "side": "SHORT",
+          "entry": 0.01262,
+          "exit": 0.01282,
+          "gross_r": -1.0,
+          "net_r": -1.07,
+          "weighted_net_r": -1.07,
+          "close_reason": "SL",
+          "closed_at_utc": "2026-12-11T19:06:55.540277+00:00",
+          "source": "WILD"
         }
       ],
-      "resolved_count": 1443,
-      "net_r": -62.01,
-      "weighted_net_r": -62.01
+      "resolved_count": 1444,
+      "net_r": -63.08,
+      "weighted_net_r": -63.08
     },
     "MUTANT_EXPLORER": {
       "open_positions": {
@@ -7239,18 +7269,6 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-11 20:01:00
           "risk_distance": 0.877545,
           "opened_at_utc": "2026-12-11T07:51:56.553184+00:00",
           "source": "TOP60",
-          "win_prob": 55.0,
-          "risk_weight": 1.1
-        },
-        "UMAUSDT": {
-          "symbol": "UMAUSDT",
-          "side": "SHORT",
-          "entry": 0.2227,
-          "stop": 0.2260405,
-          "tp1": 0.2193595,
-          "risk_distance": 0.0033405,
-          "opened_at_utc": "2026-12-11T13:52:17.905112+00:00",
-          "source": "WILD",
           "win_prob": 55.0,
           "risk_weight": 1.1
         },
@@ -7445,21 +7463,21 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-11 20:01:00
           "source": "TOP60",
           "win_prob": 55.0,
           "risk_weight": 1.1
+        },
+        "WOOUSDT": {
+          "symbol": "WOOUSDT",
+          "side": "SHORT",
+          "entry": 0.01282,
+          "stop": 0.0130123,
+          "tp1": 0.0126277,
+          "risk_distance": 0.00019229999999999999,
+          "opened_at_utc": "2026-12-11T19:06:55.540468+00:00",
+          "source": "WILD",
+          "win_prob": 55.0,
+          "risk_weight": 1.1
         }
       },
       "closed_trades": [
-        {
-          "symbol": "SNXXUSDT",
-          "side": "LONG",
-          "entry": 14.771,
-          "exit": 15.194,
-          "gross_r": 1.0,
-          "net_r": 0.93,
-          "weighted_net_r": 1.023,
-          "close_reason": "TP1",
-          "closed_at_utc": "2026-12-09T12:36:19.152713+00:00",
-          "source": "TOP60"
-        },
         {
           "symbol": "NMRUSDT",
           "side": "LONG",
@@ -13447,11 +13465,23 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-11 20:01:00
           "close_reason": "TP1",
           "closed_at_utc": "2026-12-11T18:51:19.152974+00:00",
           "source": "TOP60"
+        },
+        {
+          "symbol": "UMAUSDT",
+          "side": "SHORT",
+          "entry": 0.2227,
+          "exit": 0.2191,
+          "gross_r": 1.0,
+          "net_r": 0.93,
+          "weighted_net_r": 1.023,
+          "close_reason": "TP1",
+          "closed_at_utc": "2026-12-11T19:06:55.540360+00:00",
+          "source": "WILD"
         }
       ],
-      "resolved_count": 2036,
-      "net_r": -122.52,
-      "weighted_net_r": -134.715
+      "resolved_count": 2037,
+      "net_r": -121.59,
+      "weighted_net_r": -133.692
     }
   }
 }
@@ -13460,7 +13490,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-11 20:01:00
 === market_regime_state.json ===
 {
   "regime": "CHOP_RANGE",
-  "confidence": 0.5911,
+  "confidence": 0.7346,
   "bias": "NEUTRAL",
   "risk_multiplier": 0.85,
   "notes": "Breadth and BTC momentum do not confirm a directional trend."
@@ -16502,13 +16532,41 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-11 20:01:00
     "net_r": -1.07,
     "won": false,
     "closed_at_utc": "2026-12-11T18:50:51.032803+00:00"
+  },
+  {
+    "forecast_id": "8f5d6ef4574f42b9a0fbfed30c017f84",
+    "timestamp_utc": "2026-12-11T19:09:54.640535+00:00",
+    "symbol": "POWERUSDT",
+    "direction": "SHORT",
+    "pred_win_prob": 0.48,
+    "regime": "CHOP_RANGE",
+    "session": "🕒 SESJA STANDARDOWA",
+    "rr_target": 2.999999999999995,
+    "status": "OPEN",
+    "entry_price": 0.08225,
+    "stop_loss": 0.08521100000000001,
+    "take_profit": 0.073367
+  },
+  {
+    "forecast_id": "743ed0aa780d47668988933c3048c08e",
+    "timestamp_utc": "2026-12-11T19:09:54.652367+00:00",
+    "symbol": "STRKUSDT",
+    "direction": "SHORT",
+    "pred_win_prob": 0.48,
+    "regime": "CHOP_RANGE",
+    "session": "🕒 SESJA STANDARDOWA",
+    "rr_target": 3.0,
+    "status": "OPEN",
+    "entry_price": 0.039188,
+    "stop_loss": 0.040598768,
+    "take_profit": 0.034955696
   }
 ]
 
 
 === canary_state.json ===
 {
-  "last_run_ts": 1796999941.1050663,
+  "last_run_ts": 1797016119.3899903,
   "ok": true,
   "details": "SYNTH_CANARY_USDT: PASS; regime=CHOP_RANGE; vpin=0.5; slippage=0.098995%; corr=0.998261; kelly=1.2654; cluster=L1_ALT; magnet=LONG_LIQ; calibration=1.0"
 }
@@ -16523,82 +16581,12 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-11 20:01:00
     "PLATINUM",
     "GOLD"
   ],
-  "last_tune_ts": 1797014103.0112414,
+  "last_tune_ts": 1797015987.1536756,
   "notes": "Skan 45-100% (4 poziomy) | Alerty od 58%"
 }
 
 === cfd_live_history.json ===
 [
-  {
-    "ts": "09.12 09:17",
-    "ts_epoch": 1796804248,
-    "hour": 9,
-    "src": "SKAN",
-    "sym": "DOGEUSDT",
-    "side": "SHORT",
-    "prob": 45,
-    "alpha_tag": "OB neutralny | \ud83e\udd16 KNN Blokada (0/8) | \u2696\ufe0f Rezim standardowy | \u269b\ufe0f Entropia standard | \ud83d\udee1\ufe0f Red-Team OK | \u269b\ufe0f Q-Wave neutral | \u265f\ufe0f Nash OK | \ud83e\uddec Profil standard",
-    "btc_regime": -1,
-    "session": "\ud83d\udd25 SESJA LONDYN (Wysoka plynnosc)",
-    "mtf_cnt": 2,
-    "mtf_raw": "\ud83d\udcca <b>MTF (2/4):</b> 15M \u26a0\ufe0f | 1H \u26a0\ufe0f | 4H \u2705 | 1D \u2705",
-    "sl_dist_pct": 1.38,
-    "atr_pct": 0.9665,
-    "ema200_dist_pct": -5.438,
-    "plan_version": "BITBASE_3TP_V1",
-    "tuner_prob": 58,
-    "tuner_sl_mult": 1.0,
-    "entry": "0.0477",
-    "sl": "0.0483",
-    "en_f": 0.04769,
-    "sl_f": 0.048346640413600095,
-    "tp1_f": 0.04703335958639991,
-    "tp2_f": 0.04637671917279981,
-    "tp3_f": 0.045720078759199714,
-    "status": "\u274c SL",
-    "res_r": -1.0,
-    "dur_str": "1m",
-    "mfe_r": 0.0,
-    "mae_r": -4.69,
-    "fail_reason": "DIRECT_STOPOUT",
-    "closed_final": true,
-    "exit_price_f": 0.048346640413600095
-  },
-  {
-    "ts": "09.12 09:17",
-    "ts_epoch": 1796804249,
-    "hour": 9,
-    "src": "SKAN",
-    "sym": "ADAUSDT",
-    "side": "SHORT",
-    "prob": 45,
-    "alpha_tag": "OB neutralny | \ud83e\udd16 KNN Blokada (0/8) | \u2696\ufe0f Rezim standardowy | \u269b\ufe0f Entropia standard | \ud83d\udee1\ufe0f Red-Team OK | \u269b\ufe0f Q-Wave neutral | \u265f\ufe0f Nash OK | \ud83e\uddec Profil standard",
-    "btc_regime": -1,
-    "session": "\ud83d\udd25 SESJA LONDYN (Wysoka plynnosc)",
-    "mtf_cnt": 3,
-    "mtf_raw": "\ud83d\udcca <b>MTF (3/4):</b> 15M \u26a0\ufe0f | 1H \u2705 | 4H \u2705 | 1D \u2705",
-    "sl_dist_pct": 1.33,
-    "atr_pct": 0.936,
-    "ema200_dist_pct": -3.969,
-    "plan_version": "BITBASE_3TP_V1",
-    "tuner_prob": 58,
-    "tuner_sl_mult": 1.0,
-    "entry": "0.1257",
-    "sl": "0.1274",
-    "en_f": 0.1257,
-    "sl_f": 0.12737467083578496,
-    "tp1_f": 0.12402532916421505,
-    "tp2_f": 0.12235065832843009,
-    "tp3_f": 0.12067598749264513,
-    "status": "\u274c SL",
-    "res_r": -1.0,
-    "dur_str": "1m",
-    "mfe_r": 0.0,
-    "mae_r": -4.0,
-    "fail_reason": "DIRECT_STOPOUT",
-    "closed_final": true,
-    "exit_price_f": 0.12737467083578496
-  },
   {
     "ts": "09.12 09:17",
     "ts_epoch": 1796804255,
@@ -20011,6 +19999,74 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-11 20:01:00
     "mae_r": 0.0,
     "fail_reason": "PENDING",
     "closed_final": false
+  },
+  {
+    "ts": "11.12 20:09",
+    "ts_epoch": 1797016170,
+    "hour": 20,
+    "src": "SKAN",
+    "sym": "POWERUSDT",
+    "side": "SHORT",
+    "prob": 48,
+    "alpha_tag": "OB neutralny | \ud83e\udd16 KNN 4/8 | \u2696\ufe0f Rezim standardowy | \u269b\ufe0f Entropia standard | \ud83d\udee1\ufe0f Red-Team OK | \u269b\ufe0f Q-Wave neutral | \u265f\ufe0f Nash OK | \ud83e\uddec Profil standard | \u26a1 Binance Lead -0.30%",
+    "btc_regime": -1,
+    "session": "\ud83d\udd52 SESJA STANDARDOWA",
+    "mtf_cnt": 1,
+    "mtf_raw": "\ud83d\udcca <b>MTF (1/4):</b> 15M \u2705 | 1H \u26a0\ufe0f | 4H \u26a0\ufe0f | 1D \u26a0\ufe0f",
+    "sl_dist_pct": 3.6,
+    "atr_pct": 18.3334,
+    "ema200_dist_pct": -2.911,
+    "plan_version": "BITBASE_3TP_V1",
+    "tuner_prob": 58,
+    "tuner_sl_mult": 1.0,
+    "entry": "0.0823",
+    "sl": "0.0852",
+    "en_f": 0.08225,
+    "sl_f": 0.08521100000000001,
+    "tp1_f": 0.079289,
+    "tp2_f": 0.07632800000000001,
+    "tp3_f": 0.073367,
+    "status": "OPEN",
+    "res_r": 0.0,
+    "dur_str": "0m",
+    "mfe_r": 0.0,
+    "mae_r": 0.0,
+    "fail_reason": "PENDING",
+    "closed_final": false
+  },
+  {
+    "ts": "11.12 20:09",
+    "ts_epoch": 1797016181,
+    "hour": 20,
+    "src": "SKAN",
+    "sym": "STRKUSDT",
+    "side": "SHORT",
+    "prob": 48,
+    "alpha_tag": "OB neutralny | \ud83e\udd16 KNN 4/8 | \u2696\ufe0f Rezim standardowy | \u269b\ufe0f Entropia standard | \ud83d\udee1\ufe0f Red-Team OK | \u269b\ufe0f Q-Wave neutral | \u265f\ufe0f Nash OK | \ud83e\uddec Profil standard | \u26a1 Binance Lead -0.14%",
+    "btc_regime": -1,
+    "session": "\ud83d\udd52 SESJA STANDARDOWA",
+    "mtf_cnt": 2,
+    "mtf_raw": "\ud83d\udcca <b>MTF (2/4):</b> 15M \u26a0\ufe0f | 1H \u2705 | 4H \u26a0\ufe0f | 1D \u2705",
+    "sl_dist_pct": 3.6,
+    "atr_pct": 3.1706,
+    "ema200_dist_pct": -9.327,
+    "plan_version": "BITBASE_3TP_V1",
+    "tuner_prob": 58,
+    "tuner_sl_mult": 1.0,
+    "entry": "0.0392",
+    "sl": "0.0406",
+    "en_f": 0.039188,
+    "sl_f": 0.040598768,
+    "tp1_f": 0.037777232,
+    "tp2_f": 0.036366464,
+    "tp3_f": 0.034955696,
+    "status": "OPEN",
+    "res_r": 0.0,
+    "dur_str": "0m",
+    "mfe_r": 0.0,
+    "mae_r": 0.0,
+    "fail_reason": "PENDING",
+    "closed_final": false
   }
 ]
 
@@ -21559,36 +21615,36 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-11 20:01:00
 === module_heartbeats.json ===
 {
   "fast_guardian_60s": {
-    "ts": 1797015603.7084353,
-    "time_str": "2026-12-11 20:00:03",
+    "ts": 1797016179.394294,
+    "time_str": "2026-12-11 20:09:39",
     "note": "Pozycje: 0",
     "misses": 0,
     "restarts": 0
   },
   "cfd_live_scanner": {
-    "ts": 1797015079.5470126,
-    "time_str": "2026-12-11 19:51:19",
-    "note": "Przeskanowano 40 par",
+    "ts": 1797016119.379408,
+    "time_str": "2026-12-11 20:08:39",
+    "note": "Start systemu",
     "misses": 0,
     "restarts": 0
   },
   "market_labs_30m": {
-    "ts": 1797002878.0658755,
-    "time_str": "2026-12-11 16:27:58",
+    "ts": 1797016161.1843798,
+    "time_str": "2026-12-11 20:09:21",
     "note": "Start sondy Wild/Micro",
-    "misses": 9,
+    "misses": 0,
     "restarts": 0
   },
   "macro_pump_dump_30m": {
-    "ts": 1797002905.1023855,
-    "time_str": "2026-12-11 16:28:25",
+    "ts": 1797016189.5980544,
+    "time_str": "2026-12-11 20:09:49",
     "note": "Skan 140 par P&D + Ewolucja",
-    "misses": 9,
+    "misses": 0,
     "restarts": 0
   },
   "github_sync_5m": {
-    "ts": 1797015386.3899393,
-    "time_str": "2026-12-11 19:56:26",
+    "ts": 1797016119.386581,
+    "time_str": "2026-12-11 20:08:39",
     "note": "Cykl kontrolny 5m",
     "misses": 0,
     "restarts": 0
@@ -21986,6 +22042,11 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-11 20:01:00
     "ts": "2026-12-09 08:19:13",
     "status": "PASS",
     "summary": "QA 5.0 PRO+ | Docs:310 | 668922MB | 9/9 ETAPOW OK | Pule: 66/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+  },
+  {
+    "ts": "2026-12-11 20:08:18",
+    "status": "PASS",
+    "summary": "QA 5.0 PRO+ | Docs:310 | 668322MB | 9/9 ETAPOW OK | Pule: 78/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
   }
 ]
 
