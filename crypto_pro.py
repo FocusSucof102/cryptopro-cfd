@@ -1724,6 +1724,7 @@ def audit_cfd_history_1m(hist_path=None):
 
         hit_tp1, hit_tp2 = False, False
         cur_sl = sl
+        activated = (r.get("src") == "LIVE_TRIG")
         final_st, final_r, hit_idx = None, 0.0, len(kl1["c"]) - 1
         max_fav_r, max_adv_r = 0.0, 0.0
         post_sl_reached_tp1 = False
@@ -1732,6 +1733,11 @@ def audit_cfd_history_1m(hist_path=None):
             bar_t = int(kl1["t"].__getitem__(i) / 1000) if "t" in kl1 else t0 + i * (60 if tf_aud == "1m" else 300) if "t" in kl1 else t0 + i * (60 if tf_aud == "1m" else 300)
             if bar_t < t0: continue
             hi, lo = float(kl1["h"].__getitem__(i)), float(kl1["l"].__getitem__(i))
+            if not activated:
+                if (td == 1 and hi >= en) or (td == -1 and lo <= en):
+                    activated = True
+                else:
+                    continue
             fav_p = hi if td == 1 else lo
             adv_p = lo if td == 1 else hi
             cur_fav_r = round((td * (fav_p - en)) / sd, 2)
@@ -3408,7 +3414,7 @@ def cfd_live_bg_loop():
                     with funnel_lock:
                         funnel_counts[stage] += 1
                 if is_london:
-                    min_p_l = min(100, min_p_l + int(t_cfg.get("london_prob_boost", 10)))
+                    min_p_l = 101
                 LATEST["macro_directive"]["effective_min_prob"] = min_p_l
                 def _live_w(sym_l):
                     try:
@@ -3466,7 +3472,9 @@ def cfd_live_bg_loop():
                             h["win_prob"] = max(45, min(96, int(h.get("win_prob", 55)) + ai_pts))
                             extra_tags = [x for x in (ob_tag, kt, lt if lb else "", reg_tag, ent_tag, rt_tag, qw_tag, nash_tag, fp_tag, bn_tag if bn_b else "") if x]
                             h["alpha_tag"] = " | ".join(([h["alpha_tag"]] if h.get("alpha_tag") else []) + extra_tags)
-                            if not (ok_ob and ok_k and reg_k != "CHOP" and ok_rt and ok_nash):
+                            knn_veto_l = float(mbm.load_brain().get("KNN", {}).get("w", 1.0)) > 0.30
+                            ok_k_l = ok_k or (not knn_veto_l)
+                            if not (ok_ob and ok_k_l and reg_k != "CHOP" and ok_rt and ok_nash):
                                 why_rej = "+".join([nm for flg, nm in ((ok_ob, "OB_WALL"), (ok_k, "KNN"), (reg_k != "CHOP", "CHOP_SHIELD"), (ok_rt, "RED_TEAM"), (ok_nash, "NASH_TRAP"), (ok_tail, "TAIL_LOCK")) if not flg]) or "SNIPER_FILTER"
                                 nzt.record_rejected_hypothesis(h["symbol"], h["side"], h["entry"], h["stop"], why_rej)
                                 for flg, nm in ((ok_ob, "OB_WALL"), (ok_k, "KNN"), (reg_k != "CHOP", "CHOP_SHIELD"), (ok_rt, "RED_TEAM"), (ok_nash, "NASH_TRAP")):
