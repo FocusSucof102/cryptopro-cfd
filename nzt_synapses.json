@@ -1,17 +1,8 @@
 {
-  "iq_cycles": 505,
+  "iq_cycles": 519,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
-    {
-      "sym": "ETHUSDT",
-      "side": "SHORT",
-      "price": 1428.46,
-      "stop": 1452.7748909421014,
-      "blocked_by": "KNN",
-      "ts": 1796982961.7749543,
-      "time_str": "11.12 10:56"
-    },
     {
       "sym": "BTCUSDT",
       "side": "SHORT",
@@ -704,6 +695,33 @@
       "blocked_by": "KNN",
       "ts": 1796998077.003048,
       "time_str": "11.12 15:07"
+    },
+    {
+      "sym": "BTCUSDT",
+      "side": "SHORT",
+      "price": 46179.2,
+      "stop": 46854.09086715073,
+      "blocked_by": "KNN",
+      "ts": 1796999004.9550736,
+      "time_str": "11.12 15:23"
+    },
+    {
+      "sym": "SOLUSDT",
+      "side": "SHORT",
+      "price": 56.532,
+      "stop": 57.42822985701758,
+      "blocked_by": "KNN",
+      "ts": 1796999006.487973,
+      "time_str": "11.12 15:23"
+    },
+    {
+      "sym": "ZETAUSDT",
+      "side": "SHORT",
+      "price": 0.02675,
+      "stop": 0.027712999999999998,
+      "blocked_by": "KNN",
+      "ts": 1796999032.9769056,
+      "time_str": "11.12 15:23"
     }
   ],
   "resolved_rejects": []
