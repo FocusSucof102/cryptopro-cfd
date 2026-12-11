@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 298,
+  "iq_cycles": 316,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -200,6 +200,33 @@
       "blocked_by": "KNN",
       "ts": 1796987628.5808837,
       "time_str": "11.12 12:13"
+    },
+    {
+      "sym": "XRPUSDT",
+      "side": "SHORT",
+      "price": 0.7722,
+      "stop": 0.7832329393415096,
+      "blocked_by": "KNN",
+      "ts": 1796988625.8279867,
+      "time_str": "11.12 12:30"
+    },
+    {
+      "sym": "ALGOUSDT",
+      "side": "SHORT",
+      "price": 0.09105,
+      "stop": 0.0943278,
+      "blocked_by": "KNN",
+      "ts": 1796988643.296701,
+      "time_str": "11.12 12:30"
+    },
+    {
+      "sym": "UNIUSDT",
+      "side": "SHORT",
+      "price": 3.645,
+      "stop": 3.713168731062868,
+      "blocked_by": "KNN",
+      "ts": 1796988647.2041562,
+      "time_str": "11.12 12:30"
     }
   ],
   "resolved_rejects": []
