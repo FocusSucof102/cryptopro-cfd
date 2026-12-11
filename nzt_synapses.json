@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 190,
+  "iq_cycles": 207,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -470,6 +470,78 @@
       "blocked_by": "KNN",
       "ts": 1796981120.7283876,
       "time_str": "11.12 10:25"
+    },
+    {
+      "sym": "NEARUSDT",
+      "side": "SHORT",
+      "price": 2.548,
+      "stop": 2.60209094213087,
+      "blocked_by": "KNN",
+      "ts": 1796982035.042838,
+      "time_str": "11.12 10:40"
+    },
+    {
+      "sym": "DRAMUSDT",
+      "side": "SHORT",
+      "price": 38.52,
+      "stop": 39.19573782141815,
+      "blocked_by": "KNN",
+      "ts": 1796982038.5354602,
+      "time_str": "11.12 10:40"
+    },
+    {
+      "sym": "ENAUSDT",
+      "side": "SHORT",
+      "price": 0.09206,
+      "stop": 0.09408532,
+      "blocked_by": "KNN",
+      "ts": 1796982039.666524,
+      "time_str": "11.12 10:40"
+    },
+    {
+      "sym": "DOGEUSDT",
+      "side": "SHORT",
+      "price": 0.04659,
+      "stop": 0.047302093975314395,
+      "blocked_by": "KNN",
+      "ts": 1796982043.0650826,
+      "time_str": "11.12 10:40"
+    },
+    {
+      "sym": "ADAUSDT",
+      "side": "SHORT",
+      "price": 0.1231,
+      "stop": 0.1248862315520863,
+      "blocked_by": "KNN",
+      "ts": 1796982044.0235279,
+      "time_str": "11.12 10:40"
+    },
+    {
+      "sym": "SUIUSDT",
+      "side": "SHORT",
+      "price": 0.5637,
+      "stop": 0.5730096098442911,
+      "blocked_by": "KNN",
+      "ts": 1796982044.0646708,
+      "time_str": "11.12 10:40"
+    },
+    {
+      "sym": "WLDUSDT",
+      "side": "SHORT",
+      "price": 0.1976,
+      "stop": 0.20123812376776468,
+      "blocked_by": "KNN",
+      "ts": 1796982048.0713503,
+      "time_str": "11.12 10:40"
+    },
+    {
+      "sym": "BNBUSDT",
+      "side": "SHORT",
+      "price": 435.81,
+      "stop": 441.60771894765276,
+      "blocked_by": "KNN",
+      "ts": 1796982052.825678,
+      "time_str": "11.12 10:40"
     }
   ],
   "resolved_rejects": []
