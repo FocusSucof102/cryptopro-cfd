@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 581,
+  "iq_cycles": 597,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -236,6 +236,51 @@
       "blocked_by": "KNN",
       "ts": 1797003883.672648,
       "time_str": "11.12 16:44"
+    },
+    {
+      "sym": "BTCUSDT",
+      "side": "SHORT",
+      "price": 45653.1,
+      "stop": 46478.26664070326,
+      "blocked_by": "KNN",
+      "ts": 1797004792.4321136,
+      "time_str": "11.12 16:59"
+    },
+    {
+      "sym": "NEARUSDT",
+      "side": "SHORT",
+      "price": 2.5165,
+      "stop": 2.571863,
+      "blocked_by": "KNN",
+      "ts": 1797004801.0137303,
+      "time_str": "11.12 17:00"
+    },
+    {
+      "sym": "DRAMUSDT",
+      "side": "SHORT",
+      "price": 38.52,
+      "stop": 39.34989180979016,
+      "blocked_by": "KNN",
+      "ts": 1797004804.1690412,
+      "time_str": "11.12 17:00"
+    },
+    {
+      "sym": "ENAUSDT",
+      "side": "SHORT",
+      "price": 0.09206,
+      "stop": 0.09408532,
+      "blocked_by": "KNN",
+      "ts": 1797004808.5056086,
+      "time_str": "11.12 17:00"
+    },
+    {
+      "sym": "SUIUSDT",
+      "side": "SHORT",
+      "price": 0.561,
+      "stop": 0.5704370402345448,
+      "blocked_by": "KNN",
+      "ts": 1797004813.9121478,
+      "time_str": "11.12 17:00"
     }
   ],
   "resolved_rejects": []
