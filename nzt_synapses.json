@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 121,
+  "iq_cycles": 138,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -299,6 +299,87 @@
       "blocked_by": "KNN",
       "ts": 1796977377.6337993,
       "time_str": "11.12 09:22"
+    },
+    {
+      "sym": "NEARUSDT",
+      "side": "SHORT",
+      "price": 2.548,
+      "stop": 2.603602543006697,
+      "blocked_by": "KNN",
+      "ts": 1796978292.3084617,
+      "time_str": "11.12 09:38"
+    },
+    {
+      "sym": "DRAMUSDT",
+      "side": "SHORT",
+      "price": 38.63,
+      "stop": 39.301025328703666,
+      "blocked_by": "KNN",
+      "ts": 1796978296.5374403,
+      "time_str": "11.12 09:38"
+    },
+    {
+      "sym": "ENAUSDT",
+      "side": "SHORT",
+      "price": 0.09206,
+      "stop": 0.09408532,
+      "blocked_by": "KNN",
+      "ts": 1796978296.8174913,
+      "time_str": "11.12 09:38"
+    },
+    {
+      "sym": "DOGEUSDT",
+      "side": "SHORT",
+      "price": 0.04659,
+      "stop": 0.04733317803929753,
+      "blocked_by": "KNN",
+      "ts": 1796978299.6242168,
+      "time_str": "11.12 09:38"
+    },
+    {
+      "sym": "AVGOUSDT",
+      "side": "SHORT",
+      "price": 316.02,
+      "stop": 321.6705334781047,
+      "blocked_by": "KNN",
+      "ts": 1796978301.5454433,
+      "time_str": "11.12 09:38"
+    },
+    {
+      "sym": "ADAUSDT",
+      "side": "SHORT",
+      "price": 0.1231,
+      "stop": 0.1249482490945073,
+      "blocked_by": "KNN",
+      "ts": 1796978303.3844523,
+      "time_str": "11.12 09:38"
+    },
+    {
+      "sym": "SUIUSDT",
+      "side": "SHORT",
+      "price": 0.5637,
+      "stop": 0.5732195783269215,
+      "blocked_by": "KNN",
+      "ts": 1796978304.3813832,
+      "time_str": "11.12 09:38"
+    },
+    {
+      "sym": "WLDUSDT",
+      "side": "SHORT",
+      "price": 0.1976,
+      "stop": 0.20137797889253917,
+      "blocked_by": "KNN",
+      "ts": 1796978307.5467763,
+      "time_str": "11.12 09:38"
+    },
+    {
+      "sym": "BNBUSDT",
+      "side": "SHORT",
+      "price": 435.81,
+      "stop": 441.8178503608339,
+      "blocked_by": "KNN",
+      "ts": 1796978307.7196012,
+      "time_str": "11.12 09:38"
     }
   ],
   "resolved_rejects": []
