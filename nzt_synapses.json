@@ -1,71 +1,8 @@
 {
-  "iq_cycles": 234,
+  "iq_cycles": 245,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
-    {
-      "sym": "ZHIPUUSDT",
-      "side": "LONG",
-      "price": 54.31,
-      "stop": 53.11518,
-      "blocked_by": "KNN",
-      "ts": 1796938128.3579135,
-      "time_str": "10.12 22:28"
-    },
-    {
-      "sym": "MINIMAXUSDT",
-      "side": "LONG",
-      "price": 25.192,
-      "stop": 24.637776,
-      "blocked_by": "KNN",
-      "ts": 1796938128.7192643,
-      "time_str": "10.12 22:28"
-    },
-    {
-      "sym": "ALGOUSDT",
-      "side": "LONG",
-      "price": 0.10348,
-      "stop": 0.10049886616560787,
-      "blocked_by": "KNN",
-      "ts": 1796940923.960453,
-      "time_str": "10.12 23:15"
-    },
-    {
-      "sym": "ZHIPUUSDT",
-      "side": "LONG",
-      "price": 54.31,
-      "stop": 53.11518,
-      "blocked_by": "KNN",
-      "ts": 1796941851.3134623,
-      "time_str": "10.12 23:30"
-    },
-    {
-      "sym": "MINIMAXUSDT",
-      "side": "LONG",
-      "price": 25.192,
-      "stop": 24.637776,
-      "blocked_by": "KNN",
-      "ts": 1796941851.8039384,
-      "time_str": "10.12 23:30"
-    },
-    {
-      "sym": "MINIMAXUSDT",
-      "side": "LONG",
-      "price": 25.192,
-      "stop": 24.564958420466667,
-      "blocked_by": "KNN",
-      "ts": 1796945639.459927,
-      "time_str": "11.12 00:33"
-    },
-    {
-      "sym": "BTWUSDT",
-      "side": "LONG",
-      "price": 2.77155,
-      "stop": 2.6717741999999998,
-      "blocked_by": "KNN",
-      "ts": 1796950294.9563553,
-      "time_str": "11.12 01:51"
-    },
     {
       "sym": "ETHUSDT",
       "side": "SHORT",
