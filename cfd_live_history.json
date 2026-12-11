@@ -3455,13 +3455,14 @@
     "tp1_f": 0.079289,
     "tp2_f": 0.07632800000000001,
     "tp3_f": 0.073367,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
-    "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1m",
+    "mfe_r": 10.49,
+    "mae_r": -35.06,
+    "fail_reason": "SL_WICK_REVERSAL",
+    "closed_final": true,
+    "exit_price_f": 0.08521100000000001
   },
   {
     "ts": "11.12 20:09",
@@ -3489,12 +3490,13 @@
     "tp1_f": 0.037777232,
     "tp2_f": 0.036366464,
     "tp3_f": 0.034955696,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "54m",
     "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "mae_r": -1.25,
+    "fail_reason": "DIRECT_STOPOUT",
+    "closed_final": true,
+    "exit_price_f": 0.040598768
   }
 ]
