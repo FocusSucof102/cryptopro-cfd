@@ -4,33 +4,6 @@
   "missed_wins": 0,
   "pending_rejects": [
     {
-      "sym": "ANTUSDT",
-      "side": "LONG",
-      "price": 121.46,
-      "stop": 118.78788,
-      "blocked_by": "KNN",
-      "ts": 1797011314.9027314,
-      "time_str": "11.12 18:48"
-    },
-    {
-      "sym": "WLDUSDT",
-      "side": "SHORT",
-      "price": 0.1953,
-      "stop": 0.19915930981287971,
-      "blocked_by": "KNN",
-      "ts": 1797011331.580771,
-      "time_str": "11.12 18:48"
-    },
-    {
-      "sym": "UNIUSDT",
-      "side": "SHORT",
-      "price": 3.645,
-      "stop": 3.716446952112339,
-      "blocked_by": "KNN",
-      "ts": 1797011332.6196158,
-      "time_str": "11.12 18:48"
-    },
-    {
       "sym": "DRAMUSDT",
       "side": "LONG",
       "price": 40.79,

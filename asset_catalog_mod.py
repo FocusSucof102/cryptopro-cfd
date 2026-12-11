@@ -78,6 +78,9 @@ TRADFI_CATALOG = {
     "UNHUSDT": ("KRYPTO-SPOLKI & INNE", "UnitedHealth Group"),
     "USDBRLUSDT": ("KRYPTO-SPOLKI & INNE", "Para Walutowa USD/BRL"),
     "AAPLUSDT": ("TECH & AI (AKCJE)", "Apple Inc."),
+    "AAPUUSDT": ("TECH & AI (AKCJE)", "Direxion Apple 2x Long ETF"),
+    "MRNAUSDT": ("KRYPTO-SPOLKI & INNE", "Moderna Inc. (Biotech)"),
+    "MVLLUSDT": ("TECH & AI (AKCJE)", "Marvell Technology 2x"),
     "NATGASUSDT": ("SUROWCE & METALE", "Gaz Ziemny (Natural Gas)"),
 }
 

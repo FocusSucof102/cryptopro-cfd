@@ -1300,8 +1300,6 @@ def run_full_scan(show_term=False, tg_mid=None):
                     if not obj["price_ok"] and obj.get("win_prob", 0) >= 55:
                         if key_f not in watched_far:
                             pass
-                        _pl_wf = get_bitbase_plan(obj) or {}
-                        _pl=get_bitbase_plan(obj) or {}
                         _pl = get_bitbase_plan(obj) or pm.calc_plan(ex, obj["symbol"], max(200.0, float(cap)), float(rpct), 10, obj["entry"], obj["stop"], obj["side"]) or {}
                         watched_far[key_f] = {"ex": ex, "sym": obj["symbol"], "entry": obj["entry"], "max_dev": obj["max_dev"], "side": obj["side"], "sl": obj.get("stop", 0), "tps": _pl.get("targets") or obj.get("tp", [])[:3], "qty": _pl.get("qty", obj.get("qty", 0)), "lev": _pl.get("leverage", _pl.get("rec_lev", obj.get("lev", 1))), "margin": _pl.get("margin", _pl.get("rec_margin", 0)), "risk": _pl.get("risk_usdt", round(float(cap)*float(rpct)/100.0, 2)), "prob": obj.get("win_prob", 0), "eta": obj.get("eta_str", "?")}
                     elif key_f in watched_far:
