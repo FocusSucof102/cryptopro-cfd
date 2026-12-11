@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 49,
+  "iq_cycles": 57,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -146,6 +146,24 @@
       "blocked_by": "KNN",
       "ts": 1796962402.0919425,
       "time_str": "11.12 05:13"
+    },
+    {
+      "sym": "HYPEUSDT",
+      "side": "SHORT",
+      "price": 59.189,
+      "stop": 60.2844804815754,
+      "blocked_by": "KNN",
+      "ts": 1796963334.9768205,
+      "time_str": "11.12 05:28"
+    },
+    {
+      "sym": "NEARUSDT",
+      "side": "SHORT",
+      "price": 2.5969,
+      "stop": 2.6540318000000003,
+      "blocked_by": "KNN",
+      "ts": 1796963335.3652449,
+      "time_str": "11.12 05:28"
     }
   ],
   "resolved_rejects": []
