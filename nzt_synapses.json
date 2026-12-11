@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 79,
+  "iq_cycles": 95,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -263,6 +263,24 @@
       "blocked_by": "KNN",
       "ts": 1796964259.6701245,
       "time_str": "11.12 05:44"
+    },
+    {
+      "sym": "ZECUSDT",
+      "side": "SHORT",
+      "price": 736.15,
+      "stop": 757.2041941740812,
+      "blocked_by": "KNN",
+      "ts": 1796965196.7787602,
+      "time_str": "11.12 05:59"
+    },
+    {
+      "sym": "AVGOUSDT",
+      "side": "SHORT",
+      "price": 316.02,
+      "stop": 322.0612779719667,
+      "blocked_by": "KNN",
+      "ts": 1796965208.044817,
+      "time_str": "11.12 06:00"
     }
   ],
   "resolved_rejects": []
