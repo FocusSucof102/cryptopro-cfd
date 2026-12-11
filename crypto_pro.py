@@ -1725,6 +1725,7 @@ def audit_cfd_history_1m(hist_path=None):
         hit_tp1, hit_tp2 = False, False
         cur_sl = sl
         activated = (r.get("src") == "LIVE_TRIG")
+        activated = (r.get("src") == "LIVE_TRIG")
         final_st, final_r, hit_idx = None, 0.0, len(kl1["c"]) - 1
         max_fav_r, max_adv_r = 0.0, 0.0
         post_sl_reached_tp1 = False
@@ -1733,6 +1734,11 @@ def audit_cfd_history_1m(hist_path=None):
             bar_t = int(kl1["t"].__getitem__(i) / 1000) if "t" in kl1 else t0 + i * (60 if tf_aud == "1m" else 300) if "t" in kl1 else t0 + i * (60 if tf_aud == "1m" else 300)
             if bar_t < t0: continue
             hi, lo = float(kl1["h"].__getitem__(i)), float(kl1["l"].__getitem__(i))
+            if not activated:
+                if (td == 1 and hi >= en) or (td == -1 and lo <= en):
+                    activated = True
+                else:
+                    continue
             if not activated:
                 if (td == 1 and hi >= en) or (td == -1 and lo <= en):
                     activated = True
