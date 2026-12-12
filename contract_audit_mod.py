@@ -32,7 +32,7 @@ def safe_fetch_json(url, headers=None, timeout=6):
 def audit_token_contract(symbol_or_ticker):
     """Audytuje smart-kontrakt przez DexScreener i GoPlus API. Parametry: symbol_or_ticker."""
     clean = str(symbol_or_ticker).upper().replace("USDT", "").replace("PERP", "").strip()
-    if clean in ("BTC", "ETH", "SOL", "BNB", "XRP", "ADA", "DOGE", "AVAX", "DOT", "LINK", "LTC", "BCH"):
+    if clean in ("BTC", "ETH", "SOL", "BNB", "XRP", "ADA", "DOGE", "AVAX", "DOT", "LINK", "LTC", "BCH", "NEAR", "SUI", "TON", "APT", "SEI", "INJ", "ATOM", "HYPE", "TIA", "ZEC", "FIL", "ALGO", "HBAR", "KAS", "TRX", "XLM", "ICP"):
         return f"🛡️ <b>AUDYT KONTRAKTU ({clean}):</b> Natywna moneta warstwy L1 / Blue-Chip (brak ryzyka ukrytego smart-kontraktu SCAM)."
 
     headers = {"User-Agent": "Mozilla/5.0 CryptoProAudit/1.0"}

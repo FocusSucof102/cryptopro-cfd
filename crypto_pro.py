@@ -2574,7 +2574,7 @@ def tg_listener():
                                         h["alpha_tag"] = " | ".join(([h["alpha_tag"]] if h.get("alpha_tag") else []) + extra_tags)
                                         knn_veto_on = float(mbm.load_brain().get("KNN", {}).get("w", 1.0)) > 0.30
                                         ok_k_eff = ok_k or (not knn_veto_on)
-                                        if not (ok_ob and ok_k_eff and reg_k != "CHOP" and ok_rt and ok_nash):
+                                        if not (ok_ob and ok_k_eff and ok_rt and ok_nash):
                                             why_rej = "+".join([nm for flg, nm in ((ok_ob, "OB_WALL"), (ok_k, "KNN"), (reg_k != "CHOP", "CHOP_SHIELD"), (ok_rt, "RED_TEAM"), (ok_nash, "NASH_TRAP"), (ok_tail, "TAIL_LOCK")) if not flg]) or "SNIPER_FILTER"
                                             nzt.record_rejected_hypothesis(h["symbol"], h["side"], h["entry"], h["stop"], why_rej)
                                             for flg, nm in ((ok_ob, "OB_WALL"), (ok_k, "KNN"), (reg_k != "CHOP", "CHOP_SHIELD"), (ok_rt, "RED_TEAM"), (ok_nash, "NASH_TRAP")):
@@ -3470,7 +3470,7 @@ def cfd_live_bg_loop():
                             h["alpha_tag"] = " | ".join(([h["alpha_tag"]] if h.get("alpha_tag") else []) + extra_tags)
                             knn_veto_l = float(mbm.load_brain().get("KNN", {}).get("w", 1.0)) > 0.30
                             ok_k_l = ok_k or (not knn_veto_l)
-                            if not (ok_ob and ok_k_l and reg_k != "CHOP" and ok_rt and ok_nash):
+                            if not (ok_ob and ok_k_l and ok_rt and ok_nash):
                                 why_rej = "+".join([nm for flg, nm in ((ok_ob, "OB_WALL"), (ok_k, "KNN"), (reg_k != "CHOP", "CHOP_SHIELD"), (ok_rt, "RED_TEAM"), (ok_nash, "NASH_TRAP"), (ok_tail, "TAIL_LOCK")) if not flg]) or "SNIPER_FILTER"
                                 nzt.record_rejected_hypothesis(h["symbol"], h["side"], h["entry"], h["stop"], why_rej)
                                 for flg, nm in ((ok_ob, "OB_WALL"), (ok_k, "KNN"), (reg_k != "CHOP", "CHOP_SHIELD"), (ok_rt, "RED_TEAM"), (ok_nash, "NASH_TRAP")):
