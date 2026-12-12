@@ -1723,7 +1723,6 @@ def audit_cfd_history_1m(hist_path=None):
         hit_tp1, hit_tp2 = False, False
         cur_sl = sl
         activated = (r.get("src") == "LIVE_TRIG")
-        activated = (r.get("src") == "LIVE_TRIG")
         final_st, final_r, hit_idx = None, 0.0, len(kl1["c"]) - 1
         max_fav_r, max_adv_r = 0.0, 0.0
         post_sl_reached_tp1 = False
@@ -1732,11 +1731,6 @@ def audit_cfd_history_1m(hist_path=None):
             bar_t = int(kl1["t"].__getitem__(i) / 1000) if "t" in kl1 else t0 + i * (60 if tf_aud == "1m" else 300) if "t" in kl1 else t0 + i * (60 if tf_aud == "1m" else 300)
             if bar_t < t0: continue
             hi, lo = float(kl1["h"].__getitem__(i)), float(kl1["l"].__getitem__(i))
-            if not activated:
-                if (td == 1 and hi >= en) or (td == -1 and lo <= en):
-                    activated = True
-                else:
-                    continue
             if not activated:
                 if (td == 1 and hi >= en) or (td == -1 and lo <= en):
                     activated = True
@@ -2525,8 +2519,7 @@ def tg_listener():
                             global SCAN_STOP
                             SCAN_STOP = False
                             try:
-                                top_cfd = get_market_meta("BITGET", 100)[0]
-                                _, rules_map, prices_map = get_market_meta("BITGET", 100)
+                                top_cfd, rules_map, prices_map = get_market_meta("BITGET", 100)
                                 scan_settings = load_settings()
                                 enabled_filters = scan_settings.get("enabled", ["15m", "1h", "4h", "1d"])
                                 btc_d, btc_lbl = get_live_btc_regime() if "get_live_btc_regime" in globals() else (0, "NEUTRALNY")
@@ -3390,8 +3383,7 @@ def cfd_live_bg_loop():
                     except Exception as alert_err:
                         print(f"SYNTH_CANARY_ALERT_ERR: {alert_err}", flush=True)
             if CFD_LIVE_ACTIVE:
-                top_cfd = get_market_meta("BITGET", 100)[0]
-                _, rules_map, prices_map = get_market_meta("BITGET", 100)
+                top_cfd, rules_map, prices_map = get_market_meta("BITGET", 100)
                 scan_settings = load_settings()
                 enabled_filters = scan_settings.get("enabled", ["15m", "1h", "4h", "1d"])
                 btc_d, btc_lbl = get_live_btc_regime() if "get_live_btc_regime" in globals() else (0, "NEUTRALNY")
