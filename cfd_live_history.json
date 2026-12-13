@@ -3456,9 +3456,9 @@
     "tp2_f": 0.03463939237563192,
     "tp3_f": 0.033583588563447876,
     "status": "\u23f3 +0.2R",
-    "res_r": 0.24,
-    "dur_str": "1h02m",
-    "mfe_r": 0.34,
+    "res_r": 0.22,
+    "dur_str": "1h18m",
+    "mfe_r": 0.35,
     "mae_r": -0.96,
     "fail_reason": "PENDING",
     "closed_final": false
