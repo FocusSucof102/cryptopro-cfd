@@ -3105,13 +3105,14 @@
     "tp1_f": 0.0892425,
     "tp2_f": 0.087235,
     "tp3_f": 0.0852275,
-    "status": "\u23f3 -0.1R",
-    "res_r": -0.13,
-    "dur_str": "55m",
-    "mfe_r": 0.01,
-    "mae_r": -0.81,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "11m",
+    "mfe_r": 0.16,
+    "mae_r": -6.93,
+    "fail_reason": "DIRECT_STOPOUT",
+    "closed_final": true,
+    "exit_price_f": 0.0932575
   },
   {
     "ts": "13.12 01:55",
