@@ -2020,13 +2020,14 @@
     "tp1_f": 2.4279432716483123,
     "tp2_f": 2.387086543296625,
     "tp3_f": 2.3462298149449374,
-    "status": "\u23f3 -0.9R",
-    "res_r": -0.89,
-    "dur_str": "1h08m",
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "1h25m",
     "mfe_r": 0.18,
-    "mae_r": -0.99,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "mae_r": -1.09,
+    "fail_reason": "DIRECT_STOPOUT",
+    "closed_final": true,
+    "exit_price_f": 2.5096567283516875
   },
   {
     "ts": "13.12 00:55",
