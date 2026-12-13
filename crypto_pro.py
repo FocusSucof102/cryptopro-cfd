@@ -68,7 +68,7 @@ TG_CONFIG_FILE = os.path.join(os.path.dirname(os.path.abspath(globals().get("'cr
 EXCHANGES = ["BINANCE", "BYBIT", "BITGET", "WEEX", "BITBASE"]
 EX_MAX_DEV = {"BINANCE": 5.0, "BYBIT": 5.0, "BITGET": 5.0, "WEEX": 3.0, "BITBASE": 4.0}
 MAX_LEV, MAX_MARGIN_FRACTION, FEE_SIDE_PCT, SLIPPAGE_BPS = 100, 0.80, 0.05, 2.0
-LEVEL_CANDLES, STOP_ATR, NEAR_ATR, ATR_N, ADX_MIN, VOL_MULT = 24, 1.4, 1.8, 14, 20, 1.5
+LEVEL_CANDLES, STOP_ATR, NEAR_ATR, ATR_N, ADX_MIN, VOL_MULT = 24, 1.85, 1.8, 14, 20, 1.5
 WATCH_EVERY, TIMEOUT = 300, 15
 BITBASE_RISK_PCT = 1.5
 USER_OVERRIDES_FILE = "user_overrides.json"
@@ -676,7 +676,7 @@ def format_tg_card(h, ex, tag=""):
     """Realizuje logike: format tg card. Parametry: h, ex, tag."""
     if "btc_regime" not in h:
         h["btc_regime"] = get_live_btc_regime()[0] if "get_live_btc_regime" in globals() else 0
-    plan = get_bitbase_plan(h)
+    plan = get_bitbase_plan(h) or pm.calc_plan("BITGET", h["symbol"], max(200.0, float(load_settings().get("capital", 200.0))), 1.5, 10, h.get("entry"), h.get("stop"), h.get("side"))
     targets = plan["targets"] if plan else h.get("tp", [])[:3]
     targets.extend([h.get("entry", 0)] * (3 - len(targets)))
     tp1, tp2, tp3 = targets[:3]
@@ -787,8 +787,8 @@ def _scan_one_coin(args):
     f_vals = {"adx": adx_v[i] >= ADX_MIN, "vol": h1["v"][i] >= VOL_MULT * mean(h1["v"][i - 20:i]), "macro": (d1["c"][-1] > e200[-1]) == (td == 1)}
     missing = []
 
-    if beyond_now and beyond_15m and ext_atr <= 2.8 and not missing: is_trig = True
-    elif (not beyond_now and dist_atr <= 3.2) or (beyond_now and ext_atr <= 3.2): is_trig = False
+    if beyond_now and beyond_15m and ext_atr <= 0.45 and not missing: is_trig = True
+    elif (not beyond_now and dist_atr <= 2.8) or (beyond_now and ext_atr <= 0.45): is_trig = False
     else:
         if not beyond_now and dist_atr <= 3.5:
             side_n = "LONG" if td == 1 else "SHORT"
