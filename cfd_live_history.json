@@ -3455,13 +3455,14 @@
     "tp1_f": 0.035695196187815956,
     "tp2_f": 0.03463939237563192,
     "tp3_f": 0.033583588563447876,
-    "status": "\u23f3 -0.2R",
-    "res_r": -0.25,
-    "dur_str": "3h06m",
-    "mfe_r": 0.42,
-    "mae_r": -0.96,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "status": "\ud83c\udfc6 TP3",
+    "res_r": 1.325,
+    "dur_str": "1m",
+    "mfe_r": 6.92,
+    "mae_r": 0.0,
+    "fail_reason": "CLEAN_WIN",
+    "closed_final": true,
+    "exit_price_f": 0.033583588563447876
   },
   {
     "ts": "13.12 03:27",
