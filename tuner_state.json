@@ -1,11 +1,11 @@
 {
   "min_prob": 58,
   "scan_floor": 45,
-  "sl_mult": 1.24,
+  "sl_mult": 1.32,
   "active_tiers": [
     "PLATINUM",
     "GOLD"
   ],
-  "last_tune_ts": 1797129811.5100274,
-  "notes": "[13.12 03:43] Wysoki odsetek SL (6/6) -> bufor SL 1.24x"
+  "last_tune_ts": 1797131683.4006634,
+  "notes": "[13.12 04:14] Wysoki odsetek SL (6/6) -> bufor SL 1.32x"
 }
