@@ -1,11 +1,11 @@
 {
   "min_prob": 58,
   "scan_floor": 45,
-  "sl_mult": 1.0,
+  "sl_mult": 1.08,
   "active_tiers": [
     "PLATINUM",
     "GOLD"
   ],
-  "last_tune_ts": 1797123835.3217957,
-  "notes": "Skan 45-100% (4 poziomy) | Alerty od 58%"
+  "last_tune_ts": 1797125709.8482988,
+  "notes": "[13.12 02:35] Wysoki odsetek SL (6/6) -> bufor SL 1.08x"
 }
