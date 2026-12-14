@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 205,
+  "iq_cycles": 210,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -389,6 +389,24 @@
       "blocked_by": "KNN",
       "ts": 1797280964.6884665,
       "time_str": "14.12 21:42"
+    },
+    {
+      "sym": "ETHUSDT",
+      "side": "SHORT",
+      "price": 1432.14,
+      "stop": 1466.609003,
+      "blocked_by": "KNN",
+      "ts": 1797281878.6951294,
+      "time_str": "14.12 21:57"
+    },
+    {
+      "sym": "SNXXUSDT",
+      "side": "SHORT",
+      "price": 14.221,
+      "stop": 14.912141,
+      "blocked_by": "KNN",
+      "ts": 1797281883.085264,
+      "time_str": "14.12 21:58"
     }
   ],
   "resolved_rejects": []
