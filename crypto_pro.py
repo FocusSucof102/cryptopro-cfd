@@ -684,8 +684,10 @@ def format_tg_card(h, ex, tag=""):
     st = "TRIGG." if h.get("is_trig") else ("DALEKO" if not h.get("price_ok", True) else "GOTOWY")
     status_icon = "🔴" if not h.get("price_ok", True) or group == "C" else ("🟡" if group == "B" or st == "TRIGG." else "🟢")
     pattern = get_pattern_match_summary(h)
-    lev = f"{plan['leverage']}x" if plan else "n/a"
-    margin = f"${plan['margin']:.2f}" if plan else "n/a"
+    _lv = plan.get("leverage", plan.get("rec_lev")) if plan else None
+    _mg = plan.get("margin", plan.get("rec_margin")) if plan else None
+    lev = f"{_lv}x" if _lv is not None else "n/a"
+    margin = f"${float(_mg):.2f}" if _mg is not None else "n/a"
     risk = f"${plan['risk_usdt']:.2f}" if plan else "n/a"
     guard_notice = (
         "\n🔴 <b>CORRELATION_GUARD — pozycja kierunkowa zablokowana</b>"
