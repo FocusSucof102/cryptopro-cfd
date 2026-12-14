@@ -154,3 +154,7 @@ n## ROADMAPA OD 01.12.2026: SAMOUCZACA SIE PETLA PREDYKCJI (SELF-CALIBRATING ENG
    - Podniesienie progu wyświetlania istotnych korelacji z `3` do `14` zweryfikowanych dni (`p-value < 0.05`), aby wyeliminować pozorne korelacje (*spurious correlations*).
 4. **TARCZA AEGIS-SHIELD (ETAPOWO):**
    - Najpierw lekki 1-plikowy strażnik plików-pułapek (`inotify`) + skaner obcych procesów (`sshd/adbd`) w Termuxie; pełny symulator *Honeypot* i aplikacja `.apk` dopiero po ustabilizowaniu zysków CFD.
+
+### 8. PODPISY PACZEK DANYCH & ODDZIELNA APLIKACJA AEGIS-SHIELD (ZAPISANE 2026-12-14)
+- **Osobne zabezpieczenie paczek danych:** Każda paczka eksportowa z `CryptoPro` i `GENESIS` będzie podpisana `SHA3-512`, zaszyfrowana `AES-256-GCM` pod eksport oraz zakotwiczona w łańcuchu Bitcoin `.ots`.
+- **3 oddzielne aplikacje:** `GENESIS Vault`, `CryptoPro CFD` oraz natywna aplikacja Android `AEGIS-SHIELD APK` (Kotlin: `VpnService` firewall + Biała Lista banków + `inotify` Canary Traps + `Ekran/Akcelerometr/Biometria TEE`).
