@@ -1886,7 +1886,7 @@ def tg_menu(cid=None, tok=None, notice=""):
         [{"text": "🩺 Diagnoza Konta", "callback_data": "doc_rep"}, {"text": "🚀 Pump & Dump", "callback_data": "scan_pd"}],
         [{"text": "📊 Raport 24H Teraz", "callback_data": "force_r24"}, {"text": "📦 Paczka Archiwum (ZIP)", "callback_data": "send_archive_zip"}],
         [{"text": "🏛️ Rynki TradFi", "callback_data": "scan_tradfi"}, {"text": "🎭 Demo Okazji", "callback_data": "demo_preview"}],
-        [{"text": "🧠 Pełny Pakiet AI (1 Plik)", "callback_data": "export_mega_ai"}],
+        [{"text": "🧠 Pełny Pakiet AI (1 Plik)", "callback_data": "export_mega_ai"}, {"text": "🌌 Pakiet GENESIS (1 Plik)", "callback_data": "export_genesis_ai"}],
         [{"text": "📜 Eksport Kodu (TXT)", "callback_data": "export_all_code"}]
     ]}
     head = f"{notice}\n\n" if notice else ""
@@ -2899,6 +2899,31 @@ def tg_listener():
                         send_telegram("🏛️ <b>Skanuję osobny dział: Surowce, Indeksy/ETF, Tech/AI oraz Krypto-Spółki...</b>")
                         rep_tf = tsm.run_tradfi_dedicated_scan(sys.modules[__name__], acm)
                         requests.post(tg_url(tok, "sendMessage"), json={"chat_id": cid, "text": rep_tf[:4000], "parse_mode": "HTML"}, timeout=15)
+                    elif cb == "export_genesis_ai":
+                        import glob as _gb, subprocess as _sp
+                        gdir = os.path.expanduser("~/genesis_aether_vault")
+                        edir = os.path.expanduser("~/.ecosystem")
+                        gname = "genesis_pelny_pakiet.txt"
+                        gparts = ["=== PELNY ZRZUT PROJEKTU GENESIS + MOST EKOSYSTEMU ==="]
+                        for _tn in ("genesis", "genesis_gui", "genesis_wd", "supervisor"):
+                            try:
+                                _to = _sp.run(["tmux", "capture-pane", "-pt", _tn], capture_output=True, text=True, timeout=3).stdout
+                                if _to: gparts.append(f"=== TMUX {_tn} ===\n" + "\n".join(_to.strip().splitlines()[-35:]))
+                            except Exception: pass
+                        for _ef in sorted(_gb.glob(os.path.join(edir, "*.*"))):
+                            if os.path.isfile(_ef):
+                                gparts.append(f"=== ECOSYSTEM: {os.path.basename(_ef)} ===\n" + open(_ef, encoding="utf-8", errors="ignore").read()[-15000:])
+                        for _gf in sorted(_gb.glob(os.path.join(gdir, "*.json")) + _gb.glob(os.path.join(gdir, "*.txt")) + _gb.glob(os.path.join(gdir, "*.md"))):
+                            if os.path.isfile(_gf):
+                                gparts.append(f"=== GENESIS DANE: {os.path.basename(_gf)} ===\n" + open(_gf, encoding="utf-8", errors="ignore").read()[-15000:])
+                        for _gpy in sorted(_gb.glob(os.path.join(gdir, "*.py"))):
+                            gparts.append(f"=== GENESIS KOD: {os.path.basename(_gpy)} ===\n" + open(_gpy, encoding="utf-8", errors="ignore").read())
+                        full_g = "\n\n".join(gparts)
+                        open(gname, "w", encoding="utf-8").write(full_g)
+                        try: open("/storage/emulated/0/Download/" + gname, "w", encoding="utf-8").write(full_g)
+                        except Exception: pass
+                        with open(gname, "rb") as g_bin:
+                            requests.post(tg_url(tok, "sendDocument"), data={"chat_id": cid, "caption": "🌌 Kompletny Pakiet GENESIS (1 plik: Kod + Most Makro + Dialog AI + Konsola tmux, zapisany tez w Pobrane)"}, files={"document": g_bin}, timeout=25)
                     elif cb == "export_mega_ai":
                         import glob as _gb
                         mname = "pelny_pakiet_ai.txt"
