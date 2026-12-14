@@ -294,3 +294,34 @@ def record_funnel_drop(reason_key):
         d[reason_key] = int(d.get(reason_key, 0)) + 1
         json.dump(d, open(FUNNEL_FILE, "w", encoding="utf-8"), indent=2)
     except Exception: pass
+
+
+def get_72h_test_countdown_line():
+    """Zwraca pasek postepu 72-godzinnego testu badawczego i wysyla jednorazowy alert po zakonczeniu."""
+    st_f = "test_72h_freeze.json"
+    start_ts = 1797262560.0
+    if os.path.exists(st_f):
+        try: d = json.load(open(st_f, encoding="utf-8")); start_ts = float(d.get("start_ts", start_ts))
+        except Exception: d = {}
+    else:
+        d = {"start_ts": start_ts, "notified_done": False}
+    el_h = max(0.0, (time.time() - start_ts) / 3600.0)
+    rem_h = max(0.0, 72.0 - el_h)
+    pct = min(100, int((el_h / 72.0) * 100))
+    bar = "█" * (pct // 10) + "░" * (10 - pct // 10)
+    end_dt = datetime.fromtimestamp(start_ts + 72 * 3600).strftime("%d.%m %H:%M")
+    if rem_h <= 0 and not d.get("notified_done"):
+        d["notified_done"] = True
+        try:
+            json.dump(d, open(st_f, "w", encoding="utf-8"), indent=2)
+            tc = json.load(open(TG_CONFIG_FILE, encoding="utf-8-sig"))
+            if tc.get("token") and tc.get("chat_id"):
+                import requests
+                requests.post("https://telegram.org" + tc["token"].strip() + "/sendMessage", json={"chat_id": tc["chat_id"].strip(), "text": "🏁 <b>ZAKOŃCZONO 72-GODZINNY TEST ZBIERANIA DANYCH!</b>\nKliknij teraz <b>🧠 Pełny Pakiet AI (1 Plik)</b> oraz <b>🌌 Pakiet GENESIS (1 Plik)</b> i wyślij pliki do analizy!", "parse_mode": "HTML"}, timeout=10)
+        except Exception: pass
+    elif not os.path.exists(st_f):
+        try: json.dump(d, open(st_f, "w", encoding="utf-8"), indent=2)
+        except Exception: pass
+    if rem_h <= 0:
+        return f"🏁 <b>Test 72H ZAKOŃCZONY ({end_dt})!</b> Pobierz oba pakiety AI."
+    return f"🧪 <b>Test 72H:</b> <code>[{bar}] {pct}%</code> (zostało <b>{rem_h:.1f}h</b> | koniec: <b>{end_dt}</b>)"

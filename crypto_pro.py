@@ -1893,7 +1893,7 @@ def tg_menu(cid=None, tok=None, notice=""):
     txt = f"{head}⚡ <b>PANEL CFD PRO (BITGET FUTURES / CFD)</b>\n{btc_lbl}\n{sess_lbl}\n<i>Gotowy do pracy — wybierz akcje:</i>"
     btc_clean = str(btc_lbl).replace("<", "&lt;").replace(">", "&gt;")
     sess_clean = str(sess_lbl).replace("<", "&lt;").replace(">", "&gt;")
-    txt_safe = f"{head}⚡ <b>PANEL CFD PRO (BITGET FUTURES / CFD)</b>\n{r24.get_24h_countdown_line()}\n{btc_clean}\n{sess_clean}\n<i>Gotowy do pracy — wybierz akcje:</i>"
+    txt_safe = f"{head}⚡ <b>PANEL CFD PRO (BITGET FUTURES / CFD)</b>\n{r24.get_24h_countdown_line()}\n{r24.get_72h_test_countdown_line()}\n{btc_clean}\n{sess_clean}\n<i>Gotowy do pracy — wybierz akcje:</i>"
     requests.post(tg_url(tok, "sendMessage"), json={"chat_id": cid, "text": txt_safe, "parse_mode": "HTML", "reply_markup": kb}, timeout=15)
 
 def tg_listener():
@@ -3781,7 +3781,7 @@ def cfd_live_bg_loop():
                         tc_h = json.load(open(TG_CONFIG_FILE)) if os.path.exists(TG_CONFIG_FILE) else {}
                         tok_h, cid_h = tc_h.get("token", "").strip(), tc_h.get("chat_id", "").strip()
                         if tok_h and cid_h and time.time() >= CFD_SNOOZE_UNTIL:
-                            tuner_line = f"\n<code>{funnel_line}</code>\n{r24.get_24h_countdown_line()}\n{nzt.get_nzt_status_line(sys.modules[__name__])}\n{mbm.get_brain_summary_line()}\n🧠 <b>Auto-Tuner (Alerty ≥{min_p_l}%; kalibracja od 45%):</b>\n📊 Poziomy: <code>{atm.get_all_tiers_summary()}</code>"
+                            tuner_line = f"\n<code>{funnel_line}</code>\n{r24.get_24h_countdown_line()}\n{r24.get_72h_test_countdown_line()}\n{nzt.get_nzt_status_line(sys.modules[__name__])}\n{mbm.get_brain_summary_line()}\n🧠 <b>Auto-Tuner (Alerty ≥{min_p_l}%; kalibracja od 45%):</b>\n📊 Poziomy: <code>{atm.get_all_tiers_summary()}</code>"
                             requests.post(tg_url(tok_h, "sendMessage"), json={"chat_id": cid_h, "text": f"⠀⠀🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥\n⛔ <b>BRAK AKTYWNYCH SYGNAŁÓW</b> ⛔\n⠀⠀🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥\n💓 <b>Puls CFD Live ({datetime.now().strftime('%H:%M')}):</b> Przeskanowano <b>{len(top_cfd)}</b> par | {btc_c} | Brak nowych okazji.\n{summary_table}{tuner_line}", "parse_mode": "HTML", "disable_notification": True}, timeout=15)
                 cycle_cnt += 1
         except Exception as err:
