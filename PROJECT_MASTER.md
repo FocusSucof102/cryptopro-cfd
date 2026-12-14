@@ -141,3 +141,16 @@ n## ROADMAPA OD 01.12.2026: SAMOUCZACA SIE PETLA PREDYKCJI (SELF-CALIBRATING ENG
 - **Time-Decay Exit:** `APPROVED_FOR_PROD` (Cutoff: `360m`)
 - **Auto-Repairs:** `3 wykonanych napraw`
 
+
+---
+
+## 🎯 7. ZAMROŻONY PLAN PRAC (ARCHITEKT AUDIT — 2026-12-14)
+1. **ZAMROŻENIE KODU NA 72H (2026-12-14 -> 2026-12-17):** Zero zmian w plikach `.py` obu projektów, aby zebrać czystą próbę `LIVE_FORWARD` (odblokowany `VPIN`, `STOP_ATR = 1.85`, brak gonienia `> 0.45 ATR`) oraz pełne 72h wektorów `T0` w `GENESIS`.
+2. **ODCHUDZENIE CRYPTOPRO (PO 72H NA PODSTAWIE DANYCH):**
+   - Wyzerowanie wag modułów, które w `shadow_rejects.jsonl` mają więcej `MISSED_WIN` niż `SAVED_LOSS`.
+   - Dodanie delty `Open Interest` (`ΔOI 1h`) w `alpha_pro_mod.py` (odróżnienie prawdziwego napływu kapitału od short-covering).
+   - Stopniowe wydzielenie bota Telegrama i serwera WWW z monolitu `crypto_pro.py` (~3600 linii).
+3. **KOREKTA STATYSTYCZNA GENESIS (PO 72H):**
+   - Podniesienie progu wyświetlania istotnych korelacji z `3` do `14` zweryfikowanych dni (`p-value < 0.05`), aby wyeliminować pozorne korelacje (*spurious correlations*).
+4. **TARCZA AEGIS-SHIELD (ETAPOWO):**
+   - Najpierw lekki 1-plikowy strażnik plików-pułapek (`inotify`) + skaner obcych procesów (`sshd/adbd`) w Termuxie; pełny symulator *Honeypot* i aplikacja `.apk` dopiero po ustabilizowaniu zysków CFD.

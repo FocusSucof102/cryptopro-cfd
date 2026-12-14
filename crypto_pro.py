@@ -2928,7 +2928,7 @@ def tg_listener():
                         import glob as _gb
                         mname = "pelny_pakiet_ai.txt"
                         mparts = ["=== PELNY ZRZUT SYSTEMU CRYPTO PRO (RAPORTY + BAZY + KOD) ==="]
-                        for fn in ("raport_24h_dla_ai.txt", "funnel_stats.json", "shadow_rejects.jsonl", "forecast_ledger.json", "evolution_tournament.json", "tuner_state.json", "module_heartbeats.json", "qa_health_history.json", "last_scan_full_xray.json", "tradfi_markets_xray.json"):
+                        for fn in ("PROJECT_MASTER.md", "SESSION_NOTES.txt", "raport_24h_dla_ai.txt", "funnel_stats.json", "shadow_rejects.jsonl", "forecast_ledger.json", "evolution_tournament.json", "tuner_state.json", "module_heartbeats.json", "qa_health_history.json", "last_scan_full_xray.json", "tradfi_markets_xray.json"):
                             if os.path.exists(fn):
                                 mparts.append(f"=== DANE: {fn} ===\n" + open(fn, encoding="utf-8", errors="ignore").read())
                         if os.path.isdir("archive_reports"):
