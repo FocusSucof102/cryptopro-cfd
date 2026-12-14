@@ -1,17 +1,8 @@
 {
-  "iq_cycles": 433,
+  "iq_cycles": 439,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
-    {
-      "sym": "EVAAUSDT",
-      "side": "SHORT",
-      "price": 0.5268,
-      "stop": 0.552402,
-      "blocked_by": "KNN",
-      "ts": 1797258361.8692253,
-      "time_str": "14.12 15:26"
-    },
     {
       "sym": "WLDUSDT",
       "side": "LONG",
@@ -721,6 +712,15 @@
       "stop": 0.006839,
       "blocked_by": "KNN",
       "ts": 1797268522.8135006,
+      "time_str": "14.12 18:15"
+    },
+    {
+      "sym": "CFXUSDT",
+      "side": "SHORT",
+      "price": 0.02676,
+      "stop": 0.028043,
+      "blocked_by": "KNN",
+      "ts": 1797268528.5980573,
       "time_str": "14.12 18:15"
     }
   ],
