@@ -1,12 +1,12 @@
 === PODSUMOWANIE PO LUDZKU (DLA CIEBIE) ===
-Stan techniczny — 100% sprawny? NIE — wykryto nierozwiązany problem; Canary Test: 10:33 UTC; QA: PASS, nierozwiązane: 1.
+Stan techniczny — 100% sprawny? TAK — Canary Test przeszedł; Canary Test: 12:47 UTC; QA: PASS, nierozwiązane: 0.
 Pogoda na rynku: rynek boczny/konsolidacja (CHOP_RANGE); mnożnik stawki 0.85x.
-Turniej: prowadzi MUTANT_EXPLORER (2341 rozlicz.); mutant 2341/25 transakcji do awansu.
+Turniej: prowadzi MUTANT_EXPLORER (2345 rozlicz.); mutant 2345/25 transakcji do awansu.
 Samouczenie: 0 prognoz czeka (OPEN); 248 ma już wynik (AUDITED).
 Sesje: najlepsza Noc US (20-23) (+2.05R); najsłabsza Londyn (08-13) (-25.62R).
 
 # 🧠 PEŁNA CZARNA SKRZYNKA 24H DO DOGŁĘBNEJ ANALIZY AI
-Okres: 2026-11-22 22:41:59 -> 2026-12-14 13:41:39
+Okres: 2026-11-22 22:41:59 -> 2026-12-14 13:51:03
 
 === ANALITYKA SESJI DOBOWYCH ===
 {
@@ -35,14 +35,14 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-14 13:41:39
 === funnel_stats.json ===
 {
   "4_DALEKO_RADAR": 13660,
-  "updated_at": "2026-12-14 13:41:39",
+  "updated_at": "2026-12-14 13:49:58",
   "7_STOP_DIST_TOO_TIGHT": 4006,
   "6_ALPHA_GATE_REJECT": 424,
-  "7_STOP_DIST_WIDENED_1.35A": 22428,
+  "7_STOP_DIST_WIDENED_1.35A": 22543,
   "9_CLUSTER_RISK_CAP": 571,
-  "1_NO_1D_4H_DATA": 511,
-  "1_NO_15M_DATA": 36,
-  "KNN": 3877
+  "1_NO_1D_4H_DATA": 515,
+  "1_NO_15M_DATA": 37,
+  "KNN": 3953
 }
 
 === ai_decisions_log.json ===
@@ -122,159 +122,15 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-14 13:41:39
     "losses": 0,
     "label": "Quantum Wave Interference"
   },
-  "last_learn": "2026-12-14 11:36"
+  "last_learn": "2026-12-14 13:49"
 }
 
 === nzt_synapses.json ===
 {
-  "iq_cycles": 1018,
+  "iq_cycles": 1090,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
-    {
-      "sym": "ZECUSDT",
-      "side": "SHORT",
-      "price": 705.95,
-      "stop": 726.916715,
-      "blocked_by": "KNN",
-      "ts": 1797245477.9060369,
-      "time_str": "14.12 11:51"
-    },
-    {
-      "sym": "NEARUSDT",
-      "side": "SHORT",
-      "price": 2.4838,
-      "stop": 2.557569,
-      "blocked_by": "KNN",
-      "ts": 1797245487.9554646,
-      "time_str": "14.12 11:51"
-    },
-    {
-      "sym": "ATUSDT",
-      "side": "SHORT",
-      "price": 0.0557,
-      "stop": 0.058407,
-      "blocked_by": "KNN",
-      "ts": 1797245488.903324,
-      "time_str": "14.12 11:51"
-    },
-    {
-      "sym": "POWERUSDT",
-      "side": "LONG",
-      "price": 0.13567,
-      "stop": 0.129076,
-      "blocked_by": "KNN",
-      "ts": 1797245489.2155201,
-      "time_str": "14.12 11:51"
-    },
-    {
-      "sym": "PIUSDT",
-      "side": "LONG",
-      "price": 0.06646,
-      "stop": 0.06323,
-      "blocked_by": "KNN",
-      "ts": 1797245492.0997996,
-      "time_str": "14.12 11:51"
-    },
-    {
-      "sym": "EVAAUSDT",
-      "side": "SHORT",
-      "price": 0.5268,
-      "stop": 0.552402,
-      "blocked_by": "KNN",
-      "ts": 1797245492.9338303,
-      "time_str": "14.12 11:51"
-    },
-    {
-      "sym": "FIGHTUSDT",
-      "side": "LONG",
-      "price": 0.039195,
-      "stop": 0.03729,
-      "blocked_by": "KNN",
-      "ts": 1797245493.2057488,
-      "time_str": "14.12 11:51"
-    },
-    {
-      "sym": "OUSDT",
-      "side": "LONG",
-      "price": 0.7841,
-      "stop": 0.745993,
-      "blocked_by": "KNN",
-      "ts": 1797245499.3108473,
-      "time_str": "14.12 11:51"
-    },
-    {
-      "sym": "APTUSDT",
-      "side": "SHORT",
-      "price": 0.3292,
-      "stop": 0.338583,
-      "blocked_by": "KNN",
-      "ts": 1797245501.4363823,
-      "time_str": "14.12 11:51"
-    },
-    {
-      "sym": "1000000MOGUSDT",
-      "side": "LONG",
-      "price": 0.0629,
-      "stop": 0.059843,
-      "blocked_by": "KNN",
-      "ts": 1797245502.7020013,
-      "time_str": "14.12 11:51"
-    },
-    {
-      "sym": "PIEVERSEUSDT",
-      "side": "LONG",
-      "price": 5.05727,
-      "stop": 4.850251,
-      "blocked_by": "KNN",
-      "ts": 1797245503.7696404,
-      "time_str": "14.12 11:51"
-    },
-    {
-      "sym": "SHELLUSDT",
-      "side": "LONG",
-      "price": 0.04063,
-      "stop": 0.038655,
-      "blocked_by": "KNN",
-      "ts": 1797245506.2925713,
-      "time_str": "14.12 11:51"
-    },
-    {
-      "sym": "RAMUSDT",
-      "side": "SHORT",
-      "price": 4.6,
-      "stop": 4.73662,
-      "blocked_by": "KNN",
-      "ts": 1797245508.3106573,
-      "time_str": "14.12 11:51"
-    },
-    {
-      "sym": "SKYAIUSDT",
-      "side": "LONG",
-      "price": 0.05554,
-      "stop": 0.052841,
-      "blocked_by": "KNN",
-      "ts": 1797246436.9066794,
-      "time_str": "14.12 12:07"
-    },
-    {
-      "sym": "ALGOUSDT",
-      "side": "SHORT",
-      "price": 0.09143,
-      "stop": 0.094145,
-      "blocked_by": "KNN",
-      "ts": 1797246448.5941205,
-      "time_str": "14.12 12:07"
-    },
-    {
-      "sym": "BEUSDT",
-      "side": "SHORT",
-      "price": 175.2,
-      "stop": 179.095412,
-      "blocked_by": "KNN",
-      "ts": 1797246452.726174,
-      "time_str": "14.12 12:07"
-    },
     {
       "sym": "ANTUSDT",
       "side": "SHORT",
@@ -607,6 +463,15 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-14 13:41:39
       "blocked_by": "KNN",
       "ts": 1797252097.1622903,
       "time_str": "14.12 13:41"
+    },
+    {
+      "sym": "JOEUSDT",
+      "side": "LONG",
+      "price": 0.02763,
+      "stop": 0.026287,
+      "blocked_by": "KNN",
+      "ts": 1797252594.3645117,
+      "time_str": "14.12 13:49"
     }
   ],
   "resolved_rejects": []
@@ -618,13 +483,13 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-14 13:41:39
   "side_bias": "BOTH",
   "net_r": 27.41,
   "samples": 47,
-  "ts": "2026-12-14 11:35"
+  "ts": "2026-12-14 13:49"
 }
 
 === evolution_tournament.json ===
 {
   "schema_version": 1,
-  "updated_at_utc": "2026-12-14T12:26:12.341236+00:00",
+  "updated_at_utc": "2026-12-14T12:48:37.890916+00:00",
   "leader": "MUTANT_EXPLORER",
   "active_weights": {
     "CHAMPION_LIVE": 0.9,
@@ -634,13 +499,13 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-14 13:41:39
     "MUTANT_EXPLORER": 1.1
   },
   "last_prices": {
-    "BTCUSDT": 46804.9,
-    "ETHUSDT": 1450.51,
+    "BTCUSDT": 46805.1,
+    "ETHUSDT": 1450.25,
     "SOXLUSDT": 34.98,
     "XAUUSDT": 3773.21,
-    "ZECUSDT": 709.34,
+    "ZECUSDT": 707.39,
     "TSLAUSDT": 406.84,
-    "ANTUSDT": 117.35,
+    "ANTUSDT": 117.34,
     "SKHYNIXUSDT": 980.31,
     "SOXSUSDT": 49.953,
     "NVDAUSDT": 132.67,
@@ -689,7 +554,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-14 13:41:39
     "MUUUSDT": 13.986,
     "SSVUSDT": 1.849,
     "NANYAUSDT": 9.622,
-    "GLWUSDT": 102.2,
+    "GLWUSDT": 102.38,
     "GRVTUSDT": 0.1212,
     "PCVXUSDT": 50.02,
     "VELVETUSDT": 0.09292,
@@ -727,7 +592,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-14 13:41:39
     "NIGHTUSDT": 0.04299,
     "WLFIUSDT": 0.00695,
     "DOGSUSDT": 2.468e-05,
-    "PIUSDT": 0.05229,
+    "PIUSDT": 0.05768,
     "ALABUSDT": 183.43,
     "PYTHUSDT": 0.04217,
     "MUBARAKUSDT": 0.0262,
@@ -741,11 +606,11 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-14 13:41:39
     "VIRTUALUSDT": 0.2637,
     "ACEUSDT": 0.0762,
     "1000RATSUSDT": 0.01059,
-    "INITUSDT": 0.15201,
+    "INITUSDT": 0.16624,
     "MANTAUSDT": 0.03112,
     "CRMUSDT": 173.37,
     "JTOUSDT": 0.1551,
-    "SOLUSDT": 57.134,
+    "SOLUSDT": 57.188,
     "XPLUSDT": 0.02513,
     "BILLUSDT": 0.003454,
     "APEUSDT": 0.051,
@@ -765,11 +630,11 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-14 13:41:39
     "MAGMAUSDT": 0.21205,
     "GTLBUSDT": 53.7,
     "EIGENUSDT": 0.086,
-    "KASUSDT": 0.02339,
+    "KASUSDT": 0.02349,
     "PAXGUSDT": 3706.64,
     "GIGADEVICEUSDT": 32.35,
     "LISTAUSDT": 0.07967,
-    "BTWUSDT": 4.06,
+    "BTWUSDT": 4.14617,
     "IONQUSDT": 31.37,
     "RESOLVUSDT": 0.01353,
     "ZKUSDT": 0.00583,
@@ -779,7 +644,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-14 13:41:39
     "FLOKIUSDT": 1.35e-05,
     "RAYUSDT": 1.2091,
     "APRUSDT": 0.02226,
-    "XRPUSDT": 0.7748,
+    "XRPUSDT": 0.7755,
     "ONDOUSDT": 0.2242,
     "AVAXUSDT": 5.414,
     "BCHUSDT": 155.5,
@@ -873,7 +738,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-14 13:41:39
     "KAIAUSDT": 0.0256,
     "SUSHIUSDT": 0.117,
     "GWEIUSDT": 0.009,
-    "HYPEUSDT": 62.433,
+    "HYPEUSDT": 61.776,
     "AMATUSDT": 320.84,
     "OUSDT": 0.5999,
     "BZUSDT": 89.07,
@@ -886,19 +751,19 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-14 13:41:39
     "INTCUSDT": 55.19,
     "ZETAUSDT": 0.02764,
     "FARTCOINUSDT": 0.05614,
-    "POWERUSDT": 0.1189,
+    "POWERUSDT": 0.11896,
     "ALLOUSDT": 0.12425,
-    "DOGEUSDT": 0.04731,
+    "DOGEUSDT": 0.04745,
     "UNITREEUSDT": 105.89,
     "MSTRUSDT": 59.16,
     "GOOGLUSDT": 283.12,
-    "UBUSDT": 0.08699,
+    "UBUSDT": 0.0718,
     "KSTRUSDT": 18.915,
     "CTUSDT": 0.1426,
     "PARTIUSDT": 0.02937,
     "QCOMUSDT": 157.08,
     "APTUSDT": 0.3654,
-    "DRAMUSDT": 40.08,
+    "DRAMUSDT": 40.15,
     "CXMTUSDT": 5.975,
     "NBISUSDT": 97.38,
     "STRKUSDT": 0.040425,
@@ -969,7 +834,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-14 13:41:39
     "AKEUSDT": 0.000556,
     "UMAUSDT": 0.2224,
     "1MCHEEMSUSDT": 0.2655,
-    "NEARUSDT": 2.4864,
+    "NEARUSDT": 2.5005,
     "ADAUSDT": 0.1249,
     "MSFUUSDT": 26.409,
     "WOOUSDT": 0.01207,
@@ -982,7 +847,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-14 13:41:39
     "WIFUSDT": 0.1149,
     "ZKCUSDT": 0.01919,
     "BLURUSDT": 0.00341,
-    "GIGGLEUSDT": 19.82,
+    "GIGGLEUSDT": 17.44,
     "SQDUSDT": 0.00989,
     "COMPUSDT": 11.43,
     "GDXUSDT": 79.15,
@@ -998,8 +863,8 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-14 13:41:39
     "WDCUSDT": 306.08,
     "AAOIUSDT": 35.3,
     "RAMUSDT": 4.914,
-    "VVVUSDT": 23.102,
-    "DYMUSDT": 0.00887,
+    "VVVUSDT": 23.027,
+    "DYMUSDT": 0.00891,
     "FETUSDT": 0.0851,
     "EWTUSDT": 82.2,
     "ARMUSDT": 159.0,
@@ -1010,7 +875,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-14 13:41:39
     "1000000MOGUSDT": 0.0559,
     "EWZUSDT": 30.227,
     "ORCLUSDT": 99.35,
-    "TAIKOUSDT": 0.06354,
+    "TAIKOUSDT": 0.06291,
     "AXTIUSDT": 33.72
   },
   "strategies": {
@@ -1070,18 +935,6 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-14 13:41:39
           "risk_distance": 0.31365,
           "opened_at_utc": "2026-12-12T02:20:34.587924+00:00",
           "source": "MICRO",
-          "win_prob": 55.0,
-          "risk_weight": 1.0
-        },
-        "CAPUSDT": {
-          "symbol": "CAPUSDT",
-          "side": "SHORT",
-          "entry": 0.12756,
-          "stop": 0.12947340000000002,
-          "tp1": 0.1256466,
-          "risk_distance": 0.0019134,
-          "opened_at_utc": "2026-12-12T04:35:29.549804+00:00",
-          "source": "WILD",
           "win_prob": 55.0,
           "risk_weight": 1.0
         },
@@ -1229,18 +1082,6 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-14 13:41:39
           "win_prob": 55.0,
           "risk_weight": 1.0
         },
-        "TRUMPUSDT": {
-          "symbol": "TRUMPUSDT",
-          "side": "SHORT",
-          "entry": 0.822,
-          "stop": 0.8343299999999999,
-          "tp1": 0.80967,
-          "risk_distance": 0.012329999999999999,
-          "opened_at_utc": "2026-12-14T11:23:16.876636+00:00",
-          "source": "WILD",
-          "win_prob": 55.0,
-          "risk_weight": 1.0
-        },
         "NEARUSDT": {
           "symbol": "NEARUSDT",
           "side": "LONG",
@@ -1276,33 +1117,33 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-14 13:41:39
           "source": "MICRO",
           "win_prob": 55.0,
           "risk_weight": 1.0
+        },
+        "PIUSDT": {
+          "symbol": "PIUSDT",
+          "side": "SHORT",
+          "entry": 0.05797,
+          "stop": 0.05883955,
+          "tp1": 0.057100450000000004,
+          "risk_distance": 0.00086955,
+          "opened_at_utc": "2026-12-14T12:42:26.058141+00:00",
+          "source": "WILD",
+          "win_prob": 55.0,
+          "risk_weight": 1.0
+        },
+        "UBUSDT": {
+          "symbol": "UBUSDT",
+          "side": "SHORT",
+          "entry": 0.0718,
+          "stop": 0.072877,
+          "tp1": 0.07072300000000001,
+          "risk_distance": 0.001077,
+          "opened_at_utc": "2026-12-14T12:48:37.890897+00:00",
+          "source": "MICRO",
+          "win_prob": 55.0,
+          "risk_weight": 1.0
         }
       },
       "closed_trades": [
-        {
-          "symbol": "KIOXIAUSDT",
-          "side": "LONG",
-          "entry": 58.74,
-          "exit": 59.7,
-          "gross_r": 1.0,
-          "net_r": 0.93,
-          "weighted_net_r": 0.93,
-          "close_reason": "TP1",
-          "closed_at_utc": "2026-12-09T14:41:38.167817+00:00",
-          "source": "MICRO"
-        },
-        {
-          "symbol": "FIGHTUSDT",
-          "side": "SHORT",
-          "entry": 0.0261,
-          "exit": 0.026676,
-          "gross_r": -1.0,
-          "net_r": -1.07,
-          "weighted_net_r": -1.07,
-          "close_reason": "SL",
-          "closed_at_utc": "2026-12-09T14:41:38.167840+00:00",
-          "source": "WILD"
-        },
         {
           "symbol": "AEROUSDT",
           "side": "SHORT",
@@ -7278,11 +7119,35 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-14 13:41:39
           "close_reason": "TP1",
           "closed_at_utc": "2026-12-14T12:26:11.536225+00:00",
           "source": "WILD"
+        },
+        {
+          "symbol": "CAPUSDT",
+          "side": "SHORT",
+          "entry": 0.12756,
+          "exit": 0.13039,
+          "gross_r": -1.0,
+          "net_r": -1.07,
+          "weighted_net_r": -1.07,
+          "close_reason": "SL",
+          "closed_at_utc": "2026-12-14T12:42:26.057837+00:00",
+          "source": "WILD"
+        },
+        {
+          "symbol": "TRUMPUSDT",
+          "side": "SHORT",
+          "entry": 0.822,
+          "exit": 0.8047,
+          "gross_r": 1.0,
+          "net_r": 0.93,
+          "weighted_net_r": 0.93,
+          "close_reason": "TP1",
+          "closed_at_utc": "2026-12-14T12:48:37.890728+00:00",
+          "source": "WILD"
         }
       ],
-      "resolved_count": 1588,
-      "net_r": -73.16,
-      "weighted_net_r": -73.16
+      "resolved_count": 1590,
+      "net_r": -73.3,
+      "weighted_net_r": -73.3
     },
     "MUTANT_EXPLORER": {
       "open_positions": {
@@ -7466,30 +7331,6 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-14 13:41:39
           "win_prob": 55.0,
           "risk_weight": 1.1
         },
-        "BTWUSDT": {
-          "symbol": "BTWUSDT",
-          "side": "SHORT",
-          "entry": 4.02978,
-          "stop": 4.0902267,
-          "tp1": 3.9693332999999997,
-          "risk_distance": 0.06044669999999999,
-          "opened_at_utc": "2026-12-14T11:38:56.585141+00:00",
-          "source": "TOP60",
-          "win_prob": 55.0,
-          "risk_weight": 1.1
-        },
-        "TAIKOUSDT": {
-          "symbol": "TAIKOUSDT",
-          "side": "LONG",
-          "entry": 0.06416,
-          "stop": 0.06319759999999999,
-          "tp1": 0.0651224,
-          "risk_distance": 0.0009623999999999999,
-          "opened_at_utc": "2026-12-14T11:38:56.585162+00:00",
-          "source": "TOP60",
-          "win_prob": 55.0,
-          "risk_weight": 1.1
-        },
         "HYPEUSDT": {
           "symbol": "HYPEUSDT",
           "side": "LONG",
@@ -7514,68 +7355,44 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-14 13:41:39
           "win_prob": 55.0,
           "risk_weight": 1.1
         },
+        "BTWUSDT": {
+          "symbol": "BTWUSDT",
+          "side": "SHORT",
+          "entry": 4.15626,
+          "stop": 4.2186039,
+          "tp1": 4.0939160999999995,
+          "risk_distance": 0.062343899999999994,
+          "opened_at_utc": "2026-12-14T12:42:26.058083+00:00",
+          "source": "TOP60",
+          "win_prob": 55.0,
+          "risk_weight": 1.1
+        },
         "INITUSDT": {
           "symbol": "INITUSDT",
-          "side": "SHORT",
-          "entry": 0.15193,
-          "stop": 0.15420895,
-          "tp1": 0.14965105,
-          "risk_distance": 0.00227895,
-          "opened_at_utc": "2026-12-14T12:26:11.536346+00:00",
+          "side": "LONG",
+          "entry": 0.16624,
+          "stop": 0.1637464,
+          "tp1": 0.1687336,
+          "risk_distance": 0.0024936,
+          "opened_at_utc": "2026-12-14T12:48:37.890838+00:00",
+          "source": "TOP60",
+          "win_prob": 55.0,
+          "risk_weight": 1.1
+        },
+        "TAIKOUSDT": {
+          "symbol": "TAIKOUSDT",
+          "side": "LONG",
+          "entry": 0.06291,
+          "stop": 0.061966349999999996,
+          "tp1": 0.06385365,
+          "risk_distance": 0.0009436499999999999,
+          "opened_at_utc": "2026-12-14T12:48:37.890863+00:00",
           "source": "TOP60",
           "win_prob": 55.0,
           "risk_weight": 1.1
         }
       },
       "closed_trades": [
-        {
-          "symbol": "ETHUSDT",
-          "side": "LONG",
-          "entry": 1469.72,
-          "exit": 1443.15,
-          "gross_r": -1.0,
-          "net_r": -1.07,
-          "weighted_net_r": -1.177,
-          "close_reason": "SL",
-          "closed_at_utc": "2026-12-10T23:03:05.774761+00:00",
-          "source": "TOP60"
-        },
-        {
-          "symbol": "SOLUSDT",
-          "side": "LONG",
-          "entry": 59.033,
-          "exit": 57.896,
-          "gross_r": -1.0,
-          "net_r": -1.07,
-          "weighted_net_r": -1.177,
-          "close_reason": "SL",
-          "closed_at_utc": "2026-12-10T23:03:05.774781+00:00",
-          "source": "TOP60"
-        },
-        {
-          "symbol": "ANTUSDT",
-          "side": "LONG",
-          "entry": 116.81,
-          "exit": 115.01,
-          "gross_r": -1.0,
-          "net_r": -1.07,
-          "weighted_net_r": -1.177,
-          "close_reason": "SL",
-          "closed_at_utc": "2026-12-10T23:03:05.774796+00:00",
-          "source": "TOP60"
-        },
-        {
-          "symbol": "PONSUSDT",
-          "side": "LONG",
-          "entry": 0.10787,
-          "exit": 0.10504,
-          "gross_r": -1.0,
-          "net_r": -1.07,
-          "weighted_net_r": -1.177,
-          "close_reason": "SL",
-          "closed_at_utc": "2026-12-10T23:03:05.774813+00:00",
-          "source": "WILD"
-        },
         {
           "symbol": "ALLOUSDT",
           "side": "LONG",
@@ -13527,11 +13344,59 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-14 13:41:39
           "close_reason": "TP1",
           "closed_at_utc": "2026-12-14T12:26:11.536274+00:00",
           "source": "TOP60"
+        },
+        {
+          "symbol": "BTWUSDT",
+          "side": "SHORT",
+          "entry": 4.02978,
+          "exit": 4.15626,
+          "gross_r": -1.0,
+          "net_r": -1.07,
+          "weighted_net_r": -1.177,
+          "close_reason": "SL",
+          "closed_at_utc": "2026-12-14T12:42:26.057929+00:00",
+          "source": "TOP60"
+        },
+        {
+          "symbol": "INITUSDT",
+          "side": "SHORT",
+          "entry": 0.15193,
+          "exit": 0.16889,
+          "gross_r": -1.0,
+          "net_r": -1.07,
+          "weighted_net_r": -1.177,
+          "close_reason": "SL",
+          "closed_at_utc": "2026-12-14T12:42:26.057952+00:00",
+          "source": "TOP60"
+        },
+        {
+          "symbol": "TAIKOUSDT",
+          "side": "LONG",
+          "entry": 0.06416,
+          "exit": 0.06291,
+          "gross_r": -1.0,
+          "net_r": -1.07,
+          "weighted_net_r": -1.177,
+          "close_reason": "SL",
+          "closed_at_utc": "2026-12-14T12:48:37.890779+00:00",
+          "source": "TOP60"
+        },
+        {
+          "symbol": "INITUSDT",
+          "side": "SHORT",
+          "entry": 0.16889,
+          "exit": 0.16624,
+          "gross_r": 1.0,
+          "net_r": 0.93,
+          "weighted_net_r": 1.023,
+          "close_reason": "TP1",
+          "closed_at_utc": "2026-12-14T12:48:37.890795+00:00",
+          "source": "TOP60"
         }
       ],
-      "resolved_count": 2341,
-      "net_r": -120.87,
-      "weighted_net_r": -132.9
+      "resolved_count": 2345,
+      "net_r": -123.15,
+      "weighted_net_r": -135.408
     }
   }
 }
@@ -13540,7 +13405,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-14 13:41:39
 === market_regime_state.json ===
 {
   "regime": "CHOP_RANGE",
-  "confidence": 0.7556,
+  "confidence": 0.739,
   "bias": "NEUTRAL",
   "risk_multiplier": 0.85,
   "notes": "Breadth and BTC momentum do not confirm a directional trend."
@@ -17770,7 +17635,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-14 13:41:39
 
 === canary_state.json ===
 {
-  "last_run_ts": 1797244430.4461632,
+  "last_run_ts": 1797252469.7896378,
   "ok": true,
   "details": "SYNTH_CANARY_USDT: PASS; regime=CHOP_RANGE; vpin=0.5; slippage=0.098995%; corr=0.998261; kelly=1.2654; cluster=L1_ALT; magnet=LONG_LIQ; calibration=1.0"
 }
@@ -22838,36 +22703,36 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-14 13:41:39
 === module_heartbeats.json ===
 {
   "fast_guardian_60s": {
-    "ts": 1797252066.3112907,
-    "time_str": "2026-12-14 13:41:06",
+    "ts": 1797252662.5956082,
+    "time_str": "2026-12-14 13:51:02",
     "note": "Pozycje: 0",
     "misses": 0,
     "restarts": 0
   },
   "cfd_live_scanner": {
-    "ts": 1797251172.8517807,
-    "time_str": "2026-12-14 13:26:12",
-    "note": "Przeskanowano 54 par",
+    "ts": 1797252575.7281551,
+    "time_str": "2026-12-14 13:49:35",
+    "note": "Przeskanowano 55 par",
     "misses": 0,
     "restarts": 0
   },
   "market_labs_30m": {
-    "ts": 1797244489.2623634,
-    "time_str": "2026-12-14 11:34:49",
+    "ts": 1797252518.2961473,
+    "time_str": "2026-12-14 13:48:38",
     "note": "Start sondy Wild/Micro",
-    "misses": 6,
+    "misses": 0,
     "restarts": 0
   },
   "macro_pump_dump_30m": {
-    "ts": 1797244517.8702824,
-    "time_str": "2026-12-14 11:35:17",
+    "ts": 1797252544.2085314,
+    "time_str": "2026-12-14 13:49:04",
     "note": "Skan 140 par P&D + Ewolucja",
-    "misses": 6,
+    "misses": 0,
     "restarts": 0
   },
   "github_sync_5m": {
-    "ts": 1797252035.5377865,
-    "time_str": "2026-12-14 13:40:35",
+    "ts": 1797252642.7382455,
+    "time_str": "2026-12-14 13:50:42",
     "note": "Cykl kontrolny 5m",
     "misses": 0,
     "restarts": 0
@@ -23283,7 +23148,7 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-14 13:41:39
   },
   {
     "ts": "2026-12-13 00:59:22",
-    "status": "UNRESOLVED",
+    "status": "RESOLVED",
     "error": "RuntimeError: Plan BitBase przyj\u0105\u0142 SL poni\u017cej 1.2 ATR"
   },
   {
@@ -23300,6 +23165,11 @@ Okres: 2026-11-22 22:41:59 -> 2026-12-14 13:41:39
     "ts": "2026-12-14 11:33:31",
     "status": "PASS",
     "summary": "QA 5.0 PRO+ | Docs:310 | 666595MB | 9/9 ETAPOW OK | Pule: 88/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+  },
+  {
+    "ts": "2026-12-14 13:47:33",
+    "status": "PASS",
+    "summary": "QA 5.0 PRO+ | Docs:310 | 667503MB | 9/9 ETAPOW OK | Pule: 90/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
   }
 ]
 
