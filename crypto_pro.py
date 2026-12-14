@@ -1879,11 +1879,11 @@ def tg_menu(cid=None, tok=None, notice=""):
     kb = {"inline_keyboard": [
         [{"text": "⚡ 🌐 Otwórz Pulpit Chrome (2.0)", "callback_data": "open_chrome_ui"}],
         [{"text": mute_txt, "callback_data": "mute_menu"}],
-        [{"text": "⚡ Skanuj CFD (Long/Short)", "callback_data": "scan_cfd10"}, {"text": live_txt, "callback_data": "tgl_cfd_live"}],
-        [{"text": "📈 Wykresy", "callback_data": "menu_charts"}, {"text": "⚙️ Warstwy & Turniej", "callback_data": "show_layers"}],
-        [{"text": "🎯 Targety 72H + Wykresy", "callback_data": "recap_72h_charts"}, {"text": "🩺 Diagnoza & CSV", "callback_data": "account_diag"}],
-        [{"text": "🧠 Pełny Pakiet AI (1 Plik)", "callback_data": "export_mega_ai"}, {"text": "🌌 Pakiet GENESIS (1 Plik)", "callback_data": "export_genesis_ai"}],
-        [{"text": "🎯 Targety 72H + Wykresy", "callback_data": "recap_72h_charts"}, {"text": "📜 Eksport Kodu (TXT)", "callback_data": "export_all_code"}]
+        [{"text": "⚡ Skanuj Krypto", "callback_data": "scan_cfd10"}, {"text": live_txt, "callback_data": "tgl_cfd_live"}],
+        [{"text": "📈 Wykresy", "callback_data": "menu_charts"}, {"text": "⚙️ Warstwy AI", "callback_data": "show_layers"}],
+        [{"text": "🎯 Targety 72H", "callback_data": "recap_72h_charts"}, {"text": "🩺 Diagnoza", "callback_data": "account_diag"}],
+        [{"text": "🧠 Pakiet AI", "callback_data": "export_mega_ai"}, {"text": "🌌 Pakiet GENESIS", "callback_data": "export_genesis_ai"}],
+        [{"text": "🎯 Targety 72H", "callback_data": "recap_72h_charts"}, {"text": "📜 Eksport Kodu (TXT)", "callback_data": "export_all_code"}]
     ]}
     head = f"{notice}\n\n" if notice else ""
     txt = f"{head}⚡ <b>PANEL CFD PRO (BITGET FUTURES / CFD)</b>\n{btc_lbl}\n{sess_lbl}\n<i>Gotowy do pracy — wybierz akcje:</i>"
