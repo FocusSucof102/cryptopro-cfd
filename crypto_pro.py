@@ -2891,7 +2891,7 @@ def tg_listener():
                     elif cb == "clear_cfd_hist":
                         if os.path.exists(CFD_HIST_FILE): os.remove(CFD_HIST_FILE)
                         send_telegram("🗑️ <b>Historia trafien Live CFD zostala wyczyszczona!</b>")
-                    elif cb == "scan_tradfi":
+                    elif cb in ("scan_tradfi", "scan_tradfi_now"):
                         send_telegram("🏛️ <b>Skanuję osobny dział: Surowce, Indeksy/ETF, Tech/AI oraz Krypto-Spółki...</b>")
                         rep_tf = tsm.run_tradfi_dedicated_scan(sys.modules[__name__], acm)
                         requests.post(tg_url(tok, "sendMessage"), json={"chat_id": cid, "text": rep_tf[:4000], "parse_mode": "HTML"}, timeout=15)
