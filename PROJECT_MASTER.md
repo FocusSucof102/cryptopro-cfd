@@ -172,3 +172,4 @@ n## ROADMAPA OD 01.12.2026: SAMOUCZACA SIE PETLA PREDYKCJI (SELF-CALIBRATING ENG
 3. **Wspólny Indeks Pogody Rynkowej:** Jedna linijka na górze raportu łącząca `GENESIS MRI` z reżimem BTC i wskazująca najlepszy styl gry na dany dzień.
 4. **Tygodniowy Audyt Chirurgiczny Wag:** Automatyczne zerowanie (`0.0x`) filtrów, które w 30-dniowym oknie mają więcej `MISSED_WIN` niż `SAVED_LOSS`.
 - **Audyt Skanera Lotów (Wrocław – Praga / Rozbieżności Godzin):** Weryfikacja źródeł danych API, przeliczania stref czasowych (`UTC` vs `Europe/Warsaw`), różnic między czasem rozkładowym (*Scheduled*) a rzeczywistym (*Actual/Estimated*) oraz eliminacja błędnych połączeń przesiadkowych.
+  - *Szczegóły FlixBus/Loty (Wrocław–Praga):* Audyt cięcia stringów czasu (`UTC` vs `Europe/Warsaw`), mapowania wielu przystanków (Wrocław/Praga) i przesiadek, zapis `last_flix_raw.json` przy zwykłym wyszukiwaniu (0 extra tokenów) oraz adaptacyjny TTL cache (6-12h dla bliskich dat, 7d dla dalekich).
