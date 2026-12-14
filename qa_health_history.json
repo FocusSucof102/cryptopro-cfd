@@ -453,5 +453,10 @@
     "ts": "2026-12-14 14:20:53",
     "status": "PASS",
     "summary": "QA 5.0 PRO+ | Docs:310 | 667430MB | 9/9 ETAPOW OK | Pule: 89/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+  },
+  {
+    "ts": "2026-12-14 14:29:17",
+    "status": "PASS",
+    "summary": "QA 5.0 PRO+ | Docs:310 | 667415MB | 9/9 ETAPOW OK | Pule: 89/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
   }
 ]
