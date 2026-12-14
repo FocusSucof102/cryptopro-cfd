@@ -267,7 +267,7 @@
   {
     "ts": "2026-12-08 12:37:13",
     "status": "RESOLVED",
-    "error": "RuntimeError: Plan BitBase przyj\u0105\u0142 SL ponad limit 2.2%"
+    "error": "RuntimeError: Plan BitBase przyjął SL ponad limit 2.2%"
   },
   {
     "ts": "2026-12-08 12:40:13",
@@ -362,7 +362,7 @@
   {
     "ts": "2026-12-08 13:37:28",
     "status": "RESOLVED",
-    "error": "RuntimeError: Plan BitBase przyj\u0105\u0142 SL poni\u017cej 1.2 ATR"
+    "error": "RuntimeError: Plan BitBase przyjął SL poniżej 1.2 ATR"
   },
   {
     "ts": "2026-12-08 16:05:48",
@@ -407,7 +407,7 @@
   {
     "ts": "2026-12-13 00:59:22",
     "status": "RESOLVED",
-    "error": "RuntimeError: Plan BitBase przyj\u0105\u0142 SL poni\u017cej 1.2 ATR"
+    "error": "RuntimeError: Plan BitBase przyjął SL poniżej 1.2 ATR"
   },
   {
     "ts": "2026-12-13 00:59:45",
@@ -468,5 +468,15 @@
     "ts": "2026-12-14 16:18:19",
     "status": "PASS",
     "summary": "QA 5.0 PRO+ | Docs:310 | 667360MB | 9/9 ETAPOW OK | Pule: 99/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+  },
+  {
+    "ts": "2026-12-14T16:54:29.608719+00:00",
+    "status": "ACKNOWLEDGED",
+    "location": "cryptopro.tmux_session",
+    "error": "Traceback (most recent call last):",
+    "check": "ECOSYSTEM_AUTOFIX",
+    "source": "auto_repair_mod.poll_and_autofix_ecosystem_issues",
+    "tech_issue_id": "66fbb3afbf724fc1b6d1154c60f1a290",
+    "autofix_result": "ValueError: Autofix old_text must match exactly once in the target source"
   }
 ]
