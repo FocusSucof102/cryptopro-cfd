@@ -1884,6 +1884,7 @@ def tg_menu(cid=None, tok=None, notice=""):
         [{"text": "🩺 Diagnoza Konta", "callback_data": "doc_rep"}, {"text": "🚀 Pump & Dump", "callback_data": "scan_pd"}],
         [{"text": "📊 Raport 24H Teraz", "callback_data": "force_r24"}, {"text": "📦 Paczka Archiwum (ZIP)", "callback_data": "send_archive_zip"}],
         [{"text": "🏛️ Rynki TradFi", "callback_data": "scan_tradfi"}, {"text": "🎭 Demo Okazji", "callback_data": "demo_preview"}],
+        [{"text": "🧠 Pełny Pakiet AI (1 Plik)", "callback_data": "export_mega_ai"}],
         [{"text": "📜 Eksport Kodu (TXT)", "callback_data": "export_all_code"}]
     ]}
     head = f"{notice}\n\n" if notice else ""
@@ -2896,6 +2897,24 @@ def tg_listener():
                         send_telegram("🏛️ <b>Skanuję osobny dział: Surowce, Indeksy/ETF, Tech/AI oraz Krypto-Spółki...</b>")
                         rep_tf = tsm.run_tradfi_dedicated_scan(sys.modules[__name__], acm)
                         requests.post(tg_url(tok, "sendMessage"), json={"chat_id": cid, "text": rep_tf[:4000], "parse_mode": "HTML"}, timeout=15)
+                    elif cb == "export_mega_ai":
+                        import glob as _gb
+                        mname = "pelny_pakiet_ai.txt"
+                        mparts = ["=== PELNY ZRZUT SYSTEMU CRYPTO PRO (RAPORTY + BAZY + KOD) ==="]
+                        for fn in ("raport_24h_dla_ai.txt", "funnel_stats.json", "shadow_rejects.jsonl", "forecast_ledger.json", "evolution_tournament.json", "tuner_state.json", "module_heartbeats.json", "qa_health_history.json", "last_scan_full_xray.json", "tradfi_markets_xray.json"):
+                            if os.path.exists(fn):
+                                mparts.append(f"=== DANE: {fn} ===\n" + open(fn, encoding="utf-8", errors="ignore").read())
+                        if os.path.isdir("archive_reports"):
+                            for af in sorted(os.listdir("archive_reports"))[-10:]:
+                                mparts.append(f"=== ARCHIWUM: {af} ===\n" + open(os.path.join("archive_reports", af), encoding="utf-8", errors="ignore").read())
+                        for _pyf in sorted(_gb.glob("*.py")):
+                            mparts.append(f"=== KOD: {_pyf} ===\n" + open(_pyf, encoding="utf-8", errors="ignore").read())
+                        full_m = "\n\n".join(mparts)
+                        open(mname, "w", encoding="utf-8").write(full_m)
+                        try: open("/storage/emulated/0/Download/" + mname, "w", encoding="utf-8").write(full_m)
+                        except Exception: pass
+                        with open(mname, "rb") as m_bin:
+                            requests.post(tg_url(tok, "sendDocument"), data={"chat_id": cid, "caption": "🧠 Kompletny Pakiet AI (1 plik: Raport 24H + wszystkie bazy + archiwum + caly kod .py, zapisany tez w Pobrane)"}, files={"document": m_bin}, timeout=25)
                     elif cb == "export_all_code":
                         import glob as _gb, subprocess as _sp
                         send_telegram("⏳ <b>Pakuję wszystkie moduły .py do pliku TXT...</b>")
