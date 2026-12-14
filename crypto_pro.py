@@ -1887,7 +1887,7 @@ def tg_menu(cid=None, tok=None, notice=""):
         [{"text": "📊 Raport 24H Teraz", "callback_data": "force_r24"}, {"text": "📦 Paczka Archiwum (ZIP)", "callback_data": "send_archive_zip"}],
         [{"text": "🏛️ Rynki TradFi", "callback_data": "scan_tradfi"}, {"text": "🎭 Demo Okazji", "callback_data": "demo_preview"}],
         [{"text": "🧠 Pełny Pakiet AI (1 Plik)", "callback_data": "export_mega_ai"}, {"text": "🌌 Pakiet GENESIS (1 Plik)", "callback_data": "export_genesis_ai"}],
-        [{"text": "📜 Eksport Kodu (TXT)", "callback_data": "export_all_code"}]
+        [{"text": "🎯 Targety 72H + Wykresy", "callback_data": "recap_72h_charts"}, {"text": "📜 Eksport Kodu (TXT)", "callback_data": "export_all_code"}]
     ]}
     head = f"{notice}\n\n" if notice else ""
     txt = f"{head}⚡ <b>PANEL CFD PRO (BITGET FUTURES / CFD)</b>\n{btc_lbl}\n{sess_lbl}\n<i>Gotowy do pracy — wybierz akcje:</i>"
@@ -2942,6 +2942,16 @@ def tg_listener():
                         except Exception: pass
                         with open(mname, "rb") as m_bin:
                             requests.post(tg_url(tok, "sendDocument"), data={"chat_id": cid, "caption": "🧠 Kompletny Pakiet AI (1 plik: Raport 24H + wszystkie bazy + archiwum + caly kod .py, zapisany tez w Pobrane)"}, files={"document": m_bin}, timeout=25)
+                    elif cb == "recap_72h_charts":
+                        txt72, top_r = r24.build_72h_targets_recap(72)
+                        with open("podsumowanie_targetow_72h.txt", "rb") as f72:
+                            requests.post(tg_url(tok, "sendDocument"), data={"chat_id": cid, "caption": "🎯 Lista wszystkich targetow z ostatnich 72H (zapisana tez w Pobrane) + generuje wykresy porownawcze..."}, files={"document": f72}, timeout=20)
+                        for item in top_r[-5:]:
+                            s_ch = item.get("sym", "")
+                            if s_ch:
+                                buf_c, _ = cm.build_chart_buf("BITGET", s_ch)
+                                if buf_c:
+                                    requests.post(tg_url(tok, "sendPhoto"), data={"chat_id": cid, "caption": f"📈 {s_ch} ({item.get('side')}) | Entry: {item.get('en_f')} | SL: {item.get('sl_f')} | Wynik: {item.get('status')}"}, files={"photo": ("chart.png", buf_c, "image/png")}, timeout=20)
                     elif cb == "export_all_code":
                         import glob as _gb, subprocess as _sp
                         send_telegram("⏳ <b>Pakuję wszystkie moduły .py do pliku TXT...</b>")

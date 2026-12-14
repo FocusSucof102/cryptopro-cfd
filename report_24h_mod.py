@@ -325,3 +325,29 @@ def get_72h_test_countdown_line():
     if rem_h <= 0:
         return f"🏁 <b>Test 72H ZAKOŃCZONY ({end_dt})!</b> Pobierz oba pakiety AI."
     return f"🧪 <b>Test 72H:</b> <code>[{bar}] {pct}%</code> (zostało <b>{rem_h:.1f}h</b> | koniec: <b>{end_dt}</b>)"
+
+
+def build_72h_targets_recap(hours=72):
+    """Buduje zestawienie wszystkich sygnalow z ostatnich 72h wraz z poziomami Entry/SL/TP i wynikiem audytu 1m."""
+    cutoff = time.time() - hours * 3600
+    rows = []
+    if os.path.exists("cfd_live_history.json"):
+        try:
+            for r in json.load(open("cfd_live_history.json", encoding="utf-8")):
+                if float(r.get("ts_epoch", 0) or 0) >= cutoff:
+                    rows.append(r)
+        except Exception: pass
+    if not rows and os.path.exists("forecast_ledger.json"):
+        try:
+            for r in json.load(open("forecast_ledger.json", encoding="utf-8")):
+                if isinstance(r, dict) and r.get("symbol") and float(r.get("pred_win_prob", 0)) >= 0.58:
+                    rows.append({"ts": str(r.get("timestamp_utc",""))[:16], "sym": r.get("symbol"), "side": r.get("direction"), "prob": int(float(r.get("pred_win_prob",0))*100), "en_f": r.get("entry_price"), "sl_f": r.get("stop_loss"), "tp1_f": r.get("take_profit"), "status": r.get("status"), "res_r": r.get("net_r", 0)})
+        except Exception: pass
+    lines = [f"=== ZESTAWIENIE WSZYSTKICH TARGETOW ({hours}H) | LICZBA: {len(rows)} ==="]
+    for r in rows[-40:]:
+        lines.append(f"• {r.get('ts','')} | {r.get('sym')} {r.get('side')} ({r.get('prob')}%) | Entry: {r.get('en_f')} | SL: {r.get('sl_f')} | TP1: {r.get('tp1_f')} | Wynik: {r.get('status')} ({float(r.get('res_r',0)):+.2f}R)")
+    txt = "\n".join(lines)
+    open("podsumowanie_targetow_72h.txt", "w", encoding="utf-8").write(txt)
+    try: open("/storage/emulated/0/Download/podsumowanie_targetow_72h.txt", "w", encoding="utf-8").write(txt)
+    except Exception: pass
+    return txt, rows[-10:]
