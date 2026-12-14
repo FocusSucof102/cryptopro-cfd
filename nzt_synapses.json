@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 246,
+  "iq_cycles": 260,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -479,6 +479,24 @@
       "blocked_by": "KNN",
       "ts": 1797262848.9468522,
       "time_str": "14.12 16:40"
+    },
+    {
+      "sym": "XRPUSDT",
+      "side": "SHORT",
+      "price": 0.7721,
+      "stop": 0.785316,
+      "blocked_by": "KNN",
+      "ts": 1797263149.3789928,
+      "time_str": "14.12 16:45"
+    },
+    {
+      "sym": "AVAXUSDT",
+      "side": "SHORT",
+      "price": 5.667,
+      "stop": 5.77812,
+      "blocked_by": "KNN",
+      "ts": 1797263192.5555594,
+      "time_str": "14.12 16:46"
     }
   ],
   "resolved_rejects": []
