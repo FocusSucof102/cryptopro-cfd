@@ -165,3 +165,9 @@ n## ROADMAPA OD 01.12.2026: SAMOUCZACA SIE PETLA PREDYKCJI (SELF-CALIBRATING ENG
 - **Korekty `GENESIS` (`ecosystem_sync.py` + `dashboard.py`):** Zamiana klucza `tmux_session` na `session` dla `master_supervisor.py` oraz poprawka cudzysłowów w linkach definicji.
 - **Hierarchiczna Karta Kryteriów na Telegramie (`format_tg_card`):** Wyświetlanie przy każdym sygnale licznika `X/8` z podziałem na 3 poziomy ważności: 🔴 Krytyczne (Trend 1D/4H, Slippage arkusza, Red-Team/Nash), 🟡 Wysokie (Wolumen >1.5x, ADX >=20, VPIN) oraz 🟢 Dodatkowe (Sesja NY/Azja, Funding, Zgoda GENESIS).
 - **Czytelny format Baterii Kryteriów (`format_tg_card` + przycisk `📋 Kryteria`):** Zamiast ściany tekstu na karcie główniej: 1 linia wizualna `📊 Jakość: 7/8 [🟩🟩🟩 🟨🟨⬛ 🟦🟦]` + max 1 krótki powód braku (np. `⚠️ Brakuje: Wolumen 1.2x`) oraz osobny przycisk `📋 Kryteria` rozwijający pełną listę na żądanie.
+
+### 10. POMYSŁY ROZWOJOWE NA KOLEJNE ETAPY (LUŹNA DYWAGACJA — 2026-12-14)
+1. **Alibi Pozycji (`Bot vs Ty`):** Po zamknięciu zagrania `OBSTAWIONE` lub `/edytuj` automatyczne 1-liniowe porównanie wyniku użytkownika z oryginalnym planem bota.
+2. **Radar Cichej Akumulacji (*Pre-Breakout Whispers*):** Wykrywanie wąskiej konsolidacji przy rosnącym `Open Interest` i ujemnym `Funding Rate` przed właściwym wybiciem.
+3. **Wspólny Indeks Pogody Rynkowej:** Jedna linijka na górze raportu łącząca `GENESIS MRI` z reżimem BTC i wskazująca najlepszy styl gry na dany dzień.
+4. **Tygodniowy Audyt Chirurgiczny Wag:** Automatyczne zerowanie (`0.0x`) filtrów, które w 30-dniowym oknie mają więcej `MISSED_WIN` niż `SAVED_LOSS`.
