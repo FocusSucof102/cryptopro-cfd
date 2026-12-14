@@ -3468,7 +3468,7 @@ def cfd_live_bg_loop():
                             h["win_prob"] = max(45, min(96, int(h.get("win_prob", 55)) + ai_pts))
                             extra_tags = [x for x in (ob_tag, kt, lt if lb else "", reg_tag, ent_tag, rt_tag, qw_tag, nash_tag, fp_tag, bn_tag if bn_b else "") if x]
                             h["alpha_tag"] = " | ".join(([h["alpha_tag"]] if h.get("alpha_tag") else []) + extra_tags)
-                            knn_veto_l = float(mbm.load_brain().get("KNN", {}).get("w", 1.0)) > 0.30
+                            knn_veto_l = float(mbm.load_brain().get("KNN", {}).get("w", 1.0)) > 0.75
                             ok_k_l = ok_k or (not knn_veto_l)
                             if not (ok_ob and ok_k_l and ok_rt and ok_nash):
                                 why_rej = "+".join([nm for flg, nm in ((ok_ob, "OB_WALL"), (ok_k, "KNN"), (reg_k != "CHOP", "CHOP_SHIELD"), (ok_rt, "RED_TEAM"), (ok_nash, "NASH_TRAP"), (ok_tail, "TAIL_LOCK")) if not flg]) or "SNIPER_FILTER"
