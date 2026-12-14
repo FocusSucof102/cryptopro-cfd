@@ -1,10 +1,5 @@
 [
   {
-    "ts": "2026-11-25 23:43:26",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:200 | 829333MB | 9/9 ETAPOW OK | Pule: 52/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
-  },
-  {
     "ts": "2026-11-26 00:03:14",
     "status": "PASS",
     "summary": "QA 5.0 PRO+ | Docs:200 | 829333MB | 9/9 ETAPOW OK | Pule: 52/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
@@ -503,5 +498,10 @@
     "ts": "2026-12-14 18:44:36",
     "status": "PASS",
     "summary": "QA 5.0 PRO+ | Docs:312 | 667256MB | 9/9 ETAPOW OK | Pule: 100/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+  },
+  {
+    "ts": "2026-12-14 18:58:01",
+    "status": "PASS",
+    "summary": "QA 5.0 PRO+ | Docs:312 | 667231MB | 9/9 ETAPOW OK | Pule: 100/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
   }
 ]
