@@ -171,3 +171,4 @@ n## ROADMAPA OD 01.12.2026: SAMOUCZACA SIE PETLA PREDYKCJI (SELF-CALIBRATING ENG
 2. **Radar Cichej Akumulacji (*Pre-Breakout Whispers*):** Wykrywanie wąskiej konsolidacji przy rosnącym `Open Interest` i ujemnym `Funding Rate` przed właściwym wybiciem.
 3. **Wspólny Indeks Pogody Rynkowej:** Jedna linijka na górze raportu łącząca `GENESIS MRI` z reżimem BTC i wskazująca najlepszy styl gry na dany dzień.
 4. **Tygodniowy Audyt Chirurgiczny Wag:** Automatyczne zerowanie (`0.0x`) filtrów, które w 30-dniowym oknie mają więcej `MISSED_WIN` niż `SAVED_LOSS`.
+- **Audyt Skanera Lotów (Wrocław – Praga / Rozbieżności Godzin):** Weryfikacja źródeł danych API, przeliczania stref czasowych (`UTC` vs `Europe/Warsaw`), różnic między czasem rozkładowym (*Scheduled*) a rzeczywistym (*Actual/Estimated*) oraz eliminacja błędnych połączeń przesiadkowych.
