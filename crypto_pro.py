@@ -1883,7 +1883,7 @@ def tg_menu(cid=None, tok=None, notice=""):
         [{"text": "📈 Wykresy", "callback_data": "menu_charts"}, {"text": "⚙️ Warstwy AI", "callback_data": "show_layers"}],
         [{"text": "🎯 Targety 72H", "callback_data": "recap_72h_charts"}, {"text": "🩺 Diagnoza", "callback_data": "account_diag"}],
         [{"text": "🧠 Pakiet AI", "callback_data": "export_mega_ai"}, {"text": "🌌 Pakiet GENESIS", "callback_data": "export_genesis_ai"}],
-        [{"text": "🎯 Targety 72H", "callback_data": "recap_72h_charts"}, {"text": "📜 Eksport Kodu (TXT)", "callback_data": "export_all_code"}]
+        [{"text": "🏛️ Rynki TradFi", "callback_data": "scan_tradfi_now"}, {"text": "💼 Portfel CFD", "callback_data": "show_portfolio"}]
     ]}
     head = f"{notice}\n\n" if notice else ""
     txt = f"{head}⚡ <b>PANEL CFD PRO (BITGET FUTURES / CFD)</b>\n{btc_lbl}\n{sess_lbl}\n<i>Gotowy do pracy — wybierz akcje:</i>"
