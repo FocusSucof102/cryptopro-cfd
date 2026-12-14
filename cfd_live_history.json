@@ -1390,13 +1390,14 @@
     "tp1_f": 325.9906091345958,
     "tp2_f": 323.3712182691915,
     "tp3_f": 320.7518274037873,
-    "status": "OPEN",
-    "res_r": 0.0,
-    "dur_str": "0m",
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "52m",
     "mfe_r": 0.0,
-    "mae_r": 0.0,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "mae_r": -1.48,
+    "fail_reason": "DIRECT_STOPOUT",
+    "closed_final": true,
+    "exit_price_f": 332.146178
   },
   {
     "ts": "14.12 14:18",
