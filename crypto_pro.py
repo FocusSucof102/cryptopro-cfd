@@ -677,7 +677,7 @@ def format_tg_card(h, ex, tag=""):
     if "btc_regime" not in h:
         h["btc_regime"] = get_live_btc_regime()[0] if "get_live_btc_regime" in globals() else 0
     plan = get_bitbase_plan(h) or pm.calc_plan("BITGET", h["symbol"], max(200.0, float(load_settings().get("capital", 200.0))), 1.5, 10, h.get("entry"), h.get("stop"), h.get("side"))
-    targets = plan["targets"] if plan else h.get("tp", [])[:3]
+    targets = list(plan.get("targets") or plan.get("tp") or h.get("tp", []))[:3] if plan else list(h.get("tp", []))[:3]
     targets.extend([h.get("entry", 0)] * (3 - len(targets)))
     tp1, tp2, tp3 = targets[:3]
     group = "A" if h.get("win_prob", 0) >= 75 else ("B" if h.get("win_prob", 0) >= 60 else "C")
