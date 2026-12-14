@@ -856,7 +856,7 @@ def _scan_one_coin(args):
     price_ok = dev_pct <= max_d
     gap_pct = round(max(0.0, dev_pct - max_d), 2)
     adx_val = round(adx_v[i], 1)
-    vol_mult_val = round(h1["v"][i] / (mean(h1["v"][i - 20:i]) or 1.0), 2)
+    vol_mult_val = round(max(h1["v"][i], h1["v"][i - 1]) / (mean(h1["v"][i - 21:i - 1]) or 1.0), 2)
     prob = 52
     if adx_val >= 25: prob += 12
     elif adx_val >= 20: prob += 6
@@ -876,7 +876,7 @@ def _scan_one_coin(args):
             float(volume) if float(close) < float(open_price) else 0.0
             for open_price, close, volume in zip(m15["o"], m15["c"], m15["v"])
         ]
-        vpin_result = quant_arsenal_mod.calc_vpin_toxicity(buy_volumes, sell_volumes)
+        vpin_result = quant_arsenal_mod.calc_vpin_toxicity([sum(buy_volumes)], [sum(sell_volumes)])
         prob -= round(vpin_result["penalty_pct"])
     except (KeyError, TypeError, ValueError) as err:
         print(f"VPIN_ERR {sym}: {err}", flush=True)

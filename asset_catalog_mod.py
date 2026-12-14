@@ -28,6 +28,8 @@ TRADFI_CATALOG = {
     "QLDUSDT": ("INDEKSY & ETF-Y", "ETF Nasdaq 2x Long"),
     "CSOPSK2LHKDUSDT": ("INDEKSY & ETF-Y", "ETF SK Hynix 2x (HKD)"),
     "CSOPSS2LHKDUSDT": ("INDEKSY & ETF-Y", "ETF Samsung 2x (HKD)"),
+    "TSMUSDT": ("TECH & AI (AKCJE)", "TSMC (Polprzewodniki)"),
+    "DRAMUSDT": ("INDEKSY & ETF-Y", "Indeks Pamieci DRAM"),
     "NVDAUSDT": ("TECH & AI (AKCJE)", "NVIDIA Corp. (GPU / AI)"),
     "OPENAIUSDT": ("TECH & AI (AKCJE)", "OpenAI (Pre-IPO AI)"),
     "MSFTUSDT": ("TECH & AI (AKCJE)", "Microsoft Corp."),
