@@ -5,3 +5,10 @@
 4. Utworzono Audytor Cienia Odrzucen (shadow_audit_mod.py -> shadow_rejects.jsonl), ktory po 4-24h weryfikuje na realnych swiecach 1h z Bitget, czy zablokowany setup uratowal przed SL (SAVED_LOSS), czy odebral TP (MISSED_WIN).
 5. Rozszerzono raport_24h_dla_ai.txt o pelna telemetrie ekosystemu (FUNNEL_REJECT_STATS, SHADOW_REJECT_AUDIT, MODULE_HEARTBEATS, GENESIS_MACRO_BRIDGE, AI_DIALOG_BUS_TAIL oraz TMUX_CONSOLE_TAIL).
 6. Dodano archiwizacje raportow w czasie (archive_reports/ z retencja 365 dni), pelny zrzut rentgena ostatniego skanu (last_scan_full_xray.json) oraz przycisk w Telegramie: Paczka Archiwum (ZIP).
+
+=== AKTUALIZACJA SESJI (2026-12-14) ===
+- Wdrozono STOP_ATR = 1.85 oraz sufit sl_atr do 2.8 ATR w petli Live (ochrona przed szpilkami SL_WICK_REVERSAL jak na NEARUSDT).
+- Wprowadzono zakaz gonienia spoznionych wybic (> 0.45 ATR).
+- Podniesiono prog weta KNN do w > 0.75 (odblokowanie przeplywu okazji przy niskiej skutecznosci KNN 15.4%).
+- Skupiono kalibracje na zyskownej strefie >= 50% (SILVER +18.8R) i dodano eksport 1-plikowy: Pelny Pakiet AI (pelny_pakiet_ai.txt).
+- PLAN ROZWOJU: Zbieranie 24-48h probki na nowych ustawieniach -> weryfikacja Shadow Rejects -> ewentualne zawiezanie godzin handlu do sesji US/Azja.
