@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 166,
+  "iq_cycles": 177,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -308,6 +308,15 @@
       "blocked_by": "KNN",
       "ts": 1797260294.8447196,
       "time_str": "14.12 15:58"
+    },
+    {
+      "sym": "ZECUSDT",
+      "side": "SHORT",
+      "price": 693.58,
+      "stop": 714.179326,
+      "blocked_by": "KNN",
+      "ts": 1797260875.8543456,
+      "time_str": "14.12 16:07"
     }
   ],
   "resolved_rejects": []
