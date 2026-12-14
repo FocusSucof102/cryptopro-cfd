@@ -158,3 +158,8 @@ n## ROADMAPA OD 01.12.2026: SAMOUCZACA SIE PETLA PREDYKCJI (SELF-CALIBRATING ENG
 ### 8. PODPISY PACZEK DANYCH & ODDZIELNA APLIKACJA AEGIS-SHIELD (ZAPISANE 2026-12-14)
 - **Osobne zabezpieczenie paczek danych:** Każda paczka eksportowa z `CryptoPro` i `GENESIS` będzie podpisana `SHA3-512`, zaszyfrowana `AES-256-GCM` pod eksport oraz zakotwiczona w łańcuchu Bitcoin `.ots`.
 - **3 oddzielne aplikacje:** `GENESIS Vault`, `CryptoPro CFD` oraz natywna aplikacja Android `AEGIS-SHIELD APK` (Kotlin: `VpnService` firewall + Biała Lista banków + `inotify` Canary Traps + `Ekran/Akcelerometr/Biometria TEE`).
+
+### 9. DOPISANE ZADANIA PO ZAKOŃCZENIU TESTU 72H (2026-12-14 19:06)
+- **Wyrównanie `cfd_live_bg_loop`:** Usunięcie blokera w automatycznej pętli `15m`, przez który `Puls CFD Live` zerował surowe trafienia (`A:9 B:24 C:8 -> 0`), podczas gdy ręczny skan `bg_cfd10` działał poprawnie.
+- **Rozbudowa `tradfi_scanner_mod.py`:** Dodanie paska postępu na żywo w Telegramie, podziału wyników na Grupy jakościowe (`A >= 75%`, `B 60-74%`, `C 45-59%`) oraz wyróżnionej sekcji `🟩 PEWNE OKAZJE TRADFI` na górze raportu.
+- **Korekty `GENESIS` (`ecosystem_sync.py` + `dashboard.py`):** Zamiana klucza `tmux_session` na `session` dla `master_supervisor.py` oraz poprawka cudzysłowów w linkach definicji.
