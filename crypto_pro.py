@@ -1880,12 +1880,8 @@ def tg_menu(cid=None, tok=None, notice=""):
         [{"text": "⚡ 🌐 Otwórz Pulpit Chrome (2.0)", "callback_data": "open_chrome_ui"}],
         [{"text": mute_txt, "callback_data": "mute_menu"}],
         [{"text": "⚡ Skanuj CFD (Long/Short)", "callback_data": "scan_cfd10"}, {"text": live_txt, "callback_data": "tgl_cfd_live"}],
-        [{"text": "💼 Portfel CFD", "callback_data": "tg_pf"}, {"text": "🧮 Planner", "callback_data": "tg_plan_menu"}, {"text": "📈 Wykresy", "callback_data": "prop_charts"}],
-        [{"text": "⚙️ Warstwy", "callback_data": "chart_layers"}, {"text": "🏆 Symulacja CFD PRO", "callback_data": "demo_pro"}],
-        [{"text": "📜 Backtest do dziś", "callback_data": "bt_menu"}, {"text": "📊 Historia CSV", "callback_data": "csv"}],
-        [{"text": "🩺 Diagnoza Konta", "callback_data": "doc_rep"}, {"text": "🚀 Pump & Dump", "callback_data": "scan_pd"}],
-        [{"text": "📊 Raport 24H Teraz", "callback_data": "force_r24"}, {"text": "📦 Paczka Archiwum (ZIP)", "callback_data": "send_archive_zip"}],
-        [{"text": "🏛️ Rynki TradFi", "callback_data": "scan_tradfi"}, {"text": "🎭 Demo Okazji", "callback_data": "demo_preview"}],
+        [{"text": "📈 Wykresy", "callback_data": "menu_charts"}, {"text": "⚙️ Warstwy & Turniej", "callback_data": "show_layers"}],
+        [{"text": "🎯 Targety 72H + Wykresy", "callback_data": "recap_72h_charts"}, {"text": "🩺 Diagnoza & CSV", "callback_data": "account_diag"}],
         [{"text": "🧠 Pełny Pakiet AI (1 Plik)", "callback_data": "export_mega_ai"}, {"text": "🌌 Pakiet GENESIS (1 Plik)", "callback_data": "export_genesis_ai"}],
         [{"text": "🎯 Targety 72H + Wykresy", "callback_data": "recap_72h_charts"}, {"text": "📜 Eksport Kodu (TXT)", "callback_data": "export_all_code"}]
     ]}
