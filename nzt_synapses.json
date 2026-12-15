@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 112,
+  "iq_cycles": 133,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -263,6 +263,15 @@
       "blocked_by": "KNN",
       "ts": 1797342074.4114668,
       "time_str": "15.12 14:41"
+    },
+    {
+      "sym": "LUMIAUSDT",
+      "side": "LONG",
+      "price": 0.04612,
+      "stop": 0.043879,
+      "blocked_by": "KNN",
+      "ts": 1797343018.6831512,
+      "time_str": "15.12 14:56"
     }
   ],
   "resolved_rejects": []
