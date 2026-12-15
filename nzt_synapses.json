@@ -4,42 +4,6 @@
   "missed_wins": 0,
   "pending_rejects": [
     {
-      "sym": "BTCUSDT",
-      "side": "SHORT",
-      "price": 44313.8,
-      "stop": 45473.382632,
-      "blocked_by": "KNN",
-      "ts": 1797314476.7946908,
-      "time_str": "15.12 07:01"
-    },
-    {
-      "sym": "BNBUSDT",
-      "side": "SHORT",
-      "price": 423.32,
-      "stop": 433.205381,
-      "blocked_by": "KNN",
-      "ts": 1797314492.548741,
-      "time_str": "15.12 07:01"
-    },
-    {
-      "sym": "ZHONGJIUSDT",
-      "side": "LONG",
-      "price": 65.05,
-      "stop": 63.118015,
-      "blocked_by": "KNN",
-      "ts": 1797314515.5803502,
-      "time_str": "15.12 07:01"
-    },
-    {
-      "sym": "SUIUSDT",
-      "side": "SHORT",
-      "price": 0.5358,
-      "stop": 0.550588,
-      "blocked_by": "KNN",
-      "ts": 1797316389.958716,
-      "time_str": "15.12 07:33"
-    },
-    {
       "sym": "XRPUSDT",
       "side": "SHORT",
       "price": 0.7351,
