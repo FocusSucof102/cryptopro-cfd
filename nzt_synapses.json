@@ -1,17 +1,8 @@
 {
-  "iq_cycles": 569,
+  "iq_cycles": 570,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
-    {
-      "sym": "BTWUSDT",
-      "side": "SHORT",
-      "price": 3.6087,
-      "stop": 3.784083,
-      "blocked_by": "KNN",
-      "ts": 1797348725.0761237,
-      "time_str": "15.12 16:32"
-    },
     {
       "sym": "EVAAUSDT",
       "side": "SHORT",
@@ -722,6 +713,15 @@
       "blocked_by": "KNN",
       "ts": 1797360236.5459752,
       "time_str": "15.12 19:43"
+    },
+    {
+      "sym": "LYNUSDT",
+      "side": "SHORT",
+      "price": 0.005,
+      "stop": 0.005243,
+      "blocked_by": "KNN",
+      "ts": 1797360468.8379266,
+      "time_str": "15.12 19:47"
     }
   ],
   "resolved_rejects": []
