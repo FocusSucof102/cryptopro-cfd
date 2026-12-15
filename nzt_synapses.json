@@ -1,26 +1,8 @@
 {
-  "iq_cycles": 562,
+  "iq_cycles": 569,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
-    {
-      "sym": "MINIMAXUSDT",
-      "side": "SHORT",
-      "price": 24.6,
-      "stop": 25.79556,
-      "blocked_by": "KNN",
-      "ts": 1797348720.812142,
-      "time_str": "15.12 16:32"
-    },
-    {
-      "sym": "POWERUSDT",
-      "side": "LONG",
-      "price": 0.13427,
-      "stop": 0.127744,
-      "blocked_by": "KNN",
-      "ts": 1797348721.1951694,
-      "time_str": "15.12 16:32"
-    },
     {
       "sym": "BTWUSDT",
       "side": "SHORT",
@@ -721,6 +703,24 @@
       "stop": 0.002294,
       "blocked_by": "KNN",
       "ts": 1797360220.2754111,
+      "time_str": "15.12 19:43"
+    },
+    {
+      "sym": "AAVEUSDT",
+      "side": "SHORT",
+      "price": 84.47,
+      "stop": 86.978759,
+      "blocked_by": "KNN",
+      "ts": 1797360230.8074012,
+      "time_str": "15.12 19:43"
+    },
+    {
+      "sym": "PIEVERSEUSDT",
+      "side": "SHORT",
+      "price": 4.38341,
+      "stop": 4.596444,
+      "blocked_by": "KNN",
+      "ts": 1797360236.5459752,
       "time_str": "15.12 19:43"
     }
   ],
