@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 344,
+  "iq_cycles": 345,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -74,6 +74,15 @@
       "blocked_by": "KNN",
       "ts": 1797316389.958716,
       "time_str": "15.12 07:33"
+    },
+    {
+      "sym": "XRPUSDT",
+      "side": "SHORT",
+      "price": 0.7351,
+      "stop": 0.751265,
+      "blocked_by": "KNN",
+      "ts": 1797317325.048,
+      "time_str": "15.12 07:48"
     }
   ],
   "resolved_rejects": []
