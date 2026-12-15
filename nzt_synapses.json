@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 451,
+  "iq_cycles": 468,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -434,6 +434,87 @@
       "blocked_by": "KNN",
       "ts": 1797354520.8697157,
       "time_str": "15.12 18:08"
+    },
+    {
+      "sym": "MIRAUSDT",
+      "side": "SHORT",
+      "price": 0.02758,
+      "stop": 0.02892,
+      "blocked_by": "KNN",
+      "ts": 1797355451.747499,
+      "time_str": "15.12 18:24"
+    },
+    {
+      "sym": "MANTRAUSDT",
+      "side": "SHORT",
+      "price": 0.001244,
+      "stop": 0.001304,
+      "blocked_by": "KNN",
+      "ts": 1797355452.522575,
+      "time_str": "15.12 18:24"
+    },
+    {
+      "sym": "ALGOUSDT",
+      "side": "LONG",
+      "price": 0.10164,
+      "stop": 0.097832,
+      "blocked_by": "KNN",
+      "ts": 1797355458.9939966,
+      "time_str": "15.12 18:24"
+    },
+    {
+      "sym": "RIVERUSDT",
+      "side": "SHORT",
+      "price": 0.748,
+      "stop": 0.784353,
+      "blocked_by": "KNN",
+      "ts": 1797355460.2325423,
+      "time_str": "15.12 18:24"
+    },
+    {
+      "sym": "ATUSDT",
+      "side": "SHORT",
+      "price": 0.0489,
+      "stop": 0.051277,
+      "blocked_by": "KNN",
+      "ts": 1797355460.9472795,
+      "time_str": "15.12 18:24"
+    },
+    {
+      "sym": "LYNUSDT",
+      "side": "SHORT",
+      "price": 0.00502,
+      "stop": 0.005264,
+      "blocked_by": "KNN",
+      "ts": 1797355463.6270573,
+      "time_str": "15.12 18:24"
+    },
+    {
+      "sym": "PIEVERSEUSDT",
+      "side": "SHORT",
+      "price": 4.38415,
+      "stop": 4.59722,
+      "blocked_by": "KNN",
+      "ts": 1797355467.4272418,
+      "time_str": "15.12 18:24"
+    },
+    {
+      "sym": "PIUSDT",
+      "side": "SHORT",
+      "price": 0.05139,
+      "stop": 0.053888,
+      "blocked_by": "KNN",
+      "ts": 1797355474.9944127,
+      "time_str": "15.12 18:24"
+    },
+    {
+      "sym": "RKLBUSDT",
+      "side": "LONG",
+      "price": 60.79,
+      "stop": 58.984537,
+      "blocked_by": "KNN",
+      "ts": 1797355476.9171484,
+      "time_str": "15.12 18:24"
     }
   ],
   "resolved_rejects": []
