@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 58,
+  "iq_cycles": 74,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -245,6 +245,15 @@
       "blocked_by": "KNN",
       "ts": 1797341104.483154,
       "time_str": "15.12 14:25"
+    },
+    {
+      "sym": "ADAUSDT",
+      "side": "LONG",
+      "price": 0.1244,
+      "stop": 0.121054,
+      "blocked_by": "KNN",
+      "ts": 1797341813.2973335,
+      "time_str": "15.12 14:36"
     }
   ],
   "resolved_rejects": []
