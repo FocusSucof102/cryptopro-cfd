@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 478,
+  "iq_cycles": 495,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -164,6 +164,96 @@
       "blocked_by": "KNN",
       "ts": 1797335976.8900836,
       "time_str": "15.12 12:59"
+    },
+    {
+      "sym": "INITUSDT",
+      "side": "SHORT",
+      "price": 0.14222,
+      "stop": 0.149132,
+      "blocked_by": "KNN",
+      "ts": 1797336383.2085156,
+      "time_str": "15.12 13:06"
+    },
+    {
+      "sym": "STRKUSDT",
+      "side": "LONG",
+      "price": 0.044406,
+      "stop": 0.042248,
+      "blocked_by": "KNN",
+      "ts": 1797336387.60904,
+      "time_str": "15.12 13:06"
+    },
+    {
+      "sym": "BTWUSDT",
+      "side": "SHORT",
+      "price": 3.64773,
+      "stop": 3.82501,
+      "blocked_by": "KNN",
+      "ts": 1797336389.8212452,
+      "time_str": "15.12 13:06"
+    },
+    {
+      "sym": "TAIKOUSDT",
+      "side": "SHORT",
+      "price": 0.04736,
+      "stop": 0.049662,
+      "blocked_by": "KNN",
+      "ts": 1797336393.5763712,
+      "time_str": "15.12 13:06"
+    },
+    {
+      "sym": "RIVERUSDT",
+      "side": "SHORT",
+      "price": 0.835,
+      "stop": 0.875581,
+      "blocked_by": "KNN",
+      "ts": 1797336397.2875032,
+      "time_str": "15.12 13:06"
+    },
+    {
+      "sym": "SKYAIUSDT",
+      "side": "SHORT",
+      "price": 0.04928,
+      "stop": 0.051675,
+      "blocked_by": "KNN",
+      "ts": 1797336398.1634996,
+      "time_str": "15.12 13:06"
+    },
+    {
+      "sym": "ALGOUSDT",
+      "side": "LONG",
+      "price": 0.09725,
+      "stop": 0.094362,
+      "blocked_by": "KNN",
+      "ts": 1797336399.0502248,
+      "time_str": "15.12 13:06"
+    },
+    {
+      "sym": "EVAAUSDT",
+      "side": "SHORT",
+      "price": 0.4826,
+      "stop": 0.506054,
+      "blocked_by": "KNN",
+      "ts": 1797336401.09808,
+      "time_str": "15.12 13:06"
+    },
+    {
+      "sym": "PIEVERSEUSDT",
+      "side": "SHORT",
+      "price": 4.5609,
+      "stop": 4.755763,
+      "blocked_by": "KNN",
+      "ts": 1797336403.4960034,
+      "time_str": "15.12 13:06"
+    },
+    {
+      "sym": "CFXUSDT",
+      "side": "SHORT",
+      "price": 0.02703,
+      "stop": 0.028344,
+      "blocked_by": "KNN",
+      "ts": 1797336408.733378,
+      "time_str": "15.12 13:06"
     }
   ],
   "resolved_rejects": []
