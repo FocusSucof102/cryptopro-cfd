@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 742,
+  "iq_cycles": 745,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -344,6 +344,15 @@
       "blocked_by": "KNN",
       "ts": 1797373568.036659,
       "time_str": "15.12 23:26"
+    },
+    {
+      "sym": "SNXXUSDT",
+      "side": "SHORT",
+      "price": 13.219,
+      "stop": 13.861443,
+      "blocked_by": "KNN",
+      "ts": 1797374487.367874,
+      "time_str": "15.12 23:41"
     }
   ],
   "resolved_rejects": []
