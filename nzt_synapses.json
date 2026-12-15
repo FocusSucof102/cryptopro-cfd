@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 331,
+  "iq_cycles": 333,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -272,6 +272,24 @@
       "blocked_by": "KNN",
       "ts": 1797301881.0870922,
       "time_str": "15.12 03:31"
+    },
+    {
+      "sym": "TAIKOUSDT",
+      "side": "SHORT",
+      "price": 0.04844,
+      "stop": 0.050794,
+      "blocked_by": "KNN",
+      "ts": 1797304747.3353844,
+      "time_str": "15.12 04:19"
+    },
+    {
+      "sym": "PIUSDT",
+      "side": "SHORT",
+      "price": 0.05442,
+      "stop": 0.057065,
+      "blocked_by": "KNN",
+      "ts": 1797304759.200881,
+      "time_str": "15.12 04:19"
     }
   ],
   "resolved_rejects": []
