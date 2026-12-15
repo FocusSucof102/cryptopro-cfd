@@ -1,7 +1,7 @@
 {
-  "min_prob": 55,
-  "side_bias": "BOTH",
-  "net_r": 0.0,
-  "samples": 143,
-  "ts": "2026-12-15 17:53"
+  "min_prob": 50,
+  "side_bias": "LONG",
+  "net_r": 10.36,
+  "samples": 22,
+  "ts": "2026-12-15 21:03"
 }
