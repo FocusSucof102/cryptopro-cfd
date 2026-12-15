@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 345,
+  "iq_cycles": 348,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -83,6 +83,24 @@
       "blocked_by": "KNN",
       "ts": 1797317325.048,
       "time_str": "15.12 07:48"
+    },
+    {
+      "sym": "BRUSDT",
+      "side": "LONG",
+      "price": 0.408,
+      "stop": 0.388171,
+      "blocked_by": "KNN",
+      "ts": 1797318279.2763193,
+      "time_str": "15.12 08:04"
+    },
+    {
+      "sym": "BNBUSDT",
+      "side": "SHORT",
+      "price": 418.42,
+      "stop": 428.811844,
+      "blocked_by": "KNN",
+      "ts": 1797318284.3188171,
+      "time_str": "15.12 08:04"
     }
   ],
   "resolved_rejects": []
