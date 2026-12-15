@@ -1,53 +1,8 @@
 {
-  "iq_cycles": 601,
+  "iq_cycles": 614,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
-    {
-      "sym": "BEUSDT",
-      "side": "LONG",
-      "price": 184.75,
-      "stop": 179.262925,
-      "blocked_by": "KNN",
-      "ts": 1797349694.4442525,
-      "time_str": "15.12 16:48"
-    },
-    {
-      "sym": "HYPEUSDT",
-      "side": "LONG",
-      "price": 62.965,
-      "stop": 61.09494,
-      "blocked_by": "KNN",
-      "ts": 1797350685.9595904,
-      "time_str": "15.12 17:04"
-    },
-    {
-      "sym": "PUMPUSDT",
-      "side": "SHORT",
-      "price": 0.002214,
-      "stop": 0.002291,
-      "blocked_by": "KNN",
-      "ts": 1797350695.1254387,
-      "time_str": "15.12 17:04"
-    },
-    {
-      "sym": "LINKUSDT",
-      "side": "SHORT",
-      "price": 6.736,
-      "stop": 6.926442,
-      "blocked_by": "KNN",
-      "ts": 1797350696.8452718,
-      "time_str": "15.12 17:04"
-    },
-    {
-      "sym": "ARKUSDT",
-      "side": "LONG",
-      "price": 0.1612,
-      "stop": 0.153366,
-      "blocked_by": "KNN",
-      "ts": 1797350719.6402893,
-      "time_str": "15.12 17:05"
-    },
     {
       "sym": "LSKUSDT",
       "side": "LONG",
@@ -722,6 +677,51 @@
       "blocked_by": "KNN",
       "ts": 1797362163.9907236,
       "time_str": "15.12 20:16"
+    },
+    {
+      "sym": "MIRAUSDT",
+      "side": "SHORT",
+      "price": 0.02758,
+      "stop": 0.02892,
+      "blocked_by": "KNN",
+      "ts": 1797363093.9229562,
+      "time_str": "15.12 20:31"
+    },
+    {
+      "sym": "RIVERUSDT",
+      "side": "SHORT",
+      "price": 0.735,
+      "stop": 0.770721,
+      "blocked_by": "KNN",
+      "ts": 1797363101.8020897,
+      "time_str": "15.12 20:31"
+    },
+    {
+      "sym": "ATUSDT",
+      "side": "SHORT",
+      "price": 0.0489,
+      "stop": 0.051277,
+      "blocked_by": "KNN",
+      "ts": 1797363102.2378454,
+      "time_str": "15.12 20:31"
+    },
+    {
+      "sym": "PIUSDT",
+      "side": "SHORT",
+      "price": 0.05124,
+      "stop": 0.05373,
+      "blocked_by": "KNN",
+      "ts": 1797363118.3995872,
+      "time_str": "15.12 20:31"
+    },
+    {
+      "sym": "ZHONGJIUSDT",
+      "side": "SHORT",
+      "price": 61.98,
+      "stop": 63.593259,
+      "blocked_by": "KNN",
+      "ts": 1797363121.4310164,
+      "time_str": "15.12 20:32"
     }
   ],
   "resolved_rejects": []
