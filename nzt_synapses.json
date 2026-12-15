@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 434,
+  "iq_cycles": 442,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -281,6 +281,33 @@
       "blocked_by": "KNN",
       "ts": 1797332566.3346124,
       "time_str": "15.12 12:02"
+    },
+    {
+      "sym": "BRUSDT",
+      "side": "LONG",
+      "price": 0.41962,
+      "stop": 0.399226,
+      "blocked_by": "KNN",
+      "ts": 1797333497.399026,
+      "time_str": "15.12 12:18"
+    },
+    {
+      "sym": "ENAUSDT",
+      "side": "LONG",
+      "price": 0.10458,
+      "stop": 0.101474,
+      "blocked_by": "KNN",
+      "ts": 1797333497.7329726,
+      "time_str": "15.12 12:18"
+    },
+    {
+      "sym": "MANTRAUSDT",
+      "side": "SHORT",
+      "price": 0.001242,
+      "stop": 0.001302,
+      "blocked_by": "KNN",
+      "ts": 1797333502.564267,
+      "time_str": "15.12 12:18"
     }
   ],
   "resolved_rejects": []
