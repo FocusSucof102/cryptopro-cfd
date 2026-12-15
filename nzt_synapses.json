@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 748,
+  "iq_cycles": 751,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -353,6 +353,15 @@
       "blocked_by": "KNN",
       "ts": 1797374487.367874,
       "time_str": "15.12 23:41"
+    },
+    {
+      "sym": "BTWUSDT",
+      "side": "SHORT",
+      "price": 3.276,
+      "stop": 3.435214,
+      "blocked_by": "KNN",
+      "ts": 1797375461.9433095,
+      "time_str": "15.12 23:57"
     }
   ],
   "resolved_rejects": []
