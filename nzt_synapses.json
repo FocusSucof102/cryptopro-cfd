@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 182,
+  "iq_cycles": 184,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -488,6 +488,15 @@
       "blocked_by": "KNN",
       "ts": 1797344910.9281104,
       "time_str": "15.12 15:28"
+    },
+    {
+      "sym": "CBRSUSDT",
+      "side": "LONG",
+      "price": 108.54,
+      "stop": 105.316362,
+      "blocked_by": "KNN",
+      "ts": 1797345702.5930135,
+      "time_str": "15.12 15:41"
     }
   ],
   "resolved_rejects": []
