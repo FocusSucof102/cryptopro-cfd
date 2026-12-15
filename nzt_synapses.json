@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 74,
+  "iq_cycles": 97,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -254,6 +254,15 @@
       "blocked_by": "KNN",
       "ts": 1797341813.2973335,
       "time_str": "15.12 14:36"
+    },
+    {
+      "sym": "RAMUSDT",
+      "side": "SHORT",
+      "price": 4.336,
+      "stop": 4.511794,
+      "blocked_by": "KNN",
+      "ts": 1797342074.4114668,
+      "time_str": "15.12 14:41"
     }
   ],
   "resolved_rejects": []
