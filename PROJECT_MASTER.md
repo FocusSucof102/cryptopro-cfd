@@ -173,3 +173,7 @@ n## ROADMAPA OD 01.12.2026: SAMOUCZACA SIE PETLA PREDYKCJI (SELF-CALIBRATING ENG
 4. **Tygodniowy Audyt Chirurgiczny Wag:** Automatyczne zerowanie (`0.0x`) filtrów, które w 30-dniowym oknie mają więcej `MISSED_WIN` niż `SAVED_LOSS`.
 - **Audyt Skanera Lotów (Wrocław – Praga / Rozbieżności Godzin):** Weryfikacja źródeł danych API, przeliczania stref czasowych (`UTC` vs `Europe/Warsaw`), różnic między czasem rozkładowym (*Scheduled*) a rzeczywistym (*Actual/Estimated*) oraz eliminacja błędnych połączeń przesiadkowych.
   - *Szczegóły FlixBus/Loty (Wrocław–Praga):* Audyt cięcia stringów czasu (`UTC` vs `Europe/Warsaw`), mapowania wielu przystanków (Wrocław/Praga) i przesiadek, zapis `last_flix_raw.json` przy zwykłym wyszukiwaniu (0 extra tokenów) oraz adaptacyjny TTL cache (6-12h dla bliskich dat, 7d dla dalekich).
+
+### 11. POPRAWKA KARTY RYZYKA I MARGINU W TELEGRAMIE (ZAPISANE 2026-12-16 16:35)
+- **Dokładny Margin i Liczba Sztuk pod Ryzyko ($3.00):** Naprawa pola `MARG:` w `format_tg_card` w `crypto_pro.py`, aby przy `Ryzyko: $3.00` wyświetlało rzeczywisty wymagany margin (`Ryzyko / (|Entry - SL| / Entry) / LEV`, np. `$10.06` zamiast mylącego `$96.35`) oraz dokładną liczbę sztuk/kontraktów do wpisania na BitBase (np. `2 308 DOGE`).
+- **Automatyczny poziom Break-Even (SL na zero):** Wyświetlanie w karcie progu zabezpieczenia pozycji na zero wraz z uwzględnieniem prowizji giełdowej (`~0.10%`).
