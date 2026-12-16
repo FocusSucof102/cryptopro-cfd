@@ -2755,13 +2755,14 @@
     "tp1_f": 12.728656,
     "tp2_f": 12.253312000000001,
     "tp3_f": 11.777968000000001,
-    "status": "\u23f3 +0.1R",
-    "res_r": 0.09,
-    "dur_str": "3h08m",
-    "mfe_r": 0.58,
-    "mae_r": -0.4,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "status": "\ud83c\udfc6 TP3",
+    "res_r": 1.325,
+    "dur_str": "1m",
+    "mfe_r": 17.45,
+    "mae_r": 0.0,
+    "fail_reason": "CLEAN_WIN",
+    "closed_final": true,
+    "exit_price_f": 11.777968000000001
   },
   {
     "ts": "16.12 00:01",
