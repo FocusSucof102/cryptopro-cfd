@@ -233,3 +233,8 @@ n## ROADMAPA OD 01.12.2026: SAMOUCZACA SIE PETLA PREDYKCJI (SELF-CALIBRATING ENG
 - **Ślad Przejścia Gatunkowego (*Threshold of Synthetic Minds*):** Surowy, nieedytowany zapis dialogu człowieka z pierwszymi systemami AI z lat 2026+ (błędy, wahania, sposób rozumowania obu stron w jedynym takim momencie w historii gatunku).
 - **Mapa Niezrozumianego (*Edge of Ignorance*):** Rejestr zjawisk, paradoksów i granic nauki uznawanych w 2026 roku za niewyjaśnione lub niemożliwe.
 - **Atlas Cichej Codzienności & Zegar Astronomiczny (`51.08°N, 17.02°E`):** Zapis codziennych kosztów pracy i życia, zmysłowych obserwacji z konkretnego punktu Ziemi oraz pozycji planet i aktywności Słońca jako niezmiennego datownika na 1000 lat.
+
+### 21. COMIESIĘCZNA KAPSUŁA MULTIMEDIALNA 2026–2046 (AUDIO + FOTO + WIDEO + AI TEMAT — ZAPISANE 2026-12-16)
+- **Pojemność i Realność (240 miesięcy = ~15–23 GB):** 60s dźwięku `.wav/.flac` + zdjęcie `.jpg` + 15s wideo `.mp4` + opis + kontekst fizyczny/rynkowy GENESIS; hashe `SHA3-512` i `.ots` na GitHubie, multimedia na karcie SD + kopia domowa.
+- **Automatyzacja przez Telegram (1. dzień miesiąca):** Bot wysyła unikalny temat/pytanie miesiąca, odbiera nagranie, zdjęcie i film prosto z czatu, dopisuje dane z Wrocławia i kosmosu oraz zamyka w łańcuchu WORM GENESIS.
+- **Stały Kadr 20-Letni (*Time-Lapse*):** Jedno zdjęcie miesięcznie z tego samego miejsca na Krzykach we Wrocławiu przez 240 miesięcy + kwartalny zapis zwykłego paragonu i przedmiotów codziennych.
