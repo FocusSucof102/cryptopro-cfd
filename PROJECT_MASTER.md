@@ -226,3 +226,4 @@ n## ROADMAPA OD 01.12.2026: SAMOUCZACA SIE PETLA PREDYKCJI (SELF-CALIBRATING ENG
 - **Osobisty Wynik Briera (*Brier Score*):** Moduł `/prognoza` oceniający trafność własnych przewidywań użytkownika w zestawieniu z algorytmami AI.
 - **Detektor Znikających Narracji & Kapsuły Czasu (5/10/20 lat):** Śledzenie tematów, które nagle znikają z mediów bez wyjaśnienia, oraz notatki z zamkiem czasowym zakotwiczone w Bitcoinie.
 - **Lokalny Indeks Siły Nabywczej (Wrocław / PLN) & Offline Mesh Sync:** Miesięczny zapis realnych cen koszyka dóbr obok Złota/BTC oraz bezinternetowy transfer paczek WORM między urządzeniami.
+- **Archeologia Cyfrowa & Suwerenność (50–100 lat):** Zapis rzeczywistych kosztów życia we Wrocławiu (najem, prąd, paliwo, usługi), ewolucji języka sieci, kamieni milowych nauki (od hipotezy do wdrożenia) oraz historii przepisów o prywatności, gotówce i szyfrowaniu w czystym, otwartym formacie UTF-8.
