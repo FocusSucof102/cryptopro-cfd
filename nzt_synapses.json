@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 948,
+  "iq_cycles": 957,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -470,6 +470,69 @@
       "blocked_by": "KNN",
       "ts": 1797385133.6357915,
       "time_str": "16.12 02:38"
+    },
+    {
+      "sym": "BTCUSDT",
+      "side": "SHORT",
+      "price": 43644.6,
+      "stop": 44940.84462,
+      "blocked_by": "KNN",
+      "ts": 1797387004.0384505,
+      "time_str": "16.12 03:10"
+    },
+    {
+      "sym": "ETHUSDT",
+      "side": "SHORT",
+      "price": 1350.18,
+      "stop": 1389.03196,
+      "blocked_by": "KNN",
+      "ts": 1797387004.0626354,
+      "time_str": "16.12 03:10"
+    },
+    {
+      "sym": "SOLUSDT",
+      "side": "SHORT",
+      "price": 54.627,
+      "stop": 56.148817,
+      "blocked_by": "KNN",
+      "ts": 1797387004.1225483,
+      "time_str": "16.12 03:10"
+    },
+    {
+      "sym": "XRPUSDT",
+      "side": "SHORT",
+      "price": 0.7313,
+      "stop": 0.748558,
+      "blocked_by": "KNN",
+      "ts": 1797387005.046093,
+      "time_str": "16.12 03:10"
+    },
+    {
+      "sym": "DOGEUSDT",
+      "side": "SHORT",
+      "price": 0.04392,
+      "stop": 0.045176,
+      "blocked_by": "KNN",
+      "ts": 1797387008.877944,
+      "time_str": "16.12 03:10"
+    },
+    {
+      "sym": "RKLBUSDT",
+      "side": "SHORT",
+      "price": 55.75,
+      "stop": 57.405775,
+      "blocked_by": "KNN",
+      "ts": 1797387031.6976128,
+      "time_str": "16.12 03:10"
+    },
+    {
+      "sym": "AAOIUSDT",
+      "side": "SHORT",
+      "price": 30.14,
+      "stop": 31.035158,
+      "blocked_by": "KNN",
+      "ts": 1797387034.091633,
+      "time_str": "16.12 03:10"
     }
   ],
   "resolved_rejects": []
