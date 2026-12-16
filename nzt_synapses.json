@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 993,
+  "iq_cycles": 995,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -37,6 +37,15 @@
       "stop": 0.045028,
       "blocked_by": "KNN",
       "ts": 1797405096.2816796,
+      "time_str": "16.12 08:11"
+    },
+    {
+      "sym": "ONDOUSDT",
+      "side": "SHORT",
+      "price": 0.1975,
+      "stop": 0.203366,
+      "blocked_by": "KNN",
+      "ts": 1797405115.7125552,
       "time_str": "16.12 08:11"
     }
   ],
