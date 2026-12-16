@@ -4,24 +4,6 @@
   "missed_wins": 0,
   "pending_rejects": [
     {
-      "sym": "XRPUSDT",
-      "side": "SHORT",
-      "price": 0.7313,
-      "stop": 0.748631,
-      "blocked_by": "KNN",
-      "ts": 1797390757.338739,
-      "time_str": "16.12 04:12"
-    },
-    {
-      "sym": "SUIUSDT",
-      "side": "SHORT",
-      "price": 0.5256,
-      "stop": 0.54121,
-      "blocked_by": "KNN",
-      "ts": 1797391704.3635087,
-      "time_str": "16.12 04:28"
-    },
-    {
       "sym": "SUIUSDT",
       "side": "SHORT",
       "price": 0.5256,
