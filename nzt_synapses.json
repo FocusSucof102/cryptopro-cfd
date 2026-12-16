@@ -1,7 +1,44 @@
 {
-  "iq_cycles": 995,
+  "iq_cycles": 999,
   "saved_losses": 0,
   "missed_wins": 0,
-  "pending_rejects": [],
+  "pending_rejects": [
+    {
+      "sym": "BTCUSDT",
+      "side": "SHORT",
+      "price": 43763.6,
+      "stop": 45063.37892,
+      "blocked_by": "KNN",
+      "ts": 1797412717.7454243,
+      "time_str": "16.12 10:18"
+    },
+    {
+      "sym": "DOGEUSDT",
+      "side": "SHORT",
+      "price": 0.04358,
+      "stop": 0.044874,
+      "blocked_by": "KNN",
+      "ts": 1797412725.4512758,
+      "time_str": "16.12 10:18"
+    },
+    {
+      "sym": "ONDOUSDT",
+      "side": "SHORT",
+      "price": 0.1967,
+      "stop": 0.202542,
+      "blocked_by": "KNN",
+      "ts": 1797412750.9118457,
+      "time_str": "16.12 10:19"
+    },
+    {
+      "sym": "AAVEUSDT",
+      "side": "SHORT",
+      "price": 85.07,
+      "stop": 87.596579,
+      "blocked_by": "KNN",
+      "ts": 1797412752.7539198,
+      "time_str": "16.12 10:19"
+    }
+  ],
   "resolved_rejects": []
 }
