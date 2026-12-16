@@ -227,3 +227,9 @@ n## ROADMAPA OD 01.12.2026: SAMOUCZACA SIE PETLA PREDYKCJI (SELF-CALIBRATING ENG
 - **Detektor Znikających Narracji & Kapsuły Czasu (5/10/20 lat):** Śledzenie tematów, które nagle znikają z mediów bez wyjaśnienia, oraz notatki z zamkiem czasowym zakotwiczone w Bitcoinie.
 - **Lokalny Indeks Siły Nabywczej (Wrocław / PLN) & Offline Mesh Sync:** Miesięczny zapis realnych cen koszyka dóbr obok Złota/BTC oraz bezinternetowy transfer paczek WORM między urządzeniami.
 - **Archeologia Cyfrowa & Suwerenność (50–100 lat):** Zapis rzeczywistych kosztów życia we Wrocławiu (najem, prąd, paliwo, usługi), ewolucji języka sieci, kamieni milowych nauki (od hipotezy do wdrożenia) oraz historii przepisów o prywatności, gotówce i szyfrowaniu w czystym, otwartym formacie UTF-8.
+
+### 20. KANON TYSIĄCLECIA — ARCHITEKT PROJEKTU (HORYZONT 20 / 100 / 1000 LAT — ZAPISANE 2026-12-16)
+- **Kamień z Rosetty XXI Wieku (*Self-Decoding Primer*):** Każdy eksport zaczyna się od czystego, nieskompresowanego tekstu UTF-8 definiującego matematykę, stałe fizyczne (cez-133, pierwiastki), strukturę danych oraz pełny kod źródłowy parsera — czytelny za 1000 lat bez zewnętrznego oprogramowania.
+- **Ślad Przejścia Gatunkowego (*Threshold of Synthetic Minds*):** Surowy, nieedytowany zapis dialogu człowieka z pierwszymi systemami AI z lat 2026+ (błędy, wahania, sposób rozumowania obu stron w jedynym takim momencie w historii gatunku).
+- **Mapa Niezrozumianego (*Edge of Ignorance*):** Rejestr zjawisk, paradoksów i granic nauki uznawanych w 2026 roku za niewyjaśnione lub niemożliwe.
+- **Atlas Cichej Codzienności & Zegar Astronomiczny (`51.08°N, 17.02°E`):** Zapis codziennych kosztów pracy i życia, zmysłowych obserwacji z konkretnego punktu Ziemi oraz pozycji planet i aktywności Słońca jako niezmiennego datownika na 1000 lat.
