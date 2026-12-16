@@ -220,3 +220,9 @@ n## ROADMAPA OD 01.12.2026: SAMOUCZACA SIE PETLA PREDYKCJI (SELF-CALIBRATING ENG
 - **Detektor Skrajnego Języka & Rejestr Paradoksów Rynkowych:** Zapisywanie dni łamania klasycznych korelacji (np. Złoto + Dolar + Nasdaq wbrew podręcznikom) jako unikalnego katalogu „czarnych łabędzi”.
 - **Wirtualna Rada 3 Doradców AI (Ryzyko vs Trend vs Statystyk):** Cotygodniowy przegląd wyników z twardym wetem dla nieudowodnionych hipotez.
 - **Samowystarczalny Plik Muzeum HTML (Offline 2046):** Eksport pojedynczego pliku HTML działającego bez internetu i bez serwera za 20 lat, z wbudowaną wyszukiwarką wzorców i certyfikatem `SHA3-512` + `Bitcoin`.
+
+### 18. TRZECIA FALA POMYSŁÓW WIZJONERSKICH (2026–2046 — ZAPISANE 2026-12-16)
+- **Widmo Eteru i Gęstość Sygnałów (Krzyki, Wrocław):** Pasywny zapis liczby sieci Wi-Fi/5G/BLE i natężenia pola magnetycznego µT jako 20-letni ślad ewolucji infrastruktury bezprzewodowej.
+- **Osobisty Wynik Briera (*Brier Score*):** Moduł `/prognoza` oceniający trafność własnych przewidywań użytkownika w zestawieniu z algorytmami AI.
+- **Detektor Znikających Narracji & Kapsuły Czasu (5/10/20 lat):** Śledzenie tematów, które nagle znikają z mediów bez wyjaśnienia, oraz notatki z zamkiem czasowym zakotwiczone w Bitcoinie.
+- **Lokalny Indeks Siły Nabywczej (Wrocław / PLN) & Offline Mesh Sync:** Miesięczny zapis realnych cen koszyka dóbr obok Złota/BTC oraz bezinternetowy transfer paczek WORM między urządzeniami.
