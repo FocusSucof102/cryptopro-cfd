@@ -195,3 +195,4 @@ n## ROADMAPA OD 01.12.2026: SAMOUCZACA SIE PETLA PREDYKCJI (SELF-CALIBRATING ENG
    - Dodanie na karcie 1-liniowego wskaźnika `📊 Jakość: X/8 [🟩🟩🟩 🟨🟨⬛ 🟦🟦]` + przycisku `📋 Kryteria` rozwijającego szczegóły na żądanie,
    - Dodanie paska postępu, podziału na Grupy A / B / C i sekcji `🟩 PEWNE OKAZJE TRADFI` w `tradfi_scanner_mod.py`.
 5. **Odchudzenie wag na podstawie danych 72H (`LIVE_FORWARD`):** Wyzerowanie filtrów z ujemnym bilansem w `shadow_rejects.jsonl`, odświeżanie mostu `GENESIS` co 1h oraz korekta klucza `session` w `ecosystem_sync.py`.
+- **Naprawa i czytelny format Strażnika Portfela (`portfolio_mod.py`):** Zapis `initial_stop` przy otwarciu (likwidacja błędu `+980000.0R` przy przesuwaniu SL na BE), rozdzielenie zielonego komunikatu `💰 ZAMKNIĘTO NA TRAILING/BE` od czerwonego `🚨 STOP LOSS` oraz przejrzysty 3-liniowy szablon `👉 CO TERAZ ZROBIĆ` bez ściany tekstu.
