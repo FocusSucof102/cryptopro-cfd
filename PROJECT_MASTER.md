@@ -214,3 +214,9 @@ n## ROADMAPA OD 01.12.2026: SAMOUCZACA SIE PETLA PREDYKCJI (SELF-CALIBRATING ENG
 ### 15. DŁUGOFALOWE WYKORZYSTANIE DANYCH & DATA ROOM (ZAPISANE 2026-12-16)
 - **Komercyjny Data Room (`GENESIS`):** Generowanie kompletnej paczki B2B (`dataset_clean.csv` + `data_dictionary.md` PL/EN + `authenticity_certificate.json` + dowody Bitcoin `.ots`) gotowej do licencjonowania funduszom i instytutom AI jako nieskażone dane historyczne (*anti-Model Collapse*).
 - **Pasywne tagowanie kontekstu (Zero bramek):** Dopisywanie do rejestru WORM odczytów *Fear & Greed*, tagów wydarzeń makro (`FED / CPI / EBC`) oraz mapy sezonowości dni tygodnia i godzin (`Day/Hour Heatmap`).
+
+### 17. DRUGA FALA POMYSŁÓW BADAWCZYCH I PRZYSZŁOŚCIOWYCH (ZAPISANE 2026-12-16)
+- **Sejsmograf Internetu & Blokad:** Monitoring nagłych awarii/blokad węzłów sieciowych i DNS w regionach świata przed oficjalnymi komunikatami.
+- **Detektor Skrajnego Języka & Rejestr Paradoksów Rynkowych:** Zapisywanie dni łamania klasycznych korelacji (np. Złoto + Dolar + Nasdaq wbrew podręcznikom) jako unikalnego katalogu „czarnych łabędzi”.
+- **Wirtualna Rada 3 Doradców AI (Ryzyko vs Trend vs Statystyk):** Cotygodniowy przegląd wyników z twardym wetem dla nieudowodnionych hipotez.
+- **Samowystarczalny Plik Muzeum HTML (Offline 2046):** Eksport pojedynczego pliku HTML działającego bez internetu i bez serwera za 20 lat, z wbudowaną wyszukiwarką wzorców i certyfikatem `SHA3-512` + `Bitcoin`.
