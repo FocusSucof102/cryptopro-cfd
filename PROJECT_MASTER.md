@@ -243,3 +243,4 @@ n## ROADMAPA OD 01.12.2026: SAMOUCZACA SIE PETLA PREDYKCJI (SELF-CALIBRATING ENG
 - **Time-Echo Engine (Echo Przeszłości):** Przy każdej nowej kapsule miesięcznej automatyczne zestawienie audio/foto/wideo i notowań z tego samego miesiąca rok, 5 i 10 lat wcześniej.
 - **Witness Persona Twin (Rozmowa z Archiwum Świadka):** Indeksowanie wyłącznie własnych nagrań i notatek z lat 2026–2046 z cytowaniem dokładnego bloku `SHA3-512` (zero zmyśleń).
 - **Arka Offline (`ARKA_GENESIS_ROK.html`):** Roczny eksport do jednego samowystarczalnego pliku HTML działającego bez internetu i bez serwera za 100+ lat.
+- **Moduł Głosu Świadka (*Voice Clone Archive*):** Zbieranie czystych próbek mowy po polsku (`.wav`/`.flac` 48 kHz, różne emocje i tempo) w zaszyfrowanym kontenerze `AES-256-GCM` (wyłącznie offline/SD, nigdy w publicznym GitHubie) pod lokalne modele syntezy głosu (XTTS/GPT-SoVITS) oraz dla przyszłego *Witness Persona Twin*.
