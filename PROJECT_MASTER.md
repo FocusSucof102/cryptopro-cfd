@@ -256,3 +256,7 @@ n## ROADMAPA OD 01.12.2026: SAMOUCZACA SIE PETLA PREDYKCJI (SELF-CALIBRATING ENG
   3. `AEGIS-SHIELD` (`~/aegis_shield` + `.apk`) — niezależna tarcza telefonu, pułapki `inotify` i certyfikat obecności;
   4. `EMH Witness` (`~/emh_witness`) — niezależny program kapsuł miesięcznych, archiwum głosu i przyszłego hologramu.
 - **Komunikacja wyłącznie na żądanie przez `~/.ecosystem/`:** Wymiana tylko lekkich komunikatów JSON (np. `AEGIS -> GENESIS` pieczęć obecności, `CryptoPro -> GENESIS` zapis wyników, `EMH -> GENESIS` hash pliku multimedialnego).
+
+### 24. ALARM ZERWANEJ ŁĄCZNOŚCI & MAKSYMALIZACJA WARTOŚCI DANYCH 20Y (ZAPISANE 2026-12-16)
+- **Silent Bridge Watchdog (Alarm braku odpowiedzi):** Jeśli zapytanie wysłane do `GENESIS` w `agent_dialog_bus.jsonl` pozostaje bez odpowiedzi >30 min lub `market_signals_bridge.json` wygasł >2h temu, `CryptoPro` wysyła natychmiastowy alert na Telegram.
+- **5 Filarów Wartości Bazy 2046:** 1) Licznik ciągłości osi czasu (`Zero-Gap Continuity %`) z oznaczaniem `REALTIME` vs `BACKFILLED`; 2) Priorytet surowych szeregów liczbowych nad streszczeniami; 3) Podwójne kotwiczenie czasu (`Bitcoin .ots` + `drand` + dwa repozytoria Git); 4) Zapis danych sprzed oficjalnych korekt; 5) Nieprzerwany ciąg 240 comiesięcznych kapsuł z Wrocławia.
