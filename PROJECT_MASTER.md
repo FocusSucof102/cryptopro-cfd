@@ -177,3 +177,4 @@ n## ROADMAPA OD 01.12.2026: SAMOUCZACA SIE PETLA PREDYKCJI (SELF-CALIBRATING ENG
 ### 11. POPRAWKA KARTY RYZYKA I MARGINU W TELEGRAMIE (ZAPISANE 2026-12-16 16:35)
 - **Dokładny Margin i Liczba Sztuk pod Ryzyko ($3.00):** Naprawa pola `MARG:` w `format_tg_card` w `crypto_pro.py`, aby przy `Ryzyko: $3.00` wyświetlało rzeczywisty wymagany margin (`Ryzyko / (|Entry - SL| / Entry) / LEV`, np. `$10.06` zamiast mylącego `$96.35`) oraz dokładną liczbę sztuk/kontraktów do wpisania na BitBase (np. `2 308 DOGE`).
 - **Automatyczny poziom Break-Even (SL na zero):** Wyświetlanie w karcie progu zabezpieczenia pozycji na zero wraz z uwzględnieniem prowizji giełdowej (`~0.10%`).
+- **Alarm Telegram Break-Even (`+0.5R`):** Automatyczne powiadomienie na Telegram dla pozycji z klikniętym `✅ Obstawiłem [PARA]` w chwili osiągnięcia `+0.5R` zysku, zawierające dokładną cenę przesunięcia Stop-Lossa na zero z uwzględnieniem prowizji giełdowej (`~0.10%`).
