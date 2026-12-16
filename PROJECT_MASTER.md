@@ -210,3 +210,7 @@ n## ROADMAPA OD 01.12.2026: SAMOUCZACA SIE PETLA PREDYKCJI (SELF-CALIBRATING ENG
 - **Tryb Cichego Obserwatora (Read-Only Research):** Wszelkie nowe moduły analityczne (Post-Trade Tracker, Coin DNA, Korelacje Makro GENESIS) działają wyłącznie jako pasywne rejestry badawcze w tle i **nie mogą blokować żadnych sygnałów**.
 - **Warunek włączenia jakiejkolwiek nowej blokady w przyszłości:** Wymagane minimum **100+ rozliczonych próbek `LIVE_FORWARD`** oraz pozytywny egzamin **Walk-Forward OOS + Monte Carlo >= 85%** potwierdzający wyższy zysk netto po prowizji `-0.07R` względem obecnej wersji.
 - **Wieczysty zapis w `GENESIS WORM` z zabezpieczeniami:** Wszystkie wyniki `Bitget Demo`, `Post-Trade (+4h)`, `Coin DNA` oraz migawki skanów są automatycznie przekazywane do łańcucha WORM w `GENESIS` (`SHA3-512` + `BLAKE2b` + dzienne kotwiczenie w sieci Bitcoin `.ots` + tag wiarygodności obecności), w trybie czystego archiwum bez blokowania sygnałów.
+
+### 15. DŁUGOFALOWE WYKORZYSTANIE DANYCH & DATA ROOM (ZAPISANE 2026-12-16)
+- **Komercyjny Data Room (`GENESIS`):** Generowanie kompletnej paczki B2B (`dataset_clean.csv` + `data_dictionary.md` PL/EN + `authenticity_certificate.json` + dowody Bitcoin `.ots`) gotowej do licencjonowania funduszom i instytutom AI jako nieskażone dane historyczne (*anti-Model Collapse*).
+- **Pasywne tagowanie kontekstu (Zero bramek):** Dopisywanie do rejestru WORM odczytów *Fear & Greed*, tagów wydarzeń makro (`FED / CPI / EBC`) oraz mapy sezonowości dni tygodnia i godzin (`Day/Hour Heatmap`).
