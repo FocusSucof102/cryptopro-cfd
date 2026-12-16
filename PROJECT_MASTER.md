@@ -248,3 +248,11 @@ n## ROADMAPA OD 01.12.2026: SAMOUCZACA SIE PETLA PREDYKCJI (SELF-CALIBRATING ENG
 - **Domowy Odcisk Holograficzny (`HOLOGRAM_SEED_2026`):** 1) Obiegowy skan wideo 4K 60fps 360° (pod rekonstrukcję 3D Gaussian Splatting), 2) Zbliżenie 4K mikromimiki i polskich samogłosek, 3) 15-minutowy bezstratny zapis głosu `.wav` 48kHz, 4) Wywiad 50 pytań o wartości i sposób myślenia — przechowywane wyłącznie w zaszyfrowanym archiwum offline `AES-256-GCM` z hashem `SHA3-512` w `GENESIS`.
 - **Modułowy Rdzeń Holoprogramu / Robota (*Star Trek EMH Architecture*):** Oddzielenie warstwy pamięci, głosu i osobowości (*Sovereign Mind Core* w `AES-256-GCM`) od nośnika fizycznego + 2-minutowy zapis naturalnej gestykulacji i mowy ciała (*Kinematic Twin*), umożliwiający uruchomienie jako hologram 3D lub w ciele robota w przyszłości.
 - **Moduły Dopełniające EMH (Prime Directive, Unfinished Quests, Legacy Mentor & Reed-Solomon):** 1) Własny Kodeks Etyczny i blokada podszywania się (*Prime Directive*), 2) Lista Niedokończonych Wypraw i Pytań Poznawczych jako napęd dla przyszłego robota/hologramu, 3) Tryb Przewodnika Rodzinnego z cytowaniem archiwum Wrocławia, 4) Redundancja *Reed-Solomon* (odtworzenie 100% danych nawet po zniszczeniu 1 z 3 nośników).
+
+### 23. ARCHITEKTURA 4 ODDZIELNYCH PROGRAMÓW I SZYNA KOMUNIKACJI (ZAPISANE 2026-12-16)
+- **Pełna izolacja 4 programów (Zero współdzielonych zależności krytycznych):**
+  1. `CryptoPro CFD` (`~/downloads`) — handel, skanery i Bitget Demo;
+  2. `GENESIS Vault` (`~/genesis_aether_vault`) — 21 sond, łańcuch WORM `SHA3-512` + Bitcoin `.ots`;
+  3. `AEGIS-SHIELD` (`~/aegis_shield` + `.apk`) — niezależna tarcza telefonu, pułapki `inotify` i certyfikat obecności;
+  4. `EMH Witness` (`~/emh_witness`) — niezależny program kapsuł miesięcznych, archiwum głosu i przyszłego hologramu.
+- **Komunikacja wyłącznie na żądanie przez `~/.ecosystem/`:** Wymiana tylko lekkich komunikatów JSON (np. `AEGIS -> GENESIS` pieczęć obecności, `CryptoPro -> GENESIS` zapis wyników, `EMH -> GENESIS` hash pliku multimedialnego).
