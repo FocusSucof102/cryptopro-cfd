@@ -238,3 +238,8 @@ n## ROADMAPA OD 01.12.2026: SAMOUCZACA SIE PETLA PREDYKCJI (SELF-CALIBRATING ENG
 - **Pojemność i Realność (240 miesięcy = ~15–23 GB):** 60s dźwięku `.wav/.flac` + zdjęcie `.jpg` + 15s wideo `.mp4` + opis + kontekst fizyczny/rynkowy GENESIS; hashe `SHA3-512` i `.ots` na GitHubie, multimedia na karcie SD + kopia domowa.
 - **Automatyzacja przez Telegram (1. dzień miesiąca):** Bot wysyła unikalny temat/pytanie miesiąca, odbiera nagranie, zdjęcie i film prosto z czatu, dopisuje dane z Wrocławia i kosmosu oraz zamyka w łańcuchu WORM GENESIS.
 - **Stały Kadr 20-Letni (*Time-Lapse*):** Jedno zdjęcie miesięcznie z tego samego miejsca na Krzykach we Wrocławiu przez 240 miesięcy + kwartalny zapis zwykłego paragonu i przedmiotów codziennych.
+
+### 22. MODERNIZACJA POD PRZYSZŁOŚĆ: ŻYWY ATLAS I ARKA OFFLINE (ZAPISANE 2026-12-16)
+- **Time-Echo Engine (Echo Przeszłości):** Przy każdej nowej kapsule miesięcznej automatyczne zestawienie audio/foto/wideo i notowań z tego samego miesiąca rok, 5 i 10 lat wcześniej.
+- **Witness Persona Twin (Rozmowa z Archiwum Świadka):** Indeksowanie wyłącznie własnych nagrań i notatek z lat 2026–2046 z cytowaniem dokładnego bloku `SHA3-512` (zero zmyśleń).
+- **Arka Offline (`ARKA_GENESIS_ROK.html`):** Roczny eksport do jednego samowystarczalnego pliku HTML działającego bez internetu i bez serwera za 100+ lat.
