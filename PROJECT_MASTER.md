@@ -179,3 +179,19 @@ n## ROADMAPA OD 01.12.2026: SAMOUCZACA SIE PETLA PREDYKCJI (SELF-CALIBRATING ENG
 - **Automatyczny poziom Break-Even (SL na zero):** Wyświetlanie w karcie progu zabezpieczenia pozycji na zero wraz z uwzględnieniem prowizji giełdowej (`~0.10%`).
 - **Alarm Telegram Break-Even (`+0.5R`):** Automatyczne powiadomienie na Telegram dla pozycji z klikniętym `✅ Obstawiłem [PARA]` w chwili osiągnięcia `+0.5R` zysku, zawierające dokładną cenę przesunięcia Stop-Lossa na zero z uwzględnieniem prowizji giełdowej (`~0.10%`).
 - **Wyliczenie Break-Even z góry + Próg aktywacji (`+0.5R`):** Wyświetlanie na karcie alertu dokładnej ceny `BE` (uwzględniającej `~0.12%` prowizji giełdowej) oraz poziomu aktywacji (`+0.5R`), po którego osiągnięciu `Strażnik Portfela 60s` wysyła natychmiastowy alarm na Telegram z gotową ceną do wpisania w Stop-Loss.
+
+---
+
+## 🛠️ 12. KOMPLETNA LISTA WDROŻEŃ NA JUTRO (CZWARTEK 17.12 PO 16:36 — PO ZAKOŃCZENIU TESTU 72H)
+1. **Usunięcie sztucznego progu `101%` w `cfd_live_bg_loop` (`crypto_pro.py`):** Wyrównanie pętli automatycznej `15m` z ręcznym skanem `bg_cfd10` (zastąpienie blokady `min_p_l = 101` w godz. 08:00–13:00 realnym progiem + warunkiem `EMA200 1H`), aby `Puls CFD Live` wyłapywał okazje na równi ze skanem ręcznym.
+2. **Rozbicie monolitu `crypto_pro.py` na mniejsze, niezależne moduły (Izolacja funkcji):**
+   - Wydzielenie obsługi kart, menu i listenera Telegrama do osobnego modułu (`tg_bot_ui_mod.py`),
+   - Wydzielenie audytora historycznego `1m/5m` i tabel statystyk do osobnego modułu (`history_auditor_mod.py`),
+   - Wydzielenie pętli tła i eksportu pakietów do osobnego modułu (`bg_workers_mod.py`), aby zmiana jednego parametru nigdy nie naruszała innych funkcji.
+3. **Karta Ryzyka, Marginu i Break-Even (`format_tg_card` + `fast_active_positions_loop`):**
+   - Poprawka wyświetlania `MARG:` i dokładnej liczby sztuk tokenów pod stałe ryzyko (`$3.00`, np. `MARG: $10.06` zamiast `$96.35`),
+   - Wyliczanie z góry ceny `Break-Even` z uwzględnieniem prowizji (`~0.12%`) na karcie alertu oraz natychmiastowy alarm na Telegramie po osiągnięciu `+0.5R` zysku.
+4. **Czytelna Bateria Kryteriów + Rozbudowa `tradfi_scanner_mod.py`:**
+   - Dodanie na karcie 1-liniowego wskaźnika `📊 Jakość: X/8 [🟩🟩🟩 🟨🟨⬛ 🟦🟦]` + przycisku `📋 Kryteria` rozwijającego szczegóły na żądanie,
+   - Dodanie paska postępu, podziału na Grupy A / B / C i sekcji `🟩 PEWNE OKAZJE TRADFI` w `tradfi_scanner_mod.py`.
+5. **Odchudzenie wag na podstawie danych 72H (`LIVE_FORWARD`):** Wyzerowanie filtrów z ujemnym bilansem w `shadow_rejects.jsonl`, odświeżanie mostu `GENESIS` co 1h oraz korekta klucza `session` w `ecosystem_sync.py`.
