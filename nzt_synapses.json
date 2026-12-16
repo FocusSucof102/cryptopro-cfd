@@ -4,24 +4,6 @@
   "missed_wins": 0,
   "pending_rejects": [
     {
-      "sym": "BTWUSDT",
-      "side": "SHORT",
-      "price": 3.276,
-      "stop": 3.435214,
-      "blocked_by": "KNN",
-      "ts": 1797375461.9433095,
-      "time_str": "15.12 23:57"
-    },
-    {
-      "sym": "SNXXUSDT",
-      "side": "SHORT",
-      "price": 13.077,
-      "stop": 13.712542,
-      "blocked_by": "KNN",
-      "ts": 1797378398.0947835,
-      "time_str": "16.12 00:46"
-    },
-    {
       "sym": "SOLUSDT",
       "side": "SHORT",
       "price": 54.627,
