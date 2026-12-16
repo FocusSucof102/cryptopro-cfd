@@ -205,3 +205,7 @@ n## ROADMAPA OD 01.12.2026: SAMOUCZACA SIE PETLA PREDYKCJI (SELF-CALIBRATING ENG
 2. **Fuzja Makro-Skuteczności (`GENESIS ↔ Bitget Demo`):** Korelowanie wyników strategii z indeksami `GENESIS` (`Geo`, `Prawo`, `Społ.`, `Kp`, `MRI`), aby automatycznie dopasowywać kierunek i wagę ryzyka do pogody globalnej.
 3. **Coin DNA & Auto-Cooldown (7 dni):** Indywidualny bilans dla każdej pary — po 3 stratach z rzędu na Bitget Demo para dostaje automatyczną 7-dniową blokadę alertów dla konta realnego BitBase.
 4. **Cotygodniowy Raport Nauczyciela (Niedziela 18:00):** Zwięzłe podsumowanie najlepszych godzin, dni, par oraz rekomendacja kalibracji po prowizjach.
+
+### 14. TWARDA ZASADA ARCHITEKTONICZNA: ZERO NOWYCH BRAMEK BLOKUJĄCYCH (ZAPISANE 2026-12-16)
+- **Tryb Cichego Obserwatora (Read-Only Research):** Wszelkie nowe moduły analityczne (Post-Trade Tracker, Coin DNA, Korelacje Makro GENESIS) działają wyłącznie jako pasywne rejestry badawcze w tle i **nie mogą blokować żadnych sygnałów**.
+- **Warunek włączenia jakiejkolwiek nowej blokady w przyszłości:** Wymagane minimum **100+ rozliczonych próbek `LIVE_FORWARD`** oraz pozytywny egzamin **Walk-Forward OOS + Monte Carlo >= 85%** potwierdzający wyższy zysk netto po prowizji `-0.07R` względem obecnej wersji.
