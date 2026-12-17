@@ -1950,13 +1950,14 @@
     "tp1_f": 0.1924704,
     "tp2_f": 0.1881408,
     "tp3_f": 0.1838112,
-    "status": "\u23f3 -0.8R",
-    "res_r": -0.79,
-    "dur_str": "16h45m",
+    "status": "\u274c SL",
+    "res_r": -1.0,
+    "dur_str": "16h35m",
     "mfe_r": 0.38,
-    "mae_r": -0.8,
-    "fail_reason": "PENDING",
-    "closed_final": false
+    "mae_r": -1.01,
+    "fail_reason": "DIRECT_STOPOUT",
+    "closed_final": true,
+    "exit_price_f": 0.202645
   },
   {
     "ts": "16.12 09:53",
