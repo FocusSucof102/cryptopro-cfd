@@ -1,10 +1,5 @@
 [
   {
-    "ts": "2026-11-28 17:21:08",
-    "status": "RESOLVED",
-    "error": "RuntimeError: Niepelne pule par API: TOP60=0, Wild=80, Micro=100"
-  },
-  {
     "ts": "2026-11-28 17:21:16",
     "status": "RESOLVED",
     "error": "RuntimeError: Niepelne pule par API: TOP60=0, Wild=80, Micro=100"
@@ -501,6 +496,11 @@
   },
   {
     "ts": "2026-12-17 13:52:27",
+    "status": "PASS",
+    "summary": "QA 5.0 PRO+ | Docs:312 | 665143MB | 9/9 ETAPOW OK | Pule: 100/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+  },
+  {
+    "ts": "2026-12-17 13:52:49",
     "status": "PASS",
     "summary": "QA 5.0 PRO+ | Docs:312 | 665143MB | 9/9 ETAPOW OK | Pule: 100/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
   }
