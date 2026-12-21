@@ -66,3 +66,21 @@ def get_brain_summary_line():
     items.sort(key=lambda x: -x.__getitem__(1)["w"])
     top2 = [f"{v['label']}: <b>{v['w']:.2f}x</b> ({v['wins']}W/{v['losses']}L)" for _, v in items.__getitem__(slice(0, 2))]
     return "🧠 <b>Meta-Brain AI:</b> " + " | ".join(top2)
+
+
+def record_module_outcome(tags, net_r):
+    """Aktualizuje wagi strategii i pul w Meta-Brain na podstawie wyniku R z Paper-Tradingu."""
+    br = load_brain()
+    for t in (tags or []):
+        k = str(t).upper()
+        if k not in br or not isinstance(br[k], dict):
+            br[k] = {"w": 1.0, "wins": 0, "losses": 0, "label": k}
+        if float(net_r) > 0:
+            br[k]["wins"] = int(br[k].get("wins", 0)) + 1
+            br[k]["w"] = round(min(2.0, float(br[k].get("w", 1.0)) + 0.05), 2)
+        else:
+            br[k]["losses"] = int(br[k].get("losses", 0)) + 1
+            br[k]["w"] = round(max(0.30, float(br[k].get("w", 1.0)) - 0.04), 2)
+    br["last_learn"] = datetime.now().strftime("%Y-%m-%d %H:%M")
+    json.dump(br, open(BRAIN_FILE, "w", encoding="utf-8"), indent=2)
+    return br

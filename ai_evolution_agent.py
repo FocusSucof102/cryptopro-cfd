@@ -1,3 +1,5 @@
+
+
 import os
 import json
 import time
@@ -102,6 +104,7 @@ def _curl_post_json(url, payload, headers=None):
     if not isinstance(response, dict):
         raise RuntimeError("curl returned a non-object JSON response")
     return response
+
 
 def send_tg(txt):
     """Wysyla raport z cyklu ewolucji na Telegrama."""

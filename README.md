@@ -46,3 +46,5 @@ Pełny zapis wszystkich wdrożonych zmian od początku projektu znajduje się w 
 - **Zasada Podwójnej Naprawy:** Każdy błąd zgłoszony przez użytkownika jest naprawiany w kodzie ORAZ dopisywany jako nowa reguła samoleczenia w `auto_repair_mod.py`, aby wyeliminować jego powrót w przyszłości.
 - **Auto-Discovery & Upgrade Gate:** Każdy plik `*_mod.py` podlega automatycznie pod audyt `QA 5.0 PRO+`, a modyfikacje przechodzą przez bramkę bezpieczeństwa i test efektywności A/B w `upgrade_gate_mod.py`.
 - **Moduły AI i Nadzoru (Etapy 1–20):** `sniper_doctor_mod.py`, `smart_sl_mod.py`, `inst_orderflow_mod.py`, `ai_quant_mod.py`, `evolution_lab_mod.py`, `future_quantum_mod.py`, `quantum_nash_mod.py`, `meta_brain_mod.py`, `nzt_cortex_mod.py`, `quant_edge_pro_mod.py`, `upgrade_gate_mod.py`, `report_24h_mod.py`, `watchdog_mod.py`, `auto_repair_mod.py`, `session_analytics_mod.py`.
+
+8. **Komunikat Pobierania Danych:** Kazdy skrypt, skaner lub polecenie pobierajace dane z API/sieci MUSI od razu wyswietlac napis `⏳ Pobieranie danych...` wraz z paskiem postepu i czasem ETA.

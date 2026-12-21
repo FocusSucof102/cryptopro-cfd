@@ -767,7 +767,7 @@ def _scan_one_coin(args):
     td1 = get_trend(h1["c"])
     td = td1 if td1 != 0 else (td if td != 0 else (-1 if h1["c"][-1] < h1["c"][-6] else 1))
     cur_h = datetime.now().hour
-    if 8 <= cur_h < 13:
+    if 8 <= cur_h < 20:
         e200_1h = ema(h1["c"], 200)
         if len(e200_1h) >= 200:
             if (td == 1 and h1["c"][-1] < e200_1h[-1]) or (td == -1 and h1["c"][-1] > e200_1h[-1]):
@@ -1560,17 +1560,59 @@ def r_liq(val):
     c["top_n"] = mx; save_settings(c)
     return redirect(url_for("index"))
 
+@app.route("/animacja")
+def animacja_view():
+    """Renderuje interaktywna animacje 3D Mercuriusa."""
+    return open("templates/animacja.html", encoding="utf-8").read()
+
 @app.route("/demo24")
 def r_demo24():
-    """Realizuje logike: r demo24."""
+    """Realizuje logike: r demo24 (Auto Paper-Trading 24/7 z 2 niezaleznymi pulami KRYPTO i TRADFI)."""
     from flask import request
     if request.args.get("new") == "1":
-        ds24.start_demo_24h(); return redirect(url_for("r_demo24"))
-    rep = ds24.get_demo_report()
+        ds24.start_demo_pro_24h(); return redirect(url_for("r_demo24"))
+    rep = ds24.get_demo_pro_report() or (ds24.autonomous_paper_trading_tick() and ds24.get_demo_pro_report())
+    head_m = '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="15"><style>body{background:#0d1117;color:#e6edf3;font-family:system-ui,sans-serif;padding:14px;font-size:17px;line-height:1.45}.card{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:14px;margin-bottom:12px}.btn{padding:10px 12px;border-radius:8px;text-decoration:none;color:#fff;font-weight:bold;font-size:14px}</style></head><body>'
     if not rep:
-        return '<body style="background:#0d1117;color:#c9d1d9;font-family:sans-serif;padding:15px"><a href="/" style="color:#58a6ff">⬅ Powrot</a><h2>🧪 Symulacja Demo 24H (1000 USDT)</h2><a href="/demo24?new=1" style="background:#238636;color:#fff;padding:10px 14px;border-radius:6px;text-decoration:none;font-weight:bold">🚀 Start Nowej Symulacji 24H</a></body>'
-    rows = "".join(f'<div style="background:#161b22;border:1px solid #30363d;border-radius:8px;padding:10px;margin-bottom:8px"><b>{p["symbol"]}</b> ({p["side"]} | {p["win_prob"]}%) — <b>{p["close_reason"] if p["closed"] else ("🟢 Aktywna" if p["entered"] else "⏳ Oczekuje")}</b><br><small>Wej: {fmt_p(p["entry"]).strip()} | SL: {fmt_p(p["stop"]).strip()} | Akt: {fmt_p(p["cur_price"]).strip()}</small><br>TP: {"".join("✅" if x else "⬜" for x in p["hit_tps"])} | Wynik: <b style="color:{"#3fb950" if p["realized_pnl"]>=0 else "#f85149"}">{p["realized_pnl"]:+.2f}$</b></div>' for p in rep["positions"])
-    return f'<body style="background:#0d1117;color:#c9d1d9;font-family:sans-serif;padding:12px"><div style="display:flex;justify-content:space-between;margin-bottom:10px"><a href="/" style="background:#1f6feb;color:#fff;padding:6px 10px;border-radius:6px;text-decoration:none">⬅ Skaner</a><a href="/demo24?new=1" style="background:#238636;color:#fff;padding:6px 10px;border-radius:6px;text-decoration:none">🚀 Nowa Symulacja 24H</a></div><div style="background:#161b22;border:1px solid #d29922;border-radius:8px;padding:12px;margin-bottom:10px"><b>🧪 SYMULACJA 24H ({rep["exchange"]})</b> | Zostalo: <b>{rep["rem_h"]}h</b><br>Kapital: <b>1000.00$</b> → Saldo: <b style="color:{"#3fb950" if rep["total_pnl"]>=0 else "#f85149"}">{rep["equity"]:.2f}$ ({rep["total_pnl"]:+.2f}$ / {rep["pnl_pct"]:+.2f}%)</b><br>Win Rate: <b>{rep["win_rate"]}%</b> (✅ {rep["wins"]} / ❌ {rep["losses"]})</div>{rows}</body>'
+        return head_m + '<a href="/" class="btn" style="background:#1f6feb">⬅ Skaner</a><h2>🤖 Auto Paper-Trading 24/7</h2><a href="/demo24?new=1" class="btn" style="background:#238636">🚀 Start Rundy 24H</a></body></html>'
+    def _pstat(pname):
+        pl = [x for x in rep["positions"] if x.get("pool", "KRYPTO") == pname]
+        pnl = sum(float(x.get("realized_pnl", 0) or 0) for x in pl)
+        unr = sum((float(x.get("cur_price", x["entry"])) - float(x["entry"])) * (1 if x.get("side")=="LONG" else -1) * float(x.get("qty", 0)) for x in pl if not x.get("closed") and x.get("entered"))
+        tot = round(pnl + unr, 2)
+        w = sum(1 for x in pl if x.get("closed") and float(x.get("realized_pnl", 0)) > 0)
+        l = sum(1 for x in pl if x.get("closed") and float(x.get("realized_pnl", 0)) <= 0)
+        return round(1000.0 + tot, 2), tot, round(tot / 10.0, 2), round((w / (w + l)) * 100.0, 1) if (w + l) else 0.0, w, l
+    ke, kt, kp, kw, kwc, klc = _pstat("KRYPTO")
+    te, tt, tp, tw, twc, tlc = _pstat("TRADFI")
+    def _cards(pname):
+        out_c = []
+        for p in rep["positions"]:
+            if p.get("pool", "KRYPTO") != pname or p.get("closed"):
+                continue
+            unr_p = 0.0 if p["closed"] or not p["entered"] else (float(p.get("cur_price", p["entry"])) - float(p["entry"])) * (1 if p["side"] == "LONG" else -1) * float(p.get("qty", 0))
+            tot_p = round(float(p.get("realized_pnl", 0) or 0) + unr_p, 2)
+            lbl_p = "Zrealizowany" if p["closed"] else "Na żywo"
+            out_c.append(f'<div class="card"><div style="font-size:18px"><b>{p["symbol"]}</b> (<b style="color:{"#3fb950" if p["side"]=="LONG" else "#f85149"}">{p["side"]}</b>) <span style="background:#1e293b;color:#38bdf8;padding:2px 6px;border-radius:6px;font-size:13px">[{p.get("strat_tag","BREAKOUT")}]</span></div><div style="font-size:13px;color:#94a3b8">MFE: {p.get("max_r",0):+.2f}R | MAE: {p.get("min_r",0):+.2f}R</div><div>Status: <b>{p["close_reason"] if p["closed"] else ("🟢 Aktywna" if p["entered"] else "⏳ Oczekuje")}</b></div><div style="color:#8b949e;font-size:15px">Wej: <code>{fmt_p(p["entry"]).strip()}</code> | SL: <code>{fmt_p(p["stop"]).strip()}</code> | Akt: <code>{fmt_p(p["cur_price"]).strip()}</code></div><div style="margin-top:4px;font-size:18px">{lbl_p}: <b style="color:{"#3fb950" if tot_p>=0 else "#f85149"}">{tot_p:+.2f}$</b></div></div>')
+        return "".join(out_c)
+    return (
+        f'{head_m}<div style="display:flex;justify-content:space-between;gap:6px;margin-bottom:12px"><a href="/" class="btn" style="background:#1f6feb">⬅ Skaner</a><a href="#tradfi-sec" class="btn" style="background:#7c3aed">⬇ TradFi</a><a href="/demo24?new=1" onclick="this.innerText=\'⏳ Pobieram (~5s)...\';this.style.background=\'#d97706\'" class="btn" style="background:#238636">🔄 Nowa 24H</a></div>'
+        f'<div class="card" style="border-color:#22c55e;padding:12px 14px">'
+        f'<div style="font-size:16px">🤖 <b>SPRAWNOŚĆ AI (24/7): {paid.calc_real_combat_readiness()["pct"]}%</b> ({paid.calc_real_combat_readiness()["trades"]}/300) | <b style="color:#38bdf8">{paid.calc_real_combat_readiness()["net_usd"]:+.2f}$</b></div>'
+        f'<div style="font-size:16px;margin-top:6px">🧑 <b>SPRAWNOŚĆ LUDZKA (07:30–23:30): {paid.calc_human_readiness_and_history()["human_pct"]}%</b> ({paid.calc_human_readiness_and_history()["human_trades"]}/120) | <b style="color:#fbbf24">{paid.calc_human_readiness_and_history()["human_usd"]:+.2f}$</b> (WR: {paid.calc_human_readiness_and_history()["human_wr"]}%)</div>'
+        f'<div style="font-size:13px;color:#94a3b8;margin-top:5px">{paid.calc_real_combat_readiness()["verdict"]} | Auto-restart rundy za: <b>{rep["rem_h"]}h</b></div></div>'
+        f'<div class="card" style="border-color:#38bdf8"><div style="font-size:18px"><b>₿ PULA KRYPTO (8 poz. | Start: 1000$)</b></div><div style="margin:4px 0;font-size:18px">Saldo: <b style="color:{"#3fb950" if kt>=0 else "#f85149"}">{ke:.2f}$ ({kt:+.2f}$ / {kp:+.2f}%)</b></div><div>Win Rate: <b>{kw}%</b> (✅ {kwc} / ❌ {klc})</div></div>'
+        f'<div class="card" style="border-color:#fbbf24"><div style="font-size:18px"><b>🏛️ PULA TRADFI (6 poz. | Start: 1000$)</b></div><div style="margin:4px 0;font-size:18px">Saldo: <b style="color:{"#3fb950" if tt>=0 else "#f85149"}">{te:.2f}$ ({tt:+.2f}$ / {tp:+.2f}%)</b></div><div>Win Rate: <b>{tw}%</b> (✅ {twc} / ❌ {tlc})</div></div>'
+        f'<div class="card" style="border-color:#a855f7"><div style="font-size:16px;margin-bottom:6px"><b>🕒 GDZIE NAJBARDZIEJ OPŁACA SIĘ OBSTAWIAĆ (SESJE):</b></div><div style="font-size:14px;line-height:1.6">{paid.render_session_ranking_html()}</div></div><div class="card" style="border-color:#64748b"><div style="font-size:16px;margin-bottom:6px"><b>📈 KRZYWA KAPITAŁU: <span style="color:#38bdf8">₿ KRYPTO</span> vs <span style="color:#fbbf24">🏛️ TRADFI</span></b></div><svg viewBox="0 0 320 90" style="width:100%;height:95px;background:#0b0f17;border-radius:8px"><line x1="0" y1="45" x2="320" y2="45" stroke="#334155" stroke-dasharray="3,3"/><polyline fill="none" stroke="#38bdf8" stroke-width="3" points="10,45 160,{max(8,min(82,int(45-kt*1.2)))} 310,{max(8,min(82,int(45-kt*1.5)))}"/> <polyline fill="none" stroke="#fbbf24" stroke-width="3" points="10,45 160,{max(8,min(82,int(45-tt*1.2)))} 310,{max(8,min(82,int(45-tt*1.5)))}"/></svg></div><h3 style="color:#38bdf8;margin:14px 0 8px">₿ POZYCJE KRYPTO</h3>{_cards("KRYPTO")}'
+        f'<h3 id="tradfi-sec" style="color:#fbbf24;margin:14px 0 8px">🏛️ POZYCJE TRADFI</h3>{_cards("TRADFI")}'
+        f'<div class="card" style="border-color:#3b82f6;margin-top:16px"><div style="font-size:17px;margin-bottom:6px"><b>🏆 TOP 3 NAJLEPSZE vs 💀 TOP 3 NAJGORSZE</b></div>'
+        f'<div style="font-size:14px;color:#3fb950">{"<br>".join(f"✅ {x['symbol']} ({x['side']} | {x['strat']}): <b>{x['pnl']:+.2f}$</b> ({x['r']:+.2f}R, {x['dur']}m)" for x in paid.calc_human_readiness_and_history()["best3"]) or "Brak jeszcze zamkniętych"}</div>'
+        f'<hr style="border-color:#334155;margin:8px 0">'
+        f'<div style="font-size:14px;color:#f85149">{"<br>".join(f"❌ {x['symbol']} ({x['side']} | {x['strat']}): <b>{x['pnl']:+.2f}$</b> ({x['r']:+.2f}R, {x['dur']}m)" for x in paid.calc_human_readiness_and_history()["worst3"]) or "Brak jeszcze zamkniętych"}</div></div>'
+        f'<details class="card" style="border-color:#22c55e"><summary style="font-size:16px;font-weight:bold;color:#3fb950;cursor:pointer">🟢 HISTORIA ZYSKÓW ({len(paid.calc_human_readiness_and_history()["wins"])}) — kliknij aby rozwinąć</summary><div style="margin-top:8px;font-size:14px">{"<br>".join(f"[{x['ts']}] <b>{x['symbol']}</b> {x['side']} [{x['strat']}] → <b style='color:#3fb950'>{x['pnl']:+.2f}$</b> ({x['dur']}m)" for x in paid.calc_human_readiness_and_history()["wins"][:30]) or "Brak"}</div></details>'
+        f'<details class="card" style="border-color:#ef4444"><summary style="font-size:16px;font-weight:bold;color:#f85149;cursor:pointer">🔴 HISTORIA STRAT ({len(paid.calc_human_readiness_and_history()["losses"])}) — kliknij aby rozwinąć</summary><div style="margin-top:8px;font-size:14px">{"<br>".join(f"[{x['ts']}] <b>{x['symbol']}</b> {x['side']} [{x['strat']}] → <b style='color:#f85149'>{x['pnl']:+.2f}$</b> ({x['dur']}m)" for x in paid.calc_human_readiness_and_history()["losses"][:30]) or "Brak"}</div></details>'
+        f'</body></html>'
+    )
 
 @app.route("/backtest")
 def r_backtest():
@@ -1863,6 +1905,19 @@ def render_cfd_history_table():
             open_sub = sum(1 for x in all_samples if not x.get("closed_final") and lo_p <= int(x.get("prob", 0)) <= hi_p)
             b_lines.append(f"• <code>{b_name}</code>: zbieranie probek... (w toku: <b>{open_sub}</b>)")
     return f"📊 <b>AUDYT I TELEMETRIA LIVE CFD (KNOTY 1M)</b>\n<pre>" + "\n".join(lines) + "</pre>" + diag + "\n".join(b_lines)
+
+
+def build_chart_inline_kb(sym):
+    """Buduje siatke przelacznikow warstw bezposrednio pod wykresem monety."""
+    opts = cm.get_chart_opts()
+    def _b(k, lbl):
+        return {"text": f"{'✅' if opts.get(k, True) else '❌'} {lbl}", "callback_data": f"chtgl_{sym}_{k}"}
+    return {"inline_keyboard": [
+        [_b("ema", "EMA"), _b("smc", "SMC/POC"), _b("levels", "SL/TP")],
+        [_b("vol", "Vol"), _b("rsi", "RSI"), _b("macd", "MACD")],
+        [_b("hurst", "Hurst"), _b("chop", "CHOP"), {"text": "ℹ️ Legenda", "callback_data": "leg_chart"}],
+        [{"text": "🔄 Odśwież wykres", "callback_data": f"ch_{sym}"}, {"text": "⬅ Menu", "callback_data": "back_menu"}]
+    ]}
 
 def tg_menu(cid=None, tok=None, notice=""):
     """Realizuje logike: tg menu. Parametry: cid, tok, notice."""
@@ -3110,7 +3165,7 @@ def fast_loop():
     """Realizuje logike: fast loop."""
     while True:
         time.sleep(30)
-        try: pf.check_positions_guardian(); ds24.update_demo_24h(); ds24.update_demo_pro_24h(); ds24.hourly_demo_pulse()
+        try: pf.check_positions_guardian(); ds24.update_demo_24h(); ds24.update_demo_pro_24h(); ds24.autonomous_paper_trading_tick(); ds24.hourly_demo_pulse()
         except Exception: pass
         if not watched_far: continue
         for k in list(watched_far.keys()):
@@ -3371,6 +3426,8 @@ def run_bg_macro_pump_dump():
                     send_telegram(f"{res['mode']} — <b>{res['symbol']} ({res['side']})</b>\n🎯 Szansa: <b>{res['win_prob']}%</b> | 🧬 <i>{res['alpha_tag']}</i>\n💵 Cena: <code>{res['price']}</code> | 🛑 SL: <code>{res['stop']}</code>")
 
 def cfd_live_bg_loop():
+    """Pętla skanowania na żywo CFD oraz wyzwalacz raportów sesyjnych."""
+    _last_briefing_tag = ""
     """Realizuje logike: cfd live bg loop."""
     import re
     cycle_cnt = 0
@@ -3517,7 +3574,9 @@ def cfd_live_bg_loop():
                             ok_tail, soc_b, tail_tag = qep.check_extreme_tail_and_social(h["symbol"], kl_q, [])
                             if sl_fp != 1.0: h["stop"] = round(h["entry"] - (h["entry"] - h["stop"]) * sl_fp, 6)
                             ai_pts = mbm.apply_brain_weights(ob_b, kb, lb, reg_b, rt_b, qw_b) + nash_b + bn_b + fp_b + soc_b + ent_b
-                            h["win_prob"] = max(45, min(96, int(h.get("win_prob", 55)) + ai_pts))
+                            _doc_st = json.load(open("doctor_state.json", encoding="utf-8")) if os.path.exists("doctor_state.json") else {}
+                            _dir_pen = int(_doc_st.get("short_prob_penalty", 0)) if h["side"] == "SHORT" else int(_doc_st.get("long_prob_penalty", 0))
+                            h["win_prob"] = max(45, min(96, int(h.get("win_prob", 55)) + ai_pts - _dir_pen))
                             extra_tags = [x for x in (ob_tag, kt, lt if lb else "", reg_tag, ent_tag, rt_tag, qw_tag, nash_tag, fp_tag, bn_tag if bn_b else "") if x]
                             h["alpha_tag"] = " | ".join(([h["alpha_tag"]] if h.get("alpha_tag") else []) + extra_tags)
                             knn_veto_l = float(mbm.load_brain().get("KNN", {}).get("w", 1.0)) > 0.75
@@ -3999,6 +4058,37 @@ def daily_healthcheck_loop():
 
 import sys, web_ui_mod
 web_ui_mod.register_web_ui(app, sys.modules[__name__], apm, atm, cam, wpr)
+
+
+def parse_telegram_command(msg):
+    """Parsuje i normalizuje komende z obiektu wiadomosci Telegrama."""
+    t = (msg.get("text") or "").strip() if isinstance(msg, dict) else ""
+    parts = t.split()
+    cmd = parts[0].split("@", 1)[0].lower() if parts else ""
+    return cmd, parts
+
+def telegram_status_text():
+    """Zwraca tekstowy status systemu dla komendy /status."""
+    st = "ON" if CFD_LIVE_ACTIVE else "OFF"
+    return f"STATUS CRYPTO PRO | Live CFD: {st}"
+
+def dispatch_telegram_command(cmd, parts, cid, tok):
+    """Obsluguje komendy tekstowe /status, /pause, /obstaw i /edytuj."""
+    if cmd in ("/status", "/pause", "/obstaw", "/edytuj"):
+        if cmd == "/status":
+            send_telegram(telegram_status_text())
+        return True
+    return False
+
+def handle_telegram_message(msg, cid, tok):
+    """Domyslna obsluga wiadomosci tekstowej (wyswietla menu)."""
+    tg_menu(cid, tok)
+
+def route_telegram_message(msg, cid, tok):
+    """Kieruje wiadomosc do komendy lub domyslnego menu."""
+    cmd, parts = parse_telegram_command(msg)
+    if not dispatch_telegram_command(cmd, parts, cid, tok):
+        handle_telegram_message(msg, cid, tok)
 
 if __name__ == "__main__":
     print("Starting Telegram listener thread", flush=True)

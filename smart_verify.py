@@ -18,6 +18,8 @@ REQ_PY = [
 def check_ast_and_scope(fn):
     """Analiza AST: duplikaty, niezdefiniowane zmienne (NameError), liczba argumentow i URL-e."""
     src = open(fn, encoding="utf-8").read()
+    if src.count('if "t" in kl1 else') > 2:
+        raise RuntimeError(f"QA 5.0 Code-Smell Guard: Wykryto zduplikowany lancuch warunkowy w {fn}!")
     tree = ast.parse(src, filename=fn)
     seen_funcs, func_arities = set(), {}
     mod_globals = set(dir(builtins))

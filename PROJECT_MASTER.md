@@ -138,8 +138,8 @@ n## ROADMAPA OD 01.12.2026: SAMOUCZACA SIE PETLA PREDYKCJI (SELF-CALIBRATING ENG
 - **QA Status:** `QA 5.0 PRO+ | Docs:310 | 668850MB | 9/9 ETAPOW OK | Pule: 69/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE`
 - **Kapitał & Safe-Lock:** `200.0$` | Safe-Lock: `STANDBY`
 - **Obsuwa (DD):** `-0.0%` (Limit: `6.0%`)
-- **Time-Decay Exit:** `APPROVED_FOR_PROD` (Cutoff: `360m`)
-- **Auto-Repairs:** `3 wykonanych napraw`
+- **Time-Decay Exit:** `KEPT_AS_RESEARCH` (Cutoff: `360m`)
+- **Auto-Repairs:** `1 wykonanych napraw`
 
 
 ---

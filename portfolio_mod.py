@@ -521,6 +521,10 @@ def check_positions_guardian():
         sl_rem_pct = round((sl_dist_left / sl_dist_total) * 100.0, 0)
 
         if sl_dist_left <= 0:
+            if age_h >= 24.0:
+                close_position(p["id"], close_price=cur, close_reason="SL_AUTO_CLEANUP_24H")
+                cp.send_telegram(f"🧹 <b>Auto-Czyszczenie Portfela:</b> Zamknięto przestarzałą pozycję <b>{sym}</b> (>24h po przebiciu SL).")
+                continue
             threats.append("🚨 PRZEBITO POZIOM STOP LOSS!")
             actions.append("Sprawdz, czy zlecenie SL na gieldzie zamknelo pozycje; jesli nie — zamknij natychmiast z reki.")
         elif sl_rem_pct <= 25:
@@ -569,7 +573,7 @@ def check_positions_guardian():
             if time.time() - GUARD_COOLDOWN.get(ckey, 0) > 900:
                 GUARD_COOLDOWN[ckey] = time.time()
                 msg = (
-                    f"🛡️ <b>STRAZNIK PORTFELA | {sym} ({ex})</b>\n"
+                    f"{'🧪 [TRYB TEST] ' if p.get('is_test') or str(sym).startswith('TEST_') else ''}🛡️ <b>STRAZNIK PORTFELA | {sym} ({ex})</b>\n"
                     f"Pozycja: <b>{side} {p['lev']}x</b> | Wynik: <b>{p['live_pnl']}</b>\n"
                     f"Cena: <code>{cp.fmt_p(cur).strip()}</code> (Wej: <code>{cp.fmt_p(entry).strip()}</code> | SL: <code>{cp.fmt_p(stop).strip()}</code>)\n\n"
                     f"<b>Wykryte zagrozenie / cel:</b>\n{status_line}\n\n"
@@ -618,3 +622,9 @@ def record_closed_trade_pnl(pnl_usdt):
         DAILY_LOSS_STATE["alerted_pct"] = int(loss_pct)
         return loss_pct, round(DAILY_LOSS_STATE["loss_usdt"], 2)
     return 0.0, 0.0
+
+def tp_realization_schedule(tp_count):
+    """Zwraca harmonogram realizacji pozycji (udzialy i mnozniki R) dla 3 lub 5 celow TP."""
+    if int(tp_count) == 3:
+        return [0.5, 0.3, 0.2], [0.75, 1.5, 2.5]
+    return [1.0 / max(1, int(tp_count))] * int(tp_count), [float(i + 1) for i in range(int(tp_count))]

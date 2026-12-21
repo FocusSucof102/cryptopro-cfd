@@ -25,7 +25,7 @@ ALIAS_IMPORTS = {
     "iom": "import inst_orderflow_mod as iom", "aqm": "import ai_quant_mod as aqm", "elm": "import evolution_lab_mod as elm",
     "fqm": "import future_quantum_mod as fqm", "qnm": "import quantum_nash_mod as qnm", "qep": "import quant_edge_pro_mod as qep",
     "mbm": "import meta_brain_mod as mbm", "nzt": "import nzt_cortex_mod as nzt", "r24": "import report_24h_mod as r24",
-    "rgm": "import risk_guard_mod as rgm", "tdm": "import time_decay_mod as tdm", "orch": "import orchestrator as orch"
+    "rgm": "import risk_guard_mod as rgm", "paid": "import paper_ai_distiller_mod as paid", "tdm": "import time_decay_mod as tdm", "orch": "import orchestrator as orch"
 }
 
 def heal_python_file(fn):
@@ -630,3 +630,8 @@ def run_self_healing_repair():
                 if subprocess.run(["git", "checkout", "--", fn], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
                     repairs.append(f"Git rollback: {fn}")
     return repairs
+
+def compile_source(fn):
+    """Kompiluje plik zrodlowy Pythona i weryfikuje skladnie dla smart_verify."""
+    py_compile.compile(fn, doraise=True)
+    return True
