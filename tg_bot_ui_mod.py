@@ -441,10 +441,6 @@ def tg_listener():
                                 f"liq_only: {'on' if settings.get('liq_only', True) else 'off'}\n\n"
                                 "Użycie:\n/edytuj top_n <1-100>\n/edytuj liq_only on|off",
                             )
-                    elif command in ("/aether", "/aether_zrzut"):
-                        import subprocess
-                        subprocess.Popen(["python3", "-c", "import sys; sys.path.insert(0, '/data/data/com.termux/files/home/aether_os'); from telegram_bridge import send_full_status_and_bundle; send_full_status_and_bundle()"])
-                        send_command_reply(message, "⚛️ <b>AETHER:</b> Generuję raport dobowy oraz pełny zrzut kodu i bazy WORM (.txt)...")
                     elif command in ("/start", "/menu"):
                         tg_menu(incoming_chat_id, tok, "⚡ <b>PANEL CFD PRO — Gotowy!</b>")
                     elif command.startswith("/"):
@@ -466,10 +462,6 @@ def tg_listener():
                         continue
                     requests.post(tg_url(tok, "answerCallbackQuery"), json={"callback_query_id": u["callback_query"]["id"]})
                     ex = load_settings()["exchange"]
-                    if cb == "aether_full_dump":
-                        import subprocess
-                        subprocess.Popen(["python3", "-c", "import sys; sys.path.insert(0, '/data/data/com.termux/files/home/aether_os'); from telegram_bridge import send_full_status_and_bundle; send_full_status_and_bundle()"])
-                        continue
                     if cb == "unlock_request":
                         if pf.get_daily_guard_status()["locked"]:
                             unlock_keyboard = {"inline_keyboard": [[
