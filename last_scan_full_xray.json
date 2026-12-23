@@ -13,10 +13,10 @@
     {
       "symbol": "DIAUSDT",
       "side": "LONG",
-      "price": 0.1996,
-      "dist_atr": 3.05,
-      "dist_pct": 25.25,
-      "eta_str": "~3.1h",
+      "price": 0.1929,
+      "dist_atr": 3.39,
+      "dist_pct": 29.6,
+      "eta_str": "~3.8h",
       "mom": "Przyspiesza",
       "missing": "Blisko wybicia"
     }
