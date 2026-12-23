@@ -9,5 +9,16 @@
     "LEVEL_CANDLES": 24
   },
   "hits_full": [],
-  "near_full": []
+  "near_full": [
+    {
+      "symbol": "ZECUSDT",
+      "side": "LONG",
+      "price": 765.9,
+      "dist_atr": 3.05,
+      "dist_pct": 10.39,
+      "eta_str": "~2.8h",
+      "mom": "Przyspiesza",
+      "missing": "Blisko wybicia"
+    }
+  ]
 }
