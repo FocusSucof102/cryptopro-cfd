@@ -9,5 +9,16 @@
     "LEVEL_CANDLES": 24
   },
   "hits_full": [],
-  "near_full": []
+  "near_full": [
+    {
+      "symbol": "DIAUSDT",
+      "side": "LONG",
+      "price": 0.1919,
+      "dist_atr": 3.5,
+      "dist_pct": 30.28,
+      "eta_str": "~3.9h",
+      "mom": "Przyspiesza",
+      "missing": "Blisko wybicia"
+    }
+  ]
 }
