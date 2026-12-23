@@ -13,10 +13,10 @@
     {
       "symbol": "ZECUSDT",
       "side": "LONG",
-      "price": 761.43,
-      "dist_atr": 3.22,
-      "dist_pct": 11.04,
-      "eta_str": "~3.1h",
+      "price": 756.85,
+      "dist_atr": 3.39,
+      "dist_pct": 11.71,
+      "eta_str": "~3.2h",
       "mom": "Przyspiesza",
       "missing": "Blisko wybicia"
     }
