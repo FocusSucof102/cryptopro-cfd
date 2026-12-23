@@ -172,7 +172,10 @@ def register_web_ui(app, cp_mod, apm, atm, cam, wpr):
         """Zwraca pelny stan skanera, tunera, laboratoriow i straznika ryzyka."""
         t_st = atm.get_tuner_params()
         _, btc_lbl = cp_mod.get_live_btc_regime()
-        news, _ = wpr.fetch_web_pump_intel()
+        try:
+            news, _ = wpr.fetch_web_pump_intel()
+        except Exception:
+            news = []
         risk_data = rgm.load_risk_config()
         labs = {}
         for k_l, fn_l in [("TOP60_SHADOW", "market_shadow_lab.json"), ("WILD_61_160", "wild_market_lab.json"), ("MICRO_161_PLUS", "micro_market_lab.json"), ("LIVE_CFD", cp_mod.CFD_HIST_FILE)]:
