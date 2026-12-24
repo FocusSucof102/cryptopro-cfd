@@ -46,7 +46,7 @@ def _collect_diagnostics():
     if q_res.returncode != 0:
         issues.append(("QA_VERIFY_FAIL", "smart_verify.py", q_res.stdout[-700:] or q_res.stderr[-700:]))
 
-    for label, sh_p in (("GENESIS", os.path.expanduser("~/genesis_aether_vault/project_shield.py")), ("VIATOR", os.path.expanduser("~/loty_pro/project_shield.py"))):
+    for label, sh_p in (("GENESIS", os.path.expanduser("~/genesis_aether_vault/project_shield.py")), ("VIATOR", os.path.expanduser("~/loty_pro/project_shield.py")), ("ANON_SENTINEL", os.path.expanduser("~/anon_sentinel/guards/shield.py"))):
         if os.path.exists(sh_p):
             r_ex = subprocess.run([sys.executable, sh_p], capture_output=True, text=True)
             if r_ex.returncode != 0:
