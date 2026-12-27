@@ -24,7 +24,10 @@ input{background:#0b0f17;color:#fff;border:1px solid #374151;border-radius:8px;p
 <div class="card"><h1>⚡ CRYPTO PRO CFD 2.0 — Pulpit Chrome</h1><div id="top-bar">Ładowanie...</div>
 <div style="margin-top:8px"><button class="btn" onclick="loadState()">🔄 Odśwież</button>
 <button class="btn btn-g" onclick="runCfd()">⚡ Skanuj CFD</button>
-<button class="btn btn-y" onclick="runPd()">🚀 Pump & Dump (7 Wzorców)</button></div></div>
+<button class="btn btn-y" onclick="runPd()">🚀 Pump & Dump (7 Wzorców)</button>
+<a href="/demo24" class="btn" style="text-decoration:none;background:#7c3aed">🤖 Paper-Trading 24/7</a>
+<a href="http://127.0.0.1:5090" target="_blank" class="btn" style="text-decoration:none;background:#0f766e">🌌 GENESIS</a>
+<a href="http://127.0.0.1:8765" target="_blank" class="btn" style="text-decoration:none;background:#0369a1">✈️ VIATOR</a></div></div>
 
 <div class="card"><h2>🛡️ Strażnik Ryzyka & Bezpiecznik Safe-Lock (200 USDT Baza)</h2>
 <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
@@ -51,6 +54,8 @@ input{background:#0b0f17;color:#fff;border:1px solid #374151;border-radius:8px;p
 <input id="aud-sym" value="RAVE"> <button class="btn btn-g" onclick="runAudit()">🔍 Sprawdź Kod</button>
 <div id="aud-out" style="margin-top:8px;font-size:13px"></div></div>
 <div class="card" id="scan-card" style="display:none"><h2 id="scan-t">Wyniki</h2><div id="scan-out"></div></div>
+<div class="card"><h2>🎯 Kalibracja Brier Score, Most GENESIS &amp; Turniej AI</h2><div class="grid" id="eco-box"></div></div>
+<div class="card"><h2>💼 Portfel Aktywnych Pozycji (OBSTAWIONE)</h2><div class="grid" id="pf-box"></div></div>
 <div class="card"><h2>🗄️ Szyna Ekosystemu SQLite (WAL — 24H)</h2><div class="grid" id="bus-box"></div></div>
 <div class="card"><h2>💓 Watchdog & Zdrowie Modułów 24/7</h2><div class="grid" id="wd-box"></div></div>
 <div class="card"><h2>🕒 Analityk Sesji Dobowych (Netto po prowizji -0.07R)</h2><div class="grid" id="sess-box"></div></div>
@@ -76,7 +81,7 @@ async function loadState(){
     }
     let g=''; for(const[k,v] of Object.entries(d.labs||{})){const c=v.net_r>=0?'#34d399':'#f87171';g+=`<div class="stat"><b>${k}</b><br>${v.closed}/${v.total} | WR: <b>${v.wr}%</b><br>Netto: <b style="color:${c}">${v.net_r>=0?'+':''}${v.net_r}R</b></div>`;}
     document.getElementById('labs').innerHTML=g;
-    let bs=''; for(const it of (d.bus_stats||[])){bs+=`<div class="stat"><b>${it.source}</b><br>${it.topic}: <b>${it.count}</b></div>`;}for(const ev of (d.bus_recent||[])){bs+=`<div class="stat"><small>${ev.source} • ${ev.topic}</small><br><code>${JSON.stringify(ev.payload).slice(0,48)}</code></div>`;}document.getElementById('bus-box').innerHTML=bs||'Brak wpisów SQLite';let w=''; for(const[k,v] of Object.entries(d.watchdog||{})){const ok=v.misses===0;w+=`<div class="stat"><b>${ok?'🟢':'🔴'} ${k}</b><br><small>${v.time_str||'-'}</small><br>${v.note||'OK'} (Restarty: ${v.restarts||0})</div>`;} document.getElementById('wd-box').innerHTML=w||'Oczekiwanie na cykl...';
+    const br=d.brier||{}; const gn=d.genesis||{}; const tr=d.tournament||{}; const hl=d.holiday||{};document.getElementById('eco-box').innerHTML=`<div class="stat"><b>🎯 Brier Score</b><br><b>${br.brier??'-'}</b> (${br.verdict||'Brak'})<br><small>Prog: ${br.avg_pred_pct||0}% vs Real: ${br.avg_real_pct||0}%</small></div><div class="stat"><b>⚛️ Most GENESIS</b><br><b>${gn.action||'ALLOW'}</b> (x${gn.risk_multiplier||1.0})<br><small>MRI: ${gn.macro_risk_index??35}/100</small></div><div class="stat"><b>🏆 Turniej Strategii</b><br>Lider: <b>${tr.leader||'CHAMPION_LIVE'}</b><br><small>Aktywne: ${tr.open_cnt||0} poz.</small></div><div class="stat"><b>📅 Płynność / Święta</b><br><b>${hl.label||'Normalny'}</b><br><small>Mnożnik: ${hl.risk_mult||1.0}x</small></div>`;let pfH=''; for(const p of (d.positions||[])){pfH+=`<div class="stat"><b>${p.symbol}</b> (${p.side} ${p.lev}x)<br>Wej: <code>${p.entry}</code> | SL: <code>${p.stop}</code><br><small>${p.live_pnl||'Aktywna'}</small></div>`;}document.getElementById('pf-box').innerHTML=pfH||'Brak otwartych pozycji w portfelu';let bs=''; for(const it of (d.bus_stats||[])){bs+=`<div class="stat"><b>${it.source}</b><br>${it.topic}: <b>${it.count}</b></div>`;}for(const ev of (d.bus_recent||[])){bs+=`<div class="stat"><small>${ev.source} • ${ev.topic}</small><br><code>${JSON.stringify(ev.payload).slice(0,48)}</code></div>`;}document.getElementById('bus-box').innerHTML=bs||'Brak wpisów SQLite';let w=''; for(const[k,v] of Object.entries(d.watchdog||{})){const ok=v.misses===0;w+=`<div class="stat"><b>${ok?'🟢':'🔴'} ${k}</b><br><small>${v.time_str||'-'}</small><br>${v.note||'OK'} (Restarty: ${v.restarts||0})</div>`;} document.getElementById('wd-box').innerHTML=w||'Oczekiwanie na cykl...';
     let s=''; for(const[k,v] of Object.entries(d.sessions||{})){const c=v.net_r>=0?'#34d399':'#f87171';s+=`<div class="stat"><b>${k}</b><br>Próby: ${v.count} | WR: <b>${v.wr}%</b><br>Netto: <b style="color:${c}">${v.net_r>=0?'+':''}${v.net_r}R</b></div>`;} document.getElementById('sess-box').innerHTML=s;
     document.getElementById('news').innerHTML=(d.news||[]).map(x=>`<div style="margin-bottom:4px">${x}</div>`).join('')||'Brak alertów';
   }catch(e){console.error(e);}
@@ -190,6 +195,11 @@ def register_web_ui(app, cp_mod, apm, atm, cam, wpr):
             "tuner": t_st, "btc": btc_lbl, "news": news,
             "labs": labs, "watchdog": wd_data, "risk": risk_data,
             "sessions": sam.compute_session_edge(),
+            "brier": json.load(open("brier_calibration_state.json", encoding="utf-8")) if os.path.exists("brier_calibration_state.json") else {},
+            "genesis": cp_mod.GENESIS_MACRO_DIRECTIVE,
+            "holiday": json.load(open(os.path.expanduser("~/.ecosystem/holiday_regime.json"), encoding="utf-8")) if os.path.exists(os.path.expanduser("~/.ecosystem/holiday_regime.json")) else {},
+            "tournament": (lambda td: {"leader": td.get("leader", "CHAMPION_LIVE"), "open_cnt": sum(len(v.get("open_positions", {})) for v in td.get("strategies", {}).values() if isinstance(v, dict))})(json.load(open("evolution_tournament.json", encoding="utf-8"))) if os.path.exists("evolution_tournament.json") else {},
+            "positions": cp_mod.pf.load_positions() if hasattr(cp_mod, "pf") else [],
             "bus_stats": __import__("ecosystem_sqlite_bus").get_bus_stats(24) if os.path.exists("ecosystem_sqlite_bus.py") else [],
             "bus_recent": __import__("ecosystem_sqlite_bus").fetch_events(limit=4) if os.path.exists("ecosystem_sqlite_bus.py") else []
         })

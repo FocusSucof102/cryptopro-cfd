@@ -3829,7 +3829,7 @@ def cfd_live_bg_loop():
                             requests.post(tg_url(tok_l, "sendMessage"), json={"chat_id": cid_l, "text": card_l, "parse_mode": "HTML", "reply_markup": kb_l}, timeout=15)
                 else:
                     # Co 2 cykle (co 30 min) wysylamy cichy Puls Zycia, zeby bylo wiadomo ze radar CFD pracuje
-                    if cycle_cnt % 16 == 0:
+                    if cycle_cnt % 4 == 0:
                         try:
                             if os.path.exists("qa_health_history.json"):
                                 qa_hist = json.load(open("qa_health_history.json", encoding="utf-8"))

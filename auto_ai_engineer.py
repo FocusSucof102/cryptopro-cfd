@@ -264,6 +264,7 @@ def run_engineer_loop(once=False):
         _pull_github_updates()
         actions_taken, final_issues = [], []
         if tick % 6 == 0:
+            export_unified_ecosystem_bundle("📦 Szybki zrzut plików ekosystemu przed startem audytu i skanu...")
             for attempt in range(1, 5):
                 issues = _collect_diagnostics()
                 if not issues:
@@ -286,7 +287,7 @@ def run_engineer_loop(once=False):
                     esb.publish_event("MERCURIUS", "ENGINEER_CYCLE", {"actions": len(actions_taken), "issues": len(final_issues)})
                 except Exception:
                     pass
-                export_unified_ecosystem_bundle(_rep_full)
+                pass
         if once:
             break
         tick += 1
