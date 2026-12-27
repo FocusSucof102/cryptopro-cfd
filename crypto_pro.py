@@ -3508,6 +3508,12 @@ def cfd_live_bg_loop():
                     if tc_t.get("token") and tc_t.get("chat_id"):
                         requests.post(tg_url(tc_t["token"].strip(), "sendMessage"), json={"chat_id": tc_t["chat_id"].strip(), "text": f"🧠 <b>AUTO-TUNER CFD:</b>\n{tune_msg}", "parse_mode": "HTML"}, timeout=15)
                 sl_m_l = t_cfg.get("sl_mult", 1.0)
+                if os.path.exists("promoted_strategy_params.json"):
+                    try:
+                        _pr = json.load(open("promoted_strategy_params.json", encoding="utf-8")).get("params", {})
+                        sl_m_l = float(_pr.get("sl_mult", sl_m_l))
+                    except Exception:
+                        pass
                 macro_directive = refresh_genesis_macro_directive()
                 min_p_l = get_effective_min_prob(t_cfg, macro_directive)
                 cur_h = datetime.now().hour

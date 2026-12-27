@@ -644,7 +644,7 @@ def track_paper_events_and_durations(sim):
             x["feat_vec"] = [round(_hc / 24.0, 2), float(_bd), 1.0 if _reg == "CHOP_RANGE" else 0.0, 1.0 if _st_tag == "MUTANT" else (0.5 if _st_tag == "EMA21_PB" else 0.0)]
             x["entry_ctx"] = f"Strat={_st_tag} | Rezim={_reg} | BTC={_bd:+d} | Sesja={_ses} | Slip=0.04%"
             log_paper_trade_event(
-                f"BUY_OPEN | Pula={x.get('pool','KRYPTO')} | {x['symbol']} {x['side']} | {x['entry_ctx']} | "
+                f"BUY_OPEN | Pula={x.get('pool','KRYPTO')} | {x['symbol']} {x['side']} | Prob={x.get('win_prob',65)}% | {x['entry_ctx']} | "
                 f"Cena={x['entry']} | SL={x['stop']} | Sztuki={round(float(x.get('qty',0)),4)}"
             )
 
@@ -673,7 +673,7 @@ def track_paper_events_and_durations(sim):
                 pass
             hbus.emit("on_paper_close", x, float(_r_val))
             log_paper_trade_event(
-                f"SELL_CLOSE | Pula={x.get('pool','KRYPTO')} | {x['symbol']} {x['side']} | Strat={_st_used} | {x.get('entry_ctx','')} | "
+                f"SELL_CLOSE | Pula={x.get('pool','KRYPTO')} | {x['symbol']} {x['side']} | Prob={x.get('win_prob',65)}% | Strat={_st_used} | {x.get('entry_ctx','')} | "
                 f"Powod={x.get('close_reason','?')} | CzasOdZakupu={el_min}m{since_tp1} | "
                 f"MaxZysk={x.get('max_r',0):+.2f}R | MaxObsuwa={x.get('min_r',0):+.2f}R | "
                 f"Wej={x['entry']} -> Zamk={x.get('cur_price',0)} | Wynik={x.get('realized_pnl',0):+.2f}$ ({_r_val:+.2f}R)"

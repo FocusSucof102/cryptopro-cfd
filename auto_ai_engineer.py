@@ -210,7 +210,12 @@ def export_unified_ecosystem_bundle(report_txt):
     for dl_d in (os.path.join(home, "storage", "downloads"), "/storage/emulated/0/Download"):
         try:
             if os.path.isdir(dl_d):
-                open(os.path.join(dl_d, "EKOSYSTEM_DLA_AI.txt"), "w", encoding="utf-8").write(full_txt)
+                dst_p = os.path.join(dl_d, "EKOSYSTEM_DLA_AI.txt")
+                tmp_p = dst_p + ".tmp"
+                with open(tmp_p, "w", encoding="utf-8") as df:
+                    df.write(full_txt)
+                os.replace(tmp_p, dst_p)
+                subprocess.run(["termux-media-scan", dst_p], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         except Exception:
             pass
 
