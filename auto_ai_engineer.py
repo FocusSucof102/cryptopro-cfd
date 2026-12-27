@@ -1,3 +1,4 @@
+import ast
 import deep_ecosystem_auditor as dea
 #!/usr/bin/env python3
 """Autonomiczny Zewnetrzny Inzynier AI: pelny audyt 3 projektow, naprawy Gemini, auto-pull GitHub oraz szczegolowe raporty."""
@@ -59,6 +60,34 @@ def _collect_diagnostics():
     for _t, _s, _d in dea.run_deep_audit():
         issues.append((_t, _s, _d))
     return issues
+
+_CB_HISTORY = {}
+
+def check_circuit_breaker(issues):
+    """Blokuje zapetlone restarty (3x w 10 min) i uruchamia audyt AST na katalogu uslugi."""
+    now = time.time()
+    filtered, alerts = [], []
+    dirs = {"GENESIS": os.path.expanduser("~/genesis_aether_vault"), "VIATOR": os.path.expanduser("~/loty_pro"), "MERCURIUS": os.path.expanduser("~/cryptopro-cfd")}
+    for itype, isrc, idet in issues:
+        key = f"{itype}:{isrc}"
+        hist = [t for t in _CB_HISTORY.get(key, []) if now - t < 600]
+        hist.append(now)
+        _CB_HISTORY[key] = hist
+        if len(hist) >= 3:
+            ast_err = "brak bledow AST"
+            for tag, pdir in dirs.items():
+                if (tag in itype or tag.lower() in isrc.lower()) and os.path.isdir(pdir):
+                    for fn in sorted(os.listdir(pdir)):
+                        if fn.endswith(".py"):
+                            try:
+                                ast.parse(open(os.path.join(pdir, fn), encoding="utf-8", errors="ignore").read())
+                            except SyntaxError as se:
+                                ast_err = f"SyntaxError w {fn}:{se.lineno} ({se.msg})"
+                                break
+            alerts.append(f"CIRCUIT BREAKER [{key}] ({len(hist)}x w 10m) -> wstrzymano restart | {ast_err}")
+        else:
+            filtered.append((itype, isrc, idet))
+    return filtered, alerts
 
 def _attempt_ai_code_fix(issue_type, source_hint, detail):
     """Wykonuje auto-naprawe lokalna lub przez Gemini API i rejestruje szczegoly."""
@@ -243,7 +272,8 @@ def run_engineer_loop(once=False):
                     break
                 itype, isrc, idet = issues[0]
                 _log(f"⚠️ Wykryto [{itype}] w {isrc} (próba {attempt}/4)...")
-                infra_h = auto_heal_infrastructure(issues)
+                clean_issues, cb_alerts = check_circuit_breaker(issues)
+                infra_h = auto_heal_infrastructure(clean_issues) + cb_alerts
                 res_msg = ('; '.join(infra_h)) if infra_h else _attempt_ai_code_fix(itype, isrc, idet)
                 actions_taken.append(res_msg)
                 final_issues = issues
@@ -251,6 +281,11 @@ def run_engineer_loop(once=False):
             if once or actions_taken or final_issues:
                 _rep_full = build_detailed_engineer_report(actions_taken, final_issues)
                 aea.send_tg(_rep_full)
+                try:
+                    import ecosystem_sqlite_bus as esb
+                    esb.publish_event("MERCURIUS", "ENGINEER_CYCLE", {"actions": len(actions_taken), "issues": len(final_issues)})
+                except Exception:
+                    pass
                 export_unified_ecosystem_bundle(_rep_full)
         if once:
             break
