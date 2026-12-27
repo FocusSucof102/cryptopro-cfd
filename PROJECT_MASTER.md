@@ -139,7 +139,7 @@ n## ROADMAPA OD 01.12.2026: SAMOUCZACA SIE PETLA PREDYKCJI (SELF-CALIBRATING ENG
 - **Kapitał & Safe-Lock:** `200.0$` | Safe-Lock: `STANDBY`
 - **Obsuwa (DD):** `-0.0%` (Limit: `6.0%`)
 - **Time-Decay Exit:** `KEPT_AS_RESEARCH` (Cutoff: `360m`)
-- **Auto-Repairs:** `1 wykonanych napraw`
+- **Auto-Repairs:** `0 wykonanych napraw`
 
 
 ---
