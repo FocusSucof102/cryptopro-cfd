@@ -51,6 +51,7 @@ input{background:#0b0f17;color:#fff;border:1px solid #374151;border-radius:8px;p
 <input id="aud-sym" value="RAVE"> <button class="btn btn-g" onclick="runAudit()">🔍 Sprawdź Kod</button>
 <div id="aud-out" style="margin-top:8px;font-size:13px"></div></div>
 <div class="card" id="scan-card" style="display:none"><h2 id="scan-t">Wyniki</h2><div id="scan-out"></div></div>
+<div class="card"><h2>🗄️ Szyna Ekosystemu SQLite (WAL — 24H)</h2><div class="grid" id="bus-box"></div></div>
 <div class="card"><h2>💓 Watchdog & Zdrowie Modułów 24/7</h2><div class="grid" id="wd-box"></div></div>
 <div class="card"><h2>🕒 Analityk Sesji Dobowych (Netto po prowizji -0.07R)</h2><div class="grid" id="sess-box"></div></div>
 <div class="card"><h2>🧪 3 Laboratoria + Live CFD (Netto po prowizji -0.07R)</h2><div class="grid" id="labs"></div></div>
@@ -75,7 +76,7 @@ async function loadState(){
     }
     let g=''; for(const[k,v] of Object.entries(d.labs||{})){const c=v.net_r>=0?'#34d399':'#f87171';g+=`<div class="stat"><b>${k}</b><br>${v.closed}/${v.total} | WR: <b>${v.wr}%</b><br>Netto: <b style="color:${c}">${v.net_r>=0?'+':''}${v.net_r}R</b></div>`;}
     document.getElementById('labs').innerHTML=g;
-    let w=''; for(const[k,v] of Object.entries(d.watchdog||{})){const ok=v.misses===0;w+=`<div class="stat"><b>${ok?'🟢':'🔴'} ${k}</b><br><small>${v.time_str||'-'}</small><br>${v.note||'OK'} (Restarty: ${v.restarts||0})</div>`;} document.getElementById('wd-box').innerHTML=w||'Oczekiwanie na cykl...';
+    let bs=''; for(const it of (d.bus_stats||[])){bs+=`<div class="stat"><b>${it.source}</b><br>${it.topic}: <b>${it.count}</b></div>`;}for(const ev of (d.bus_recent||[])){bs+=`<div class="stat"><small>${ev.source} • ${ev.topic}</small><br><code>${JSON.stringify(ev.payload).slice(0,48)}</code></div>`;}document.getElementById('bus-box').innerHTML=bs||'Brak wpisów SQLite';let w=''; for(const[k,v] of Object.entries(d.watchdog||{})){const ok=v.misses===0;w+=`<div class="stat"><b>${ok?'🟢':'🔴'} ${k}</b><br><small>${v.time_str||'-'}</small><br>${v.note||'OK'} (Restarty: ${v.restarts||0})</div>`;} document.getElementById('wd-box').innerHTML=w||'Oczekiwanie na cykl...';
     let s=''; for(const[k,v] of Object.entries(d.sessions||{})){const c=v.net_r>=0?'#34d399':'#f87171';s+=`<div class="stat"><b>${k}</b><br>Próby: ${v.count} | WR: <b>${v.wr}%</b><br>Netto: <b style="color:${c}">${v.net_r>=0?'+':''}${v.net_r}R</b></div>`;} document.getElementById('sess-box').innerHTML=s;
     document.getElementById('news').innerHTML=(d.news||[]).map(x=>`<div style="margin-bottom:4px">${x}</div>`).join('')||'Brak alertów';
   }catch(e){console.error(e);}
@@ -188,7 +189,9 @@ def register_web_ui(app, cp_mod, apm, atm, cam, wpr):
         return jsonify({
             "tuner": t_st, "btc": btc_lbl, "news": news,
             "labs": labs, "watchdog": wd_data, "risk": risk_data,
-            "sessions": sam.compute_session_edge()
+            "sessions": sam.compute_session_edge(),
+            "bus_stats": __import__("ecosystem_sqlite_bus").get_bus_stats(24) if os.path.exists("ecosystem_sqlite_bus.py") else [],
+            "bus_recent": __import__("ecosystem_sqlite_bus").fetch_events(limit=4) if os.path.exists("ecosystem_sqlite_bus.py") else []
         })
 
     @app.route("/api/save_risk", methods=["POST"])
