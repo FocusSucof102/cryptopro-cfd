@@ -1,6 +1,6 @@
 {
-  "ts": "2026-12-28 13:00:37",
-  "scanned_count": 36,
+  "ts": "2026-12-28 13:15:49",
+  "scanned_count": 35,
   "thresholds": {
     "NEAR_ATR": 1.8,
     "ADX_MIN": 20,
