@@ -22,11 +22,7 @@ input{background:#0b0f17;color:#fff;border:1px solid #374151;border-radius:8px;p
 .safe-off{background:#064e3b;color:#6ee7b7;font-weight:bold}
 </style></head><body>
 <div class="card"><h1>⚡ CRYPTO PRO CFD 2.0 — Pulpit Chrome</h1><div id="top-bar">Ładowanie...</div>
-<div style="margin-top:8px"><button class="btn" onclick="loadState()">🔄 Odśwież</button>
-<button class="btn btn-g" onclick="runCfd()">⚡ Skanuj CFD</button>
-<button class="btn btn-y" onclick="runPd()">🚀 Pump & Dump (7 Wzorców)</button>
-<a href="/demo24" class="btn" style="text-decoration:none;background:#7c3aed">🤖 Paper-Trading 24/7</a>
-<a href="http://127.0.0.1:5555" target="_blank" class="btn" style="text-decoration:none;background:#4f46e5">🏛️ NEXUS</a></div></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px"><button class="btn" style="margin:0;width:100%" onclick="loadState()">🔄 Odśwież</button><button class="btn btn-g" style="margin:0;width:100%" onclick="runCfd()">⚡ Skanuj CFD</button><button class="btn btn-y" style="margin:0;width:100%" onclick="runPd()">🚀 Pump &amp; Dump (7)</button><a href="/demo24" class="btn" style="margin:0;width:100%;text-align:center;box-sizing:border-box;text-decoration:none;background:#7c3aed">🤖 Paper-Trading 24/7</a></div></div>
 
 <div class="card"><h2>🛡️ Strażnik Ryzyka & Bezpiecznik Safe-Lock (200 USDT Baza)</h2>
 <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
