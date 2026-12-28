@@ -1,0 +1,402 @@
+[
+  {
+    "sym": "XAUUSDT",
+    "side": "SHORT",
+    "entry": 3657.676344,
+    "stop_d": 22.629910765658224,
+    "closed_ts": 1797632601,
+    "strat": "BREAKOUT"
+  },
+  {
+    "sym": "SOXSUSDT",
+    "side": "SHORT",
+    "entry": 32.442018,
+    "stop_d": 1.7059026581764272,
+    "closed_ts": 1797632601,
+    "strat": "BREAKOUT"
+  },
+  {
+    "sym": "XAUUSDT",
+    "side": "SHORT",
+    "entry": 3656.456832,
+    "stop_d": 22.629910765658224,
+    "closed_ts": 1797632601,
+    "strat": "BREAKOUT"
+  },
+  {
+    "sym": "SOXSUSDT",
+    "side": "SHORT",
+    "entry": 32.502994,
+    "stop_d": 1.706674086747853,
+    "closed_ts": 1797632601,
+    "strat": "BREAKOUT"
+  },
+  {
+    "sym": "XAUUSDT",
+    "side": "SHORT",
+    "entry": 3654.88746,
+    "stop_d": 22.629910765658224,
+    "closed_ts": 1797632601,
+    "strat": "BREAKOUT"
+  },
+  {
+    "sym": "SOXSUSDT",
+    "side": "SHORT",
+    "entry": 32.568967,
+    "stop_d": 1.706674086747853,
+    "closed_ts": 1797632601,
+    "strat": "BREAKOUT"
+  },
+  {
+    "sym": "XAUUSDT",
+    "side": "SHORT",
+    "entry": 3655.117368,
+    "stop_d": 22.629910765658224,
+    "closed_ts": 1797632601,
+    "strat": "BREAKOUT"
+  },
+  {
+    "sym": "SOXSUSDT",
+    "side": "SHORT",
+    "entry": 32.568967,
+    "stop_d": 1.706674086747853,
+    "closed_ts": 1797632601,
+    "strat": "BREAKOUT"
+  },
+  {
+    "sym": "XAUUSDT",
+    "side": "SHORT",
+    "entry": 3656.266908,
+    "stop_d": 22.629910765658224,
+    "closed_ts": 1797632601,
+    "strat": "BREAKOUT"
+  },
+  {
+    "sym": "SOXSUSDT",
+    "side": "SHORT",
+    "entry": 32.528983,
+    "stop_d": 1.706674086747853,
+    "closed_ts": 1797632601,
+    "strat": "BREAKOUT"
+  },
+  {
+    "sym": "XAUUSDT",
+    "side": "SHORT",
+    "entry": 3655.957032,
+    "stop_d": 22.629910765658224,
+    "closed_ts": 1797632601,
+    "strat": "BREAKOUT"
+  },
+  {
+    "sym": "SOXSUSDT",
+    "side": "SHORT",
+    "entry": 32.564969,
+    "stop_d": 1.706674086747853,
+    "closed_ts": 1797632601,
+    "strat": "BREAKOUT"
+  },
+  {
+    "sym": "XAUUSDT",
+    "side": "SHORT",
+    "entry": 3656.38686,
+    "stop_d": 22.629910765658224,
+    "closed_ts": 1797632601,
+    "strat": "BREAKOUT"
+  },
+  {
+    "sym": "SOXSUSDT",
+    "side": "SHORT",
+    "entry": 32.58796,
+    "stop_d": 1.708088372462143,
+    "closed_ts": 1797632601,
+    "strat": "BREAKOUT"
+  },
+  {
+    "sym": "XAUUSDT",
+    "side": "SHORT",
+    "entry": 3658.406052,
+    "stop_d": 22.65562505137268,
+    "closed_ts": 1797632601,
+    "strat": "BREAKOUT"
+  },
+  {
+    "sym": "SOXSUSDT",
+    "side": "SHORT",
+    "entry": 32.771886,
+    "stop_d": 1.7293026581764224,
+    "closed_ts": 1797632601,
+    "strat": "BREAKOUT"
+  },
+  {
+    "sym": "XAUUSDT",
+    "side": "SHORT",
+    "entry": 3658.83588,
+    "stop_d": 22.710910765658355,
+    "closed_ts": 1797632601,
+    "strat": "BREAKOUT"
+  },
+  {
+    "sym": "SOXSUSDT",
+    "side": "SHORT",
+    "entry": 32.744897,
+    "stop_d": 1.7293026581764224,
+    "closed_ts": 1797632601,
+    "strat": "BREAKOUT"
+  },
+  {
+    "sym": "XAUUSDT",
+    "side": "SHORT",
+    "entry": 3659.545596,
+    "stop_d": 22.957767908515507,
+    "closed_ts": 1797632601,
+    "strat": "BREAKOUT"
+  },
+  {
+    "sym": "SOXSUSDT",
+    "side": "SHORT",
+    "entry": 32.707912,
+    "stop_d": 1.7293026581764224,
+    "closed_ts": 1797632601,
+    "strat": "BREAKOUT"
+  },
+  {
+    "sym": "XAUUSDT",
+    "side": "SHORT",
+    "entry": 3660.005412,
+    "stop_d": 22.957767908515507,
+    "closed_ts": 1797632601,
+    "strat": "BREAKOUT"
+  },
+  {
+    "sym": "SOXSUSDT",
+    "side": "SHORT",
+    "entry": 32.646936,
+    "stop_d": 1.7293026581764224,
+    "closed_ts": 1797632601,
+    "strat": "BREAKOUT"
+  },
+  {
+    "sym": "XAUUSDT",
+    "side": "SHORT",
+    "entry": 3661.114968,
+    "stop_d": 23.083767908515256,
+    "closed_ts": 1797632601,
+    "strat": "BREAKOUT"
+  },
+  {
+    "sym": "SOXSUSDT",
+    "side": "SHORT",
+    "entry": 32.602954,
+    "stop_d": 1.7293026581764224,
+    "closed_ts": 1797632601,
+    "strat": "BREAKOUT"
+  },
+  {
+    "sym": "XAUUSDT",
+    "side": "SHORT",
+    "entry": 3661.544796,
+    "stop_d": 23.09276790851527,
+    "closed_ts": 1797632601,
+    "strat": "BREAKOUT"
+  },
+  {
+    "sym": "SOXSUSDT",
+    "side": "SHORT",
+    "entry": 32.66193,
+    "stop_d": 1.7293026581764224,
+    "closed_ts": 1797632601,
+    "strat": "BREAKOUT"
+  },
+  {
+    "sym": "XAUUSDT",
+    "side": "SHORT",
+    "entry": 3662.214528,
+    "stop_d": 23.193053622801017,
+    "closed_ts": 1797632601,
+    "strat": "BREAKOUT"
+  },
+  {
+    "sym": "SOXSUSDT",
+    "side": "SHORT",
+    "entry": 32.633941,
+    "stop_d": 1.7293026581764224,
+    "closed_ts": 1797632601,
+    "strat": "BREAKOUT"
+  },
+  {
+    "sym": "XAUUSDT",
+    "side": "SHORT",
+    "entry": 3662.674344,
+    "stop_d": 23.20462505137266,
+    "closed_ts": 1797632601,
+    "strat": "BREAKOUT"
+  },
+  {
+    "sym": "SOXSUSDT",
+    "side": "SHORT",
+    "entry": 32.645936,
+    "stop_d": 1.7293026581764224,
+    "closed_ts": 1797632601,
+    "strat": "BREAKOUT"
+  },
+  {
+    "sym": "XAUUSDT",
+    "side": "SHORT",
+    "entry": 3662.044596,
+    "stop_d": 23.39362505137251,
+    "closed_ts": 1797632601,
+    "strat": "BREAKOUT"
+  },
+  {
+    "sym": "SOXSUSDT",
+    "side": "SHORT",
+    "entry": 32.597956,
+    "stop_d": 1.7293026581764224,
+    "closed_ts": 1797632601,
+    "strat": "BREAKOUT"
+  },
+  {
+    "sym": "XAUUSDT",
+    "side": "SHORT",
+    "entry": 3661.614768,
+    "stop_d": 21.73346107487305,
+    "closed_ts": 1797632601,
+    "strat": "BREAKOUT"
+  },
+  {
+    "sym": "SOXSUSDT",
+    "side": "SHORT",
+    "entry": 32.646936,
+    "stop_d": 1.6117598212467286,
+    "closed_ts": 1797632601,
+    "strat": "BREAKOUT"
+  },
+  {
+    "sym": "XAUUSDT",
+    "side": "SHORT",
+    "entry": 3661.674744,
+    "stop_d": 21.775889646301493,
+    "closed_ts": 1797632601,
+    "strat": "BREAKOUT"
+  },
+  {
+    "sym": "SOXSUSDT",
+    "side": "SHORT",
+    "entry": 32.629943,
+    "stop_d": 1.6187026783895817,
+    "closed_ts": 1797632601,
+    "strat": "BREAKOUT"
+  },
+  {
+    "sym": "XAUUSDT",
+    "side": "SHORT",
+    "entry": 3659.455632,
+    "stop_d": 22.051032503444276,
+    "closed_ts": 1797632601,
+    "strat": "BREAKOUT"
+  },
+  {
+    "sym": "SOXSUSDT",
+    "side": "SHORT",
+    "entry": 32.720906,
+    "stop_d": 1.6273169641038692,
+    "closed_ts": 1797632601,
+    "strat": "BREAKOUT"
+  },
+  {
+    "sym": "XAUUSDT",
+    "side": "SHORT",
+    "entry": 3660.545196,
+    "stop_d": 22.051032503444276,
+    "closed_ts": 1797632601,
+    "strat": "BREAKOUT"
+  },
+  {
+    "sym": "SOXSUSDT",
+    "side": "SHORT",
+    "entry": 32.770886,
+    "stop_d": 1.6351598212467238,
+    "closed_ts": 1797632601,
+    "strat": "BREAKOUT"
+  },
+  {
+    "sym": "XAUUSDT",
+    "side": "SHORT",
+    "entry": 3659.795496,
+    "stop_d": 22.051032503444276,
+    "closed_ts": 1797632601,
+    "strat": "BREAKOUT"
+  },
+  {
+    "sym": "SOXSUSDT",
+    "side": "SHORT",
+    "entry": 32.725904,
+    "stop_d": 1.6351598212467238,
+    "closed_ts": 1797632601,
+    "strat": "BREAKOUT"
+  },
+  {
+    "sym": "MMTUSDT",
+    "side": "SHORT",
+    "entry": 0.15074,
+    "stop_d": 0.019214056532408957,
+    "closed_ts": 1797632601,
+    "strat": "BREAKOUT"
+  },
+  {
+    "sym": "BLESSUSDT",
+    "side": "SHORT",
+    "entry": 0.009121,
+    "stop_d": 0.0011607009470257033,
+    "closed_ts": 1797632601,
+    "strat": "EMA21_PB"
+  },
+  {
+    "sym": "FRAXUSDT",
+    "side": "SHORT",
+    "entry": 0.294012,
+    "stop_d": 0.032479416473996214,
+    "closed_ts": 1797632601,
+    "strat": "EMA21_PB"
+  },
+  {
+    "sym": "OUSDT",
+    "side": "SHORT",
+    "entry": 0.732807,
+    "stop_d": 0.12487453258184089,
+    "closed_ts": 1797632601,
+    "strat": "EMA21_PB"
+  },
+  {
+    "sym": "POWERUSDT",
+    "side": "SHORT",
+    "entry": 0.118443,
+    "stop_d": 0.014924339668024075,
+    "closed_ts": 1797632601,
+    "strat": "EMA21_PB"
+  },
+  {
+    "sym": "SQQQUSDT",
+    "side": "SHORT",
+    "entry": 39.554172,
+    "stop_d": 0.9239306534023655,
+    "closed_ts": 1797632601,
+    "strat": "EMA21_PB"
+  },
+  {
+    "sym": "CAPUSDT",
+    "side": "SHORT",
+    "entry": 0.09112,
+    "stop_d": 0.005557866418436572,
+    "closed_ts": 1797632601,
+    "strat": "BREAKOUT"
+  },
+  {
+    "sym": "FIGHTUSDT",
+    "side": "SHORT",
+    "entry": 0.036167,
+    "stop_d": 0.002664536449387439,
+    "closed_ts": 1797632601,
+    "strat": "BREAKOUT"
+  }
+]

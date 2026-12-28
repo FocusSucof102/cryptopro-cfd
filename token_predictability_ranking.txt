@@ -1,0 +1,32 @@
+=== REJESTR PRZEWIDYWALNOSCI TOKENOW (365D + CONTINUOUS LEARNING) | 2026-12-27 12:15 ===
+
+  1. ANTUSDT        | Score:  95.8/100 | FollowThrough: 30.8% | TrendEff: 71.2% | Dni: 90 | Szpilki: 1
+  2. XRPUSDT        | Score:  83.1/100 | FollowThrough: 77.8% | TrendEff: 29.6% | Dni: 90 | Szpilki: 0
+  3. BTCUSDT        | Score:  77.4/100 | FollowThrough: 66.7% | TrendEff: 31.0% | Dni: 90 | Szpilki: 0
+  4. DOGEUSDT       | Score:  65.6/100 | FollowThrough: 57.1% | TrendEff: 28.1% | Dni: 90 | Szpilki: 1
+  5. SOLUSDT        | Score:  64.6/100 | FollowThrough: 50.0% | TrendEff: 29.2% | Dni: 90 | Szpilki: 0
+  6. ETHUSDT        | Score:  55.5/100 | FollowThrough: 44.4% | TrendEff: 24.2% | Dni: 90 | Szpilki: 0
+  7. MEUSDT         | Score:  46.0/100 | FollowThrough: 14.3% | TrendEff: 35.7% | Dni: 90 | Szpilki: 1
+  8. ZECUSDT        | Score:  45.4/100 | FollowThrough: 40.0% | TrendEff: 17.7% | Dni: 90 | Szpilki: 0
+  9. HYPEUSDT       | Score:  42.9/100 | FollowThrough: 40.0% | TrendEff: 15.4% | Dni: 90 | Szpilki: 0
+ 10. XAUUSDT        | Score:  39.9/100 | FollowThrough: 36.4% | TrendEff: 14.8% | Dni: 90 | Szpilki: 0
+ 11. ENAUSDT        | Score:  38.3/100 | FollowThrough: 27.3% | TrendEff: 21.0% | Dni: 90 | Szpilki: 1
+ 12. SUIUSDT        | Score:  35.5/100 | FollowThrough: 12.5% | TrendEff: 24.9% | Dni: 90 | Szpilki: 0
+ 13. IDUSDT         | Score:  34.9/100 | FollowThrough: 20.0% | TrendEff: 22.2% | Dni: 90 | Szpilki: 1
+ 14. SAHARAUSDT     | Score:  34.2/100 | FollowThrough: 12.5% | TrendEff: 28.3% | Dni: 90 | Szpilki: 2
+ 15. TAOUSDT        | Score:  33.5/100 | FollowThrough: 22.2% | TrendEff: 17.3% | Dni: 90 | Szpilki: 0
+ 16. NEARUSDT       | Score:  30.6/100 | FollowThrough:  9.1% | TrendEff: 24.7% | Dni: 90 | Szpilki: 1
+ 17. NVDAUSDT       | Score:  30.1/100 | FollowThrough: 12.5% | TrendEff: 22.2% | Dni: 90 | Szpilki: 1
+ 18. MOVEUSDT       | Score:  25.4/100 | FollowThrough: 12.5% | TrendEff: 20.3% | Dni: 90 | Szpilki: 2
+ 19. WLDUSDT        | Score:  21.2/100 | FollowThrough:  0.0% | TrendEff: 23.8% | Dni: 90 | Szpilki: 2
+ 20. SOXLUSDT       | Score:  18.7/100 | FollowThrough: 14.3% | TrendEff: 26.7% | Dni: 90 | Szpilki: 12
+ 21. BIGTIMEUSDT    | Score:  15.4/100 | FollowThrough: 11.1% | TrendEff: 12.0% | Dni: 90 | Szpilki: 2
+ 22. HOMEUSDT       | Score:  12.3/100 | FollowThrough: 14.3% | TrendEff:  9.5% | Dni: 90 | Szpilki: 3
+ 23. PEPEUSDT       | Score:  11.9/100 | FollowThrough:  0.0% | TrendEff: 13.1% | Dni: 90 | Szpilki: 1
+ 24. KORUUSDT       | Score:  10.8/100 | FollowThrough:  0.0% | TrendEff: 21.2% | Dni: 90 | Szpilki: 5
+ 25. MAGMAUSDT      | Score:  10.0/100 | FollowThrough:  0.0% | TrendEff: 11.1% | Dni: 90 | Szpilki: 9
+ 26. SKYAIUSDT      | Score:  10.0/100 | FollowThrough:  0.0% | TrendEff: 23.1% | Dni: 90 | Szpilki: 13
+ 27. BTWUSDT        | Score:  10.0/100 | FollowThrough: 25.0% | TrendEff:  6.5% | Dni: 90 | Szpilki: 23
+ 28. INITUSDT       | Score:  10.0/100 | FollowThrough: 14.3% | TrendEff:  3.6% | Dni: 90 | Szpilki: 16
+ 29. STRKUSDT       | Score:  10.0/100 | FollowThrough:  0.0% | TrendEff:  8.3% | Dni: 90 | Szpilki: 10
+ 30. CATIUSDT       | Score:  10.0/100 | FollowThrough: 25.0% | TrendEff:  3.0% | Dni: 90 | Szpilki: 5

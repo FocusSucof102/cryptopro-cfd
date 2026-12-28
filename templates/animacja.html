@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>₿ MERCURIUS — Drzewo Płynności 3D</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#05070d;overflow:hidden;font-family:system-ui,sans-serif;color:#fff}
+  canvas{position:fixed;inset:0;width:100%;height:100%}
+  .hud{position:fixed;top:18px;left:18px;right:18px;z-index:10;pointer-events:none;display:flex;justify-content:space-between;align-items:flex-start}
+  .badge{background:rgba(13,17,23,0.68);backdrop-filter:blur(8px);border:1px solid #10b98155;padding:10px 14px;border-radius:12px}
+  .back{pointer-events:auto;text-decoration:none;color:#fff;background:#10b98133;border:1px solid #10b981;padding:8px 12px;border-radius:10px;font-weight:bold;font-size:13px}
+</style>
+</head>
+<body>
+<canvas id="scene"></canvas>
+<div class="hud">
+  <div class="badge">
+    <div style="font-size:18px;font-weight:800;color:#10b981">₿ MERCURIUS — Drzewo Płynności 3D</div>
+    <div style="font-size:12px;color:#cbd5e1;margin-top:2px">Autonomiczna Predykcja & Paper-Trading 24/7</div>
+  </div>
+  <a href="/" class="back">← Pulpit</a>
+</div>
+<script>
+const cvs = document.getElementById("scene"), ctx = cvs.getContext("2d");
+let W, H, t = 0, ptr = {x: -999, y: -999}, trail = [];
+function resize(){ W = cvs.width = innerWidth; H = cvs.height = innerHeight; }
+addEventListener("resize", resize); resize();
+addEventListener("pointermove", e => { ptr = {x: e.clientX, y: e.clientY}; trail.push({x: e.clientX, y: e.clientY, a: 1}); });
+
+const mode = "tree";
+const particles = Array.from({length: 420}, (_, i) => {
+  const ang = Math.random() * Math.PI * 2;
+  const rad = Math.pow(Math.random(), 0.6);
+  return {
+    ang, rad,
+    yOff: (Math.random() - 0.5) * 180,
+    sz: 1.2 + Math.random() * 2.4,
+    spd: 0.004 + Math.random() * 0.008,
+    fallY: Math.random() * H,
+    drift: (Math.random() - 0.5) * 0.8,
+    isPetal: i % 4 === 0
+  };
+});
+
+function draw(){
+  t += 0.015;
+  ctx.fillStyle = "rgba(5, 7, 13, 0.22)";
+  ctx.fillRect(0, 0, W, H);
+  const cx = W * 0.5, cy = H * 0.54;
+
+  // Poswiata podloza (efekt lustra jak na screenie)
+  const grd = ctx.createRadialGradient(cx, cy + 130, 10, cx, cy + 130, Math.min(W, H) * 0.42);
+  grd.addColorStop(0, "#10b98133");
+  grd.addColorStop(1, "transparent");
+  ctx.fillStyle = grd;
+  ctx.fillRect(0, cy + 40, W, H);
+
+  if (mode === "tree") {
+    // Pien drzewa (MERCURIUS)
+    ctx.strokeStyle = "#fbbf24aa";
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy + 130);
+    ctx.quadraticCurveTo(cx - 8, cy + 40, cx + Math.sin(t)*4, cy - 20);
+    ctx.stroke();
+  }
+
+  particles.forEach((p, idx) => {
+    p.ang += p.spd;
+    let x, y;
+    if (p.isPetal && mode === "tree") {
+      p.fallY += 0.9 + (idx % 3) * 0.3;
+      if (p.fallY > cy + 135) p.fallY = cy - 110;
+      x = cx + Math.cos(p.ang + p.fallY * 0.01) * (140 * p.rad);
+      y = p.fallY;
+    } else if (mode === "globe") {
+      const R = Math.min(W, H) * 0.24;
+      const lat = (p.rad - 0.5) * Math.PI;
+      x = cx + Math.cos(p.ang) * Math.cos(lat) * R;
+      y = cy - 20 + Math.sin(lat) * R;
+    } else {
+      const spread = mode === "core" ? 135 : 155;
+      x = cx + Math.cos(p.ang) * spread * p.rad;
+      y = (mode === "tree" ? cy - 55 : cy - 20) + Math.sin(p.ang) * (spread * 0.58) * p.rad + Math.sin(t + idx) * 8;
+    }
+    const zScale = 0.65 + 0.35 * Math.sin(p.ang);
+    ctx.fillStyle = idx % 3 === 0 ? "#fbbf24" : "#10b981";
+    ctx.globalAlpha = 0.35 + 0.65 * zScale;
+    ctx.beginPath();
+    ctx.arc(x, y, p.sz * zScale, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  // Gwiezdny slad dotyku / kursora
+  ctx.globalAlpha = 1;
+  for (let i = trail.length - 1; i >= 0; i--) {
+    const tr = trail[i];
+    tr.a -= 0.03;
+    if (tr.a <= 0) { trail.splice(i, 1); continue; }
+    ctx.fillStyle = "#fbbf24";
+    ctx.globalAlpha = tr.a;
+    ctx.beginPath();
+    ctx.arc(tr.x, tr.y, 4 * tr.a, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(draw);
+}
+draw();
+</script>
+</body>
+</html>
