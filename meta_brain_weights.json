@@ -35,5 +35,17 @@
     "losses": 0,
     "label": "Quantum Wave Interference"
   },
-  "last_learn": "2026-12-28 02:25"
+  "last_learn": "2026-12-28 03:05",
+  "EMA21_PB": {
+    "w": 1.05,
+    "wins": 1,
+    "losses": 0,
+    "label": "EMA21_PB"
+  },
+  "KRYPTO": {
+    "w": 1.05,
+    "wins": 1,
+    "losses": 0,
+    "label": "KRYPTO"
+  }
 }
