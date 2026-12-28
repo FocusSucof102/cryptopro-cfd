@@ -1,5 +1,5 @@
 {
-  "ts": "2026-12-28 20:09:52",
+  "ts": "2026-12-28 20:26:03",
   "scanned_count": 36,
   "thresholds": {
     "NEAR_ATR": 1.8,
@@ -9,5 +9,16 @@
     "LEVEL_CANDLES": 24
   },
   "hits_full": [],
-  "near_full": []
+  "near_full": [
+    {
+      "symbol": "FRAXUSDT",
+      "side": "LONG",
+      "price": 0.523,
+      "dist_atr": 2.89,
+      "dist_pct": 16.33,
+      "eta_str": "~3.6h",
+      "mom": "Przyspiesza",
+      "missing": "Blisko wybicia"
+    }
+  ]
 }
