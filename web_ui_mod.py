@@ -26,8 +26,7 @@ input{background:#0b0f17;color:#fff;border:1px solid #374151;border-radius:8px;p
 <button class="btn btn-g" onclick="runCfd()">⚡ Skanuj CFD</button>
 <button class="btn btn-y" onclick="runPd()">🚀 Pump & Dump (7 Wzorców)</button>
 <a href="/demo24" class="btn" style="text-decoration:none;background:#7c3aed">🤖 Paper-Trading 24/7</a>
-<a href="http://127.0.0.1:5090" target="_blank" class="btn" style="text-decoration:none;background:#0f766e">🌌 GENESIS</a>
-<a href="http://127.0.0.1:8765" target="_blank" class="btn" style="text-decoration:none;background:#0369a1">✈️ VIATOR</a></div></div>
+<a href="http://127.0.0.1:5555" target="_blank" class="btn" style="text-decoration:none;background:#4f46e5">🏛️ NEXUS</a></div></div>
 
 <div class="card"><h2>🛡️ Strażnik Ryzyka & Bezpiecznik Safe-Lock (200 USDT Baza)</h2>
 <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">

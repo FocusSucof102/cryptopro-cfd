@@ -169,7 +169,7 @@ def export_unified_ecosystem_bundle(report_txt):
     # 1. Kluczowe bazy wiedzy i telemetria (bez sekretow)
     data_files = [
         "paper_trading_learning_log.txt", "hypothesis_evolution.json", "brier_calibration_state.json",
-        "PROJECT_MASTER.md", "CHANGELOG.md", "ECOSYSTEM_ROADMAP.md", "ECOSYSTEM_ROLES.md", "ARCHITECTURE_BLUEPRINT.md", os.path.join(home, "loty_pro", "AI_CONTEXT.md"), os.path.join(home, "loty_pro", "HANDOFF_ZMIANA.md"), os.path.join(home, "loty_pro", "PROJECT_STATE.md"), os.path.join(home, "loty_pro", "HEALTH_REPORT.md"), os.path.join(home, "genesis_aether_vault", "AEGIS_SHIELD_BLUEPRINT.md"), os.path.join(home, "genesis_aether_vault", "DATA_DICTIONARY.md"), os.path.join(home, "genesis_aether_vault", "DISASTER_RECOVERY.md"), "learned_ai_rules.json", "ai_engineer_journal.log",
+        "PROJECT_MASTER.md", "CHANGELOG.md", "ECOSYSTEM_ROADMAP.md", "ECOSYSTEM_ROLES.md", "ARCHITECTURE_BLUEPRINT.md", os.path.join(home, "omnia", "ECOSYSTEM_TEMPLATE.md"), os.path.join(home, "loty_pro", "AI_CONTEXT.md"), os.path.join(home, "loty_pro", "HANDOFF_ZMIANA.md"), os.path.join(home, "loty_pro", "PROJECT_STATE.md"), os.path.join(home, "loty_pro", "HEALTH_REPORT.md"), os.path.join(home, "genesis_aether_vault", "AEGIS_SHIELD_BLUEPRINT.md"), os.path.join(home, "genesis_aether_vault", "DATA_DICTIONARY.md"), os.path.join(home, "genesis_aether_vault", "DISASTER_RECOVERY.md"), "learned_ai_rules.json", "ai_engineer_journal.log",
         os.path.join(home, ".ecosystem", "market_signals_bridge.json"),
         os.path.join(home, ".ecosystem", "causal_memory.json"),
         os.path.join(home, ".ecosystem", "region_safety_bridge.json")
@@ -205,7 +205,7 @@ def export_unified_ecosystem_bundle(report_txt):
                 pass
 
     full_txt = "\n\n".join(parts)
-    out_local = "EKOSYSTEM_DLA_AI.txt"
+    os.makedirs(os.path.join(home, "omnia"), exist_ok=True); out_local = os.path.join(home, "omnia", "EKOSYSTEM_DLA_AI.txt")
     open(out_local, "w", encoding="utf-8").write(full_txt)
     for dl_d in (os.path.join(home, "storage", "downloads"), "/storage/emulated/0/Download"):
         try:

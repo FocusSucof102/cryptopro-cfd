@@ -458,11 +458,11 @@ def update_demo_pro_24h():
                     p["close_reason"] = "🛑 STOP LOSS (-1.07R)"
                 continue
 
-            # 2. Partial TP1 (50% przy +0.75R BitBase) -> SL na Break-Even z prowizja
-            tp10 = p["entry"] + td * 0.75 * sd
+            # 2. Partial TP1 (65% przy +0.85R) -> SL na Break-Even z prowizja
+            tp10 = p["entry"] + td * 0.85 * sd
             if not p["half_15"] and ((td == 1 and hi_win >= tp10) or (td == -1 and lo_win <= tp10)):
                 p["half_15"] = True
-                p["realized_pnl"] = round(p["realized_pnl"] + (risk_u * 0.375) - (fee_usd * 0.5), 2)
+                p["realized_pnl"] = round(p["realized_pnl"] + (risk_u * 0.5525) - (fee_usd * 0.65), 2)
                 p["stop"] = round(p["entry"] + td * 0.08 * sd, 6)
 
             # 3. Pelny cel +2.5R (lub +1.6R dla SNIPER_TIGHT)
@@ -470,7 +470,7 @@ def update_demo_pro_24h():
             tp25 = p["entry"] + td * tp_mult * sd
             if (td == 1 and hi_win >= tp25) or (td == -1 and lo_win <= tp25):
                 funding_fee = round((age_sec // 28800) * (float(p["entry"]) * float(p["qty"]) * 0.0001), 2)
-                p["realized_pnl"] = round(p["realized_pnl"] + (risk_u * tp_mult * 0.5) - (fee_usd * 0.5) - funding_fee, 2)
+                p["realized_pnl"] = round(p["realized_pnl"] + (risk_u * tp_mult * 0.35) - (fee_usd * 0.35) - funding_fee, 2)
                 p["closed"] = True
                 p["closed_ts"] = now_ts
                 p["close_reason"] = f"🏆 PELNY CEL +{tp_mult}R"
