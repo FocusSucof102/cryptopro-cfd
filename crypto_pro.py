@@ -1,3 +1,4 @@
+import paper_ai_distiller_mod as paid
 import tradfi_scanner_mod as tsm
 import asset_catalog_mod as acm
 import shadow_audit_mod as sam
@@ -1772,7 +1773,7 @@ def audit_cfd_history_1m(hist_path=None):
         post_sl_reached_tp1 = False
 
         for i in range(len(kl1["c"])):
-            bar_t = int(kl1["t"].__getitem__(i) / 1000) if "t" in kl1 else t0 + i * (60 if tf_aud == "1m" else 300) if "t" in kl1 else t0 + i * (60 if tf_aud == "1m" else 300)
+            bar_t = int(kl1["t"].__getitem__(i) / 1000) if "t" in kl1 else t0 + i * (60 if tf_aud == "1m" else 300) if "t" in kl1 else t0 + i * (60 if tf_aud == "1m" else 300) if "t" in kl1 else t0 + i * (60 if tf_aud == "1m" else 300) if "t" in kl1 else t0 + i * (60 if tf_aud == "1m" else 300)
             if bar_t < t0: continue
             hi, lo = float(kl1["h"].__getitem__(i)), float(kl1["l"].__getitem__(i))
             if not activated:
