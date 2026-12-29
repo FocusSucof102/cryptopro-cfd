@@ -35,23 +35,5 @@
     "losses": 0,
     "label": "Quantum Wave Interference"
   },
-  "last_learn": "2026-12-29 08:44",
-  "BREAKOUT": {
-    "w": 0.96,
-    "wins": 0,
-    "losses": 1,
-    "label": "BREAKOUT"
-  },
-  "KRYPTO": {
-    "w": 0.92,
-    "wins": 0,
-    "losses": 2,
-    "label": "KRYPTO"
-  },
-  "SNIPER_TIGHT": {
-    "w": 0.96,
-    "wins": 0,
-    "losses": 1,
-    "label": "SNIPER_TIGHT"
-  }
+  "last_learn": "2026-12-29 08:48"
 }
