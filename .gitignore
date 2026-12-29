@@ -10,3 +10,8 @@ __pycache__/
 backups_ai/
 test_tg.py
 .env
+tg_config.json
+credentials.json
+token.json
+*.bak
+*.tmp

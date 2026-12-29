@@ -1,9 +1,9 @@
-"""Wtyczka archiwizacji 40-letniej wynikow transakcji Mercuriusa (W3C-PROV-O / FAIR / SHA3-512)."""
+"""Wtyczka archiwizacji 100-letniej wynikow transakcji Mercuriusa (W3C-PROV-O / FAIR / SHA3-512)."""
 import os
 import sys
 
 def on_trade_closed(ctx: dict) -> None:
-    """Zapisuje zamknieta transakcje Paper-Tradingu jako samoopisujaca sie kapsule 40-letnia."""
+    """Zapisuje zamknieta transakcje Paper-Tradingu jako samoopisujaca sie kapsule 100-letnia."""
     try:
         omnia_dir = os.path.expanduser("~/omnia")
         if omnia_dir not in sys.path:

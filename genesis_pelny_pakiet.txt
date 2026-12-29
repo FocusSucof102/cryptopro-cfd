@@ -839,7 +839,7 @@ Integralność zbioru potwierdza plik `authenticity_certificate.json` oraz zewn�
 1. Zainstaluj **Termux** (z F-Droid) na nowym telefonie z Androidem.
 2. Wpisz w terminalu:
    `pkg update -y && pkg install -y python git tmux curl`
-3. Pobierz swoje prywatne repozytorium z GitHub (uzywajac konta FocusSucof102 i Personal Access Token):
+3. Pobierz swoje prywatne repozytorium z GitHub (uzywajac konta OMNIA-NODE-01 i Personal Access Token):
    `git clone https://github.com ~/genesis_aether_vault`
 4. Odtworz klucz API Gemini w pliku `.env`:
    `echo 'AI_API_KEY=TWOJ_KLUCZ_AIza' > ~/genesis_aether_vault/.env && chmod 600 ~/genesis_aether_vault/.env`
@@ -917,7 +917,7 @@ Każdy projekt jest **samodzielnym programem** (docelowo działającym w chmurze
 === GENESIS DANE: GENESIS_MASTER_BLUEPRINT.md ===
 # GENESIS AETHER VAULT - MASTER BLUEPRINT & SPEC
 Status: ACTIVE (24/7 Termux Zero-Trust Daemon + GitHub Auto-Sync)
-Horyzont: 20-1000 lat | Repozytorium: FocusSucof102/genesis-aether-vault
+Horyzont: 20-1000 lat | Repozytorium: OMNIA-NODE-01/genesis-aether-vault
 Katalog: ~/genesis_aether_vault | Sesja tlo: tmux (genesis)
 
 ## 1. CEL NADRZEDNY I MONETYZACJA (20+ LAT)
