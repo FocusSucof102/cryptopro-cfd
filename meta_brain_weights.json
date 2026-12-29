@@ -35,23 +35,5 @@
     "losses": 0,
     "label": "Quantum Wave Interference"
   },
-  "last_learn": "2026-12-29 11:45",
-  "MUTANT": {
-    "w": 0.97,
-    "wins": 1,
-    "losses": 2,
-    "label": "MUTANT"
-  },
-  "TRADFI": {
-    "w": 0.96,
-    "wins": 0,
-    "losses": 1,
-    "label": "TRADFI"
-  },
-  "KRYPTO": {
-    "w": 1.01,
-    "wins": 1,
-    "losses": 1,
-    "label": "KRYPTO"
-  }
+  "last_learn": "2026-12-29 11:53"
 }
