@@ -35,17 +35,5 @@
     "losses": 0,
     "label": "Quantum Wave Interference"
   },
-  "last_learn": "2026-12-29 16:22",
-  "EMA21_PB": {
-    "w": 1.05,
-    "wins": 1,
-    "losses": 0,
-    "label": "EMA21_PB"
-  },
-  "TRADFI": {
-    "w": 1.05,
-    "wins": 1,
-    "losses": 0,
-    "label": "TRADFI"
-  }
+  "last_learn": "2026-12-29 17:12"
 }
