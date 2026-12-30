@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 267,
+  "iq_cycles": 296,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -506,6 +506,24 @@
       "blocked_by": "KNN",
       "ts": 1798668244.0970502,
       "time_str": "30.12 23:04"
+    },
+    {
+      "sym": "ALGOUSDT",
+      "side": "LONG",
+      "price": 0.12228,
+      "stop": 0.117615,
+      "blocked_by": "KNN",
+      "ts": 1798668563.6669352,
+      "time_str": "30.12 23:09"
+    },
+    {
+      "sym": "WLDUSDT",
+      "side": "LONG",
+      "price": 0.2565,
+      "stop": 0.248882,
+      "blocked_by": "KNN",
+      "ts": 1798668575.2937045,
+      "time_str": "30.12 23:09"
     }
   ],
   "resolved_rejects": []
