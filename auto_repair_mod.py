@@ -584,9 +584,26 @@ def run_synthetic_pipeline_canary():
             details += f"; QA incident append failed: {type(incident_err).__name__}: {incident_err}"
         return {"ok": False, "details": details}
 
+
+def enforce_singleton_bot():
+    """Upewnia sie, ze dziala tylko jedna instancja crypto_pro.py (eliminacja bledu HTTP 409)."""
+    try:
+        out = subprocess.check_output(["pgrep", "-f", "crypto_pro.py"], text=True).strip().splitlines()
+        pids = sorted(int(p) for p in out if p.strip().isdigit() and int(p) != os.getpid())
+        if len(pids) > 1:
+            for old_pid in pids[:-1]:
+                os.kill(old_pid, 9)
+            return f"SingletonGuard: usunieto {len(pids)-1} duplikat(y) crypto_pro.py"
+    except Exception:
+        pass
+    return ""
+
 def run_self_healing_repair():
     """Autonomicznie leczy pliki JSON, blokady Git, wciecia, importy i cofa bledy krytyczne."""
     repairs = []
+    sg_msg = enforce_singleton_bot()
+    if sg_msg:
+        repairs.append(sg_msg)
     if os.path.exists(".git/index.lock"):
         try: os.remove(".git/index.lock"); repairs.append("Usunieto .git/index.lock")
         except Exception: pass

@@ -85,7 +85,16 @@ def check_secret_leaks():
             txt = open(fn, encoding="utf-8", errors="ignore").read()
             for pat, desc in pats:
                 if re.search(pat, txt): raise RuntimeError(f"SECURITY ALERT: {desc} w '{fn}'!")
+
+def check_button_coverage():
+    """Weryfikuje czy kazdy przycisk callback_data z UI ma obsluge w listenerze lub wtyczkach."""
+    import plugins.button_doctor_plugin as bdp
+    rep = bdp.run_button_audit()
+    if "MARTWE PRZYCISKI" in rep:
+        raise RuntimeError("QA 5.0 Button-Guard: Wykryto martwy przycisk bez handlera!")
+
 def run_smart_audit():
+    check_button_coverage()
     """Pelny audyt QA 5.0 PRO+."""
     _, _, free_b = shutil.disk_usage(".")
     free_mb = free_b // (1024 * 1024)

@@ -1953,7 +1953,8 @@ def tg_menu(cid=None, tok=None, notice=""):
         [{"text": "🧠 Pakiet AI", "callback_data": "export_mega_ai"}, {"text": "🌌 Pakiet GENESIS", "callback_data": "export_genesis_ai"}],
         [{"text": "🏛️ Rynki TradFi", "callback_data": "scan_tradfi_now"}, {"text": "💼 Portfel CFD", "callback_data": "show_portfolio"}],
         [{"text": "🤖 Paper-Trading PRO", "callback_data": "demo_pro"}, {"text": "⏱️ Symulacja 24H", "callback_data": "demo_24h"}],
-        [{"text": "🛠️ AI Inżynier (Kod)", "callback_data": "export_all_code"}, {"text": "🗄️ Archiwum ZIP", "callback_data": "send_archive_zip"}]
+        [{"text": "🛠️ AI Inżynier (Kod)", "callback_data": "export_all_code"}, {"text": "🗄️ Archiwum ZIP", "callback_data": "send_archive_zip"}],
+        [{"text": "🩺 Test Przycisków (/test_przyciski)", "callback_data": "test_buttons_now"}]
     ]}
     head = f"{notice}\n\n" if notice else ""
     txt = f"{head}⚡ <b>PANEL CFD PRO (BITGET FUTURES / CFD)</b>\n{btc_lbl}\n{sess_lbl}\n<i>Gotowy do pracy — wybierz akcje:</i>"
@@ -4069,9 +4070,11 @@ def daily_healthcheck_loop():
         time.sleep(86400)
         try:
             res_msg = self_test.run_full_self_test()
+            import plugins.button_doctor_plugin as _bdp24
+            _btn_rep = _bdp24.run_button_audit().splitlines()[1]
             tc_h = json.load(open(TG_CONFIG_FILE)) if os.path.exists(TG_CONFIG_FILE) else {}
             if tc_h.get("token") and tc_h.get("chat_id"):
-                requests.post(tg_url(tc_h["token"].strip(), "sendMessage"), json={"chat_id": tc_h["chat_id"].strip(), "text": f"🩺 <b>RAPORT ZDROWIA SYSTEMU (24H):</b>\n✅ {res_msg}\nWszystkie skanery, laboratoria i eksport GitHub dzialaja bez bledow.", "parse_mode": "HTML", "disable_notification": True}, timeout=15)
+                requests.post(tg_url(tc_h["token"].strip(), "sendMessage"), json={"chat_id": tc_h["chat_id"].strip(), "text": f"🩺 <b>RAPORT ZDROWIA SYSTEMU (24H):</b>\n✅ {res_msg}\nPrzyciski TG: {_btn_rep}\nWszystkie skanery, laboratoria i eksport GitHub dzialaja bez bledow.", "parse_mode": "HTML", "disable_notification": True}, timeout=15)
         except Exception as hc_err:
             tc_h = json.load(open(TG_CONFIG_FILE)) if os.path.exists(TG_CONFIG_FILE) else {}
             if tc_h.get("token") and tc_h.get("chat_id"):

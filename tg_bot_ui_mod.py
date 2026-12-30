@@ -87,6 +87,7 @@ def build_opportunity_keyboard(sym):
     ]}
 
 def run_tg_listener_isolated(cp_mod):
+    hbus.reload_plugins()
     """Uruchamia odizolowana petle obslugi Telegrama z pelnym dostepem do zasobow crypto_pro."""
     import os
     for k in dir(cp_mod):
@@ -264,6 +265,10 @@ def tg_listener():
                     command = parts[0].split("@", 1)[0].lower() if parts else ""
                     args = parts[1:]
                     if any(hbus.emit("on_tg_command", command, args, incoming_chat_id, tok)):
+                        continue
+                    if command in ("/test_przyciski", "/przyciski"):
+                        import plugins.button_doctor_plugin as _bdp
+                        send_command_reply(message, _bdp.run_button_audit(), parse_mode="HTML")
                         continue
                     if command == "/status":
                         print("TG_LISTENER_STATUS: command received", flush=True)
@@ -462,9 +467,13 @@ def tg_listener():
                         log_listener_error("TG_LISTENER_IGNORED_CALLBACK", "Callback does not match configured chat_id")
                         continue
                     cb = callback.get("data", "")
+                    requests.post(tg_url(tok, "answerCallbackQuery"), json={"callback_query_id": u["callback_query"]["id"]}, timeout=5)
+                    if cb == "test_buttons_now":
+                        import plugins.button_doctor_plugin as _bdp
+                        _bdp.handle_callback_safe(callback, locals().get('tok', ''))
+                        continue
                     if any(hbus.emit("on_tg_button", cb, cid, tok)):
                         continue
-                    requests.post(tg_url(tok, "answerCallbackQuery"), json={"callback_query_id": u["callback_query"]["id"]})
                     ex = load_settings()["exchange"]
                     if cb == "unlock_request":
                         if pf.get_daily_guard_status()["locked"]:
