@@ -574,7 +574,7 @@ def tg_listener():
                         cands = [x["symbol"] for x in LATEST.get("hits", []) if isinstance(x, dict)] + [x for x in apm.get_cfd_top60_symbols() if acm.classify_symbol(x)[0]]
                         kb = {"inline_keyboard": [[{"text": f"🧮 Plan CFD: {sym}", "callback_data": f"plan_{sym}"}] for sym in list(dict.fromkeys(cands)).__getitem__(slice(0, 7))] + [[{"text": "🧹 Wyczyść [TEST]", "callback_data": "clear_test_pos"}, {"text": "⬅ Menu", "callback_data": "back_menu"}]]}
                         requests.post(tg_url(tok, "sendMessage"), json={"chat_id": cid, "text": "🧮 <b>Wybierz monete do obliczenia planu:</b>", "parse_mode": "HTML", "reply_markup": kb})
-                    elif cb == "tg_pf":
+                    elif cb in ("tg_pf", "show_portfolio"):
                         pf.check_positions_guardian()
                         sm = pf.get_portfolio_summary()
                         txt_pf = f"💼 <b>PORTFEL I MARGIN</b>\n💰 Kapital: <b>{sm['capital']}$</b> | 🔒 Margin: <b>{sm['used_margin']}$</b> ({sm['margin_pct']}%)\n🟢 Wolny limit: <b>{sm['free_margin']}$</b> | ⚠️ Ryzyko: <b>{sm['active_risk']}$</b>\n<b>{sm['status']}</b>"
@@ -672,7 +672,7 @@ def tg_listener():
                     elif cb == "tgl_live":
                         LIVE_ACTIVE = not LIVE_ACTIVE
                         tg_menu(cid, tok, f"🔄 Tryb Live: <b>{'WLACZONY' if LIVE_ACTIVE else 'WYLACZONY'}</b>")
-                    elif cb in ("chart_layers", "back_menu") or cb.startswith("tgl_"):
+                    elif cb in ("chart_layers", "show_layers", "back_menu") or cb.startswith("tgl_"):
                         if cb == "back_menu": tg_menu(cid, tok)
                         else:
                             opts = cm.toggle_chart_opt(cb.replace("tgl_", "")) if cb.startswith("tgl_") else cm.get_chart_opts()
@@ -683,7 +683,7 @@ def tg_listener():
                             if fn == "editMessageReplyMarkup": payload["message_id"] = u["callback_query"]["message"]["message_id"]
                             else: payload["text"] = "⚙️ <b>Panele wykresu:</b>"; payload["parse_mode"] = "HTML"
                             requests.post(tg_url(tok, fn), json=payload)
-                    elif cb == "prop_charts":
+                    elif cb in ("prop_charts", "menu_charts"):
                         cands = ([x["symbol"] for x in LATEST["hits"]] + [x["symbol"] for x in LATEST["near"]]) or ["BTCUSDT", "ETHUSDT", "SOLUSDT"]
                         kb = {"inline_keyboard": [[{"text": f"📈 {sym}", "callback_data": f"ch_{sym}"}] for sym in cands.__getitem__(slice(0, 8))] + [[{"text": "⬅ Powrot", "callback_data": "back_menu"}]]}
                         requests.post(tg_url(tok, "sendMessage"), json={"chat_id": cid, "text": "📊 <b>Wybierz monete:</b>", "parse_mode": "HTML", "reply_markup": kb})
@@ -1304,7 +1304,7 @@ def tg_listener():
                             requests.post(tg_url(tok, "sendDocument"), data={"chat_id": cid, "caption": "📦 Pelne archiwum postepu w formacie TXT (widoczne w Dodaj plik!)"}, files={"document": zf_bin}, timeout=20)
                     elif cb == "force_r24":
                         r24.check_and_build_24h_report(sys.modules[__name__], force=True)
-                    elif cb == "doc_rep":
+                    elif cb in ("doc_rep", "account_diag"):
                         requests.post(tg_url(tok, "sendMessage"), json={"chat_id": cid, "text": sdm.run_account_doctor(), "parse_mode": "HTML", "reply_markup": {"inline_keyboard": [[{"text": "ℹ️ Opis / Legenda", "callback_data": "leg_doc"}, {"text": "⬅ Menu", "callback_data": "back_menu"}]]}}, timeout=15)
                     elif cb == "csv":
                         try:
