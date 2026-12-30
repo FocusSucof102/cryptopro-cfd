@@ -1,3 +1,6 @@
+import commander_briefing_mod as cbm
+import bitbase_1click_mod as b1c
+import trade_card_mod as tcm
 import hook_bus_mod as hbus
 import paper_ai_distiller_mod as paid
 import report_24h_mod as r24
@@ -28,10 +31,10 @@ get_bitbase_plan = None
 LATEST = None
 send_telegram = None
 fetch_klines = None
-b1c = None
+# b1c = None
 cm = None
 PROG = None
-cbm = None
+# cbm = None
 bt20 = None
 build_chart_inline_kb = None
 sdm = None
@@ -60,7 +63,7 @@ apply_market_regime_to_hits = None
 build_tg_sector_summary_table = None
 log_cfd_hits_to_file = None
 run_full_scan = None
-tcm = None
+# tcm = None
 _scan_one_coin = None
 as_completed = None
 apply_correlation_guard = None
@@ -243,8 +246,9 @@ def tg_listener():
                     "TG_LISTENER_API_ERR",
                     f"getUpdates failed (HTTP {response.status_code}, Telegram {error_code}): {description}",
                 )
-                if str(error_code) in ("401", "403", "409"):
+                if str(error_code) in ("401", "403"):
                     return
+                time.sleep(3); continue
                 time.sleep(2)
                 continue
             for u in r.get("result", []):

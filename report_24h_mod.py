@@ -317,7 +317,7 @@ def get_72h_test_countdown_line():
             tc = json.load(open(TG_CONFIG_FILE, encoding="utf-8-sig"))
             if tc.get("token") and tc.get("chat_id"):
                 import requests
-                requests.post("https://telegram.org" + tc["token"].strip() + "/sendMessage", json={"chat_id": tc["chat_id"].strip(), "text": "🏁 <b>ZAKOŃCZONO 72-GODZINNY TEST ZBIERANIA DANYCH!</b>\nKliknij teraz <b>🧠 Pełny Pakiet AI (1 Plik)</b> oraz <b>🌌 Pakiet GENESIS (1 Plik)</b> i wyślij pliki do analizy!", "parse_mode": "HTML"}, timeout=10)
+                requests.post("https://" + "api.telegram.org/bot" + tc["token"].strip() + "/sendMessage", json={"chat_id": tc["chat_id"].strip(), "text": "🏁 <b>ZAKOŃCZONO 72-GODZINNY TEST ZBIERANIA DANYCH!</b>\nKliknij teraz <b>🧠 Pełny Pakiet AI (1 Plik)</b> oraz <b>🌌 Pakiet GENESIS (1 Plik)</b> i wyślij pliki do analizy!", "parse_mode": "HTML"}, timeout=10)
         except Exception: pass
     elif not os.path.exists(st_f):
         try: json.dump(d, open(st_f, "w", encoding="utf-8"), indent=2)
