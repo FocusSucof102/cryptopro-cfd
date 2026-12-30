@@ -1,3 +1,4 @@
+import pullback_ema_mod as pem
 import paper_ai_distiller_mod as paid
 import tradfi_scanner_mod as tsm
 import asset_catalog_mod as acm
@@ -790,10 +791,20 @@ def _scan_one_coin(args):
     f_vals = {"adx": adx_v[i] >= ADX_MIN, "vol": h1["v"][i] >= VOL_MULT * mean(h1["v"][i - 20:i]), "macro": (d1["c"][-1] > e200[-1]) == (td == 1)}
     missing = []
 
+    pb_setup = None
     if beyond_now and beyond_15m and ext_atr <= 0.45 and not missing: is_trig = True
     elif (not beyond_now and dist_atr <= 2.8) or (beyond_now and ext_atr <= 0.45): is_trig = False
     else:
-        if not beyond_now and dist_atr <= 3.5:
+        btc_d_pb, _ = get_live_btc_regime() if "get_live_btc_regime" in globals() else (0, "")
+        pb_setup = pem.detect_ema21_pullback(h1, h4, atr_val, btc_d_pb)
+        if pb_setup:
+            td = 1 if pb_setup["side"] == "LONG" else -1
+            level = float(pb_setup["entry"])
+            dist_atr = 0.15
+            dist_pct = abs(level - price) / price * 100.0 if price > 0 else 0.0
+            eta_str, mom = "TERAZ", pb_setup["tag"]
+            is_trig = True
+        elif not beyond_now and dist_atr <= 3.5:
             side_n = "LONG" if td == 1 else "SHORT"
             btc_dir_n, _ = get_live_btc_regime() if "get_live_btc_regime" in globals() else (0, "")
             if btc_dir_n != 0 and ((side_n == "LONG" and btc_dir_n == -1) or (side_n == "SHORT" and btc_dir_n == 1)):
@@ -911,7 +922,10 @@ def _scan_one_coin(args):
     if funnel_callback:
         funnel_callback("quant_ok")
 
-    win_prob = max(42, min(92, prob))
+    win_prob = max(42, min(92, prob + (6 if pb_setup else 0)))
+    blk_ai, blk_why = paid.is_blocked_by_paper_ai(sym, "LONG" if td == 1 else "SHORT", cur_h, get_live_btc_regime()[0] if "get_live_btc_regime" in globals() else 0)
+    if blk_ai:
+        _bump_funnel_stat("6_PAPER_AI_BLOCK"); return None
     calibration_regime = "TRENDING" if adx_val >= 22 else ("RANGING" if adx_val < 18 else "TRANSITIONAL")
     calibration_session = apm.get_session_badge()
     prob_tier = "🔥 WYSOKA (>=75%)" if win_prob >= 75 else ("✅ SOLIDNA (60-74%)" if win_prob >= 60 else "⚠️ RYZYKOWNA (<60%)")

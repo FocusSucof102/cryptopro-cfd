@@ -70,6 +70,14 @@ def run_auto_tuner(hist_file="cfd_live_history.json"):
                         samples.append(r)
             except Exception: pass
 
+    if os.path.exists("paper_trading_learning_log.txt"):
+        import re as _re
+        for _ln in open("paper_trading_learning_log.txt", encoding="utf-8", errors="ignore").read().splitlines()[-120:]:
+            if "SELL_CLOSE" in _ln:
+                _mp = _re.search(r"Prob=([0-9]+)%", _ln)
+                _mr = _re.search(r"\(([+-]?[0-9.]+)R\)", _ln)
+                if _mp and _mr:
+                    samples.append({"prob": int(_mp.group(1)), "res_r": float(_mr.group(1)), "status": "❌ SL" if float(_mr.group(1)) < 0 else "✅ TP", "closed_final": True, "data_type": "LIVE_FORWARD"})
     bronze_live = [r for r in samples if 45 <= int(r.get("prob", 0)) <= 51]
     silver_live = [r for r in samples if 52 <= int(r.get("prob", 0)) <= 59]
     gold_live = [r for r in samples if int(r.get("prob", 0)) >= 60]

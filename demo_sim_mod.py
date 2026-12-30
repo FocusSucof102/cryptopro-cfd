@@ -289,7 +289,7 @@ def _pick_pool_candidates(pool_syms, btc_d, limit=4, label="PULA"):
             pass
     if len(out) < limit:
         seen = {x["symbol"] for x in out}
-        for sym in pool_syms[:20]:
+        for sym in [x for x in pool_syms[:25] if x not in ("SOXSUSDT","SQQQUSDT","UVXYUSDT")]:
             if sym in seen:
                 continue
             try:
