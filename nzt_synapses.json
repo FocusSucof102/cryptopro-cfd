@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 407,
+  "iq_cycles": 436,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -461,6 +461,15 @@
       "blocked_by": "KNN",
       "ts": 1798669974.580624,
       "time_str": "30.12 23:32"
+    },
+    {
+      "sym": "ENAUSDT",
+      "side": "LONG",
+      "price": 0.12728,
+      "stop": 0.1235,
+      "blocked_by": "KNN",
+      "ts": 1798670340.8745532,
+      "time_str": "30.12 23:39"
     }
   ],
   "resolved_rejects": []
