@@ -3742,6 +3742,7 @@ def audit_token_contract(symbol_or_ticker):
 
 
 ==> crypto_pro.py <==
+import paper_ai_distiller_mod as paid
 import tradfi_scanner_mod as tsm
 import asset_catalog_mod as acm
 import shadow_audit_mod as sam
@@ -5516,7 +5517,7 @@ def audit_cfd_history_1m(hist_path=None):
         post_sl_reached_tp1 = False
 
         for i in range(len(kl1["c"])):
-            bar_t = int(kl1["t"].__getitem__(i) / 1000) if "t" in kl1 else t0 + i * (60 if tf_aud == "1m" else 300) if "t" in kl1 else t0 + i * (60 if tf_aud == "1m" else 300)
+            bar_t = int(kl1["t"].__getitem__(i) / 1000) if "t" in kl1 else t0 + i * (60 if tf_aud == "1m" else 300) if "t" in kl1 else t0 + i * (60 if tf_aud == "1m" else 300) if "t" in kl1 else t0 + i * (60 if tf_aud == "1m" else 300) if "t" in kl1 else t0 + i * (60 if tf_aud == "1m" else 300)
             if bar_t < t0: continue
             hi, lo = float(kl1["h"].__getitem__(i)), float(kl1["l"].__getitem__(i))
             if not activated:
@@ -20174,32 +20175,12 @@ def register_web_ui(app, cp_mod, apm, atm, cam, wpr):
     "PLATINUM",
     "GOLD"
   ],
-  "last_tune_ts": 1798519333.3181744,
+  "last_tune_ts": 1798562590.8290336,
   "notes": "[13.12 04:45] Wysoki odsetek SL (6/6) -> bufor SL 1.35x"
 }
 
 ==> qa_health_history.json <==
 [
-  {
-    "ts": "2026-11-28 17:21:16",
-    "status": "RESOLVED",
-    "error": "RuntimeError: Niepelne pule par API: TOP60=0, Wild=80, Micro=100"
-  },
-  {
-    "ts": "2026-11-28 17:21:20",
-    "status": "RESOLVED",
-    "error": "RuntimeError: Niepelne pule par API: TOP60=0, Wild=80, Micro=100"
-  },
-  {
-    "ts": "2026-12-01 01:00:58",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:200 | 675910MB | 9/9 ETAPOW OK | Pule: 47/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
-  },
-  {
-    "ts": "2026-12-01 16:47:51",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:200 | 675107MB | 9/9 ETAPOW OK | Pule: 47/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
-  },
   {
     "ts": "2026-12-01 18:15:38",
     "status": "PASS",
@@ -20684,13 +20665,33 @@ def register_web_ui(app, cp_mod, apm, atm, cam, wpr):
     "ts": "2026-12-17 13:52:49",
     "status": "PASS",
     "summary": "QA 5.0 PRO+ | Docs:312 | 665143MB | 9/9 ETAPOW OK | Pule: 100/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+  },
+  {
+    "ts": "2026-12-29 05:58:15",
+    "status": "UNRESOLVED",
+    "error": "RuntimeError: QA 5.0 Code-Smell Guard: Wykryto zduplikowany lancuch warunkowy w crypto_pro.py!"
+  },
+  {
+    "ts": "2026-12-29 05:58:32",
+    "status": "UNRESOLVED",
+    "error": "RuntimeError: QA 5.0 Code-Smell Guard: Wykryto zduplikowany lancuch warunkowy w crypto_pro.py!"
+  },
+  {
+    "ts": "2026-12-29 05:58:41",
+    "status": "UNRESOLVED",
+    "error": "RuntimeError: QA 5.0 Code-Smell Guard: Wykryto zduplikowany lancuch warunkowy w crypto_pro.py!"
+  },
+  {
+    "ts": "2026-12-29 05:58:50",
+    "status": "UNRESOLVED",
+    "error": "RuntimeError: QA 5.0 Code-Smell Guard: Wykryto zduplikowany lancuch warunkowy w crypto_pro.py!"
   }
 ]
 
 ==> last_scan_full_xray.json <==
 {
-  "ts": "2026-12-29 05:42:27",
-  "scanned_count": 33,
+  "ts": "2026-12-29 17:43:21",
+  "scanned_count": 35,
   "thresholds": {
     "NEAR_ATR": 1.8,
     "ADX_MIN": 20,
