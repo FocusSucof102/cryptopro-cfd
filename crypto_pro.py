@@ -2805,6 +2805,18 @@ def cfd_live_bg_loop():
             send_telegram('🛠️ <b>AUTO-HEALING WATCHDOG:</b>\n' + '\n'.join(healed))
         if crit:
             send_telegram('🚨 <b>WATCHDOG KRYTYCZNY:</b>\n' + '\n'.join(crit) + '\n<i>Przeslij caly_projekt.txt do AI!</i>')
+        # MUTUAL_WATCHDOG_GUARD: wzajemne podtrzymywanie zycia Watchdoga i Pulpitu :5050
+        try:
+            import socket
+            s50 = socket.socket(); s50.settimeout(0.2)
+            if s50.connect_ex(("127.0.0.1", 5050)) != 0:
+                subprocess.Popen(["tmux", "new-session", "-d", "-s", "cockpit", f"python3 {os.path.expanduser('~/command_center_5050.py')}"])
+            s50.close()
+            wd_out = subprocess.check_output(["pgrep", "-f", "watchdog_alert_bot.py"], text=True).strip()
+            if not wd_out:
+                subprocess.Popen(["tmux", "new-session", "-d", "-s", "watchdog", f"cd {os.path.expanduser('~/omnia')} && python3 watchdog_alert_bot.py"])
+        except Exception:
+            pass
         # GOLDEN_WINDOW_5M: skan co 5 min w najzyskowniejszym oknie 20:00-23:00 CET
         time.sleep(300 if 20 <= datetime.now().hour <= 23 else 900)
 
