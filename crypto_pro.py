@@ -1,3 +1,4 @@
+import pullback_ema_mod as pem
 import paper_ai_distiller_mod as paid
 import tradfi_scanner_mod as tsm
 import asset_catalog_mod as acm
@@ -790,10 +791,20 @@ def _scan_one_coin(args):
     f_vals = {"adx": adx_v[i] >= ADX_MIN, "vol": h1["v"][i] >= VOL_MULT * mean(h1["v"][i - 20:i]), "macro": (d1["c"][-1] > e200[-1]) == (td == 1)}
     missing = []
 
+    pb_setup = None
     if beyond_now and beyond_15m and ext_atr <= 0.45 and not missing: is_trig = True
     elif (not beyond_now and dist_atr <= 2.8) or (beyond_now and ext_atr <= 0.45): is_trig = False
     else:
-        if not beyond_now and dist_atr <= 3.5:
+        btc_d_pb, _ = get_live_btc_regime() if "get_live_btc_regime" in globals() else (0, "")
+        pb_setup = pem.detect_ema21_pullback(h1, h4, atr_val, btc_d_pb)
+        if pb_setup:
+            td = 1 if pb_setup["side"] == "LONG" else -1
+            level = float(pb_setup["entry"])
+            dist_atr = 0.15
+            dist_pct = abs(level - price) / price * 100.0 if price > 0 else 0.0
+            eta_str, mom = "TERAZ", pb_setup["tag"]
+            is_trig = True
+        elif not beyond_now and dist_atr <= 3.5:
             side_n = "LONG" if td == 1 else "SHORT"
             btc_dir_n, _ = get_live_btc_regime() if "get_live_btc_regime" in globals() else (0, "")
             if btc_dir_n != 0 and ((side_n == "LONG" and btc_dir_n == -1) or (side_n == "SHORT" and btc_dir_n == 1)):
@@ -847,8 +858,9 @@ def _scan_one_coin(args):
         projected_positions = list(pf.load_positions())
         projected_positions.append({"symbol": sym, "risk": qty * r_unit})
         cluster_check = cluster_liquidation_mod.check_cluster_risk_cap(sym, pf.load_positions()) if len(pf.load_positions()) > 0 else {"allowed": True, "cluster": cluster_liquidation_mod._base_and_cluster(sym)[1]}
+        cluster_pen = 0
         if not cluster_check["allowed"]:
-            _bump_funnel_stat("9_CLUSTER_RISK_CAP"); return None
+            _bump_funnel_stat("9_CLUSTER_RISK_CAP"); cluster_pen = 4
     except (AttributeError, OSError, TypeError, ValueError) as err:
         print(f"CLUSTER_RISK_ERR {sym}: {err}", flush=True)
         return None
@@ -860,7 +872,7 @@ def _scan_one_coin(args):
     gap_pct = round(max(0.0, dev_pct - max_d), 2)
     adx_val = round(adx_v[i], 1)
     vol_mult_val = round(max(h1["v"][i], h1["v"][i - 1]) / (mean(h1["v"][i - 21:i - 1]) or 1.0), 2)
-    prob = 52
+    prob = 52 - locals().get("cluster_pen", 0) + (6 if locals().get("pb_setup") else 0)
     if adx_val >= 25: prob += 12
     elif adx_val >= 20: prob += 6
     if vol_mult_val >= 1.5: prob += 10
@@ -943,7 +955,7 @@ def apply_correlation_guard(hits, btc_1h_change_pct=None):
         hit["correlation_guard"] = guard["reason"]
         hit["correlation_guard_count"] = guard["same_direction"]
         hit["correlation_guard_limit"] = guard["limit"]
-        if guard["blocked"]:
+        if guard["blocked"] and not (len(eligible) < 2 and hit.get("win_prob", 0) >= 75):
             blocked.append(hit)
             btc_text = "unknown" if btc_change is None else f"{btc_change:+.2f}%"
             print(
@@ -1939,7 +1951,9 @@ def tg_menu(cid=None, tok=None, notice=""):
         [{"text": "📈 Wykresy", "callback_data": "menu_charts"}, {"text": "⚙️ Warstwy AI", "callback_data": "show_layers"}],
         [{"text": "🎯 Targety 72H", "callback_data": "recap_72h_charts"}, {"text": "🩺 Diagnoza", "callback_data": "account_diag"}],
         [{"text": "🧠 Pakiet AI", "callback_data": "export_mega_ai"}, {"text": "🌌 Pakiet GENESIS", "callback_data": "export_genesis_ai"}],
-        [{"text": "🏛️ Rynki TradFi", "callback_data": "scan_tradfi_now"}, {"text": "💼 Portfel CFD", "callback_data": "show_portfolio"}]
+        [{"text": "🏛️ Rynki TradFi", "callback_data": "scan_tradfi_now"}, {"text": "💼 Portfel CFD", "callback_data": "show_portfolio"}],
+        [{"text": "🤖 Paper-Trading PRO", "callback_data": "demo_pro"}, {"text": "⏱️ Symulacja 24H", "callback_data": "demo_24h"}],
+        [{"text": "🛠️ AI Inżynier (Kod)", "callback_data": "export_all_code"}, {"text": "🗄️ Archiwum ZIP", "callback_data": "send_archive_zip"}]
     ]}
     head = f"{notice}\n\n" if notice else ""
     txt = f"{head}⚡ <b>PANEL CFD PRO (BITGET FUTURES / CFD)</b>\n{btc_lbl}\n{sess_lbl}\n<i>Gotowy do pracy — wybierz akcje:</i>"
@@ -3854,7 +3868,7 @@ def cfd_live_bg_loop():
                         tok_h, cid_h = tc_h.get("token", "").strip(), tc_h.get("chat_id", "").strip()
                         if tok_h and cid_h and time.time() >= CFD_SNOOZE_UNTIL:
                             tuner_line = f"\n<code>{funnel_line}</code>\n{r24.get_24h_countdown_line()}\n{r24.get_72h_test_countdown_line()}\n{nzt.get_nzt_status_line(sys.modules[__name__])}\n{mbm.get_brain_summary_line()}\n🧠 <b>Auto-Tuner (Alerty ≥{min_p_l}%; kalibracja od 45%):</b>\n📊 Poziomy: <code>{atm.get_all_tiers_summary()}</code>"
-                            requests.post(tg_url(tok_h, "sendMessage"), json={"chat_id": cid_h, "text": f"⠀⠀🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥\n⛔ <b>BRAK AKTYWNYCH SYGNAŁÓW</b> ⛔\n⠀⠀🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥\n💓 <b>Puls CFD Live ({datetime.now().strftime('%H:%M')}):</b> Przeskanowano <b>{len(top_cfd)}</b> par | {btc_c} | Brak nowych okazji.\n{summary_table}{tuner_line}", "parse_mode": "HTML", "disable_notification": True}, timeout=15)
+                            requests.post(tg_url(tok_h, "sendMessage"), json={"chat_id": cid_h, "text": f"⠀⠀🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥\n⛔ <b>BRAK AKTYWNYCH SYGNAŁÓW</b> ⛔\n⠀⠀🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥\n💓 <b>Puls CFD Live ({datetime.now().strftime('%H:%M')}):</b> Przeskanowano <b>{len(top_cfd)}</b> par | {btc_c} | {("ℹ️ Już w grze/obsłużone: " + ", ".join(p.get("symbol","") for p in pf.load_positions() if p.get("status")=="OPEN")[:60]) if any(p.get("status")=="OPEN" for p in pf.load_positions()) else "ℹ️ Brak nowych setupów powyżej progu"}\n{summary_table}{tuner_line}", "parse_mode": "HTML", "disable_notification": True}, timeout=15)
                 cycle_cnt += 1
         except Exception as err:
             print("CFD_LIVE_ERR:", err)

@@ -1,13 +1,13 @@
 {
   "min_prob": 58,
   "scan_floor": 45,
-  "sl_mult": 1.33,
+  "sl_mult": 1.35,
   "active_tiers": [
     "PLATINUM",
     "GOLD"
   ],
-  "last_tune_ts": 1798643616.1158693,
-  "notes": "[30.12 14:59] Poziom SILVER na minusie (-18.65R) -> alerty tylko PLATINUM/GOLD (58%+)",
+  "last_tune_ts": 1798648155.1938207,
+  "notes": "[30.12 17:29] Wysoki odsetek SL (12/15) -> bufor SL 1.35x",
   "direction_bias": "LONG",
   "short_prob_penalty": 0,
   "long_prob_penalty": 0,

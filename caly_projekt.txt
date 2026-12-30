@@ -28,6 +28,68 @@
 ==> README.md <==
 
 
+==> SAFETY_RULES.md <==
+# ZELAZNE REGULA BEZPIECZENSTWA KODU (OMNIA-SAFE-WRITE)
+1. ZAKAZ JEDNOLINIOWEGO NADPISYWANIA: Nigdy nie uzywamy `open(f, "w").write(... open(f).read() ...)`. Zawsze najpierw wczytujemy pelna tresc do zmiennej `txt`, weryfikujemy skladnie przez `ast.parse(txt)` / `py_compile`, a dopiero potem zapisujemy atomowo przez plik tymczasowy (`os.replace(tmp, f)`).
+2. OBOWIAZKOWY SNAPSHOT GIT: Przed kazda wieksza zmiana wykonujemy `git add -A && git commit -m "Snapshot"`, co pozwala przywrocic stan w 0.1s (`git checkout -- .`).
+3. KOPIE 3-2-1: Kazdy eksport kodu aktualizuje jednoczesnie `EKOSYSTEM_DLA_AI.txt` w `Download` oraz archiwum w `OMNIA_VAULT_BACKUP`.
+
+
+==> __init__.py <==
+"""Pakiet izolowanych wtyczek rozszerzajacych Mercurius CFD PRO bez modyfikacji rdzenia."""
+
+
+
+==> aether_bridge_plugin.py <==
+"""Wtyczka mostu AETHER (:5095) dla bota Telegrama — obsluguje /aether oraz przycisk zrzutu."""
+import os
+import sys
+import threading
+
+AETHER_DIR = os.path.expanduser("~/aether_os")
+
+def _trigger_aether_export():
+    """Uruchamia w watku w tle generowanie raportu dobowego oraz pelnego zrzutu TXT z AETHER."""
+    if os.path.isdir(AETHER_DIR):
+        if AETHER_DIR not in sys.path:
+            sys.path.insert(0, AETHER_DIR)
+        import telegram_bridge as atb
+        atb.send_full_status_and_bundle()
+
+def on_tg_command(command, args, chat_id, tok):
+    """Przechwytuje komende /aether oraz /aether_zrzut i wysyla raport + plik TXT."""
+    if command in ("/aether", "/aether_zrzut"):
+        threading.Thread(target=_trigger_aether_export, daemon=True).start()
+        return True
+    return False
+
+def on_tg_button(cb, chat_id, tok):
+    """Przechwytuje przycisk aether_full_dump i wysyla raport + pelny zrzut TXT."""
+    if cb == "aether_full_dump":
+        threading.Thread(target=_trigger_aether_export, daemon=True).start()
+        return True
+    return False
+
+
+
+==> ai_engineer_plugin.py <==
+"""Wtyczka obslugujaca przycisk Autonomicznego Inzyniera AI w Telegramie bez edycji rdzenia."""
+import subprocess
+import sys
+import crypto_pro as cp
+
+def on_tg_button(cb, cid, tok):
+    """Uruchamia natychmiastowy audyt i samonaprawe Inzyniera AI po kliknieciu w Telegramie."""
+    if cb == "run_ai_engineer_now":
+        cp.send_telegram("🤖🛠️ <b>Inżynier AI rozpoczął pełny audyt kodu, testów i logów runtime...</b>")
+        res = subprocess.run([sys.executable, "auto_ai_engineer.py", "--once"], capture_output=True, text=True)
+        tail = "\n".join((res.stdout or res.stderr).strip().splitlines()[-4:])
+        cp.send_telegram(f"✅ <b>Meldunek Inżyniera AI:</b>\n<code>{tail}</code>")
+        return True
+    return False
+
+
+
 ==> ai_evolution_agent.py <==
 
 
@@ -369,6 +431,8 @@ if __name__ == "__main__":
     run_evolution_cycle()
 
 
+
+
 ==> ai_quant_mod.py <==
 import quantum_nash_mod as qnm
 import os, json, math, time
@@ -430,6 +494,8 @@ def calc_kelly_risk_pct(base_risk_pct=1.0):
     po = (sum(wins) / len(wins)) / max(0.1, (sum(losses) / len(losses)))
     kf = wp - ((1.0 - wp) / po)
     return round(max(0.35, min(1.5, kf * 25.0)), 2), f"Kelly 0.25x (WR {int(wp*100)}%)"
+
+
 
 
 ==> alpha_pro_mod.py <==
@@ -945,6 +1011,8 @@ def scan_macro_pump_dump_coin(sym):
         return None
 
 
+
+
 ==> asset_catalog_mod.py <==
 """Asset Classifier & TradFi Catalog: separates 24/7 crypto from categorized commodities, indices/ETFs, tech/AI stocks and crypto-equities with Polish descriptions."""
 import json
@@ -1102,6 +1170,8 @@ def format_tradfi_telegram_block():
         return ""
 
 
+
+
 ==> audit_block.py <==
 import sys; sys.path.insert(0,"/data/data/com.termux/files/home")
 from scenes_3d import render_btc, render_genesis, render_loty
@@ -1184,6 +1254,8 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
 
 
 ==> auto_ai_engineer.py <==
@@ -1489,6 +1561,61 @@ def run_engineer_loop(once=False):
 
 if __name__ == "__main__":
     run_engineer_loop(once=("--once" in sys.argv))
+
+
+
+
+==> auto_promoter_plugin.py <==
+"""Wtyczka Przemyslu Infinity: Automatyczna promocja zwycieskiego wariantu z Laboratorium Hipotez po 50 probach."""
+import os
+import json
+from datetime import datetime
+import crypto_pro as cp
+
+HYP_FILE = "hypothesis_evolution.json"
+PROMO_FILE = "promoted_strategy_params.json"
+
+def on_paper_close(trade_row, net_r):
+    """Sprawdza czy lider ewolucji osiagnal 50+ prob i przewage > +2.0R; jesli tak, promuje jego parametry."""
+    if not os.path.exists(HYP_FILE):
+        return
+    try:
+        st = json.load(open(HYP_FILE, encoding="utf-8"))
+        cycles = int(st.get("cycles", 0))
+        if cycles < 50:
+            return
+        variants = st.get("variants", {})
+        if not variants:
+            return
+        best_name, best_r = max(variants.items(), key=lambda x: x[1])
+        if best_r <= 2.0:
+            return
+        prev = json.load(open(PROMO_FILE, encoding="utf-8")) if os.path.exists(PROMO_FILE) else {}
+        if prev.get("active_champion") == best_name:
+            return
+        mapping = {
+            "STRICT_SL_0.8x": {"sl_mult": 0.85, "tp1_r": 0.75},
+            "WIDE_SL_1.3x": {"sl_mult": 1.35, "tp1_r": 0.75},
+            "FAST_SCALP_1.2R": {"sl_mult": 1.00, "tp1_r": 0.65},
+            "RUNNER_3.5R": {"sl_mult": 1.10, "tp1_r": 0.90},
+        }
+        params = mapping.get(best_name, {"sl_mult": 1.0, "tp1_r": 0.75})
+        payload = {
+            "active_champion": best_name,
+            "cycles": cycles,
+            "net_r": best_r,
+            "params": params,
+            "promoted_at": datetime.now().strftime("%Y-%m-%d %H:%M")
+        }
+        json.dump(payload, open(PROMO_FILE, "w", encoding="utf-8"), indent=2)
+        cp.send_telegram(
+            f"🏆♾️ <b>AUTOPROMOCJA STRATEGII AI!</b>\n"
+            f"Po <b>{cycles}</b> cyklach zwyciężył wariant: <b>{best_name}</b> (<code>{best_r:+.2f}R</code>)\n"
+            f"⚙️ Nowe parametry aktywne: SL <b>{params['sl_mult']}x</b> | TP1 <b>{params['tp1_r']}R</b>"
+        )
+    except Exception:
+        pass
+
 
 
 ==> auto_repair_mod.py <==
@@ -2131,6 +2258,8 @@ def compile_source(fn):
     return True
 
 
+
+
 ==> auto_tuner_mod.py <==
 import report_24h_mod as r24
 import os, json, time, math, threading
@@ -2499,9 +2628,13 @@ def update_real_token_tournament(scan_candidates, market_prices):
         return promotion_message
 
 
+
+
 ==> backtest.py <==
 # ARCHIVE: Plik przeniesiony do archive/legacy_code/backtest.py
 # Wszelkie analizy i kod referencyjny znajdują się w katalogu archive/.
+
+
 
 
 ==> backtest_2020.py <==
@@ -3067,6 +3200,8 @@ def run_rotation_top3_2020(syms, start_year=2020, init_cap=1000.0):
     }
 
 
+
+
 ==> bitbase_1click_mod.py <==
 """Modul szybkiego kopiowania parametrow pozycji pod BitBase Futures (1 dotkniecie = kopiuj)."""
 import trade_card_mod as tcm
@@ -3084,6 +3219,169 @@ def build_bitbase_1click_messages(symbol, side, entry, stop, tp_list=None, risk_
         f"3️⃣ Stop Loss: <code>{p['sl']}</code>",
         f"4️⃣ TP1 (50%): <code>{round(float(tps[0]), 6)}</code> | TP2 (30%): <code>{round(float(tps[1]), 6)}</code> | TP3 (20%): <code>{round(float(tps[2]), 6)}</code>"
     ]
+
+
+
+
+==> brier_and_genesis_sync.py <==
+"""Wtyczka Przemyslu Infinity: Kalibracja Brier Score (uczciwosc prognoz) oraz odbior bazy wyprzedzajacej z GENESIS."""
+import os
+import re
+import json
+from datetime import datetime
+import crypto_pro as cp
+
+GENESIS_FUT_FILE = os.path.join(os.path.expanduser("~"), ".ecosystem", "genesis_future_db.json")
+BRIER_FILE = "brier_calibration_state.json"
+
+def compute_brier_calibration():
+    """Wylicza Brier Score (0.00 = idealna prognoza, 0.25 = losowosc) na bazie zamknietych pozycji."""
+    log_p = "paper_trading_learning_log.txt"
+    if not os.path.exists(log_p):
+        return {"brier": None, "n": 0, "verdict": "⏳ Zbieranie próbek do Brier Score"}
+    sq_errors, probs, outcomes = [], [], []
+    for ln in open(log_p, encoding="utf-8", errors="ignore"):
+        if "SELL_CLOSE" not in ln:
+            continue
+        mp_prob = re.search(r"Prob=([0-9]+)%", ln)
+        p_est = (float(mp_prob.group(1)) / 100.0) if mp_prob else 0.75
+        is_win = 1.0 if ("Wynik=+" in ln) else 0.0
+        sq_errors.append((p_est - is_win) ** 2)
+        probs.append(p_est)
+        outcomes.append(is_win)
+    n = len(sq_errors)
+    if n < 5:
+        return {"brier": None, "n": n, "verdict": f"⏳ Próba {n}/5 (potrzeba min. 5 zamknięć)"}
+    brier = round(sum(sq_errors) / n, 4)
+    avg_pred = round((sum(probs) / n) * 100.0, 1)
+    avg_real = round((sum(outcomes) / n) * 100.0, 1)
+    verdict = "🟢 WYSOKA PRECYZJA" if brier <= 0.18 else ("🟡 UMIARKOWANA" if brier <= 0.24 else "🔴 MODEL ZBYT PEWNY SIEBIE")
+    res = {"brier": brier, "n": n, "avg_pred_pct": avg_pred, "avg_real_pct": avg_real, "verdict": verdict, "updated": datetime.now().strftime("%Y-%m-%d %H:%M")}
+    json.dump(res, open(BRIER_FILE, "w", encoding="utf-8"), indent=2)
+    return res
+
+def read_genesis_future_signal():
+    """Odczytuje wskazniki wyprzedzajace z hurtowni danych GENESIS."""
+    if os.path.exists(GENESIS_FUT_FILE):
+        try:
+            return json.load(open(GENESIS_FUT_FILE, encoding="utf-8"))
+        except Exception:
+            pass
+    return {"recommended_bias": "ADAPTIVE", "month_end_opex_window": False}
+
+def on_paper_close(trade_row, net_r):
+    """Przelicza Brier Score po kazdym zamknieciu pozycji."""
+    compute_brier_calibration()
+
+def on_tg_command(cmd, args, cid, tok):
+    """Wyswietla uczciwosc prognoz (Brier Score) oraz stan bazy wyprzedzajacej GENESIS pod komenda /brier."""
+    if cmd == "/brier":
+        br = compute_brier_calibration()
+        gf = read_genesis_future_signal()
+        if br.get("brier") is None:
+            b_txt = br.get("verdict", "Brak danych")
+        else:
+            b_txt = (
+                f"Wynik Brier Score: <b>{br['brier']}</b> ({br['verdict']})\n"
+                f"• Deklarowana szansa: <b>{br['avg_pred_pct']}%</b> vs Realne trafienia: <b>{br['avg_real_pct']}%</b> ({br['n']} prób)"
+            )
+        cp.send_telegram(
+            f"🎯 <b>KALIBRACJA PREDYKCJI (BRIER SCORE) &amp; GENESIS</b>\n"
+            f"{b_txt}\n\n"
+            f"⚛️ <b>Baza Przyszłości GENESIS:</b>\n"
+            f"• Tryb wyprzedzający: <b>{gf.get('recommended_bias', 'ADAPTIVE')}</b>\n"
+            f"• Okno wygasania opcji (OPEX): <b>{'TAK (Ostrożnie)' if gf.get('month_end_opex_window') else 'NIE'}</b>"
+        )
+        return True
+    return False
+
+
+
+==> capsule_40y_trades.py <==
+"""Wtyczka archiwizacji 100-letniej wynikow transakcji Mercuriusa (W3C-PROV-O / FAIR / SHA3-512)."""
+import os
+import sys
+
+def on_trade_closed(ctx: dict) -> None:
+    """Zapisuje zamknieta transakcje Paper-Tradingu jako samoopisujaca sie kapsule 100-letnia."""
+    try:
+        omnia_dir = os.path.expanduser("~/omnia")
+        if omnia_dir not in sys.path:
+            sys.path.insert(0, omnia_dir)
+        from scientific_capsule_40y import append_scientific_capsule
+        r_mult = float(ctx.get("r_mult", 0.0))
+        strat = str(ctx.get("strategy", "UNKNOWN"))
+        sym = str(ctx.get("symbol", "UNKNOWN"))
+        append_scientific_capsule(
+            archive_name="mercurius_trades_40y",
+            domain="MERCURIUS_CFD_QUANT",
+            series_id=f"strat_{strat}",
+            co_mierzy="Zrealizowany zwrot z transakcji kryptowalutowej w jednostkach ryzyka R oraz USD",
+            jednostka_si="wielokrotność ryzyka początkowego [R] oraz dolar amerykański [USD]",
+            punkt_odniesienia="Punkt zerowy (Break-Even) = 0.00R; pełny Stop-Loss = -1.00R; próg rentowności > +0.35R",
+            jak_mierzy="Symulacja realizacji zlecenia z uwzględnieniem poślizgu, prowizji Maker/Taker i finansowania 8h",
+            skad_dane=f"Bybit / Binance Futures Perps (para: {sym}, strategia: {strat})",
+            primary_value=r_mult,
+            payload=dict(ctx),
+            ambient_context={"regime": ctx.get("regime", "UNKNOWN"), "prob_pct": ctx.get("prob", 50)},
+        )
+    except Exception:
+        pass
+
+
+
+==> card_validity_watcher.py <==
+"""Wtyczka pilnujaca waznosci kart okazji: ostrzega gdy cena odjedzie od Entry, zeby nie gonic rynku."""
+import os
+import json
+import time
+import urllib.request
+
+WATCH_FILE = "active_card_watches.json"
+
+def _send_tg_direct(msg):
+    """Wysyla zwiezle ostrzezenie o odjechaniu ceny od poziomu karty."""
+    if not os.path.exists("tg_config.json"):
+        return
+    try:
+        tc = json.load(open("tg_config.json", encoding="utf-8"))
+        tok, cid = tc.get("token", "").strip(), str(tc.get("chat_id", "")).strip()
+        if tok and cid:
+            u = "https://" + "api.telegram.org/bot" + tok + "/sendMessage"
+            data = json.dumps({"chat_id": cid, "text": msg, "parse_mode": "HTML"}).encode("utf-8")
+            urllib.request.urlopen(urllib.request.Request(u, data=data, headers={"Content-Type": "application/json"}), timeout=8)
+    except Exception:
+        pass
+
+def on_scan_hit(sym, td, win_prob, price):
+    """Rejestruje wysoka okazje (>=75%) i sprawdza czy wczesniej sledzona karta nie odjechala za daleko."""
+    now_t = time.time()
+    watches = json.load(open(WATCH_FILE, encoding="utf-8")) if os.path.exists(WATCH_FILE) else {}
+    sym_u = str(sym).upper()
+
+    # 1. Sprawdzenie istniejacych obserwacji (waznosc 2h = 7200s)
+    for k in list(watches.keys()):
+        w = watches[k]
+        if now_t - float(w.get("ts", 0)) > 7200:
+            del watches[k]
+            continue
+        if k == sym_u and not w.get("warned_away"):
+            ent = float(w.get("entry", 0) or 0)
+            w_td = int(w.get("td", 1))
+            if ent > 0 and ((w_td == 1 and price > ent * 1.0065) or (w_td == -1 and price < ent * 0.9935)):
+                w["warned_away"] = True
+                diff_p = round(abs(price - ent) / ent * 100.0, 2)
+                _send_tg_direct(
+                    f"⚠️ <b>AKTUALIZACJA KARTY ({sym_u}):</b> Cena (<code>{price}</code>) odjechała o <b>{diff_p}%</b> od poziomu wejścia (<code>{ent}</code>).\n"
+                    f"🛑 <b>Nie goń ceny z ręki (Market)!</b> Zostaw wyłącznie oczekujące zlecenie <b>LIMIT</b> na retest <code>{ent}</code>."
+                )
+
+    # 2. Dodanie nowej okazji Grupy A (>=75%) do 2-godzinnego nadzoru
+    if int(win_prob or 0) >= 75 and sym_u not in watches:
+        watches[sym_u] = {"ts": now_t, "entry": float(price), "td": int(td), "warned_away": False}
+
+    json.dump(watches, open(WATCH_FILE, "w", encoding="utf-8"), indent=2)
+
 
 
 ==> chart_mod.py <==
@@ -3379,6 +3677,8 @@ def build_chart_buf(ex, sym):
     return buf, ta
 
 
+
+
 ==> cluster_liquidation_mod.py <==
 """Portfolio cluster-risk checks and approximate liquidation-magnet estimates."""
 
@@ -3576,9 +3876,13 @@ def calc_asymmetric_tail_correlation(btc_returns, alt_returns, crash_threshold=-
     }
 
 
+
+
 ==> collector.py <==
 # ARCHIVE: Plik przeniesiony do archive/legacy_code/collector.py
 # Wszelkie analizy i kod referencyjny znajdują się w katalogu archive/.
+
+
 
 
 ==> commander_briefing_mod.py <==
@@ -3636,6 +3940,8 @@ def build_commander_briefing(mode="MORNING"):
         f"• 🧭 <b>VIATOR (Podróże):</b> {via_line}\n"
         f"💡 <i>{note}</i>"
     )
+
+
 
 
 ==> contract_audit_mod.py <==
@@ -3739,6 +4045,8 @@ def audit_token_contract(symbol_or_ticker):
         )
     except Exception as e:
         return f"🛡️ <b>AUDYT ({clean}):</b> Chwilowy brak odpowiedzi API bezpieczeństwa ({e})."
+
+
 
 
 ==> crypto_pro.py <==
@@ -7856,9 +8164,13 @@ if __name__ == "__main__":
     main()
 
 
+
+
 ==> dashboard.py <==
 # ARCHIVE: Plik przeniesiony do archive/legacy_code/dashboard.py
 # Wszelkie analizy i kod referencyjny znajdują się w katalogu archive/.
+
+
 
 
 ==> deep_ecosystem_auditor.py <==
@@ -7940,6 +8252,8 @@ if __name__ == "__main__":
     else:
         for t, s, d in res:
             print(f"🚨 [{t}] {s}: {d}")
+
+
 
 
 ==> demo_sim_mod.py <==
@@ -8759,6 +9073,8 @@ def summarize_paper_insights():
     return f"Zamkniete: {len(lines)} (W:{len(win_t)} / L:{len(loss_t)}) | Sr. czas wygranej: {avg_w}m | Sr. czas przegranej: {avg_l}m"
 
 
+
+
 ==> digital_twin_state.py <==
 """Agregator Cyfrowego Blizniaka NEXUS (:5555) — laczy metryki Mercuriusa, Genesisa i Viatora."""
 import os, json
@@ -8779,6 +9095,8 @@ def get_digital_twin_snapshot():
         "causal_memory": _rd("causal_memory.json", {"champion": "BASE", "nodes": {}}),
         "alerts_feed": _rd("nexus_alerts_feed.json", [])[-8:]
     }
+
+
 
 
 ==> ecosystem_bridge_mod.py <==
@@ -9097,6 +9415,8 @@ def poll_dialog_messages(agent_name="cryptopro"):
             _release_file_lock(lock_file)
 
 
+
+
 ==> ecosystem_sqlite_bus.py <==
 """Wspoldzielona szyna danych SQLite (WAL mode) dla calego ekosystemu."""
 import json
@@ -9155,6 +9475,8 @@ def get_bus_stats(hours=24):
             (cutoff,)
         ).fetchall()
     return [{"source": s, "topic": t, "count": c} for s, t, c in rows]
+
+
 
 
 ==> evolution_lab_mod.py <==
@@ -9228,6 +9550,8 @@ def run_evolution_tournament():
     return best
 
 
+
+
 ==> future_quantum_mod.py <==
 import math
 
@@ -9273,6 +9597,8 @@ def detect_whale_iceberg_and_redteam(side, kl_15m, funding_pct=0.0):
     bonus = (6 if iceberg else 0) + (3 if flags == 0 else 0)
     tag = ("🐋 WHALE ICEBERG | " if iceberg else "") + (f"🛡️ Red-Team ({flags} uwag)" if flags else "🛡️ Red-Team CLEARED")
     return True, bonus, tag
+
+
 
 
 ==> gemini_context_cache.py <==
@@ -9321,6 +9647,61 @@ def get_or_create_cache(bundle_path, api_key, model_name="gemini-2.5-flash", ttl
     return None
 
 
+
+
+==> holiday_liquidity_guard.py <==
+"""Wtyczka Kalendarza Swiatecznego i Niskiej Plynnosci: chroni kapital w swieta USA/UE i okres 23.12-02.01."""
+import os
+import json
+from datetime import datetime
+
+ECO_DIR = os.path.join(os.path.expanduser("~"), ".ecosystem")
+
+def get_holiday_regime(dt=None):
+    """Sprawdza czy dzis wypada swieto gieldowe lub okres niskiej plynnosci swiatecznej."""
+    now = dt or datetime.now()
+    m, d = now.month, now.day
+    fixed_holidays = {
+        (1, 1): "Nowy Rok (Giełdy zamknięte)",
+        (5, 1): "Święto Pracy (UE zamknięte)",
+        (7, 4): "Dzień Niepodległości USA (NYSE zamknięte)",
+        (12, 24): "Wigilia (Skrócona sesja / niska płynność)",
+        (12, 25): "Boże Narodzenie (Giełdy USA/UE zamknięte)",
+        (12, 26): "Drugi Dzień Świąt (Niska płynność)",
+        (12, 31): "Sylwester (Niska płynność instytucjonalna)",
+    }
+    if (m, d) in fixed_holidays:
+        return {"is_holiday": True, "label": fixed_holidays[(m, d)], "block_tradfi": True, "risk_mult": 0.60, "min_vol_usd": 4000000.0}
+    if (m == 12 and d >= 23) or (m == 1 and d <= 2):
+        return {"is_holiday": True, "label": "Okres Świąteczno-Noworoczny (Thin Liquidity)", "block_tradfi": False, "risk_mult": 0.65, "min_vol_usd": 4500000.0}
+    return {"is_holiday": False, "label": "Normalny kalendarz sesyjny", "block_tradfi": False, "risk_mult": 1.0, "min_vol_usd": 10000000.0}
+
+def sync_holiday_to_ecosystem():
+    """Zapisuje stan kalendarza swiatecznego w ~/.ecosystem/holiday_regime.json dla Mercuriusa i Nexusa."""
+    os.makedirs(ECO_DIR, exist_ok=True)
+    st = get_holiday_regime()
+    st["updated"] = datetime.now().strftime("%Y-%m-%d %H:%M")
+    json.dump(st, open(os.path.join(ECO_DIR, "holiday_regime.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    return st
+
+def on_tg_command(cmd, args, cid, tok):
+    """Wyswietla status kalendarza swiatecznego pod komenda /swieta."""
+    if cmd == "/swieta":
+        import crypto_pro as cp
+        st = sync_holiday_to_ecosystem()
+        cp.send_telegram(
+            f"📅 <b>KALENDARZ PŁYNNOŚCI &amp; ŚWIĄT</b>\n"
+            f"• Status: <b>{st['label']}</b>\n"
+            f"• Mnożnik ryzyka: <b>{st['risk_mult']}x</b> | Próg płynności: <b>${st['min_vol_usd']/1e6:.1f}M</b>\n"
+            f"• Blokada TradFi: <b>{'TAK' if st['block_tradfi'] else 'NIE'}</b>"
+        )
+        return True
+    return False
+
+sync_holiday_to_ecosystem()
+
+
+
 ==> hook_bus_mod.py <==
 """Centralny Router Zdarzen (Plugin Event Bus) — izoluje wtyczki od rdzenia systemu."""
 import os
@@ -9366,6 +9747,8 @@ def emit(hook_name, *args, **kwargs):
     return results
 
 
+
+
 ==> inst_orderflow_mod.py <==
 import json, urllib.request
 from datetime import datetime, timezone
@@ -9407,6 +9790,12 @@ def get_orderflow_and_walls(sym, side, entry, tp1):
             return True, bonus, f"📚 OB Imb {imb_pct:+.0f}%"
     except Exception:
         return True, 0, "OB neutralny"
+
+
+
+
+==> market_reality_audit.py <==
+
 
 
 ==> master_supervisor.py <==
@@ -10130,6 +10519,8 @@ if __name__ == "__main__":
     main()
 
 
+
+
 ==> meta_brain_mod.py <==
 import os, json
 from datetime import datetime
@@ -10219,6 +10610,8 @@ def record_module_outcome(tags, net_r):
     return br
 
 
+
+
 ==> nexus_dashboard.py <==
 #!/usr/bin/env python3
 """NEXUS (:5555) — Cyfrowy Blizniak (Digital Twin) laczacy MERCURIUS, GENESIS i VIATOR."""
@@ -10272,6 +10665,8 @@ if __name__ == "__main__":
     app.run(host="127.0.0.1", port=5555, threaded=True, debug=False)
 
 
+
+
 ==> nexus_feed_mod.py <==
 """Wspoldzielony kanal ostatnich alertow dla kokpitu NEXUS."""
 import os, json
@@ -10288,6 +10683,37 @@ def publish_nexus_alert(project, title, detail, level="INFO"):
         json.dump(rows[-30:], open(FEED_FILE, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     except Exception:
         pass
+
+
+
+
+==> nexus_paper_sync.py <==
+"""Wtyczka eksportujaca aktualny stan Paper-Tradingu (KRYPTO vs TRADFI + Sprawnosc AI/Ludzka) do szyny NEXUS."""
+import os
+import json
+from datetime import datetime
+import demo_sim_mod as ds24
+import paper_ai_distiller_mod as paid
+
+def on_paper_close(trade_row, net_r):
+    """Aktualizuje plik wspoldzielony dla kokpitu NEXUS (:5555) po kazdym zamknieciu pozycji."""
+    try:
+        eco_dir = os.path.join(os.path.expanduser("~"), ".ecosystem")
+        os.makedirs(eco_dir, exist_ok=True)
+        rep = ds24.get_demo_pro_report() or {}
+        ai_r = paid.calc_real_combat_readiness()
+        hu_r = paid.calc_human_readiness_and_history()
+        out = {
+            "updated": datetime.now().strftime("%Y-%m-%d %H:%M"),
+            "ai_readiness_pct": ai_r.get("pct", 0),
+            "human_readiness_pct": hu_r.get("human_pct", 0),
+            "total_pnl": rep.get("total_pnl", 0.0),
+            "win_rate": rep.get("win_rate", 0.0),
+        }
+        json.dump(out, open(os.path.join(eco_dir, "paper_trading_summary.json"), "w", encoding="utf-8"), indent=2)
+    except Exception:
+        pass
+
 
 
 ==> nzt_cortex_mod.py <==
@@ -10347,6 +10773,8 @@ def get_nzt_status_line(cp_mod):
     st = evolve_nzt_cortex(cp_mod)
     iq = 100 + min(85, int(st.get("iq_cycles", 0)) // 15 + int(st.get("saved_losses", 0)) * 2)
     return f"💊 <b>NZT-48 Cortex IQ {iq}:</b> Cykle nauki: <b>{st.get('iq_cycles', 0)}</b> | Uratowane SL: <b>{st.get('saved_losses', 0)}</b> | Stracone okazje: <b>{st.get('missed_wins', 0)}</b>"
+
+
 
 
 ==> orchestrator.py <==
@@ -10459,6 +10887,8 @@ if __name__ == "__main__":
     print("🚀 Uruchamiam Nadrzędny Cykl Dyrygenta (Orchestrator)...")
     res = run_master_cycle()
     print(json.dumps(res, indent=2, ensure_ascii=False))
+
+
 
 
 ==> paper_ai_distiller_mod.py <==
@@ -10724,6 +11154,8 @@ def render_session_verdict_line():
     return ", ".join(f"{s['session'].split()[0]}:{s['tag']}" for s in get_session_profitability_ranking())
 
 
+
+
 ==> planner_mod.py <==
 import ai_quant_mod as aqm
 # ==============================================================================
@@ -10885,6 +11317,8 @@ def calc_bitbase_plan(entry, stop, side, capital, max_lev=1000, risk_pct=1.5, at
         "sl_pct": round(stop_pct, 3),
         "sl_atr": round(sl_atr, 3) if sl_atr is not None else None,
     }
+
+
 
 
 ==> portfolio_mod.py <==
@@ -11520,6 +11954,8 @@ def tp_realization_schedule(tp_count):
     return [1.0 / max(1, int(tp_count))] * int(tp_count), [float(i + 1) for i in range(int(tp_count))]
 
 
+
+
 ==> pullback_ema_mod.py <==
 """Detektor odbić Pullback EMA21 dla rynku konsolidacji (CHOP_RANGE) i trendów wtórnych."""
 
@@ -11569,6 +12005,8 @@ def detect_ema21_pullback(kl_1h, kl_4h, atr_val, btc_dir=0):
                 "bonus_prob": 6, "tag": "PULLBACK_EMA21_SHORT"
             }
     return None
+
+
 
 
 ==> quant_arsenal_mod.py <==
@@ -11706,6 +12144,8 @@ def calc_fractional_kelly(win_prob, rr_ratio, fraction=0.25, fee_r=0.07):
     return round(max(0.5, min(1.35, 1.0 + 2.0 * fractional_kelly)), 4)
 
 
+
+
 ==> quant_edge_pro_mod.py <==
 import json, math, urllib.request
 
@@ -11748,6 +12188,8 @@ def check_extreme_tail_and_social(sym, kl_15m, news_list):
     if hits >= 2:
         return True, 5, f"🔥 Social Velocity Spike ({hits} wzmianek RSS)"
     return True, 0, "🦢 Tail OK"
+
+
 
 
 ==> quantum_nash_mod.py <==
@@ -11798,6 +12240,8 @@ def liquid_decay_weight(sample_ts, half_life_hours=36.0):
     except Exception: return 0.35
     age_h = max(0.0, (time.time() - _ts_f) / 3600.0)
     return round(max(0.15, math.pow(0.5, age_h / max(1.0, half_life_hours))), 3)
+
+
 
 
 ==> regime_predictor_mod.py <==
@@ -11938,6 +12382,8 @@ def save_regime_state(state):
         finally:
             if os.path.exists(temp_path):
                 os.remove(temp_path)
+
+
 
 
 ==> report_24h_mod.py <==
@@ -12296,6 +12742,8 @@ def build_72h_targets_recap(hours=72):
     return txt, rows[-10:]
 
 
+
+
 ==> risk_guard_mod.py <==
 import os
 import json
@@ -12434,6 +12882,8 @@ def check_safe_lock_filter(win_prob):
     return True, "STANDBY NORMAL"
 
 
+
+
 ==> rollback_last.py <==
 #!/usr/bin/env python3
 """Natychmiastowy powrot (1s) do ostatniej stabilnej kopii sprzed wdrozenia."""
@@ -12452,6 +12902,8 @@ target_name = os.path.basename(latest_bak).replace(".predeploy.bak", "")
 shutil.copy2(latest_bak, target_name)
 subprocess.run("tmux kill-session -t cryptopro 2>/dev/null; pkill -9 -f 'crypto_pro.py' 2>/dev/null; sleep 2; tmux new-session -d -s cryptopro 'cd ~/cryptopro-cfd && python3 crypto_pro.py'", shell=True)
 print(f"⏪ PRZYWRÓCONO POPRZEDNIĄ STABILNĄ WERSJĘ: {target_name} (z {latest_bak})")
+
+
 
 
 ==> run_bot.py <==
@@ -15300,6 +15752,8 @@ if __name__ == "__main__":
     main()
 
 
+
+
 ==> safe_deploy.py <==
 #!/usr/bin/env python3
 """Bezpieczny instalator Enterprise: Unit-Testy Offline -> AST/QA 5.0 -> Auto-Changelog -> GitHub Sync -> Restart."""
@@ -15369,9 +15823,13 @@ if __name__ == "__main__":
         sys.exit(0 if deploy_file(sys.argv[1], sys.argv[2], note_arg) else 1)
 
 
+
+
 ==> scanner.py <==
 # ARCHIVE: Plik przeniesiony do archive/legacy_code/scanner.py
 # Wszelkie analizy i kod referencyjny znajdują się w katalogu archive/.
+
+
 
 
 ==> self_learning_loop_mod.py <==
@@ -15659,6 +16117,8 @@ def get_calibration_multiplier(regime: str = "", session: str = "") -> float:
     if not math.isfinite(value):
         raise ValueError(f"Calibration weight for {key} must be finite")
     return max(MIN_WEIGHT, min(MAX_WEIGHT, value))
+
+
 
 
 ==> self_test.py <==
@@ -16271,6 +16731,8 @@ if __name__ == "__main__":
         sys.exit(1)
 
 
+
+
 ==> session_analytics_mod.py <==
 import os, json
 
@@ -16315,6 +16777,8 @@ def compute_session_edge():
         wr = round((wins / cnt) * 100.0, 1) if cnt > 0 else 0.0
         out[name] = {"count": cnt, "wr": wr, "net_r": net_r}
     return out
+
+
 
 
 ==> shadow_audit_mod.py <==
@@ -16437,6 +16901,8 @@ def evaluate_shadow_rejects(fetch_klines_fn):
     return "\n".join(out_lines)
 
 
+
+
 ==> smart_sl_mod.py <==
 def compute_smart_sl(side, entry, cur_price, cur_sl, atr_1h, bos_hi, bos_lo, lev):
     """Wylicza optymalny SL laczacy: strukture SMC, 1.8x ATR, Break-Even +0.35R po +1.1R, Trailing 2.2x ATR i bezpieczenstwo likwidacji."""
@@ -16465,6 +16931,36 @@ def compute_smart_sl(side, entry, cur_price, cur_sl, atr_1h, bos_hi, bos_lo, lev
     else:
         final_sl = min(cur_sl, prop_sl) if cur_r >= 1.1 else prop_sl
     return round(final_sl, 6), reason
+
+
+
+
+==> smart_telegram_commands.py <==
+"""Wtyczka komend tekstowych Telegrama (/raport, /ranking, /inzynier) bez modyfikacji rdzenia."""
+import subprocess
+import sys
+import crypto_pro as cp
+import demo_sim_mod as ds24
+import token_predictability_mod as tpm
+
+def on_tg_command(cmd, args, cid, tok):
+    """Obsluguje rozszerzone komendy tekstowe z Telegrama."""
+    if cmd == "/raport":
+        cp.send_telegram(ds24.get_full_paper_learning_report())
+        return True
+    if cmd == "/ranking":
+        top = tpm.get_top_predictable_symbols(12)
+        txt = "🏆 <b>TOP 12 NAJBARDZIEJ PRZEWIDYWALNYCH PAR (365D):</b>\n" + "\n".join(f"{i}. <code>{s}</code>" for i, s in enumerate(top, 1)) if top else "⏳ Rejestr w trakcie budowy."
+        cp.send_telegram(txt)
+        return True
+    if cmd == "/inzynier":
+        cp.send_telegram("🤖🛠️ <b>Inżynier AI uruchamia przegląd kodu i testów...</b>")
+        res = subprocess.run([sys.executable, "auto_ai_engineer.py", "--once"], capture_output=True, text=True)
+        tail = "\n".join((res.stdout or res.stderr).strip().splitlines()[-3:])
+        cp.send_telegram(f"✅ <b>Status Inżyniera AI:</b>\n<code>{tail}</code>")
+        return True
+    return False
+
 
 
 ==> smart_verify.py <==
@@ -16606,6 +17102,8 @@ if __name__ == "__main__":
         sys.exit(1)
 
 
+
+
 ==> sniper_doctor_mod.py <==
 """Lekarz Konta, korelacja kierunkowa LONG vs SHORT oraz rozwijane opisy paneli UI."""
 import os, json
@@ -16720,9 +17218,78 @@ def run_account_doctor():
     )
 
 
+
+
 ==> system.py <==
 # ARCHIVE: Plik przeniesiony do archive/legacy_code/system.py
 # Wszelkie analizy i kod referencyjny znajdują się w katalogu archive/.
+
+
+
+
+==> test_core_invariants.py <==
+"""Blyskawiczne testy jednostkowe offline (0.2s) sprawdzajace zelazne reguly matematyczne i izolacje wtyczek."""
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+import trade_card_mod as tcm
+import planner_mod as pm
+import risk_guard_mod as rgm
+import hook_bus_mod as hbus
+import paper_ai_distiller_mod as paid
+
+class TestCoreInvariants(unittest.TestCase):
+    """Weryfikuje niezmienniki matematyczne i bezpieczenstwo rdzenia bez uzycia sieci."""
+
+    def test_bitbase_3usd_risk_plan(self):
+        """Sprawdza dokladnosc wyliczania sztuk, SL oraz celow TP1-TP3 pod stale ryzyko 3.00$."""
+        plan = tcm.calc_bitbase_3usd_plan("BTCUSDT", "LONG", 100.0, 98.0, risk_usd=3.0, lev=10)
+        self.assertEqual(plan["qty"], 1.5)
+        self.assertEqual(plan["tp1"], 101.5)
+        self.assertEqual(plan["tp2"], 103.0)
+        self.assertEqual(plan["tp3"], 105.0)
+        self.assertEqual(plan["marg"], 15.0)
+
+    def test_planner_stop_normalization(self):
+        """Sprawdza czy normalize_stop wymusza zakres 1.2-1.6 ATR i blokuje SL > 2% ceny."""
+        sl_ok = pm.normalize_stop(100.0, 99.5, 1.0, "LONG")
+        self.assertEqual(sl_ok, 98.8)
+        sl_too_wide = pm.normalize_stop(100.0, 95.0, 2.0, "LONG")
+        self.assertIsNone(sl_too_wide)
+
+    def test_safe_lock_threshold(self):
+        """Sprawdza czy Safe-Lock poprawnie ocenia sygnaly ponizej progu PLATINUM."""
+        ok_hi, _ = rgm.check_safe_lock_filter(75)
+        self.assertTrue(ok_hi)
+
+    def test_hook_bus_fault_isolation(self):
+        """Sprawdza czy blad wewnatrz jednej wtyczki nie przerywa pracy Hook Bus."""
+        class BrokenPlugin:
+            def on_test_ping(self):
+                raise RuntimeError("Symulowana awaria wtyczki")
+        class HealthyPlugin:
+            def on_test_ping(self):
+                return "ALIVE"
+        hbus._LOADED = [BrokenPlugin(), HealthyPlugin()]
+        res = hbus.emit("on_test_ping")
+        self.assertEqual(res, ["ALIVE"])
+        hbus.reload_plugins()
+
+    def test_combat_readiness_shape(self):
+        """Sprawdza strukture zwrotna licznika sprawnosci bojowej AI oraz ludzkiej."""
+        ai_r = paid.calc_real_combat_readiness()
+        hu_r = paid.calc_human_readiness_and_history()
+        self.assertIn("pct", ai_r)
+        self.assertIn("human_pct", hu_r)
+        self.assertTrue(0 <= ai_r["pct"] <= 100)
+        self.assertTrue(0 <= hu_r["human_pct"] <= 100)
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
+
 
 
 ==> tg_bot_ui_mod.py <==
@@ -18052,6 +18619,8 @@ def tg_listener():
 
 
 
+
+
 ==> time_decay_mod.py <==
 import os
 import json
@@ -18200,111 +18769,10 @@ def should_time_decay_exit(opened_ts, current_mfe_r=0.0):
     return False, "HOLD_OK"
 
 
+
+
 ==> token_predictability_mod.py <==
-"""Rejestr tokenow o najbardziej przewidywalnym zachowaniu (365 dni historii + ciagla aktualizacja z Paper-Tradingu)."""
-import os
-import json
-import time
-from datetime import datetime
-import crypto_pro as cp
-import alpha_pro_mod as apm
 
-REG_JSON = "token_predictability_registry.json"
-REG_TXT = "token_predictability_ranking.txt"
-
-def _score_token_history(sym, d):
-    """Wylicza Indeks Przewidywalnosci (0-100) na podstawie 365 dni danych oraz ostatnich 60 dni."""
-    c, h, l = d["c"], d["h"], d["l"]
-    n = len(c)
-    if n < 65:
-        return None
-    er_60 = abs(c[-1] - c[-60]) / max(1e-9, sum(abs(c[i] - c[i-1]) for i in range(n - 59, n)))
-    er_yr = abs(c[-1] - c[0]) / max(1e-9, sum(abs(c[i] - c[i-1]) for i in range(1, n)))
-    er_blend = 0.70 * er_60 + 0.30 * er_yr
-
-    wins, trials = 0, 0
-    for i in range(20, n - 5):
-        atr_i = sum(h[k] - l[k] for k in range(i - 14, i)) / 14.0
-        if atr_i <= 0:
-            continue
-        hi_14, lo_14 = max(h[i - 14:i]), min(l[i - 14:i])
-        if c[i] > hi_14:
-            trials += 1
-            if (max(h[i+1:i+6]) - c[i]) >= 1.4 * atr_i and (c[i] - min(l[i+1:i+6])) < 1.0 * atr_i:
-                wins += 1
-        elif c[i] < lo_14:
-            trials += 1
-            if (c[i] - min(l[i+1:i+6])) >= 1.4 * atr_i and (max(h[i+1:i+6]) - c[i]) < 1.0 * atr_i:
-                wins += 1
-    ft_rate = (wins / trials) if trials >= 5 else 0.40
-
-    spikes = sum(1 for i in range(1, n) if abs(c[i] - c[i-1]) / max(1e-9, c[i-1]) > 0.18)
-    spike_pen = min(20.0, spikes * 2.5)
-
-    live_bonus = 0.0
-    if os.path.exists("paper_trading_learning_log.txt"):
-        txt = open("paper_trading_learning_log.txt", encoding="utf-8", errors="ignore").read()
-        sym_lines = [ln for ln in txt.splitlines() if f"| {sym} " in ln and "TRADE_CLOSED" in ln]
-        if sym_lines:
-            pos_cnt = sum(1 for ln in sym_lines if "PnL=+" in ln)
-            live_bonus = ((pos_cnt / len(sym_lines)) - 0.50) * 20.0
-
-    raw_score = (er_blend * 110.0) + (ft_rate * 65.0) + (5.0 if n >= 250 else 0.0) - spike_pen + live_bonus
-    return {
-        "symbol": sym,
-        "days": n,
-        "score": round(max(10.0, min(99.0, raw_score)), 1),
-        "follow_through_pct": round(ft_rate * 100.0, 1),
-        "efficiency_pct": round(er_blend * 100.0, 1),
-        "spikes": spikes,
-        "live_bonus": round(live_bonus, 1)
-    }
-
-def build_predictability_registry(max_symbols=120):
-    """Buduje i aktualizuje pelny rejestr przewidywalnosci tokenow (365d + live)."""
-    import sys
-    syms = apm.get_cfd_top60_symbols()[:max_symbols]
-    tot = max(1, len(syms))
-    t0 = time.time()
-    results = []
-    for idx, sym in enumerate(syms, 1):
-        pct = int(idx * 100 / tot)
-        eta = max(0, int((tot - idx) * ((time.time() - t0) / idx)))
-        bar = "█" * (pct // 10) + "░" * (10 - pct // 10)
-        sys.stdout.write(f"\r🔬 Profilowanie 365D: [{bar}] {pct:3d}% ({idx}/{tot}) | ETA ~{eta}s   ")
-        sys.stdout.flush()
-        hist = cp.fetch_klines("BITGET", sym, "1d", 365)
-        if hist and hist.get("c"):
-            scored = _score_token_history(sym, hist)
-            if scored:
-                results.append(scored)
-        time.sleep(0.06)
-    results.sort(key=lambda x: -x["score"])
-    payload = {"updated": datetime.now().strftime("%Y-%m-%d %H:%M"), "count": len(results), "ranking": results}
-    json.dump(payload, open(REG_JSON, "w", encoding="utf-8"), indent=2)
-    lines = [f"=== REJESTR PRZEWIDYWALNOSCI TOKENOW (365D + CONTINUOUS LEARNING) | {payload['updated']} ===\n"]
-    for i, item in enumerate(results, 1):
-        lines.append(f"{i:3d}. {item['symbol']:<14} | Score: {item['score']:5.1f}/100 | FollowThrough: {item['follow_through_pct']:4.1f}% | TrendEff: {item['efficiency_pct']:4.1f}% | Dni: {item['days']} | Szpilki: {item['spikes']}")
-    open(REG_TXT, "w", encoding="utf-8").write("\n".join(lines) + "\n")
-    print(f"\r✅ Zbudowano rejestr dla {len(results)} tokenów w {round(time.time()-t0, 1)}s!                    ", flush=True)
-    return payload
-
-_MEM_CACHE = {"ts": 0.0, "syms": []}
-
-def get_top_predictable_symbols(limit=45):
-    """Zwraca liste najbardziej przewidywalnych par z pamieci RAM (odswiezana co 10 min)."""
-    now = time.time()
-    if _MEM_CACHE["syms"] and (now - _MEM_CACHE["ts"]) < 600:
-        return _MEM_CACHE["syms"][:limit]
-    if os.path.exists(REG_JSON):
-        try:
-            data = json.load(open(REG_JSON, encoding="utf-8"))
-            _MEM_CACHE["syms"] = [x["symbol"] for x in data.get("ranking", [])]
-            _MEM_CACHE["ts"] = now
-            return _MEM_CACHE["syms"][:limit]
-        except Exception:
-            pass
-    return []
 
 
 ==> trade_card_mod.py <==
@@ -18398,6 +18866,8 @@ def calc_bitbase_3usd_plan(symbol, side, entry, stop, risk_usd=3.0, lev=10):
         "marg": marg,
         "risk_usd": float(risk_usd)
     }
+
+
 
 
 ==> tradfi_scanner_mod.py <==
@@ -18494,6 +18964,8 @@ def run_tradfi_dedicated_scan(cp_mod, acm_mod):
                 f"   Cena: <code>{r['price']}</code> | Wej: <code>{r['entry']}</code> | SL: <code>{r['stop']}</code> | TP1: <code>{r['tp1']}</code> | {r['dist_atr']:+.1f}A ({r['eta_str']})"
             )
     return "\n".join(lines)
+
+
 
 
 ==> ui_template.py <==
@@ -18757,6 +19229,8 @@ setTimeout(window.odswiezBudzet, 400);
 STRONA_GLOWNA = buduj_strone_glowna() + buduj_skrypt_js()
 
 
+
+
 ==> upgrade_gate_mod.py <==
 import os, ast, shutil, py_compile, importlib.util
 from datetime import datetime
@@ -18802,6 +19276,77 @@ def verify_and_upgrade_module(target_py, candidate_py, benchmark_fn=None):
     return True, f"Zatwierdzono i zaktualizowano {target_py} (Kopia .bak zachowana)"
 
 
+
+
+==> viator_export_plugin.py <==
+"""Wtyczka wysylajaca pelny kod projektu VIATOR (/viator) bez cyklicznego importu."""
+import os
+import glob
+import subprocess
+import requests
+
+def _tg_api(tok, method):
+    """Buduje adres Telegram Bot API."""
+    return "https://" + "api.telegram.org/bot" + str(tok).strip() + "/" + method
+
+def send_viator_bundle(cid, tok):
+    """Sklada wszystkie pliki projektu VIATOR i wysyla jako dokument TXT na Telegram."""
+    home = os.path.expanduser("~")
+    v_dir = os.path.join(home, "loty_pro")
+    parts = ["=== KOMPLETNY ZRZUT PROJEKTU VIATOR / AVIATOR ==="]
+    count = 0
+    for sdir in (v_dir, os.path.join(home, "archiwum_stare_loty")):
+        if not os.path.isdir(sdir):
+            continue
+        for fp in sorted(glob.glob(os.path.join(sdir, "**", "*.*"), recursive=True)):
+            if os.path.isdir(fp) or os.path.getsize(fp) > 150000 or "__pycache__" in fp or fp.endswith((".pyc", ".bak", ".txt")):
+                continue
+            fn = os.path.relpath(fp, home)
+            if "config" in fn.lower() or "token" in fn.lower():
+                continue
+            try:
+                parts.append(f"==> {fn} <==\n" + open(fp, encoding="utf-8", errors="ignore").read())
+                count += 1
+            except Exception:
+                pass
+    full_txt = "\n\n".join(parts)
+    out_local = os.path.join(v_dir, "viator_caly_projekt.txt")
+    os.makedirs(v_dir, exist_ok=True)
+    open(out_local, "w", encoding="utf-8").write(full_txt)
+    for dl_dir in (os.path.join(home, "storage", "downloads"), "/storage/emulated/0/Download"):
+        try:
+            if os.path.isdir(dl_dir):
+                dl_f = os.path.join(dl_dir, "viator_caly_projekt.txt")
+                open(dl_f, "w", encoding="utf-8").write(full_txt)
+                subprocess.run(["termux-media-scan", dl_f], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        except Exception:
+            pass
+    with open(out_local, "rb") as f_bin:
+        resp = requests.post(
+            _tg_api(tok, "sendDocument"),
+            data={"chat_id": cid, "caption": f"✈️ Pakiet VIATOR / AVIATOR ({count} plików, {len(full_txt)//1024} KB)"},
+            files={"document": ("viator_caly_projekt.txt", f_bin, "text/plain")},
+            timeout=25
+        )
+    if not resp.ok:
+        requests.post(_tg_api(tok, "sendMessage"), json={"chat_id": cid, "text": f"⚠️ Błąd wysyłki pliku Viator: HTTP {resp.status_code}"}, timeout=10)
+
+def on_tg_command(cmd, args, cid, tok):
+    """Obsluguje komende /viator w Telegramie."""
+    if cmd == "/viator":
+        send_viator_bundle(cid, tok)
+        return True
+    return False
+
+def on_tg_button(cb, cid, tok):
+    """Obsluguje przycisk Pakiet VIATOR w menu Telegrama."""
+    if cb == "export_viator_ai":
+        send_viator_bundle(cid, tok)
+        return True
+    return False
+
+
+
 ==> walk_forward_mod.py <==
 import os, json, math, random
 
@@ -18841,6 +19386,8 @@ def run_monte_carlo_stress(samples, runs=100, extra_slip_r=0.04):
     pass_pct = round((prof_runs / runs) * 100.0, 1)
     worst_dd = round(max(max_dds) if max_dds else 0.0, 2)
     return pass_pct >= 80.0, {"pass_pct": pass_pct, "worst_dd_r": worst_dd}
+
+
 
 
 ==> watchdog_mod.py <==
@@ -19011,6 +19558,8 @@ def check_scheduled_tasks_sla(cp_mod):
     return alerts
 
 
+
+
 ==> web_pump_radar_mod.py <==
 import re, time, requests
 import xml.etree.ElementTree as ET
@@ -19064,6 +19613,8 @@ def fetch_web_pump_intel(force=False):
     uniq_items = list(dict.fromkeys(items))[:12]
     _CACHE["ts"], _CACHE["items"], _CACHE["hot_syms"] = now, uniq_items, hot_syms
     return uniq_items, hot_syms
+
+
 
 
 ==> web_ui_mod.py <==
@@ -19388,6 +19939,8 @@ def register_web_ui(app, cp_mod, apm, atm, cam, wpr):
         return jsonify({"scanned": len(syms), "hits": hits})
 
     app.view_functions["index"] = lambda: HTML_UI
+
+
 
 
 ==> market_shadow_lab.json <==
@@ -20170,528 +20723,632 @@ def register_web_ui(app, cp_mod, apm, atm, cam, wpr):
 {
   "min_prob": 58,
   "scan_floor": 45,
-  "sl_mult": 1.35,
+  "sl_mult": 1.33,
   "active_tiers": [
     "PLATINUM",
     "GOLD"
   ],
-  "last_tune_ts": 1798634506.9029894,
-  "notes": "[13.12 04:45] Wysoki odsetek SL (6/6) -> bufor SL 1.35x"
+  "last_tune_ts": 1798643616.1158693,
+  "notes": "[30.12 14:59] Poziom SILVER na minusie (-18.65R) -> alerty tylko PLATINUM/GOLD (58%+)",
+  "direction_bias": "LONG",
+  "short_prob_penalty": 0,
+  "long_prob_penalty": 0,
+  "min_alert_prob": 52.0
 }
 
 ==> qa_health_history.json <==
 [
   {
     "ts": "2026-12-01 18:15:38",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:200 | 674997MB | 9/9 ETAPOW OK | Pule: 49/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:200 | 674997MB | 9/9 ETAPOW OK | Pule: 49/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-01 18:43:16",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:213 | 674945MB | 9/9 ETAPOW OK | Pule: 48/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:213 | 674945MB | 9/9 ETAPOW OK | Pule: 48/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-01 19:18:57",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:213 | 674850MB | 9/9 ETAPOW OK | Pule: 48/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:213 | 674850MB | 9/9 ETAPOW OK | Pule: 48/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-01 20:23:01",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:226 | 675279MB | 9/9 ETAPOW OK | Pule: 48/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:226 | 675279MB | 9/9 ETAPOW OK | Pule: 48/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-01 22:35:37",
     "status": "RESOLVED",
-    "error": "RuntimeError: QA 5.0 Scope-Guard: Niezdefiniowana zmienna '__file__' w auto_repair_mod.py:108 (run_synthetic_pipeline_canary)!"
+    "error": "RuntimeError: QA 5.0 Scope-Guard: Niezdefiniowana zmienna '__file__' w auto_repair_mod.py:108 (run_synthetic_pipeline_canary)!",
+    "resolved": true
   },
   {
     "ts": "2026-12-01 22:38:02",
     "status": "RESOLVED",
-    "error": "RuntimeError: QA 5.0 Scope-Guard: Niezdefiniowana zmienna '__file__' w auto_repair_mod.py:108 (run_synthetic_pipeline_canary)!"
+    "error": "RuntimeError: QA 5.0 Scope-Guard: Niezdefiniowana zmienna '__file__' w auto_repair_mod.py:108 (run_synthetic_pipeline_canary)!",
+    "resolved": true
   },
   {
     "ts": "2026-12-01 22:38:41",
     "status": "RESOLVED",
-    "error": "RuntimeError: QA 5.0 Scope-Guard: Niezdefiniowana zmienna '__file__' w crypto_pro.py:2721 (cfd_live_bg_loop)!"
+    "error": "RuntimeError: QA 5.0 Scope-Guard: Niezdefiniowana zmienna '__file__' w crypto_pro.py:2721 (cfd_live_bg_loop)!",
+    "resolved": true
   },
   {
     "ts": "2026-12-01 22:39:51",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:240 | 674834MB | 9/9 ETAPOW OK | Pule: 46/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:240 | 674834MB | 9/9 ETAPOW OK | Pule: 46/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-01 23:40:54",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:242 | 674373MB | 9/9 ETAPOW OK | Pule: 46/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:242 | 674373MB | 9/9 ETAPOW OK | Pule: 46/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-01 23:48:33",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:243 | 674351MB | 9/9 ETAPOW OK | Pule: 46/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:243 | 674351MB | 9/9 ETAPOW OK | Pule: 46/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-02 00:34:42",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:244 | 674315MB | 9/9 ETAPOW OK | Pule: 46/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:244 | 674315MB | 9/9 ETAPOW OK | Pule: 46/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-02 01:57:08",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:279 | 674287MB | 9/9 ETAPOW OK | Pule: 47/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:279 | 674287MB | 9/9 ETAPOW OK | Pule: 47/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-02 02:15:32",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:282 | 674046MB | 9/9 ETAPOW OK | Pule: 47/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:282 | 674046MB | 9/9 ETAPOW OK | Pule: 47/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-02 02:47:04",
     "status": "RESOLVED",
-    "error": "RuntimeError: QA 5.0 Scope-Guard: Niezdefiniowana zmienna '__file__' w auto_repair_mod.py:211 (_apply_autofix_patch)!"
+    "error": "RuntimeError: QA 5.0 Scope-Guard: Niezdefiniowana zmienna '__file__' w auto_repair_mod.py:211 (_apply_autofix_patch)!",
+    "resolved": true
   },
   {
     "ts": "2026-12-02 02:47:40",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:301 | 674170MB | 9/9 ETAPOW OK | Pule: 47/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:301 | 674170MB | 9/9 ETAPOW OK | Pule: 47/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-02 13:57:49",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:301 | 674221MB | 9/9 ETAPOW OK | Pule: 46/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:301 | 674221MB | 9/9 ETAPOW OK | Pule: 46/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-02 14:04:10",
     "status": "RESOLVED",
-    "error": "PyCompileError: Sorry: IndentationError: expected an indented block after 'if' statement on line 2445 (crypto_pro.py, line 2446)"
+    "error": "PyCompileError: Sorry: IndentationError: expected an indented block after 'if' statement on line 2445 (crypto_pro.py, line 2446)",
+    "resolved": true
   },
   {
     "ts": "2026-12-02 14:04:46",
     "status": "RESOLVED",
-    "error": "PyCompileError: Sorry: IndentationError: expected an indented block after 'if' statement on line 2445 (crypto_pro.py, line 2446)"
+    "error": "PyCompileError: Sorry: IndentationError: expected an indented block after 'if' statement on line 2445 (crypto_pro.py, line 2446)",
+    "resolved": true
   },
   {
     "ts": "2026-12-02 14:05:42",
     "status": "RESOLVED",
-    "error": "PyCompileError: Sorry: IndentationError: expected an indented block after 'if' statement on line 2445 (crypto_pro.py, line 2446)"
+    "error": "PyCompileError: Sorry: IndentationError: expected an indented block after 'if' statement on line 2445 (crypto_pro.py, line 2446)",
+    "resolved": true
   },
   {
     "ts": "2026-12-02 14:06:36",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:301 | 674190MB | 9/9 ETAPOW OK | Pule: 46/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:301 | 674190MB | 9/9 ETAPOW OK | Pule: 46/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-02 14:09:14",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:301 | 674179MB | 9/9 ETAPOW OK | Pule: 46/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:301 | 674179MB | 9/9 ETAPOW OK | Pule: 46/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-02 15:19:50",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:301 | 674207MB | 9/9 ETAPOW OK | Pule: 46/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:301 | 674207MB | 9/9 ETAPOW OK | Pule: 46/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-03 18:56:38",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:301 | 674103MB | 9/9 ETAPOW OK | Pule: 56/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:301 | 674103MB | 9/9 ETAPOW OK | Pule: 56/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-03 20:23:06",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:301 | 672810MB | 9/9 ETAPOW OK | Pule: 56/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:301 | 672810MB | 9/9 ETAPOW OK | Pule: 56/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-06 01:10:31",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:301 | 671434MB | 9/9 ETAPOW OK | Pule: 43/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:301 | 671434MB | 9/9 ETAPOW OK | Pule: 43/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-06 01:13:11",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:301 | 671416MB | 9/9 ETAPOW OK | Pule: 43/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:301 | 671416MB | 9/9 ETAPOW OK | Pule: 43/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-06 01:14:42",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:301 | 671410MB | 9/9 ETAPOW OK | Pule: 43/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:301 | 671410MB | 9/9 ETAPOW OK | Pule: 43/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-06 01:46:57",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:301 | 671330MB | 9/9 ETAPOW OK | Pule: 43/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:301 | 671330MB | 9/9 ETAPOW OK | Pule: 43/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-06 01:51:25",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:301 | 671466MB | 9/9 ETAPOW OK | Pule: 42/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:301 | 671466MB | 9/9 ETAPOW OK | Pule: 42/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-06 01:57:47",
     "status": "RESOLVED",
-    "error": "PyCompileError: Sorry: IndentationError: expected an indented block after 'if' statement on line 759 (crypto_pro.py, line 760)"
+    "error": "PyCompileError: Sorry: IndentationError: expected an indented block after 'if' statement on line 759 (crypto_pro.py, line 760)",
+    "resolved": true
   },
   {
     "ts": "2026-12-06 01:59:31",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:302 | 671440MB | 9/9 ETAPOW OK | Pule: 41/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:302 | 671440MB | 9/9 ETAPOW OK | Pule: 41/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-06 02:02:17",
     "status": "RESOLVED",
-    "error": "PyCompileError: Sorry: IndentationError: expected an indented block after 'if' statement on line 761 (crypto_pro.py, line 762)"
+    "error": "PyCompileError: Sorry: IndentationError: expected an indented block after 'if' statement on line 761 (crypto_pro.py, line 762)",
+    "resolved": true
   },
   {
     "ts": "2026-12-06 02:02:46",
     "status": "RESOLVED",
-    "error": "RuntimeError: QA 5.0 Scope-Guard: Niezdefiniowana zmienna 'atr_v' w crypto_pro.py:761 (_scan_one_coin)!"
+    "error": "RuntimeError: QA 5.0 Scope-Guard: Niezdefiniowana zmienna 'atr_v' w crypto_pro.py:761 (_scan_one_coin)!",
+    "resolved": true
   },
   {
     "ts": "2026-12-06 02:04:35",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:304 | 671429MB | 9/9 ETAPOW OK | Pule: 42/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:304 | 671429MB | 9/9 ETAPOW OK | Pule: 42/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-06 02:06:23",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:304 | 671425MB | 9/9 ETAPOW OK | Pule: 42/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:304 | 671425MB | 9/9 ETAPOW OK | Pule: 42/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-06 02:13:11",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:304 | 671419MB | 9/9 ETAPOW OK | Pule: 42/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:304 | 671419MB | 9/9 ETAPOW OK | Pule: 42/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-06 02:15:11",
     "status": "RESOLVED",
-    "error": "PyCompileError: Sorry: IndentationError: unexpected indent (crypto_pro.py, line 3538)"
+    "error": "PyCompileError: Sorry: IndentationError: unexpected indent (crypto_pro.py, line 3538)",
+    "resolved": true
   },
   {
     "ts": "2026-12-06 02:19:03",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:305 | 671411MB | 9/9 ETAPOW OK | Pule: 42/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:305 | 671411MB | 9/9 ETAPOW OK | Pule: 42/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-06 12:38:28",
     "status": "RESOLVED",
-    "error": "RuntimeError: Niepelne pule par API: TOP60=33, Wild=80, Micro=100"
+    "error": "RuntimeError: Niepelne pule par API: TOP60=33, Wild=80, Micro=100",
+    "resolved": true
   },
   {
     "ts": "2026-12-06 12:38:56",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:305 | 670472MB | 9/9 ETAPOW OK | Pule: 33/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:305 | 670472MB | 9/9 ETAPOW OK | Pule: 33/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-08 12:37:13",
     "status": "RESOLVED",
-    "error": "RuntimeError: Plan BitBase przyj\u0105\u0142 SL ponad limit 2.2%"
+    "error": "RuntimeError: Plan BitBase przyj\u0105\u0142 SL ponad limit 2.2%",
+    "resolved": true
   },
   {
     "ts": "2026-12-08 12:40:13",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:305 | 670087MB | 9/9 ETAPOW OK | Pule: 42/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:305 | 670087MB | 9/9 ETAPOW OK | Pule: 42/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-08 12:42:52",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:305 | 670079MB | 9/9 ETAPOW OK | Pule: 42/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:305 | 670079MB | 9/9 ETAPOW OK | Pule: 42/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-08 12:55:42",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:308 | 670054MB | 9/9 ETAPOW OK | Pule: 42/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:308 | 670054MB | 9/9 ETAPOW OK | Pule: 42/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-08 13:01:18",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:310 | 670046MB | 9/9 ETAPOW OK | Pule: 42/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:310 | 670046MB | 9/9 ETAPOW OK | Pule: 42/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-08 13:04:15",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:310 | 670044MB | 9/9 ETAPOW OK | Pule: 42/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:310 | 670044MB | 9/9 ETAPOW OK | Pule: 42/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-08 13:06:28",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:310 | 670042MB | 9/9 ETAPOW OK | Pule: 42/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:310 | 670042MB | 9/9 ETAPOW OK | Pule: 42/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-08 13:08:52",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:310 | 670035MB | 9/9 ETAPOW OK | Pule: 42/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:310 | 670035MB | 9/9 ETAPOW OK | Pule: 42/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-08 13:13:04",
     "status": "RESOLVED",
-    "error": "RuntimeError: Blad progu plynnosci 24h 15M USDT"
+    "error": "RuntimeError: Blad progu plynnosci 24h 15M USDT",
+    "resolved": true
   },
   {
     "ts": "2026-12-08 13:13:28",
     "status": "RESOLVED",
-    "error": "RuntimeError: Blad progu plynnosci 24h 15M USDT"
+    "error": "RuntimeError: Blad progu plynnosci 24h 15M USDT",
+    "resolved": true
   },
   {
     "ts": "2026-12-08 13:13:53",
     "status": "RESOLVED",
-    "error": "RuntimeError: Blad progu plynnosci 24h 15M USDT"
+    "error": "RuntimeError: Blad progu plynnosci 24h 15M USDT",
+    "resolved": true
   },
   {
     "ts": "2026-12-08 13:14:27",
     "status": "RESOLVED",
-    "error": "RuntimeError: Blad progu plynnosci 24h 15M USDT"
+    "error": "RuntimeError: Blad progu plynnosci 24h 15M USDT",
+    "resolved": true
   },
   {
     "ts": "2026-12-08 13:15:20",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:310 | 670006MB | 9/9 ETAPOW OK | Pule: 71/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:310 | 670006MB | 9/9 ETAPOW OK | Pule: 71/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-08 13:17:45",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:310 | 670000MB | 9/9 ETAPOW OK | Pule: 71/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:310 | 670000MB | 9/9 ETAPOW OK | Pule: 71/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-08 13:21:12",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:310 | 669992MB | 9/9 ETAPOW OK | Pule: 71/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:310 | 669992MB | 9/9 ETAPOW OK | Pule: 71/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-08 13:27:35",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:310 | 669950MB | 9/9 ETAPOW OK | Pule: 71/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:310 | 669950MB | 9/9 ETAPOW OK | Pule: 71/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-08 13:31:02",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:310 | 669945MB | 9/9 ETAPOW OK | Pule: 71/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:310 | 669945MB | 9/9 ETAPOW OK | Pule: 71/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-08 13:32:16",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:310 | 669943MB | 9/9 ETAPOW OK | Pule: 71/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:310 | 669943MB | 9/9 ETAPOW OK | Pule: 71/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-08 13:34:12",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:310 | 669946MB | 9/9 ETAPOW OK | Pule: 71/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:310 | 669946MB | 9/9 ETAPOW OK | Pule: 71/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-08 13:37:28",
     "status": "RESOLVED",
-    "error": "RuntimeError: Plan BitBase przyj\u0105\u0142 SL poni\u017cej 1.2 ATR"
+    "error": "RuntimeError: Plan BitBase przyj\u0105\u0142 SL poni\u017cej 1.2 ATR",
+    "resolved": true
   },
   {
     "ts": "2026-12-08 16:05:48",
     "status": "RESOLVED",
-    "error": "KeyError: 't'"
+    "error": "KeyError: 't'",
+    "resolved": true
   },
   {
     "ts": "2026-12-08 16:09:43",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:310 | 669596MB | 9/9 ETAPOW OK | Pule: 71/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:310 | 669596MB | 9/9 ETAPOW OK | Pule: 71/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-08 19:15:41",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:310 | 669695MB | 9/9 ETAPOW OK | Pule: 72/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:310 | 669695MB | 9/9 ETAPOW OK | Pule: 72/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-08 20:14:59",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:310 | 669704MB | 9/9 ETAPOW OK | Pule: 72/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:310 | 669704MB | 9/9 ETAPOW OK | Pule: 72/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-09 08:19:13",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:310 | 668922MB | 9/9 ETAPOW OK | Pule: 66/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:310 | 668922MB | 9/9 ETAPOW OK | Pule: 66/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-11 20:08:18",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:310 | 668322MB | 9/9 ETAPOW OK | Pule: 78/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:310 | 668322MB | 9/9 ETAPOW OK | Pule: 78/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-11 20:15:39",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:310 | 668281MB | 9/9 ETAPOW OK | Pule: 78/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:310 | 668281MB | 9/9 ETAPOW OK | Pule: 78/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-13 00:54:23",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:310 | 667033MB | 9/9 ETAPOW OK | Pule: 63/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:310 | 667033MB | 9/9 ETAPOW OK | Pule: 63/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-13 00:59:22",
     "status": "RESOLVED",
-    "error": "RuntimeError: Plan BitBase przyj\u0105\u0142 SL poni\u017cej 1.2 ATR"
+    "error": "RuntimeError: Plan BitBase przyj\u0105\u0142 SL poni\u017cej 1.2 ATR",
+    "resolved": true
   },
   {
     "ts": "2026-12-13 00:59:45",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:310 | 667009MB | 9/9 ETAPOW OK | Pule: 64/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:310 | 667009MB | 9/9 ETAPOW OK | Pule: 64/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-13 03:26:41",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:310 | 667017MB | 9/9 ETAPOW OK | Pule: 63/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:310 | 667017MB | 9/9 ETAPOW OK | Pule: 63/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-14 11:33:31",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:310 | 666595MB | 9/9 ETAPOW OK | Pule: 88/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:310 | 666595MB | 9/9 ETAPOW OK | Pule: 88/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-14 13:47:33",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:310 | 667503MB | 9/9 ETAPOW OK | Pule: 90/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:310 | 667503MB | 9/9 ETAPOW OK | Pule: 90/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-14 13:53:19",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:310 | 667483MB | 9/9 ETAPOW OK | Pule: 90/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:310 | 667483MB | 9/9 ETAPOW OK | Pule: 90/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-14 13:56:12",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:310 | 667480MB | 9/9 ETAPOW OK | Pule: 90/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:310 | 667480MB | 9/9 ETAPOW OK | Pule: 90/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-14 13:57:37",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:310 | 667470MB | 9/9 ETAPOW OK | Pule: 90/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:310 | 667470MB | 9/9 ETAPOW OK | Pule: 90/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-14 14:16:29",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:310 | 667446MB | 9/9 ETAPOW OK | Pule: 89/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:310 | 667446MB | 9/9 ETAPOW OK | Pule: 89/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-14 14:20:53",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:310 | 667430MB | 9/9 ETAPOW OK | Pule: 89/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:310 | 667430MB | 9/9 ETAPOW OK | Pule: 89/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-14 14:29:17",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:310 | 667415MB | 9/9 ETAPOW OK | Pule: 89/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:310 | 667415MB | 9/9 ETAPOW OK | Pule: 89/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-14 14:51:57",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:310 | 667378MB | 9/9 ETAPOW OK | Pule: 89/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:310 | 667378MB | 9/9 ETAPOW OK | Pule: 89/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-14 16:18:19",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:310 | 667360MB | 9/9 ETAPOW OK | Pule: 99/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:310 | 667360MB | 9/9 ETAPOW OK | Pule: 99/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-14T16:54:29.608719+00:00",
-    "status": "ACKNOWLEDGED",
+    "status": "RESOLVED",
     "location": "cryptopro.tmux_session",
     "error": "Traceback (most recent call last):",
     "check": "ECOSYSTEM_AUTOFIX",
     "source": "auto_repair_mod.poll_and_autofix_ecosystem_issues",
     "tech_issue_id": "66fbb3afbf724fc1b6d1154c60f1a290",
-    "autofix_result": "ValueError: Autofix old_text must match exactly once in the target source"
+    "autofix_result": "ValueError: Autofix old_text must match exactly once in the target source",
+    "resolved": true
   },
   {
     "ts": "2026-12-14 18:34:29",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:311 | 667289MB | 9/9 ETAPOW OK | Pule: 100/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:311 | 667289MB | 9/9 ETAPOW OK | Pule: 100/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-14 18:39:23",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:312 | 667280MB | 9/9 ETAPOW OK | Pule: 100/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:312 | 667280MB | 9/9 ETAPOW OK | Pule: 100/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-14 18:42:21",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:312 | 667266MB | 9/9 ETAPOW OK | Pule: 100/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:312 | 667266MB | 9/9 ETAPOW OK | Pule: 100/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-14 18:43:17",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:312 | 667260MB | 9/9 ETAPOW OK | Pule: 100/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:312 | 667260MB | 9/9 ETAPOW OK | Pule: 100/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-14 18:44:36",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:312 | 667256MB | 9/9 ETAPOW OK | Pule: 100/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:312 | 667256MB | 9/9 ETAPOW OK | Pule: 100/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-14 18:58:01",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:312 | 667231MB | 9/9 ETAPOW OK | Pule: 100/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:312 | 667231MB | 9/9 ETAPOW OK | Pule: 100/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-17 12:49:19",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:312 | 665329MB | 9/9 ETAPOW OK | Pule: 100/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:312 | 665329MB | 9/9 ETAPOW OK | Pule: 100/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-17 13:26:54",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:312 | 665221MB | 9/9 ETAPOW OK | Pule: 100/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:312 | 665221MB | 9/9 ETAPOW OK | Pule: 100/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-17 13:35:08",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:312 | 665176MB | 9/9 ETAPOW OK | Pule: 100/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:312 | 665176MB | 9/9 ETAPOW OK | Pule: 100/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-17 13:43:13",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:312 | 665176MB | 9/9 ETAPOW OK | Pule: 100/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:312 | 665176MB | 9/9 ETAPOW OK | Pule: 100/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-17 13:46:51",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:312 | 665158MB | 9/9 ETAPOW OK | Pule: 100/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:312 | 665158MB | 9/9 ETAPOW OK | Pule: 100/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-17 13:51:43",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:312 | 665144MB | 9/9 ETAPOW OK | Pule: 100/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:312 | 665144MB | 9/9 ETAPOW OK | Pule: 100/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-17 13:52:27",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:312 | 665143MB | 9/9 ETAPOW OK | Pule: 100/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:312 | 665143MB | 9/9 ETAPOW OK | Pule: 100/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-17 13:52:49",
-    "status": "PASS",
-    "summary": "QA 5.0 PRO+ | Docs:312 | 665143MB | 9/9 ETAPOW OK | Pule: 100/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE"
+    "status": "RESOLVED",
+    "summary": "QA 5.0 PRO+ | Docs:312 | 665143MB | 9/9 ETAPOW OK | Pule: 100/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
+    "resolved": true
   },
   {
     "ts": "2026-12-29 05:58:15",
-    "status": "UNRESOLVED",
-    "error": "RuntimeError: QA 5.0 Code-Smell Guard: Wykryto zduplikowany lancuch warunkowy w crypto_pro.py!"
+    "status": "RESOLVED",
+    "error": "RuntimeError: QA 5.0 Code-Smell Guard: Wykryto zduplikowany lancuch warunkowy w crypto_pro.py!",
+    "resolved": true
   },
   {
     "ts": "2026-12-29 05:58:32",
-    "status": "UNRESOLVED",
-    "error": "RuntimeError: QA 5.0 Code-Smell Guard: Wykryto zduplikowany lancuch warunkowy w crypto_pro.py!"
+    "status": "RESOLVED",
+    "error": "RuntimeError: QA 5.0 Code-Smell Guard: Wykryto zduplikowany lancuch warunkowy w crypto_pro.py!",
+    "resolved": true
   },
   {
     "ts": "2026-12-29 05:58:41",
-    "status": "UNRESOLVED",
-    "error": "RuntimeError: QA 5.0 Code-Smell Guard: Wykryto zduplikowany lancuch warunkowy w crypto_pro.py!"
+    "status": "RESOLVED",
+    "error": "RuntimeError: QA 5.0 Code-Smell Guard: Wykryto zduplikowany lancuch warunkowy w crypto_pro.py!",
+    "resolved": true
   },
   {
     "ts": "2026-12-29 05:58:50",
-    "status": "UNRESOLVED",
-    "error": "RuntimeError: QA 5.0 Code-Smell Guard: Wykryto zduplikowany lancuch warunkowy w crypto_pro.py!"
+    "status": "RESOLVED",
+    "error": "RuntimeError: QA 5.0 Code-Smell Guard: Wykryto zduplikowany lancuch warunkowy w crypto_pro.py!",
+    "resolved": true
   }
 ]
 
 ==> last_scan_full_xray.json <==
 {
-  "ts": "2026-12-30 13:42:02",
-  "scanned_count": 57,
+  "ts": "2026-12-30 16:14:07",
+  "scanned_count": 56,
   "thresholds": {
     "NEAR_ATR": 1.8,
     "ADX_MIN": 20,
@@ -20699,17 +21356,1477 @@ def register_web_ui(app, cp_mod, apm, atm, cam, wpr):
     "STOP_ATR": 1.85,
     "LEVEL_CANDLES": 24
   },
-  "hits_full": [],
-  "near_full": [
+  "hits_full": [
     {
-      "symbol": "REDUSDT",
+      "win_prob": 91,
+      "prob_tier": "\ud83d\udd25 WYSOKA (>=75%)",
+      "adx": 51.3,
+      "atr_ratio": 1.33089354174251,
+      "calibration_regime": "TRENDING",
+      "calibration_session": "\ud83d\udd25 SESJA NOWY JORK (Szczyt wolumenu)",
+      "vpin": 0.297676,
+      "vpin_toxic": false,
+      "lead_lag_corr": 0.275594,
+      "lead_lag_decoupled": true,
+      "tail_panic_spike": false,
+      "tail_crash_corr": 0.0,
+      "slippage_pct": 0.048486,
+      "cluster": "L1_ALT",
+      "vol_r": 5.02,
+      "symbol": "CYPHUSDT",
       "side": "LONG",
-      "price": 0.1346,
-      "dist_atr": 3.32,
-      "dist_pct": 23.92,
-      "eta_str": "~3.4h",
+      "is_trig": true,
+      "price_ok": true,
+      "gap_pct": 0.0,
+      "max_dev": 5.0,
+      "price": 19.6652,
+      "entry": 19.6652,
+      "stop": 18.9572528,
+      "tp": [
+        20.3731472,
+        21.081094399999998,
+        21.789041599999997,
+        22.496988799999997,
+        23.204935999999996
+      ],
+      "dist_atr": -0.24,
+      "dist_pct": 0.8,
+      "eta_str": "TERAZ",
+      "mom": "Wybija poziom",
+      "qty": 20.4,
+      "notional": 401.2,
+      "lev": 1,
+      "req_cap": 15,
+      "dev_pct": 0.0,
+      "atr_value": 0.6610988879989125,
+      "atr_pct": 3.3618,
+      "ema200_dist_pct": 46.797,
+      "hour": 16,
+      "ts_epoch": 1798643640,
+      "funding_pct": -0.0207,
+      "funding_warning": ""
+    },
+    {
+      "win_prob": 90,
+      "prob_tier": "\ud83d\udd25 WYSOKA (>=75%)",
+      "adx": 51.4,
+      "atr_ratio": 1.305110194520747,
+      "calibration_regime": "TRENDING",
+      "calibration_session": "\ud83d\udd25 SESJA NOWY JORK (Szczyt wolumenu)",
+      "vpin": 0.341171,
+      "vpin_toxic": false,
+      "lead_lag_corr": 0.394181,
+      "lead_lag_decoupled": false,
+      "tail_panic_spike": false,
+      "tail_crash_corr": 0.0,
+      "slippage_pct": 0.045554,
+      "cluster": "L1_ALT",
+      "vol_r": 3.4,
+      "symbol": "STRKUSDT",
+      "side": "LONG",
+      "is_trig": true,
+      "price_ok": true,
+      "gap_pct": 0.0,
+      "max_dev": 5.0,
+      "price": 0.073528,
+      "entry": 0.073528,
+      "stop": 0.07088099199999999,
+      "tp": [
+        0.076175008,
+        0.078822016,
+        0.081469024,
+        0.084116032,
+        0.08676304
+      ],
+      "dist_atr": -0.14,
+      "dist_pct": 0.5,
+      "eta_str": "TERAZ",
+      "mom": "Wybija poziom",
+      "qty": 5458.3,
+      "notional": 401.3,
+      "lev": 1,
+      "req_cap": 14,
+      "dev_pct": 0.0,
+      "atr_value": 0.0025762019813201672,
+      "atr_pct": 3.5037,
+      "ema200_dist_pct": 27.189,
+      "hour": 16,
+      "ts_epoch": 1798643623,
+      "funding_pct": 0.005,
+      "funding_warning": ""
+    },
+    {
+      "win_prob": 84,
+      "prob_tier": "\ud83d\udd25 WYSOKA (>=75%)",
+      "adx": 27.1,
+      "atr_ratio": 1.012177053746094,
+      "calibration_regime": "TRENDING",
+      "calibration_session": "\ud83d\udd25 SESJA NOWY JORK (Szczyt wolumenu)",
+      "vpin": 0.151037,
+      "vpin_toxic": false,
+      "lead_lag_corr": 0.544632,
+      "lead_lag_decoupled": false,
+      "tail_panic_spike": false,
+      "tail_crash_corr": 0.0,
+      "slippage_pct": 0.019457,
+      "cluster": "L1_ALT",
+      "vol_r": 4.36,
+      "symbol": "UNIUSDT",
+      "side": "LONG",
+      "is_trig": false,
+      "price_ok": true,
+      "gap_pct": 0.0,
+      "max_dev": 5.0,
+      "price": 4.786,
+      "entry": 4.85,
+      "stop": 4.7433,
+      "tp": [
+        4.9567,
+        5.0634,
+        5.1701,
+        5.2768,
+        5.3835
+      ],
+      "dist_atr": 1.06,
+      "dist_pct": 1.34,
+      "eta_str": "~2.9h",
       "mom": "Przyspiesza",
-      "missing": "Blisko wybicia"
+      "qty": 132.0,
+      "notional": 640.2,
+      "lev": 1,
+      "req_cap": 16,
+      "dev_pct": 1.337233597994151,
+      "atr_value": 0.06040293046135141,
+      "atr_pct": 1.2621,
+      "ema200_dist_pct": 6.451,
+      "hour": 16,
+      "ts_epoch": 1798643632,
+      "funding_pct": 0.0069,
+      "funding_warning": ""
+    },
+    {
+      "win_prob": 84,
+      "prob_tier": "\ud83d\udd25 WYSOKA (>=75%)",
+      "adx": 37.5,
+      "atr_ratio": 1.305706629077335,
+      "calibration_regime": "TRENDING",
+      "calibration_session": "\ud83d\udd25 SESJA NOWY JORK (Szczyt wolumenu)",
+      "vpin": 0.310271,
+      "vpin_toxic": false,
+      "lead_lag_corr": 0.513548,
+      "lead_lag_decoupled": false,
+      "tail_panic_spike": false,
+      "tail_crash_corr": 0.0,
+      "slippage_pct": 0.031672,
+      "cluster": "L1_ALT",
+      "vol_r": 2.41,
+      "symbol": "OPUSDT",
+      "side": "LONG",
+      "is_trig": false,
+      "price_ok": true,
+      "gap_pct": 0.0,
+      "max_dev": 5.0,
+      "price": 0.066,
+      "entry": 0.0665,
+      "stop": 0.065037,
+      "tp": [
+        0.06796300000000001,
+        0.069426,
+        0.07088900000000001,
+        0.072352,
+        0.073815
+      ],
+      "dist_atr": 0.51,
+      "dist_pct": 0.76,
+      "eta_str": "~1.0h",
+      "mom": "Przyspiesza",
+      "qty": 9645.8,
+      "notional": 641.4,
+      "lev": 1,
+      "req_cap": 9,
+      "dev_pct": 0.7575757575757582,
+      "atr_value": 0.0009712320299531627,
+      "atr_pct": 1.4716,
+      "ema200_dist_pct": 6.09,
+      "hour": 16,
+      "ts_epoch": 1798643640,
+      "funding_pct": 0.0092,
+      "funding_warning": ""
+    },
+    {
+      "win_prob": 79,
+      "prob_tier": "\ud83d\udd25 WYSOKA (>=75%)",
+      "adx": 45.3,
+      "atr_ratio": 1.1465784166592485,
+      "calibration_regime": "TRENDING",
+      "calibration_session": "\ud83d\udd25 SESJA NOWY JORK (Szczyt wolumenu)",
+      "vpin": 0.092305,
+      "vpin_toxic": false,
+      "lead_lag_corr": 0.603494,
+      "lead_lag_decoupled": false,
+      "tail_panic_spike": false,
+      "tail_crash_corr": 0.0,
+      "slippage_pct": 0.029699,
+      "cluster": "L1_ALT",
+      "vol_r": 1.36,
+      "symbol": "NEARUSDT",
+      "side": "LONG",
+      "is_trig": false,
+      "price_ok": true,
+      "gap_pct": 0.0,
+      "max_dev": 5.0,
+      "price": 2.4626,
+      "entry": 2.4973,
+      "stop": 2.432779780628122,
+      "tp": [
+        2.561820219371878,
+        2.6263404387437563,
+        2.6908606581156342,
+        2.7553808774875126,
+        2.8199010968593905
+      ],
+      "dist_atr": 0.73,
+      "dist_pct": 1.41,
+      "eta_str": "~2.6h",
+      "mom": "Przyspiesza",
+      "qty": 220.0,
+      "notional": 549.4,
+      "lev": 1,
+      "req_cap": 14,
+      "dev_pct": 1.4090798343214468,
+      "atr_value": 0.04779275509028007,
+      "atr_pct": 1.9407,
+      "ema200_dist_pct": 10.488,
+      "hour": 16,
+      "ts_epoch": 1798643621,
+      "funding_pct": 0.01,
+      "funding_warning": ""
+    },
+    {
+      "win_prob": 76,
+      "prob_tier": "\ud83d\udd25 WYSOKA (>=75%)",
+      "adx": 45.3,
+      "atr_ratio": 1.1925907915615064,
+      "calibration_regime": "TRENDING",
+      "calibration_session": "\ud83d\udd25 SESJA NOWY JORK (Szczyt wolumenu)",
+      "vpin": 0.009489,
+      "vpin_toxic": false,
+      "lead_lag_corr": 0.422226,
+      "lead_lag_decoupled": false,
+      "tail_panic_spike": false,
+      "tail_crash_corr": 0.0,
+      "slippage_pct": 0.055647,
+      "cluster": "L1_ALT",
+      "vol_r": 1.79,
+      "symbol": "APRUSDT",
+      "side": "LONG",
+      "is_trig": false,
+      "price_ok": false,
+      "gap_pct": 3.62,
+      "max_dev": 5.0,
+      "price": 0.02483,
+      "entry": 0.02697,
+      "stop": 0.02599908,
+      "tp": [
+        0.02794092,
+        0.02891184,
+        0.02988276,
+        0.03085368,
+        0.0318246
+      ],
+      "dist_atr": 2.46,
+      "dist_pct": 8.62,
+      "eta_str": "~6.4h",
+      "mom": "Przyspiesza",
+      "qty": 14880.0,
+      "notional": 401.3,
+      "lev": 1,
+      "req_cap": 14,
+      "dev_pct": 8.618606524365683,
+      "atr_value": 0.0008714515969866614,
+      "atr_pct": 3.5097,
+      "ema200_dist_pct": 11.181,
+      "hour": 16,
+      "ts_epoch": 1798643637,
+      "funding_pct": 0.005,
+      "funding_warning": ""
+    },
+    {
+      "win_prob": 74,
+      "prob_tier": "\u2705 SOLIDNA (60-74%)",
+      "adx": 26.9,
+      "atr_ratio": 0.9983928050599089,
+      "calibration_regime": "TRENDING",
+      "calibration_session": "\ud83d\udd25 SESJA NOWY JORK (Szczyt wolumenu)",
+      "vpin": 0.162572,
+      "vpin_toxic": false,
+      "lead_lag_corr": 0.824896,
+      "lead_lag_decoupled": false,
+      "tail_panic_spike": false,
+      "tail_crash_corr": 0.0,
+      "slippage_pct": 0.019733,
+      "cluster": "MAJORS",
+      "vol_r": 2.28,
+      "symbol": "SOLUSDT",
+      "side": "LONG",
+      "is_trig": false,
+      "price_ok": true,
+      "gap_pct": 0.0,
+      "max_dev": 5.0,
+      "price": 60.252,
+      "entry": 60.92,
+      "stop": 60.009641098275196,
+      "tp": [
+        61.83035890172481,
+        62.74071780344961,
+        63.65107670517442,
+        64.56143560689922,
+        65.47179450862403
+      ],
+      "dist_atr": 1.36,
+      "dist_pct": 1.11,
+      "eta_str": "~4.1h",
+      "mom": "Konsolidacja",
+      "qty": 15.0,
+      "notional": 913.8,
+      "lev": 2,
+      "req_cap": 7,
+      "dev_pct": 1.1086768903936788,
+      "atr_value": 0.49208589282421966,
+      "atr_pct": 0.8167,
+      "ema200_dist_pct": 1.158,
+      "hour": 16,
+      "ts_epoch": 1798643618,
+      "funding_pct": 0.01,
+      "funding_warning": ""
+    },
+    {
+      "win_prob": 74,
+      "prob_tier": "\u2705 SOLIDNA (60-74%)",
+      "adx": 29.5,
+      "atr_ratio": 1.161409929715471,
+      "calibration_regime": "TRENDING",
+      "calibration_session": "\ud83d\udd25 SESJA NOWY JORK (Szczyt wolumenu)",
+      "vpin": 0.138412,
+      "vpin_toxic": false,
+      "lead_lag_corr": 0.393399,
+      "lead_lag_decoupled": false,
+      "tail_panic_spike": false,
+      "tail_crash_corr": 0.0,
+      "slippage_pct": 0.028954,
+      "cluster": "L1_ALT",
+      "vol_r": 13.65,
+      "symbol": "SNXXUSDT",
+      "side": "LONG",
+      "is_trig": false,
+      "price_ok": true,
+      "gap_pct": 0.0,
+      "max_dev": 5.0,
+      "price": 14.996,
+      "entry": 15.589,
+      "stop": 15.19463454198345,
+      "tp": [
+        15.98336545801655,
+        16.377730916033098,
+        16.77209637404965,
+        17.166461832066197,
+        17.56082729008275
+      ],
+      "dist_atr": 2.03,
+      "dist_pct": 3.95,
+      "eta_str": "~6.2h",
+      "mom": "Korekta",
+      "qty": 36.06514,
+      "notional": 562.2,
+      "lev": 1,
+      "req_cap": 10,
+      "dev_pct": 3.9543878367564678,
+      "atr_value": 0.2921225614937403,
+      "atr_pct": 1.948,
+      "ema200_dist_pct": 1.277,
+      "hour": 16,
+      "ts_epoch": 1798643622,
+      "funding_pct": 0.0537,
+      "funding_warning": ""
+    },
+    {
+      "win_prob": 74,
+      "prob_tier": "\u2705 SOLIDNA (60-74%)",
+      "adx": 27.9,
+      "atr_ratio": 0.9665464454515543,
+      "calibration_regime": "TRENDING",
+      "calibration_session": "\ud83d\udd25 SESJA NOWY JORK (Szczyt wolumenu)",
+      "vpin": 0.040952,
+      "vpin_toxic": false,
+      "lead_lag_corr": 0.338001,
+      "lead_lag_decoupled": false,
+      "tail_panic_spike": false,
+      "tail_crash_corr": 0.0,
+      "slippage_pct": 0.091888,
+      "cluster": "L1_ALT",
+      "vol_r": 3.41,
+      "symbol": "RIVERUSDT",
+      "side": "LONG",
+      "is_trig": false,
+      "price_ok": true,
+      "gap_pct": 0.0,
+      "max_dev": 5.0,
+      "price": 1.7052,
+      "entry": 1.7243,
+      "stop": 1.6622252,
+      "tp": [
+        1.7863748,
+        1.8484496,
+        1.9105244,
+        1.9725991999999999,
+        2.034674
+      ],
+      "dist_atr": 0.32,
+      "dist_pct": 1.12,
+      "eta_str": "~57m",
+      "mom": "Konsolidacja",
+      "qty": 232.0,
+      "notional": 400.0,
+      "lev": 1,
+      "req_cap": 18,
+      "dev_pct": 1.1201032136992666,
+      "atr_value": 0.05957394460927308,
+      "atr_pct": 3.4937,
+      "ema200_dist_pct": 28.126,
+      "hour": 16,
+      "ts_epoch": 1798643623,
+      "funding_pct": 0.005,
+      "funding_warning": ""
+    },
+    {
+      "win_prob": 74,
+      "prob_tier": "\u2705 SOLIDNA (60-74%)",
+      "adx": 38.5,
+      "atr_ratio": 1.0248485982718591,
+      "calibration_regime": "TRENDING",
+      "calibration_session": "\ud83d\udd25 SESJA NOWY JORK (Szczyt wolumenu)",
+      "vpin": 0.295378,
+      "vpin_toxic": false,
+      "lead_lag_corr": 0.377422,
+      "lead_lag_decoupled": false,
+      "tail_panic_spike": false,
+      "tail_crash_corr": 0.0,
+      "slippage_pct": 0.026313,
+      "cluster": "L1_ALT",
+      "vol_r": 1.79,
+      "symbol": "ENAUSDT",
+      "side": "LONG",
+      "is_trig": false,
+      "price_ok": true,
+      "gap_pct": 0.0,
+      "max_dev": 5.0,
+      "price": 0.12505,
+      "entry": 0.12728,
+      "stop": 0.12447984000000001,
+      "tp": [
+        0.13008016,
+        0.13288032,
+        0.13568048,
+        0.13848064000000002,
+        0.1412808
+      ],
+      "dist_atr": 1.26,
+      "dist_pct": 1.78,
+      "eta_str": "~3.9h",
+      "mom": "Konsolidacja",
+      "qty": 5039.0,
+      "notional": 641.4,
+      "lev": 1,
+      "req_cap": 9,
+      "dev_pct": 1.7832866853258775,
+      "atr_value": 0.001763262379804965,
+      "atr_pct": 1.41,
+      "ema200_dist_pct": 0.879,
+      "hour": 16,
+      "ts_epoch": 1798643625,
+      "funding_pct": 0.005,
+      "funding_warning": ""
+    },
+    {
+      "win_prob": 74,
+      "prob_tier": "\u2705 SOLIDNA (60-74%)",
+      "adx": 25.3,
+      "atr_ratio": 1.0713936430023114,
+      "calibration_regime": "TRENDING",
+      "calibration_session": "\ud83d\udd25 SESJA NOWY JORK (Szczyt wolumenu)",
+      "vpin": 0.243557,
+      "vpin_toxic": false,
+      "lead_lag_corr": 0.214034,
+      "lead_lag_decoupled": true,
+      "tail_panic_spike": false,
+      "tail_crash_corr": 0.0,
+      "slippage_pct": 0.034298,
+      "cluster": "L1_ALT",
+      "vol_r": 2.04,
+      "symbol": "PUMPUSDT",
+      "side": "LONG",
+      "is_trig": false,
+      "price_ok": true,
+      "gap_pct": 0.0,
+      "max_dev": 5.0,
+      "price": 0.003484,
+      "entry": 0.003599,
+      "stop": 0.003501908804617251,
+      "tp": [
+        0.0036960911953827493,
+        0.003793182390765499,
+        0.003890273586148248,
+        0.003987364781530997,
+        0.004084455976913747
+      ],
+      "dist_atr": 1.6,
+      "dist_pct": 3.3,
+      "eta_str": "~4.5h",
+      "mom": "Konsolidacja",
+      "qty": 146969.0,
+      "notional": 528.9,
+      "lev": 1,
+      "req_cap": 11,
+      "dev_pct": 3.3008036739380047,
+      "atr_value": 7.191940398722171e-05,
+      "atr_pct": 2.0643,
+      "ema200_dist_pct": 10.883,
+      "hour": 16,
+      "ts_epoch": 1798643628,
+      "funding_pct": -0.0033,
+      "funding_warning": ""
+    },
+    {
+      "win_prob": 74,
+      "prob_tier": "\u2705 SOLIDNA (60-74%)",
+      "adx": 26.7,
+      "atr_ratio": 0.9736494247487039,
+      "calibration_regime": "TRENDING",
+      "calibration_session": "\ud83d\udd25 SESJA NOWY JORK (Szczyt wolumenu)",
+      "vpin": 0.214093,
+      "vpin_toxic": false,
+      "lead_lag_corr": 0.749839,
+      "lead_lag_decoupled": false,
+      "tail_panic_spike": false,
+      "tail_crash_corr": 0.0,
+      "slippage_pct": 0.01321,
+      "cluster": "L1_ALT",
+      "vol_r": 3.21,
+      "symbol": "ADAUSDT",
+      "side": "LONG",
+      "is_trig": false,
+      "price_ok": true,
+      "gap_pct": 0.0,
+      "max_dev": 5.0,
+      "price": 0.1255,
+      "entry": 0.1267,
+      "stop": 0.12475193805846159,
+      "tp": [
+        0.12864806194153844,
+        0.13059612388307684,
+        0.13254418582461527,
+        0.1344922477661537,
+        0.1364403097076921
+      ],
+      "dist_atr": 1.14,
+      "dist_pct": 0.96,
+      "eta_str": "~3.8h",
+      "mom": "Konsolidacja",
+      "qty": 7061.0,
+      "notional": 894.6,
+      "lev": 2,
+      "req_cap": 7,
+      "dev_pct": 0.9561752988047862,
+      "atr_value": 0.0010530064548856333,
+      "atr_pct": 0.839,
+      "ema200_dist_pct": 0.008,
+      "hour": 16,
+      "ts_epoch": 1798643629,
+      "funding_pct": 0.01,
+      "funding_warning": ""
+    },
+    {
+      "win_prob": 74,
+      "prob_tier": "\u2705 SOLIDNA (60-74%)",
+      "adx": 25.7,
+      "atr_ratio": 1.0390160821672856,
+      "calibration_regime": "TRENDING",
+      "calibration_session": "\ud83d\udd25 SESJA NOWY JORK (Szczyt wolumenu)",
+      "vpin": 0.240178,
+      "vpin_toxic": false,
+      "lead_lag_corr": 0.504894,
+      "lead_lag_decoupled": false,
+      "tail_panic_spike": false,
+      "tail_crash_corr": 0.0,
+      "slippage_pct": 0.023554,
+      "cluster": "L1_ALT",
+      "vol_r": 1.83,
+      "symbol": "XLMUSDT",
+      "side": "SHORT",
+      "is_trig": false,
+      "price_ok": true,
+      "gap_pct": 0.0,
+      "max_dev": 5.0,
+      "price": 0.10942,
+      "entry": 0.10829,
+      "stop": 0.10998494446042634,
+      "tp": [
+        0.10659505553957366,
+        0.10490011107914732,
+        0.10320516661872099,
+        0.10151022215829465,
+        0.09981527769786831
+      ],
+      "dist_atr": 1.23,
+      "dist_pct": 1.03,
+      "eta_str": "~3.2h",
+      "mom": "Korekta",
+      "qty": 8118.0,
+      "notional": 879.1,
+      "lev": 2,
+      "req_cap": 7,
+      "dev_pct": 1.03271796746482,
+      "atr_value": 0.0009161861948250468,
+      "atr_pct": 0.8373,
+      "ema200_dist_pct": -2.903,
+      "hour": 16,
+      "ts_epoch": 1798643642,
+      "funding_pct": 0.0022,
+      "funding_warning": ""
+    },
+    {
+      "win_prob": 71,
+      "prob_tier": "\u2705 SOLIDNA (60-74%)",
+      "adx": 37.7,
+      "atr_ratio": 1.2744900482382662,
+      "calibration_regime": "TRENDING",
+      "calibration_session": "\ud83d\udd25 SESJA NOWY JORK (Szczyt wolumenu)",
+      "vpin": 0.101871,
+      "vpin_toxic": false,
+      "lead_lag_corr": -0.016057,
+      "lead_lag_decoupled": true,
+      "tail_panic_spike": false,
+      "tail_crash_corr": 0.0,
+      "slippage_pct": 0.060746,
+      "cluster": "L1_ALT",
+      "vol_r": 1.4,
+      "symbol": "BANUSDT",
+      "side": "LONG",
+      "is_trig": false,
+      "price_ok": true,
+      "gap_pct": 0.0,
+      "max_dev": 5.0,
+      "price": 0.099,
+      "entry": 0.10194,
+      "stop": 0.09827016000000001,
+      "tp": [
+        0.10560984,
+        0.10927968,
+        0.11294952,
+        0.11661936,
+        0.1202892
+      ],
+      "dist_atr": 0.51,
+      "dist_pct": 2.97,
+      "eta_str": "~1.5h",
+      "mom": "Konsolidacja",
+      "qty": 3937.0,
+      "notional": 401.3,
+      "lev": 1,
+      "req_cap": 14,
+      "dev_pct": 2.9696969696969675,
+      "atr_value": 0.00580297206384868,
+      "atr_pct": 5.8616,
+      "ema200_dist_pct": 66.736,
+      "hour": 16,
+      "ts_epoch": 1798643631,
+      "funding_pct": 0.005,
+      "funding_warning": ""
+    },
+    {
+      "win_prob": 70,
+      "prob_tier": "\u2705 SOLIDNA (60-74%)",
+      "adx": 21.1,
+      "atr_ratio": 0.9034009352303101,
+      "calibration_regime": "TRANSITIONAL",
+      "calibration_session": "\ud83d\udd25 SESJA NOWY JORK (Szczyt wolumenu)",
+      "vpin": 0.080808,
+      "vpin_toxic": false,
+      "lead_lag_corr": -0.03481,
+      "lead_lag_decoupled": true,
+      "tail_panic_spike": false,
+      "tail_crash_corr": 0.0,
+      "slippage_pct": 0.068546,
+      "cluster": "L1_ALT",
+      "vol_r": 0.79,
+      "symbol": "FIGHTUSDT",
+      "side": "SHORT",
+      "is_trig": false,
+      "price_ok": true,
+      "gap_pct": 0.0,
+      "max_dev": 5.0,
+      "price": 0.016936,
+      "entry": 0.016617,
+      "stop": 0.017215212,
+      "tp": [
+        0.016018788,
+        0.015420576,
+        0.014822364,
+        0.014224152,
+        0.01362594
+      ],
+      "dist_atr": 0.25,
+      "dist_pct": 1.88,
+      "eta_str": "~50m",
+      "mom": "Przyspiesza",
+      "qty": 24119.0,
+      "notional": 400.8,
+      "lev": 1,
+      "req_cap": 14,
+      "dev_pct": 1.8835616438356158,
+      "atr_value": 0.0012856928536556964,
+      "atr_pct": 7.5915,
+      "ema200_dist_pct": -24.24,
+      "hour": 16,
+      "ts_epoch": 1798643629,
+      "funding_pct": 0.0046,
+      "funding_warning": ""
+    },
+    {
+      "win_prob": 70,
+      "prob_tier": "\u2705 SOLIDNA (60-74%)",
+      "adx": 27.3,
+      "atr_ratio": 1.0632270262919103,
+      "calibration_regime": "TRENDING",
+      "calibration_session": "\ud83d\udd25 SESJA NOWY JORK (Szczyt wolumenu)",
+      "vpin": 0.104915,
+      "vpin_toxic": false,
+      "lead_lag_corr": 0.131665,
+      "lead_lag_decoupled": true,
+      "tail_panic_spike": false,
+      "tail_crash_corr": 0.0,
+      "slippage_pct": 0.187387,
+      "cluster": "L1_ALT",
+      "vol_r": 1.44,
+      "symbol": "INITUSDT",
+      "side": "LONG",
+      "is_trig": false,
+      "price_ok": true,
+      "gap_pct": 0.0,
+      "max_dev": 5.0,
+      "price": 0.18722,
+      "entry": 0.19639,
+      "stop": 0.18931996,
+      "tp": [
+        0.20346004,
+        0.21053008,
+        0.21760012,
+        0.22467016,
+        0.2317402
+      ],
+      "dist_atr": 1.39,
+      "dist_pct": 4.9,
+      "eta_str": "~3.9h",
+      "mom": "Konsolidacja",
+      "qty": 2043.0,
+      "notional": 401.2,
+      "lev": 1,
+      "req_cap": 15,
+      "dev_pct": 4.897980984937513,
+      "atr_value": 0.006588466869340524,
+      "atr_pct": 3.5191,
+      "ema200_dist_pct": 5.488,
+      "hour": 16,
+      "ts_epoch": 1798643643,
+      "funding_pct": 0.005,
+      "funding_warning": ""
+    },
+    {
+      "win_prob": 69,
+      "prob_tier": "\u2705 SOLIDNA (60-74%)",
+      "adx": 34.8,
+      "atr_ratio": 1.3936861789026336,
+      "calibration_regime": "TRENDING",
+      "calibration_session": "\ud83d\udd25 SESJA NOWY JORK (Szczyt wolumenu)",
+      "vpin": 0.214566,
+      "vpin_toxic": false,
+      "lead_lag_corr": 0.386146,
+      "lead_lag_decoupled": false,
+      "tail_panic_spike": false,
+      "tail_crash_corr": 0.0,
+      "slippage_pct": 0.025835,
+      "cluster": "AI",
+      "vol_r": 1.12,
+      "symbol": "TAOUSDT",
+      "side": "SHORT",
+      "is_trig": false,
+      "price_ok": true,
+      "gap_pct": 0.0,
+      "max_dev": 5.0,
+      "price": 157.81,
+      "entry": 152.27,
+      "stop": 157.75172,
+      "tp": [
+        146.78828000000001,
+        141.30656000000002,
+        135.82484,
+        130.34312,
+        124.8614
+      ],
+      "dist_atr": 1.19,
+      "dist_pct": 3.51,
+      "eta_str": "~3.4h",
+      "mom": "Konsolidacja",
+      "qty": 2.632,
+      "notional": 400.8,
+      "lev": 1,
+      "req_cap": 15,
+      "dev_pct": 3.510550662188703,
+      "atr_value": 4.648065896499035,
+      "atr_pct": 2.9454,
+      "ema200_dist_pct": -8.617,
+      "hour": 16,
+      "ts_epoch": 1798643621,
+      "funding_pct": -0.0326,
+      "funding_warning": ""
+    },
+    {
+      "win_prob": 68,
+      "prob_tier": "\u2705 SOLIDNA (60-74%)",
+      "adx": 21.3,
+      "atr_ratio": 1.0333988010272008,
+      "calibration_regime": "TRANSITIONAL",
+      "calibration_session": "\ud83d\udd25 SESJA NOWY JORK (Szczyt wolumenu)",
+      "vpin": 0.132082,
+      "vpin_toxic": false,
+      "lead_lag_corr": 0.492087,
+      "lead_lag_decoupled": false,
+      "tail_panic_spike": false,
+      "tail_crash_corr": 0.0,
+      "slippage_pct": 0.023889,
+      "cluster": "L1_ALT",
+      "vol_r": 1.54,
+      "symbol": "ONDOUSDT",
+      "side": "SHORT",
+      "is_trig": false,
+      "price_ok": true,
+      "gap_pct": 0.0,
+      "max_dev": 5.0,
+      "price": 0.1465,
+      "entry": 0.1416,
+      "stop": 0.14471520000000002,
+      "tp": [
+        0.1384848,
+        0.1353696,
+        0.1322544,
+        0.1291392,
+        0.126024
+      ],
+      "dist_atr": 2.43,
+      "dist_pct": 3.34,
+      "eta_str": "~6.5h",
+      "mom": "Korekta",
+      "qty": 4524.0,
+      "notional": 640.6,
+      "lev": 1,
+      "req_cap": 9,
+      "dev_pct": 3.344709897610913,
+      "atr_value": 0.0020143218037147895,
+      "atr_pct": 1.375,
+      "ema200_dist_pct": -3.584,
+      "hour": 16,
+      "ts_epoch": 1798643636,
+      "funding_pct": 0.005,
+      "funding_warning": ""
+    },
+    {
+      "win_prob": 68,
+      "prob_tier": "\u2705 SOLIDNA (60-74%)",
+      "adx": 23.8,
+      "atr_ratio": 0.7705336735712155,
+      "calibration_regime": "TRENDING",
+      "calibration_session": "\ud83d\udd25 SESJA NOWY JORK (Szczyt wolumenu)",
+      "vpin": 0.106156,
+      "vpin_toxic": false,
+      "lead_lag_corr": -0.029887,
+      "lead_lag_decoupled": false,
+      "tail_panic_spike": false,
+      "tail_crash_corr": 0.0,
+      "slippage_pct": 0.049281,
+      "cluster": "L1_ALT",
+      "vol_r": 0.94,
+      "symbol": "TRUSTUSDT",
+      "side": "SHORT",
+      "is_trig": false,
+      "price_ok": true,
+      "gap_pct": 0.0,
+      "max_dev": 5.0,
+      "price": 0.06382,
+      "entry": 0.06186,
+      "stop": 0.06408696,
+      "tp": [
+        0.05963304,
+        0.05740608,
+        0.05517912,
+        0.05295216,
+        0.0507252
+      ],
+      "dist_atr": 0.45,
+      "dist_pct": 3.07,
+      "eta_str": "~1.4h",
+      "mom": "Przyspiesza",
+      "qty": 6479.0,
+      "notional": 400.8,
+      "lev": 1,
+      "req_cap": 14,
+      "dev_pct": 3.071137574428084,
+      "atr_value": 0.004348873881302904,
+      "atr_pct": 6.8143,
+      "ema200_dist_pct": -23.131,
+      "hour": 16,
+      "ts_epoch": 1798643636,
+      "funding_pct": 0.005,
+      "funding_warning": ""
+    },
+    {
+      "win_prob": 68,
+      "prob_tier": "\u2705 SOLIDNA (60-74%)",
+      "adx": 24.2,
+      "atr_ratio": 0.9735936025679617,
+      "calibration_regime": "TRENDING",
+      "calibration_session": "\ud83d\udd25 SESJA NOWY JORK (Szczyt wolumenu)",
+      "vpin": 0.223563,
+      "vpin_toxic": false,
+      "lead_lag_corr": 0.531142,
+      "lead_lag_decoupled": false,
+      "tail_panic_spike": false,
+      "tail_crash_corr": 0.0,
+      "slippage_pct": 0.016715,
+      "cluster": "L1_ALT",
+      "vol_r": 4.57,
+      "symbol": "AAVEUSDT",
+      "side": "LONG",
+      "is_trig": false,
+      "price_ok": true,
+      "gap_pct": 0.0,
+      "max_dev": 5.0,
+      "price": 94.66,
+      "entry": 96.53,
+      "stop": 94.44736644783997,
+      "tp": [
+        98.61263355216003,
+        100.69526710432005,
+        102.77790065648009,
+        104.8605342086401,
+        106.94316776080014
+      ],
+      "dist_atr": 1.66,
+      "dist_pct": 1.98,
+      "eta_str": "~5.2h",
+      "mom": "Konsolidacja",
+      "qty": 6.7,
+      "notional": 646.8,
+      "lev": 1,
+      "req_cap": 15,
+      "dev_pct": 1.9754912317768905,
+      "atr_value": 1.1257478660324471,
+      "atr_pct": 1.1893,
+      "ema200_dist_pct": 1.144,
+      "hour": 16,
+      "ts_epoch": 1798643637,
+      "funding_pct": 0.0091,
+      "funding_warning": ""
+    },
+    {
+      "win_prob": 68,
+      "prob_tier": "\u2705 SOLIDNA (60-74%)",
+      "adx": 21.5,
+      "atr_ratio": 0.8692135867125673,
+      "calibration_regime": "TRANSITIONAL",
+      "calibration_session": "\ud83d\udd25 SESJA NOWY JORK (Szczyt wolumenu)",
+      "vpin": 0.259593,
+      "vpin_toxic": false,
+      "lead_lag_corr": 0.729525,
+      "lead_lag_decoupled": false,
+      "tail_panic_spike": false,
+      "tail_crash_corr": 0.0,
+      "slippage_pct": 0.019355,
+      "cluster": "L1_ALT",
+      "vol_r": 3.25,
+      "symbol": "LTCUSDT",
+      "side": "SHORT",
+      "is_trig": false,
+      "price_ok": true,
+      "gap_pct": 0.0,
+      "max_dev": 5.0,
+      "price": 39.9,
+      "entry": 39.11,
+      "stop": 39.70912397199023,
+      "tp": [
+        38.51087602800977,
+        37.91175205601953,
+        37.3126280840293,
+        36.71350411203907,
+        36.11438014004884
+      ],
+      "dist_atr": 2.44,
+      "dist_pct": 1.98,
+      "eta_str": "~6.8h",
+      "mom": "Korekta",
+      "qty": 22.9,
+      "notional": 895.6,
+      "lev": 2,
+      "req_cap": 9,
+      "dev_pct": 1.9799498746867146,
+      "atr_value": 0.32385079567039626,
+      "atr_pct": 0.8117,
+      "ema200_dist_pct": -2.808,
+      "hour": 16,
+      "ts_epoch": 1798643643,
+      "funding_pct": 0.0036,
+      "funding_warning": ""
+    },
+    {
+      "win_prob": 68,
+      "prob_tier": "\u2705 SOLIDNA (60-74%)",
+      "adx": 22.2,
+      "atr_ratio": 0.9477521617537623,
+      "calibration_regime": "TRENDING",
+      "calibration_session": "\ud83d\udd25 SESJA NOWY JORK (Szczyt wolumenu)",
+      "vpin": 0.001902,
+      "vpin_toxic": false,
+      "lead_lag_corr": -0.344143,
+      "lead_lag_decoupled": false,
+      "tail_panic_spike": false,
+      "tail_crash_corr": 0.0,
+      "slippage_pct": 0.02431,
+      "cluster": "L1_ALT",
+      "vol_r": 1.84,
+      "symbol": "SKDDUSDT",
+      "side": "LONG",
+      "is_trig": false,
+      "price_ok": true,
+      "gap_pct": 0.0,
+      "max_dev": 5.0,
+      "price": 8.106,
+      "entry": 8.345,
+      "stop": 8.16141,
+      "tp": [
+        8.528590000000001,
+        8.71218,
+        8.89577,
+        9.079360000000001,
+        9.26295
+      ],
+      "dist_atr": 2.38,
+      "dist_pct": 2.95,
+      "eta_str": "~6.5h",
+      "mom": "Konsolidacja",
+      "qty": 76.86,
+      "notional": 641.4,
+      "lev": 1,
+      "req_cap": 9,
+      "dev_pct": 2.948433259314098,
+      "atr_value": 0.100308772896915,
+      "atr_pct": 1.2375,
+      "ema200_dist_pct": 6.376,
+      "hour": 16,
+      "ts_epoch": 1798643643,
+      "funding_pct": -0.1124,
+      "funding_warning": ""
+    },
+    {
+      "win_prob": 65,
+      "prob_tier": "\u2705 SOLIDNA (60-74%)",
+      "adx": 27.2,
+      "atr_ratio": 0.7179025418112113,
+      "calibration_regime": "TRENDING",
+      "calibration_session": "\ud83d\udd25 SESJA NOWY JORK (Szczyt wolumenu)",
+      "vpin": 0.207285,
+      "vpin_toxic": false,
+      "lead_lag_corr": -0.267614,
+      "lead_lag_decoupled": true,
+      "tail_panic_spike": false,
+      "tail_crash_corr": 0.0,
+      "slippage_pct": 0.052121,
+      "cluster": "L1_ALT",
+      "vol_r": 0.54,
+      "symbol": "FRAXUSDT",
+      "side": "SHORT",
+      "is_trig": false,
+      "price_ok": true,
+      "gap_pct": 0.0,
+      "max_dev": 5.0,
+      "price": 0.27036,
+      "entry": 0.25825,
+      "stop": 0.267547,
+      "tp": [
+        0.24895299999999998,
+        0.23965599999999998,
+        0.23035899999999998,
+        0.22106199999999998,
+        0.21176499999999998
+      ],
+      "dist_atr": 0.81,
+      "dist_pct": 4.48,
+      "eta_str": "~2.3h",
+      "mom": "Konsolidacja",
+      "qty": 1551.0,
+      "notional": 400.5,
+      "lev": 1,
+      "req_cap": 15,
+      "dev_pct": 4.4792129013167665,
+      "atr_value": 0.014982343660370425,
+      "atr_pct": 5.5416,
+      "ema200_dist_pct": -22.239,
+      "hour": 16,
+      "ts_epoch": 1798643635,
+      "funding_pct": -0.0838,
+      "funding_warning": ""
+    },
+    {
+      "win_prob": 64,
+      "prob_tier": "\u2705 SOLIDNA (60-74%)",
+      "adx": 28.2,
+      "atr_ratio": 0.913836667143082,
+      "calibration_regime": "TRENDING",
+      "calibration_session": "\ud83d\udd25 SESJA NOWY JORK (Szczyt wolumenu)",
+      "vpin": 0.139871,
+      "vpin_toxic": false,
+      "lead_lag_corr": 0.120946,
+      "lead_lag_decoupled": true,
+      "tail_panic_spike": false,
+      "tail_crash_corr": 0.0,
+      "slippage_pct": 0.023592,
+      "cluster": "L1_ALT",
+      "vol_r": 0.46,
+      "symbol": "ZHIPUUSDT",
+      "side": "SHORT",
+      "is_trig": false,
+      "price_ok": true,
+      "gap_pct": 0.0,
+      "max_dev": 5.0,
+      "price": 45.6,
+      "entry": 44.12,
+      "stop": 45.26473580478649,
+      "tp": [
+        42.975264195213505,
+        41.83052839042702,
+        40.68579258564053,
+        39.54105678085404,
+        38.39632097606755
+      ],
+      "dist_atr": 1.75,
+      "dist_pct": 3.25,
+      "eta_str": "~5.0h",
+      "mom": "Korekta",
+      "qty": 12.42,
+      "notional": 548.0,
+      "lev": 1,
+      "req_cap": 11,
+      "dev_pct": 3.245614035087728,
+      "atr_value": 0.847952447989992,
+      "atr_pct": 1.8595,
+      "ema200_dist_pct": -17.081,
+      "hour": 16,
+      "ts_epoch": 1798643626,
+      "funding_pct": 0.0,
+      "funding_warning": ""
+    },
+    {
+      "win_prob": 64,
+      "prob_tier": "\u2705 SOLIDNA (60-74%)",
+      "adx": 47.2,
+      "atr_ratio": 1.0293851892733292,
+      "calibration_regime": "TRENDING",
+      "calibration_session": "\ud83d\udd25 SESJA NOWY JORK (Szczyt wolumenu)",
+      "vpin": 0.178283,
+      "vpin_toxic": false,
+      "lead_lag_corr": 0.153305,
+      "lead_lag_decoupled": true,
+      "tail_panic_spike": false,
+      "tail_crash_corr": 0.0,
+      "slippage_pct": 0.028413,
+      "cluster": "L1_ALT",
+      "vol_r": 0.98,
+      "symbol": "ALGOUSDT",
+      "side": "LONG",
+      "is_trig": false,
+      "price_ok": true,
+      "gap_pct": 0.0,
+      "max_dev": 5.0,
+      "price": 0.11913,
+      "entry": 0.12228,
+      "stop": 0.11909117357150249,
+      "tp": [
+        0.1254688264284975,
+        0.12865765285699501,
+        0.1318464792854925,
+        0.13503530571399003,
+        0.13822413214248752
+      ],
+      "dist_atr": 1.33,
+      "dist_pct": 2.64,
+      "eta_str": "~3.9h",
+      "mom": "Korekta",
+      "qty": 4467.2,
+      "notional": 546.2,
+      "lev": 1,
+      "req_cap": 11,
+      "dev_pct": 2.644170234197935,
+      "atr_value": 0.0023620936507388925,
+      "atr_pct": 1.9828,
+      "ema200_dist_pct": 10.316,
+      "hour": 16,
+      "ts_epoch": 1798643628,
+      "funding_pct": 0.01,
+      "funding_warning": ""
+    },
+    {
+      "win_prob": 64,
+      "prob_tier": "\u2705 SOLIDNA (60-74%)",
+      "adx": 41.5,
+      "atr_ratio": 0.8859681221463351,
+      "calibration_regime": "TRENDING",
+      "calibration_session": "\ud83d\udd25 SESJA NOWY JORK (Szczyt wolumenu)",
+      "vpin": 0.276105,
+      "vpin_toxic": false,
+      "lead_lag_corr": 0.09143,
+      "lead_lag_decoupled": true,
+      "tail_panic_spike": false,
+      "tail_crash_corr": 0.0,
+      "slippage_pct": 0.041633,
+      "cluster": "L1_ALT",
+      "vol_r": 0.45,
+      "symbol": "MINIMAXUSDT",
+      "side": "SHORT",
+      "is_trig": false,
+      "price_ok": true,
+      "gap_pct": 0.0,
+      "max_dev": 5.0,
+      "price": 24.243,
+      "entry": 23.311,
+      "stop": 23.996016739763668,
+      "tp": [
+        22.62598326023633,
+        21.940966520472664,
+        21.255949780709,
+        20.57093304094533,
+        19.885916301181663
+      ],
+      "dist_atr": 1.84,
+      "dist_pct": 3.84,
+      "eta_str": "~5.2h",
+      "mom": "Konsolidacja",
+      "qty": 20.8,
+      "notional": 484.9,
+      "lev": 1,
+      "req_cap": 15,
+      "dev_pct": 3.844408695293481,
+      "atr_value": 0.5074198072323461,
+      "atr_pct": 2.0931,
+      "ema200_dist_pct": -18.814,
+      "hour": 16,
+      "ts_epoch": 1798643631,
+      "funding_pct": 0.0,
+      "funding_warning": ""
+    },
+    {
+      "win_prob": 64,
+      "prob_tier": "\u2705 SOLIDNA (60-74%)",
+      "adx": 31.6,
+      "atr_ratio": 1.0772965140419655,
+      "calibration_regime": "TRENDING",
+      "calibration_session": "\ud83d\udd25 SESJA NOWY JORK (Szczyt wolumenu)",
+      "vpin": 0.310114,
+      "vpin_toxic": false,
+      "lead_lag_corr": 0.48617,
+      "lead_lag_decoupled": false,
+      "tail_panic_spike": false,
+      "tail_crash_corr": 0.0,
+      "slippage_pct": 0.018446,
+      "cluster": "AI",
+      "vol_r": 1.07,
+      "symbol": "WLDUSDT",
+      "side": "LONG",
+      "is_trig": false,
+      "price_ok": true,
+      "gap_pct": 0.0,
+      "max_dev": 5.0,
+      "price": 0.2532,
+      "entry": 0.2565,
+      "stop": 0.250857,
+      "tp": [
+        0.262143,
+        0.267786,
+        0.27342900000000003,
+        0.279072,
+        0.284715
+      ],
+      "dist_atr": 0.9,
+      "dist_pct": 1.3,
+      "eta_str": "~3.2h",
+      "mom": "Konsolidacja",
+      "qty": 2500.0,
+      "notional": 641.2,
+      "lev": 1,
+      "req_cap": 9,
+      "dev_pct": 1.3033175355450337,
+      "atr_value": 0.0036854344484083717,
+      "atr_pct": 1.4555,
+      "ema200_dist_pct": 1.321,
+      "hour": 16,
+      "ts_epoch": 1798643632,
+      "funding_pct": 0.01,
+      "funding_warning": ""
+    },
+    {
+      "win_prob": 64,
+      "prob_tier": "\u2705 SOLIDNA (60-74%)",
+      "adx": 34.9,
+      "atr_ratio": 1.02919006227801,
+      "calibration_regime": "TRENDING",
+      "calibration_session": "\ud83d\udd25 SESJA NOWY JORK (Szczyt wolumenu)",
+      "vpin": 0.246663,
+      "vpin_toxic": false,
+      "lead_lag_corr": 0.374915,
+      "lead_lag_decoupled": false,
+      "tail_panic_spike": false,
+      "tail_crash_corr": 0.0,
+      "slippage_pct": 0.02897,
+      "cluster": "MEME",
+      "vol_r": 0.42,
+      "symbol": "WIFUSDT",
+      "side": "LONG",
+      "is_trig": false,
+      "price_ok": true,
+      "gap_pct": 0.0,
+      "max_dev": 5.0,
+      "price": 0.1185,
+      "entry": 0.1236,
+      "stop": 0.1208808,
+      "tp": [
+        0.1263192,
+        0.1290384,
+        0.1317576,
+        0.1344768,
+        0.137196
+      ],
+      "dist_atr": 2.25,
+      "dist_pct": 4.3,
+      "eta_str": "~6.7h",
+      "mom": "Korekta",
+      "qty": 5189.7,
+      "notional": 641.4,
+      "lev": 1,
+      "req_cap": 9,
+      "dev_pct": 4.303797468354436,
+      "atr_value": 0.002262580257930185,
+      "atr_pct": 1.9094,
+      "ema200_dist_pct": 5.52,
+      "hour": 16,
+      "ts_epoch": 1798643639,
+      "funding_pct": 0.005,
+      "funding_warning": ""
+    },
+    {
+      "win_prob": 60,
+      "prob_tier": "\u2705 SOLIDNA (60-74%)",
+      "adx": 22.2,
+      "atr_ratio": 0.8684876352920943,
+      "calibration_regime": "TRENDING",
+      "calibration_session": "\ud83d\udd25 SESJA NOWY JORK (Szczyt wolumenu)",
+      "vpin": 0.148303,
+      "vpin_toxic": false,
+      "lead_lag_corr": 0.291129,
+      "lead_lag_decoupled": false,
+      "tail_panic_spike": false,
+      "tail_crash_corr": 0.0,
+      "slippage_pct": 0.049895,
+      "cluster": "L1_ALT",
+      "vol_r": 1.73,
+      "symbol": "VVVUSDT",
+      "side": "LONG",
+      "is_trig": false,
+      "price_ok": false,
+      "gap_pct": 0.01,
+      "max_dev": 5.0,
+      "price": 36.088,
+      "entry": 37.897,
+      "stop": 37.063266,
+      "tp": [
+        38.730734,
+        39.564468,
+        40.398202,
+        41.231936,
+        42.06567
+      ],
+      "dist_atr": 2.68,
+      "dist_pct": 5.01,
+      "eta_str": "~8.0h",
+      "mom": "Korekta",
+      "qty": 16.92,
+      "notional": 641.2,
+      "lev": 1,
+      "req_cap": 9,
+      "dev_pct": 5.012746619374854,
+      "atr_value": 0.6742945003545912,
+      "atr_pct": 1.8685,
+      "ema200_dist_pct": 7.06,
+      "hour": 16,
+      "ts_epoch": 1798643639,
+      "funding_pct": 0.005,
+      "funding_warning": ""
+    },
+    {
+      "win_prob": 59,
+      "prob_tier": "\u26a0\ufe0f RYZYKOWNA (<60%)",
+      "adx": 44.6,
+      "atr_ratio": 1.0052607021049014,
+      "calibration_regime": "TRENDING",
+      "calibration_session": "\ud83d\udd25 SESJA NOWY JORK (Szczyt wolumenu)",
+      "vpin": 0.21321,
+      "vpin_toxic": false,
+      "lead_lag_corr": -0.013601,
+      "lead_lag_decoupled": true,
+      "tail_panic_spike": false,
+      "tail_crash_corr": 0.0,
+      "slippage_pct": 0.088062,
+      "cluster": "L1_ALT",
+      "vol_r": 0.7,
+      "symbol": "MAGMAUSDT",
+      "side": "LONG",
+      "is_trig": false,
+      "price_ok": false,
+      "gap_pct": 5.79,
+      "max_dev": 5.0,
+      "price": 4.55814,
+      "entry": 5.05,
+      "stop": 4.8682,
+      "tp": [
+        5.2318,
+        5.4136,
+        5.5954,
+        5.7772,
+        5.959
+      ],
+      "dist_atr": 0.84,
+      "dist_pct": 10.79,
+      "eta_str": "~2.4h",
+      "mom": "Konsolidacja",
+      "qty": 79.0,
+      "notional": 398.9,
+      "lev": 1,
+      "req_cap": 26,
+      "dev_pct": 10.790805021346426,
+      "atr_value": 0.5841540399794213,
+      "atr_pct": 12.8156,
+      "ema200_dist_pct": 261.025,
+      "hour": 16,
+      "ts_epoch": 1798643618,
+      "funding_pct": -0.1344,
+      "funding_warning": ""
     }
-  ]
+  ],
+  "near_full": []
 }

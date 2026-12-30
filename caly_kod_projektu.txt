@@ -1,0 +1,202 @@
+=== PLIK: ai_evolution_agent.py ===
+
+
+=== PLIK: ai_quant_mod.py ===
+
+
+=== PLIK: alpha_pro_mod.py ===
+
+
+=== PLIK: asset_catalog_mod.py ===
+
+
+=== PLIK: audit_block.py ===
+
+
+=== PLIK: auto_ai_engineer.py ===
+
+
+=== PLIK: auto_repair_mod.py ===
+
+
+=== PLIK: auto_tuner_mod.py ===
+
+
+=== PLIK: backtest.py ===
+
+
+=== PLIK: backtest_2020.py ===
+
+
+=== PLIK: bitbase_1click_mod.py ===
+
+
+=== PLIK: chart_mod.py ===
+
+
+=== PLIK: cluster_liquidation_mod.py ===
+
+
+=== PLIK: collector.py ===
+
+
+=== PLIK: commander_briefing_mod.py ===
+
+
+=== PLIK: contract_audit_mod.py ===
+
+
+=== PLIK: crypto_pro.py ===
+
+
+=== PLIK: dashboard.py ===
+
+
+=== PLIK: deep_ecosystem_auditor.py ===
+
+
+=== PLIK: demo_sim_mod.py ===
+
+
+=== PLIK: digital_twin_state.py ===
+
+
+=== PLIK: ecosystem_bridge_mod.py ===
+
+
+=== PLIK: ecosystem_sqlite_bus.py ===
+
+
+=== PLIK: evolution_lab_mod.py ===
+
+
+=== PLIK: future_quantum_mod.py ===
+
+
+=== PLIK: gemini_context_cache.py ===
+
+
+=== PLIK: hook_bus_mod.py ===
+
+
+=== PLIK: inst_orderflow_mod.py ===
+
+
+=== PLIK: market_reality_audit.py ===
+
+
+=== PLIK: master_supervisor.py ===
+
+
+=== PLIK: meta_brain_mod.py ===
+
+
+=== PLIK: nexus_dashboard.py ===
+
+
+=== PLIK: nexus_feed_mod.py ===
+
+
+=== PLIK: nzt_cortex_mod.py ===
+
+
+=== PLIK: orchestrator.py ===
+
+
+=== PLIK: paper_ai_distiller_mod.py ===
+
+
+=== PLIK: planner_mod.py ===
+
+
+=== PLIK: portfolio_mod.py ===
+
+
+=== PLIK: pullback_ema_mod.py ===
+
+
+=== PLIK: quant_arsenal_mod.py ===
+
+
+=== PLIK: quant_edge_pro_mod.py ===
+
+
+=== PLIK: quantum_nash_mod.py ===
+
+
+=== PLIK: regime_predictor_mod.py ===
+
+
+=== PLIK: report_24h_mod.py ===
+
+
+=== PLIK: risk_guard_mod.py ===
+
+
+=== PLIK: rollback_last.py ===
+
+
+=== PLIK: run_bot.py ===
+
+
+=== PLIK: safe_deploy.py ===
+
+
+=== PLIK: scanner.py ===
+
+
+=== PLIK: self_learning_loop_mod.py ===
+
+
+=== PLIK: self_test.py ===
+
+
+=== PLIK: session_analytics_mod.py ===
+
+
+=== PLIK: shadow_audit_mod.py ===
+
+
+=== PLIK: smart_sl_mod.py ===
+
+
+=== PLIK: smart_verify.py ===
+
+
+=== PLIK: sniper_doctor_mod.py ===
+
+
+=== PLIK: system.py ===
+
+
+=== PLIK: tg_bot_ui_mod.py ===
+
+
+=== PLIK: time_decay_mod.py ===
+
+
+=== PLIK: token_predictability_mod.py ===
+
+
+=== PLIK: trade_card_mod.py ===
+
+
+=== PLIK: tradfi_scanner_mod.py ===
+
+
+=== PLIK: ui_template.py ===
+
+
+=== PLIK: upgrade_gate_mod.py ===
+
+
+=== PLIK: walk_forward_mod.py ===
+
+
+=== PLIK: watchdog_mod.py ===
+
+
+=== PLIK: web_pump_radar_mod.py ===
+
+
+=== PLIK: web_ui_mod.py ===

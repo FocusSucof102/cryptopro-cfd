@@ -286,7 +286,7 @@ def check_directional_correlation(new_side, btc_1h_change_pct=None, positions=No
     btc_change = None if btc_1h_change_pct is None else float(btc_1h_change_pct)
     if btc_change is not None and not math.isfinite(btc_change):
         btc_change = None
-    limit = 1 if btc_change is None or abs(btc_change) > 1.5 else 2
+    limit = 2 if btc_change is None or abs(btc_change) > 1.5 else 3
     same_direction = sum(
         1 for position in open_positions
         if isinstance(position, dict)
