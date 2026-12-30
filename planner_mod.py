@@ -138,7 +138,7 @@ def calc_bitbase_plan(entry, stop, side, capital, max_lev=1000, risk_pct=1.5, at
             print(f"CLUSTER_RISK_ERR {symbol}: {err}", flush=True)
             return None
 
-    max_safe_lev = max(1, int(50.0 / stop_pct))
+    max_safe_lev = max(1, int(30.0 / stop_pct))
     leverage = min(max(1, int(max_lev)), max_safe_lev)
     margin = notional / leverage
     targets = [round(entry + td * stop_dist * multiple, 6) for multiple in (0.75, 1.5, 2.5)]
