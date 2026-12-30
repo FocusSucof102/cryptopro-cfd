@@ -20175,7 +20175,7 @@ def register_web_ui(app, cp_mod, apm, atm, cam, wpr):
     "PLATINUM",
     "GOLD"
   ],
-  "last_tune_ts": 1798562590.8290336,
+  "last_tune_ts": 1798634506.9029894,
   "notes": "[13.12 04:45] Wysoki odsetek SL (6/6) -> bufor SL 1.35x"
 }
 
@@ -20690,8 +20690,8 @@ def register_web_ui(app, cp_mod, apm, atm, cam, wpr):
 
 ==> last_scan_full_xray.json <==
 {
-  "ts": "2026-12-29 17:43:21",
-  "scanned_count": 35,
+  "ts": "2026-12-30 13:42:02",
+  "scanned_count": 57,
   "thresholds": {
     "NEAR_ATR": 1.8,
     "ADX_MIN": 20,
@@ -20700,5 +20700,16 @@ def register_web_ui(app, cp_mod, apm, atm, cam, wpr):
     "LEVEL_CANDLES": 24
   },
   "hits_full": [],
-  "near_full": []
+  "near_full": [
+    {
+      "symbol": "REDUSDT",
+      "side": "LONG",
+      "price": 0.1346,
+      "dist_atr": 3.32,
+      "dist_pct": 23.92,
+      "eta_str": "~3.4h",
+      "mom": "Przyspiesza",
+      "missing": "Blisko wybicia"
+    }
+  ]
 }
