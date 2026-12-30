@@ -512,7 +512,10 @@ def check_positions_guardian():
             threats.append(f"🛡️ SL przesunięty na +0.35R ({cp.fmt_p(stop).strip()})")
             actions.append("Zabezpiecz pozycję; pierwsza połowa realizacji po TP1.")
         elif cur_r >= 1.5:
-            new_sl = round(cur - td * 2.5 * atr_1h, 6)
+            # PROFIT_LOCK_08R: gwarantowany zysk min. +0.8R po przekroczeniu +1.5R
+            lock_08 = round(entry + td * 0.80 * sl_dist_total, 6)
+            raw_tr = round(cur - td * 2.5 * atr_1h, 6)
+            new_sl = max(lock_08, raw_tr) if td == 1 else min(lock_08, raw_tr)
             if (td == 1 and new_sl > stop) or (td == -1 and new_sl < stop):
                 p["stop"] = stop = new_sl
                 threats.append(f"📈 TRAILING STOP NA {cp.fmt_p(stop).strip()} (+{round(cur_r,1)}R)")

@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 24,
+  "iq_cycles": 51,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -218,6 +218,33 @@
       "blocked_by": "KNN",
       "ts": 1798664634.671086,
       "time_str": "30.12 22:03"
+    },
+    {
+      "sym": "ETHUSDT",
+      "side": "SHORT",
+      "price": 1532.29,
+      "stop": 1565.726589,
+      "blocked_by": "KNN",
+      "ts": 1798665381.8748136,
+      "time_str": "30.12 22:16"
+    },
+    {
+      "sym": "SOLUSDT",
+      "side": "SHORT",
+      "price": 58.427,
+      "stop": 59.692833,
+      "blocked_by": "KNN",
+      "ts": 1798665382.0909338,
+      "time_str": "30.12 22:16"
+    },
+    {
+      "sym": "VVVUSDT",
+      "side": "LONG",
+      "price": 36.887,
+      "stop": 35.609913,
+      "blocked_by": "KNN",
+      "ts": 1798665409.2322218,
+      "time_str": "30.12 22:16"
     }
   ],
   "resolved_rejects": []

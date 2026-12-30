@@ -2805,7 +2805,8 @@ def cfd_live_bg_loop():
             send_telegram('🛠️ <b>AUTO-HEALING WATCHDOG:</b>\n' + '\n'.join(healed))
         if crit:
             send_telegram('🚨 <b>WATCHDOG KRYTYCZNY:</b>\n' + '\n'.join(crit) + '\n<i>Przeslij caly_projekt.txt do AI!</i>')
-        time.sleep(900)
+        # GOLDEN_WINDOW_5M: skan co 5 min w najzyskowniejszym oknie 20:00-23:00 CET
+        time.sleep(300 if 20 <= datetime.now().hour <= 23 else 900)
 
 
 
