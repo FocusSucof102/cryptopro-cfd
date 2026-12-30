@@ -3873,7 +3873,7 @@ def cfd_live_bg_loop():
                         tok_h, cid_h = tc_h.get("token", "").strip(), tc_h.get("chat_id", "").strip()
                         if tok_h and cid_h and time.time() >= CFD_SNOOZE_UNTIL:
                             tuner_line = f"\n<code>{funnel_line}</code>\n{r24.get_24h_countdown_line()}\n{r24.get_72h_test_countdown_line()}\n{nzt.get_nzt_status_line(sys.modules[__name__])}\n{mbm.get_brain_summary_line()}\n🧠 <b>Auto-Tuner (Alerty ≥{min_p_l}%; kalibracja od 45%):</b>\n📊 Poziomy: <code>{atm.get_all_tiers_summary()}</code>"
-                            requests.post(tg_url(tok_h, "sendMessage"), json={"chat_id": cid_h, "text": f"⠀⠀🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥\n⛔ <b>BRAK AKTYWNYCH SYGNAŁÓW</b> ⛔\n⠀⠀🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥\n💓 <b>Puls CFD Live ({datetime.now().strftime('%H:%M')}):</b> Przeskanowano <b>{len(top_cfd)}</b> par | {btc_c} | Brak nowych okazji.\n{summary_table}{tuner_line}", "parse_mode": "HTML", "disable_notification": True}, timeout=15)
+                            requests.post(tg_url(tok_h, "sendMessage"), json={"chat_id": cid_h, "text": f"⠀⠀🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥\n⛔ <b>BRAK AKTYWNYCH SYGNAŁÓW</b> ⛔\n⠀⠀🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥\n💓 <b>Puls CFD Live ({datetime.now().strftime('%H:%M')}):</b> Przeskanowano <b>{len(top_cfd)}</b> par | {btc_c} | {("ℹ️ Już w grze/obsłużone: " + ", ".join(p.get("symbol","") for p in pf.load_positions() if p.get("status")=="OPEN")[:60]) if any(p.get("status")=="OPEN" for p in pf.load_positions()) else "ℹ️ Brak nowych setupów powyżej progu"}\n{summary_table}{tuner_line}", "parse_mode": "HTML", "disable_notification": True}, timeout=15)
                 cycle_cnt += 1
         except Exception as err:
             print("CFD_LIVE_ERR:", err)
