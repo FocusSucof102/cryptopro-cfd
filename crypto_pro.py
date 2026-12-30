@@ -1939,7 +1939,11 @@ def tg_menu(cid=None, tok=None, notice=""):
         [{"text": "📈 Wykresy", "callback_data": "menu_charts"}, {"text": "⚙️ Warstwy AI", "callback_data": "show_layers"}],
         [{"text": "🎯 Targety 72H", "callback_data": "recap_72h_charts"}, {"text": "🩺 Diagnoza", "callback_data": "account_diag"}],
         [{"text": "🧠 Pakiet AI", "callback_data": "export_mega_ai"}, {"text": "🌌 Pakiet GENESIS", "callback_data": "export_genesis_ai"}],
-        [{"text": "🏛️ Rynki TradFi", "callback_data": "scan_tradfi_now"}, {"text": "💼 Portfel CFD", "callback_data": "show_portfolio"}]
+        [{"text": "🏛️ Rynki TradFi", "callback_data": "scan_tradfi_now"}, {"text": "💼 Portfel CFD", "callback_data": "show_portfolio"}],
+        [{"text":"🤖 Paper-Trading PRO","callback_data":"demo_pro"},{"text":"⏱️ Symulacja 24H","callback_data":"demo_24h"}],
+        [{"text":"🛠️ AI Inżynier (Kod)","callback_data":"export_all_code"},{"text":"🗄️ Archiwum ZIP","callback_data":"send_archive_zip"}],
+        [{"text":"🧮 Planner","callback_data":"tg_plan_menu"},{"text":"📜 Backtest","callback_data":"bt_menu"}],
+        [{"text":"📄 Raport DOC","callback_data":"doc_rep"},{"text":"📊 Eksport CSV","callback_data":"csv"}]
     ]}
     head = f"{notice}\n\n" if notice else ""
     txt = f"{head}⚡ <b>PANEL CFD PRO (BITGET FUTURES / CFD)</b>\n{btc_lbl}\n{sess_lbl}\n<i>Gotowy do pracy — wybierz akcje:</i>"
