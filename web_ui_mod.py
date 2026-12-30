@@ -21,6 +21,7 @@ input{background:#0b0f17;color:#fff;border:1px solid #374151;border-radius:8px;p
 .safe-on{background:#7f1d1d;color:#fca5a5;font-weight:bold}
 .safe-off{background:#064e3b;color:#6ee7b7;font-weight:bold}
 </style></head><body>
+<div style="background:#0b0f17;border-bottom:1px solid #30363d;padding:6px 12px;display:flex;justify-content:space-between;align-items:center;font-family:system-ui,sans-serif"><a href="http://127.0.0.1:5050" style="background:#1f6feb;color:#fff;padding:4px 10px;border-radius:6px;text-decoration:none;font-size:12px;font-weight:700">⬅️ Pulpit :5050</a><span style="color:#64748b;font-size:11px">OMNIA ECOSYSTEM</span></div>
 <div class="card"><h1>⚡ CRYPTO PRO CFD 2.0 — Pulpit Chrome</h1><div id="top-bar">Ładowanie...</div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px"><button class="btn" style="margin:0;width:100%" onclick="loadState()">🔄 Odśwież</button><button class="btn btn-g" style="margin:0;width:100%" onclick="runCfd()">⚡ Skanuj CFD</button><button class="btn btn-y" style="margin:0;width:100%" onclick="runPd()">🚀 Pump &amp; Dump (7)</button><a href="/demo24" class="btn" style="margin:0;width:100%;text-align:center;box-sizing:border-box;text-decoration:none;background:#7c3aed">🤖 Paper-Trading 24/7</a></div></div>
 
