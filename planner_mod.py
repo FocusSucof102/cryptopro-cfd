@@ -163,15 +163,16 @@ def calc_bitbase_plan(entry, stop, side, capital, max_lev=1000, risk_pct=1.5, at
 
 
 
+
 def normalize_stop(entry, sl, atr=1.0, side="LONG"):
-    """Wymusza dystans Stop-Loss w zakresie 1.2-1.6 ATR oraz max 2% ceny wejscia."""
+    """Wymusza zakres 1.2-1.6 ATR i zwraca None, gdy SL przekracza 2% ceny wejscia."""
     e, s, a = float(entry), float(sl), abs(float(atr))
-    min_d = 1.2 * a
-    max_d = min(1.6 * a, abs(e) * 0.02)
-    if max_d < min_d:
-        max_d = min_d
+    if e <= 0 or a <= 0:
+        return None
     dist = abs(e - s)
-    clamped = max(min_d, min(dist, max_d))
+    if dist > abs(e) * 0.02:
+        return None
+    clamped = max(1.2 * a, min(dist, 1.6 * a))
     if str(side).upper() == "SHORT":
         return round(e + clamped, 6)
     return round(e - clamped, 6)
