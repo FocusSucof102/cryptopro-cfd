@@ -1,6 +1,6 @@
 {
-  "ts": "2026-12-29 17:43:21",
-  "scanned_count": 35,
+  "ts": "2026-12-30 13:42:02",
+  "scanned_count": 57,
   "thresholds": {
     "NEAR_ATR": 1.8,
     "ADX_MIN": 20,
@@ -9,5 +9,16 @@
     "LEVEL_CANDLES": 24
   },
   "hits_full": [],
-  "near_full": []
+  "near_full": [
+    {
+      "symbol": "REDUSDT",
+      "side": "LONG",
+      "price": 0.1346,
+      "dist_atr": 3.32,
+      "dist_pct": 23.92,
+      "eta_str": "~3.4h",
+      "mom": "Przyspiesza",
+      "missing": "Blisko wybicia"
+    }
+  ]
 }
