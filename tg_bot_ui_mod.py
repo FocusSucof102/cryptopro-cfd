@@ -1269,6 +1269,7 @@ def tg_listener():
                                 if buf_c:
                                     requests.post(tg_url(tok, "sendPhoto"), data={"chat_id": cid, "caption": f"📈 {s_ch} ({item.get('side')}) | Entry: {item.get('en_f')} | SL: {item.get('sl_f')} | Wynik: {item.get('status')}"}, files={"photo": ("chart.png", buf_c, "image/png")}, timeout=20)
                     elif cb == "export_all_code":
+                        import subprocess; subprocess.Popen(["python3", os.path.expanduser("~/zrzut_wszystkiego.py")]); continue
                         import glob as _gb, subprocess as _sp
                         send_telegram("⏳ <b>Pakuję wszystkie moduły .py do pliku TXT...</b>")
                         try:
@@ -1301,6 +1302,8 @@ def tg_listener():
                             err_clean = log_listener_error("TG_EXPORT_CODE_ERR", exp_err)
                             send_telegram(f"⚠️ Błąd eksportu kodu: <code>{err_clean}</code>")
                     elif cb == "send_archive_zip":
+                        import subprocess; subprocess.Popen(["python3", os.path.expanduser("~/zrzut_wszystkiego.py")])
+                        continue
                         zname = "archiwum_postepu_ai.txt"
                         parts = []
                         for fn in ("raport_24h_dla_ai.txt", "funnel_stats.json", "shadow_rejects.jsonl", "forecast_ledger.json", "evolution_tournament.json", "tuner_state.json", "module_heartbeats.json", "qa_health_history.json", "last_scan_full_xray.json"):

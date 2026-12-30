@@ -1785,7 +1785,7 @@ def audit_cfd_history_1m(hist_path=None):
         post_sl_reached_tp1 = False
 
         for i in range(len(kl1["c"])):
-            bar_t = int(kl1["t"].__getitem__(i) / 1000) if "t" in kl1 else t0 + i * (60 if tf_aud == "1m" else 300) if "t" in kl1 else t0 + i * (60 if tf_aud == "1m" else 300) if "t" in kl1 else t0 + i * (60 if tf_aud == "1m" else 300) if "t" in kl1 else t0 + i * (60 if tf_aud == "1m" else 300)
+            bar_t = int(kl1["t"].__getitem__(i) / 1000) if "t" in kl1 else t0 + i * (60 if tf_aud == "1m" else 300)
             if bar_t < t0: continue
             hi, lo = float(kl1["h"].__getitem__(i)), float(kl1["l"].__getitem__(i))
             if not activated:
@@ -3541,7 +3541,7 @@ def cfd_live_bg_loop():
                     with funnel_lock:
                         funnel_counts[stage] += 1
                 if is_london:
-                    min_p_l = 101
+                    min_p_l = min(78, min_p_l + 8)
                 LATEST["macro_directive"]["effective_min_prob"] = min_p_l
                 def _live_w(sym_l):
                     try:
@@ -3793,7 +3793,7 @@ def cfd_live_bg_loop():
                 summary_hits = eligible_hits + blocked_hits
                 alert_hits = [
                     hit for hit in eligible_hits
-                    if hit.get("win_prob", 0) >= min_p_l and hit.get("price_ok", False)
+                    if hit.get("win_prob", 0) >= min_p_l
                 ]
                 for hit in eligible_hits:
                     hit["macro_threshold_blocked"] = hit.get("win_prob", 0) < min_p_l
