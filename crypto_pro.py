@@ -1954,7 +1954,7 @@ def tg_menu(cid=None, tok=None, notice=""):
         [{"text": "🏛️ Rynki TradFi", "callback_data": "scan_tradfi_now"}, {"text": "💼 Portfel CFD", "callback_data": "show_portfolio"}],
         [{"text": "🤖 Paper-Trading PRO", "callback_data": "demo_pro"}, {"text": "⏱️ Symulacja 24H", "callback_data": "demo_24h"}],
         [{"text": "🛠️ AI Inżynier (Kod)", "callback_data": "export_all_code"}, {"text": "🗄️ Archiwum ZIP", "callback_data": "send_archive_zip"}],
-        [{"text": "🩺 Test Przycisków (/test_przyciski)", "callback_data": "test_buttons_now"}]
+        [{"text": "🩺 Test Przycisków", "callback_data": "test_buttons_now"}, {"text": "🔥 HELL TEST 1000%", "callback_data": "run_hell_1000"}]
     ]}
     head = f"{notice}\n\n" if notice else ""
     txt = f"{head}⚡ <b>PANEL CFD PRO (BITGET FUTURES / CFD)</b>\n{btc_lbl}\n{sess_lbl}\n<i>Gotowy do pracy — wybierz akcje:</i>"

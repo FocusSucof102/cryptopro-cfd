@@ -468,6 +468,8 @@ def tg_listener():
                         continue
                     cb = callback.get("data", "")
                     requests.post(tg_url(tok, "answerCallbackQuery"), json={"callback_query_id": u["callback_query"]["id"]}, timeout=5)
+                    if cb == "run_hell_1000":
+                        import subprocess; subprocess.Popen(["python3", os.path.expanduser("~/hell_stress_1000.py")]); continue
                     if cb == "test_buttons_now":
                         import plugins.button_doctor_plugin as _bdp
                         _bdp.handle_callback_safe(callback, locals().get('tok', ''))
