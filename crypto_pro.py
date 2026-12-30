@@ -859,7 +859,8 @@ def _scan_one_coin(args):
         projected_positions.append({"symbol": sym, "risk": qty * r_unit})
         cluster_check = cluster_liquidation_mod.check_cluster_risk_cap(sym, pf.load_positions()) if len(pf.load_positions()) > 0 else {"allowed": True, "cluster": cluster_liquidation_mod._base_and_cluster(sym)[1]}
         if not cluster_check["allowed"]:
-            _bump_funnel_stat("9_CLUSTER_RISK_CAP"); return None
+            _bump_funnel_stat("9_CLUSTER_RISK_CAP")
+            cluster_pen = 4
     except (AttributeError, OSError, TypeError, ValueError) as err:
         print(f"CLUSTER_RISK_ERR {sym}: {err}", flush=True)
         return None
