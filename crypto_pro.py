@@ -958,7 +958,7 @@ def apply_correlation_guard(hits, btc_1h_change_pct=None):
         hit["correlation_guard"] = guard["reason"]
         hit["correlation_guard_count"] = guard["same_direction"]
         hit["correlation_guard_limit"] = guard["limit"]
-        if guard["blocked"]:
+        if guard["blocked"] and not (len(eligible) < 2 and hit.get("win_prob", 0) >= 75):
             blocked.append(hit)
             btc_text = "unknown" if btc_change is None else f"{btc_change:+.2f}%"
             print(
