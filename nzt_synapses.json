@@ -1,35 +1,8 @@
 {
-  "iq_cycles": 713,
+  "iq_cycles": 772,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
-    {
-      "sym": "PUMPUSDT",
-      "side": "LONG",
-      "price": 0.003599,
-      "stop": 0.003472,
-      "blocked_by": "KNN",
-      "ts": 1798667174.6613064,
-      "time_str": "30.12 22:46"
-    },
-    {
-      "sym": "XLMUSDT",
-      "side": "SHORT",
-      "price": 0.10592,
-      "stop": 0.1085,
-      "blocked_by": "KNN",
-      "ts": 1798667182.9110994,
-      "time_str": "30.12 22:46"
-    },
-    {
-      "sym": "ENJUSDT",
-      "side": "LONG",
-      "price": 0.02224,
-      "stop": 0.021159,
-      "blocked_by": "KNN",
-      "ts": 1798667897.3733904,
-      "time_str": "30.12 22:58"
-    },
     {
       "sym": "BTCUSDT",
       "side": "LONG",
@@ -533,6 +506,42 @@
       "blocked_by": "KNN",
       "ts": 1798672331.9625518,
       "time_str": "31.12 00:12"
+    },
+    {
+      "sym": "ETHUSDT",
+      "side": "LONG",
+      "price": 1598.0,
+      "stop": 1560.464071,
+      "blocked_by": "KNN",
+      "ts": 1798673087.1981914,
+      "time_str": "31.12 00:24"
+    },
+    {
+      "sym": "DOGEUSDT",
+      "side": "SHORT",
+      "price": 0.04534,
+      "stop": 0.046502,
+      "blocked_by": "KNN",
+      "ts": 1798673094.9247186,
+      "time_str": "31.12 00:24"
+    },
+    {
+      "sym": "WIFUSDT",
+      "side": "LONG",
+      "price": 0.1236,
+      "stop": 0.119929,
+      "blocked_by": "KNN",
+      "ts": 1798673112.6215196,
+      "time_str": "31.12 00:25"
+    },
+    {
+      "sym": "VVVUSDT",
+      "side": "LONG",
+      "price": 36.887,
+      "stop": 35.530799,
+      "blocked_by": "KNN",
+      "ts": 1798673114.770834,
+      "time_str": "31.12 00:25"
     }
   ],
   "resolved_rejects": []
