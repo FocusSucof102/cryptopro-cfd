@@ -4113,7 +4113,8 @@ def route_telegram_message(msg, cid, tok):
 
 if __name__ == "__main__":
     print("Starting Telegram listener thread", flush=True)
-    threading.Thread(target=tg_listener, daemon=True).start()
+    import tg_bot_ui_mod as _tgui
+    threading.Thread(target=_tgui.run_tg_listener_isolated, args=(sys.modules[__name__],), daemon=True).start()
     wd.register_worker('cfd_live_scanner', cfd_live_bg_loop)
     wd.register_worker('fast_guardian_60s', fast_active_positions_loop)
     wd.register_worker('github_sync_5m', github_auto_sync_loop)
