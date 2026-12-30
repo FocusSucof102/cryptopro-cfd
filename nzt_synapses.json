@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 1553,
+  "iq_cycles": 24,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -7,262 +7,73 @@
       "sym": "BTCUSDT",
       "side": "SHORT",
       "price": 47673.6,
-      "stop": 48572.550377,
+      "stop": 48504.733449,
       "blocked_by": "KNN",
-      "ts": 1798658487.0988584,
-      "time_str": "30.12 20:21"
-    },
-    {
-      "sym": "MAGMAUSDT",
-      "side": "LONG",
-      "price": 7.75,
-      "stop": 7.37335,
-      "blocked_by": "KNN",
-      "ts": 1798658487.1067533,
-      "time_str": "30.12 20:21"
-    },
-    {
-      "sym": "ANTUSDT",
-      "side": "SHORT",
-      "price": 147.77,
-      "stop": 152.158769,
-      "blocked_by": "KNN",
-      "ts": 1798658487.2123625,
-      "time_str": "30.12 20:21"
+      "ts": 1798664607.6761196,
+      "time_str": "30.12 22:03"
     },
     {
       "sym": "ZECUSDT",
       "side": "LONG",
       "price": 980.45,
-      "stop": 945.598985,
+      "stop": 946.085175,
       "blocked_by": "KNN",
-      "ts": 1798658487.3270702,
-      "time_str": "30.12 20:21"
+      "ts": 1798664608.5046651,
+      "time_str": "30.12 22:03"
+    },
+    {
+      "sym": "ANTUSDT",
+      "side": "LONG",
+      "price": 154.9,
+      "stop": 150.29947,
+      "blocked_by": "KNN",
+      "ts": 1798664608.606598,
+      "time_str": "30.12 22:03"
+    },
+    {
+      "sym": "XRPUSDT",
+      "side": "SHORT",
+      "price": 0.7391,
+      "stop": 0.751996,
+      "blocked_by": "KNN",
+      "ts": 1798664608.966663,
+      "time_str": "30.12 22:03"
     },
     {
       "sym": "HYPEUSDT",
       "side": "SHORT",
-      "price": 63.509,
-      "stop": 65.244073,
+      "price": 64.184,
+      "stop": 65.841182,
       "blocked_by": "KNN",
-      "ts": 1798658490.479593,
-      "time_str": "30.12 20:21"
-    },
-    {
-      "sym": "NEARUSDT",
-      "side": "LONG",
-      "price": 2.4973,
-      "stop": 2.407183,
-      "blocked_by": "KNN",
-      "ts": 1798658491.0657454,
-      "time_str": "30.12 20:21"
-    },
-    {
-      "sym": "STRKUSDT",
-      "side": "LONG",
-      "price": 0.074177,
-      "stop": 0.070572,
-      "blocked_by": "KNN",
-      "ts": 1798658493.965372,
-      "time_str": "30.12 20:21"
-    },
-    {
-      "sym": "DOGEUSDT",
-      "side": "SHORT",
-      "price": 0.04561,
-      "stop": 0.046623,
-      "blocked_by": "KNN",
-      "ts": 1798658494.3656616,
-      "time_str": "30.12 20:21"
-    },
-    {
-      "sym": "RIVERUSDT",
-      "side": "LONG",
-      "price": 1.7243,
-      "stop": 1.640499,
-      "blocked_by": "KNN",
-      "ts": 1798658494.898989,
-      "time_str": "30.12 20:21"
-    },
-    {
-      "sym": "ZHIPUUSDT",
-      "side": "SHORT",
-      "price": 44.12,
-      "stop": 45.430364,
-      "blocked_by": "KNN",
-      "ts": 1798658497.144333,
-      "time_str": "30.12 20:21"
-    },
-    {
-      "sym": "ALGOUSDT",
-      "side": "LONG",
-      "price": 0.12228,
-      "stop": 0.117666,
-      "blocked_by": "KNN",
-      "ts": 1798658497.8071625,
-      "time_str": "30.12 20:21"
-    },
-    {
-      "sym": "PUMPUSDT",
-      "side": "LONG",
-      "price": 0.003599,
-      "stop": 0.003467,
-      "blocked_by": "KNN",
-      "ts": 1798658500.369609,
-      "time_str": "30.12 20:21"
-    },
-    {
-      "sym": "BANUSDT",
-      "side": "LONG",
-      "price": 0.10836,
-      "stop": 0.103094,
-      "blocked_by": "KNN",
-      "ts": 1798658500.9725204,
-      "time_str": "30.12 20:21"
-    },
-    {
-      "sym": "MINIMAXUSDT",
-      "side": "SHORT",
-      "price": 23.311,
-      "stop": 24.136089,
-      "blocked_by": "KNN",
-      "ts": 1798658501.7736847,
-      "time_str": "30.12 20:21"
-    },
-    {
-      "sym": "AIOUSDT",
-      "side": "LONG",
-      "price": 0.03219,
-      "stop": 0.030626,
-      "blocked_by": "KNN",
-      "ts": 1798658504.2982535,
-      "time_str": "30.12 20:21"
-    },
-    {
-      "sym": "BNBUSDT",
-      "side": "SHORT",
-      "price": 452.98,
-      "stop": 459.429017,
-      "blocked_by": "KNN",
-      "ts": 1798658504.8925827,
-      "time_str": "30.12 20:21"
-    },
-    {
-      "sym": "CYPHUSDT",
-      "side": "LONG",
-      "price": 20.927,
-      "stop": 19.909948,
-      "blocked_by": "KNN",
-      "ts": 1798658510.605209,
-      "time_str": "30.12 20:21"
-    },
-    {
-      "sym": "INITUSDT",
-      "side": "LONG",
-      "price": 0.19874,
-      "stop": 0.189081,
-      "blocked_by": "KNN",
-      "ts": 1798658511.1278846,
-      "time_str": "30.12 20:21"
-    },
-    {
-      "sym": "VVVUSDT",
-      "side": "LONG",
-      "price": 36.887,
-      "stop": 35.586607,
-      "blocked_by": "KNN",
-      "ts": 1798658512.8401885,
-      "time_str": "30.12 20:21"
-    },
-    {
-      "sym": "LTCUSDT",
-      "side": "SHORT",
-      "price": 39.11,
-      "stop": 39.932358,
-      "blocked_by": "KNN",
-      "ts": 1798658514.0565717,
-      "time_str": "30.12 20:21"
-    },
-    {
-      "sym": "SKDDUSDT",
-      "side": "LONG",
-      "price": 8.449,
-      "stop": 8.198065,
-      "blocked_by": "KNN",
-      "ts": 1798658514.987805,
-      "time_str": "30.12 20:21"
-    },
-    {
-      "sym": "ETHUSDT",
-      "side": "SHORT",
-      "price": 1523.37,
-      "stop": 1559.042905,
-      "blocked_by": "KNN",
-      "ts": 1798659872.2403545,
-      "time_str": "30.12 20:44"
-    },
-    {
-      "sym": "OPUSDT",
-      "side": "LONG",
-      "price": 0.0665,
-      "stop": 0.064525,
-      "blocked_by": "KNN",
-      "ts": 1798660187.7596912,
-      "time_str": "30.12 20:49"
-    },
-    {
-      "sym": "ONDOUSDT",
-      "side": "SHORT",
-      "price": 0.1376,
-      "stop": 0.141687,
-      "blocked_by": "KNN",
-      "ts": 1798661005.0073225,
-      "time_str": "30.12 21:03"
-    },
-    {
-      "sym": "AAVEUSDT",
-      "side": "SHORT",
-      "price": 89.31,
-      "stop": 91.962507,
-      "blocked_by": "KNN",
-      "ts": 1798661005.8845718,
-      "time_str": "30.12 21:03"
-    },
-    {
-      "sym": "ZECUSDT",
-      "side": "LONG",
-      "price": 980.45,
-      "stop": 943.96605,
-      "blocked_by": "KNN",
-      "ts": 1798662876.4867642,
-      "time_str": "30.12 21:34"
+      "ts": 1798664611.5693028,
+      "time_str": "30.12 22:03"
     },
     {
       "sym": "NEARUSDT",
       "side": "LONG",
       "price": 2.5486,
-      "stop": 2.447729,
+      "stop": 2.452933,
       "blocked_by": "KNN",
-      "ts": 1798662879.8243413,
-      "time_str": "30.12 21:34"
-    },
-    {
-      "sym": "HYPEUSDT",
-      "side": "SHORT",
-      "price": 64.012,
-      "stop": 65.734329,
-      "blocked_by": "KNN",
-      "ts": 1798662880.0638387,
-      "time_str": "30.12 21:34"
+      "ts": 1798664611.5798407,
+      "time_str": "30.12 22:03"
     },
     {
       "sym": "STRKUSDT",
       "side": "LONG",
-      "price": 0.074221,
-      "stop": 0.070614,
+      "price": 0.074846,
+      "stop": 0.071208,
       "blocked_by": "KNN",
-      "ts": 1798662882.609857,
-      "time_str": "30.12 21:34"
+      "ts": 1798664614.5974982,
+      "time_str": "30.12 22:03"
+    },
+    {
+      "sym": "DOGEUSDT",
+      "side": "SHORT",
+      "price": 0.04534,
+      "stop": 0.046317,
+      "blocked_by": "KNN",
+      "ts": 1798664615.5245552,
+      "time_str": "30.12 22:03"
     },
     {
       "sym": "RIVERUSDT",
@@ -270,8 +81,8 @@
       "price": 1.7243,
       "stop": 1.640499,
       "blocked_by": "KNN",
-      "ts": 1798662884.008478,
-      "time_str": "30.12 21:34"
+      "ts": 1798664615.7556639,
+      "time_str": "30.12 22:03"
     },
     {
       "sym": "ZHIPUUSDT",
@@ -279,17 +90,26 @@
       "price": 44.12,
       "stop": 45.430364,
       "blocked_by": "KNN",
-      "ts": 1798662886.2561705,
-      "time_str": "30.12 21:34"
+      "ts": 1798664617.7855089,
+      "time_str": "30.12 22:03"
     },
     {
       "sym": "ALGOUSDT",
       "side": "LONG",
       "price": 0.12228,
-      "stop": 0.117659,
+      "stop": 0.117923,
       "blocked_by": "KNN",
-      "ts": 1798662886.6329367,
-      "time_str": "30.12 21:34"
+      "ts": 1798664617.9222338,
+      "time_str": "30.12 22:03"
+    },
+    {
+      "sym": "ADAUSDT",
+      "side": "SHORT",
+      "price": 0.1215,
+      "stop": 0.124125,
+      "blocked_by": "KNN",
+      "ts": 1798664618.4244478,
+      "time_str": "30.12 22:03"
     },
     {
       "sym": "BANUSDT",
@@ -297,62 +117,17 @@
       "price": 0.10836,
       "stop": 0.103094,
       "blocked_by": "KNN",
-      "ts": 1798662889.6959243,
-      "time_str": "30.12 21:34"
+      "ts": 1798664620.8404696,
+      "time_str": "30.12 22:03"
     },
     {
       "sym": "MINIMAXUSDT",
       "side": "SHORT",
       "price": 23.311,
-      "stop": 24.100819,
+      "stop": 24.003337,
       "blocked_by": "KNN",
-      "ts": 1798662890.9973428,
-      "time_str": "30.12 21:34"
-    },
-    {
-      "sym": "BNBUSDT",
-      "side": "SHORT",
-      "price": 452.98,
-      "stop": 459.417924,
-      "blocked_by": "KNN",
-      "ts": 1798662895.1408763,
-      "time_str": "30.12 21:34"
-    },
-    {
-      "sym": "CYPHUSDT",
-      "side": "LONG",
-      "price": 20.927,
-      "stop": 19.909948,
-      "blocked_by": "KNN",
-      "ts": 1798662898.086012,
-      "time_str": "30.12 21:34"
-    },
-    {
-      "sym": "INITUSDT",
-      "side": "LONG",
-      "price": 0.19874,
-      "stop": 0.189081,
-      "blocked_by": "KNN",
-      "ts": 1798662900.4495788,
-      "time_str": "30.12 21:35"
-    },
-    {
-      "sym": "VVVUSDT",
-      "side": "SHORT",
-      "price": 34.829,
-      "stop": 36.163478,
-      "blocked_by": "KNN",
-      "ts": 1798662902.2766423,
-      "time_str": "30.12 21:35"
-    },
-    {
-      "sym": "PUMPUSDT",
-      "side": "LONG",
-      "price": 0.003599,
-      "stop": 0.003472,
-      "blocked_by": "KNN",
-      "ts": 1798663640.1691694,
-      "time_str": "30.12 21:47"
+      "ts": 1798664621.687885,
+      "time_str": "30.12 22:03"
     },
     {
       "sym": "UNIUSDT",
@@ -360,8 +135,89 @@
       "price": 4.85,
       "stop": 4.705955,
       "blocked_by": "KNN",
-      "ts": 1798663641.4247162,
-      "time_str": "30.12 21:47"
+      "ts": 1798664622.2783391,
+      "time_str": "30.12 22:03"
+    },
+    {
+      "sym": "WLDUSDT",
+      "side": "SHORT",
+      "price": 0.2361,
+      "stop": 0.243112,
+      "blocked_by": "KNN",
+      "ts": 1798664623.4818826,
+      "time_str": "30.12 22:03"
+    },
+    {
+      "sym": "ONDOUSDT",
+      "side": "SHORT",
+      "price": 0.1376,
+      "stop": 0.141687,
+      "blocked_by": "KNN",
+      "ts": 1798664624.724303,
+      "time_str": "30.12 22:03"
+    },
+    {
+      "sym": "LINKUSDT",
+      "side": "SHORT",
+      "price": 7.296,
+      "stop": 7.469395,
+      "blocked_by": "KNN",
+      "ts": 1798664624.7670448,
+      "time_str": "30.12 22:03"
+    },
+    {
+      "sym": "BNBUSDT",
+      "side": "SHORT",
+      "price": 452.98,
+      "stop": 459.02051,
+      "blocked_by": "KNN",
+      "ts": 1798664625.7345963,
+      "time_str": "30.12 22:03"
+    },
+    {
+      "sym": "AAVEUSDT",
+      "side": "SHORT",
+      "price": 89.31,
+      "stop": 91.962507,
+      "blocked_by": "KNN",
+      "ts": 1798664626.2276628,
+      "time_str": "30.12 22:03"
+    },
+    {
+      "sym": "CYPHUSDT",
+      "side": "LONG",
+      "price": 20.927,
+      "stop": 19.909948,
+      "blocked_by": "KNN",
+      "ts": 1798664628.098796,
+      "time_str": "30.12 22:03"
+    },
+    {
+      "sym": "INITUSDT",
+      "side": "LONG",
+      "price": 0.20094,
+      "stop": 0.191174,
+      "blocked_by": "KNN",
+      "ts": 1798664630.227747,
+      "time_str": "30.12 22:03"
+    },
+    {
+      "sym": "ARBUSDT",
+      "side": "SHORT",
+      "price": 0.09322,
+      "stop": 0.095951,
+      "blocked_by": "KNN",
+      "ts": 1798664632.582102,
+      "time_str": "30.12 22:03"
+    },
+    {
+      "sym": "LTCUSDT",
+      "side": "SHORT",
+      "price": 39.02,
+      "stop": 39.796581,
+      "blocked_by": "KNN",
+      "ts": 1798664634.671086,
+      "time_str": "30.12 22:03"
     }
   ],
   "resolved_rejects": []
