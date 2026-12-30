@@ -36,13 +36,13 @@ def _default_cryptopro_service():
     """Returns the required default Crypto Pro service registration."""
     return {
         "enabled": True,
-        "path": "~/downloads",
-        "working_dir": "~/downloads",
+        "path": "~/cryptopro-cfd",
+        "working_dir": "~/cryptopro-cfd",
         "session": "bot",
         "command": "python crypto_pro.py",
         "send_keys": "2",
         "health_url": "http://127.0.0.1:5000",
-        "heartbeat_file": "~/downloads/market_regime_state.json",
+        "heartbeat_file": "~/cryptopro-cfd/market_regime_state.json",
         "max_age_sec": 1080,
         "grace_period_sec": GRACE_PERIOD_SEC,
     }
@@ -548,7 +548,7 @@ def _telegram_credentials():
     if token and chat_id:
         return token, chat_id
     config_path = os.path.expanduser(
-        os.environ.get("TELEGRAM_CONFIG_FILE", "~/downloads/tg_config.json")
+        os.environ.get("TELEGRAM_CONFIG_FILE", "~/cryptopro-cfd/tg_config.json")
     )
     if not os.path.exists(config_path):
         return "", ""
