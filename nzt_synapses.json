@@ -1,44 +1,8 @@
 {
-  "iq_cycles": 1917,
+  "iq_cycles": 1921,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
-    {
-      "sym": "TAOUSDT",
-      "side": "SHORT",
-      "price": 150.06,
-      "stop": 156.129979,
-      "blocked_by": "KNN",
-      "ts": 1798734224.4402864,
-      "time_str": "31.12 17:23"
-    },
-    {
-      "sym": "FLUIDUSDT",
-      "side": "LONG",
-      "price": 1.504,
-      "stop": 1.430906,
-      "blocked_by": "KNN",
-      "ts": 1798734244.7648478,
-      "time_str": "31.12 17:24"
-    },
-    {
-      "sym": "HYPEUSDT",
-      "side": "LONG",
-      "price": 71.829,
-      "stop": 69.695679,
-      "blocked_by": "KNN",
-      "ts": 1798735168.9399517,
-      "time_str": "31.12 17:39"
-    },
-    {
-      "sym": "MINIMAXUSDT",
-      "side": "SHORT",
-      "price": 22.63,
-      "stop": 23.302111,
-      "blocked_by": "KNN",
-      "ts": 1798735184.165762,
-      "time_str": "31.12 17:39"
-    },
     {
       "sym": "ZECUSDT",
       "side": "LONG",
@@ -146,6 +110,15 @@
       "blocked_by": "KNN",
       "ts": 1798742392.2050982,
       "time_str": "31.12 19:39"
+    },
+    {
+      "sym": "HYPEUSDT",
+      "side": "LONG",
+      "price": 71.829,
+      "stop": 69.720615,
+      "blocked_by": "KNN",
+      "ts": 1798743315.3490882,
+      "time_str": "31.12 19:55"
     }
   ],
   "resolved_rejects": []
