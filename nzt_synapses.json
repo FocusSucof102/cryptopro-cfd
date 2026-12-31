@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 1413,
+  "iq_cycles": 1427,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -245,6 +245,42 @@
       "blocked_by": "KNN",
       "ts": 1798700041.8747547,
       "time_str": "31.12 07:54"
+    },
+    {
+      "sym": "ZHIPUUSDT",
+      "side": "SHORT",
+      "price": 42.09,
+      "stop": 43.497865,
+      "blocked_by": "KNN",
+      "ts": 1798700971.3884408,
+      "time_str": "31.12 08:09"
+    },
+    {
+      "sym": "ONDOUSDT",
+      "side": "SHORT",
+      "price": 0.1376,
+      "stop": 0.142298,
+      "blocked_by": "KNN",
+      "ts": 1798700979.5748055,
+      "time_str": "31.12 08:09"
+    },
+    {
+      "sym": "MINAUSDT",
+      "side": "LONG",
+      "price": 0.04551,
+      "stop": 0.043352,
+      "blocked_by": "KNN",
+      "ts": 1798700987.890385,
+      "time_str": "31.12 08:09"
+    },
+    {
+      "sym": "DASHUSDT",
+      "side": "LONG",
+      "price": 36.96,
+      "stop": 35.539032,
+      "blocked_by": "KNN",
+      "ts": 1798700988.8691123,
+      "time_str": "31.12 08:09"
     }
   ],
   "resolved_rejects": []
