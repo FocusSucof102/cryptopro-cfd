@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 1703,
+  "iq_cycles": 1711,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -290,6 +290,15 @@
       "blocked_by": "KNN",
       "ts": 1798719986.0677521,
       "time_str": "31.12 13:26"
+    },
+    {
+      "sym": "ZAMAUSDT",
+      "side": "LONG",
+      "price": 0.04429,
+      "stop": 0.042138,
+      "blocked_by": "KNN",
+      "ts": 1798720916.837638,
+      "time_str": "31.12 13:41"
     }
   ],
   "resolved_rejects": []
