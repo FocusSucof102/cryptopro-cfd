@@ -2896,7 +2896,7 @@ def fast_active_positions_loop():
 def build_ai_context_bundle():
     """Sklada caly aktualny projekt w plik caly_projekt.txt."""
     import glob, subprocess
-    out_paths = ["caly_projekt.txt", "/storage/emulated/0/Download/caly_projekt.txt"]
+    out_paths = ["caly_projekt.txt"]
     files = sorted(glob.glob("*.py") + glob.glob("*.md")) + [
         "market_shadow_lab.json", "wild_market_lab.json",
         "micro_market_lab.json", "tuner_state.json", "qa_health_history.json", "last_scan_full_xray.json"
