@@ -4,24 +4,6 @@
   "missed_wins": 0,
   "pending_rejects": [
     {
-      "sym": "BANANAUSDT",
-      "side": "LONG",
-      "price": 5.14,
-      "stop": 4.890196,
-      "blocked_by": "KNN",
-      "ts": 1798744627.8045154,
-      "time_str": "31.12 20:17"
-    },
-    {
-      "sym": "INITUSDT",
-      "side": "LONG",
-      "price": 0.20094,
-      "stop": 0.191174,
-      "blocked_by": "KNN",
-      "ts": 1798744971.2149804,
-      "time_str": "31.12 20:22"
-    },
-    {
       "sym": "ZECUSDT",
       "side": "LONG",
       "price": 1085.95,
