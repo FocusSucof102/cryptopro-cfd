@@ -35,5 +35,41 @@
     "losses": 0,
     "label": "Quantum Wave Interference"
   },
-  "last_learn": "2026-12-31 12:55"
+  "last_learn": "2026-12-31 13:44",
+  "EMA21_PB": {
+    "w": 1.15,
+    "wins": 3,
+    "losses": 0,
+    "label": "EMA21_PB"
+  },
+  "KRYPTO": {
+    "w": 1.22,
+    "wins": 6,
+    "losses": 2,
+    "label": "KRYPTO"
+  },
+  "MUTANT": {
+    "w": 0.88,
+    "wins": 0,
+    "losses": 3,
+    "label": "MUTANT"
+  },
+  "SNIPER_TIGHT": {
+    "w": 1.06,
+    "wins": 2,
+    "losses": 1,
+    "label": "SNIPER_TIGHT"
+  },
+  "TRADFI": {
+    "w": 0.84,
+    "wins": 0,
+    "losses": 4,
+    "label": "TRADFI"
+  },
+  "BREAKOUT": {
+    "w": 0.97,
+    "wins": 1,
+    "losses": 2,
+    "label": "BREAKOUT"
+  }
 }
