@@ -1,17 +1,8 @@
 {
-  "iq_cycles": 2025,
+  "iq_cycles": 2036,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
-    {
-      "sym": "HYPEUSDT",
-      "side": "LONG",
-      "price": 71.829,
-      "stop": 69.720615,
-      "blocked_by": "KNN",
-      "ts": 1798743315.3490882,
-      "time_str": "31.12 19:55"
-    },
     {
       "sym": "BANANAUSDT",
       "side": "LONG",
