@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 1017,
+  "iq_cycles": 1034,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -614,6 +614,24 @@
       "blocked_by": "KNN",
       "ts": 1798682873.5821314,
       "time_str": "31.12 03:07"
+    },
+    {
+      "sym": "LTCUSDT",
+      "side": "LONG",
+      "price": 41.29,
+      "stop": 40.285002,
+      "blocked_by": "KNN",
+      "ts": 1798682888.0300336,
+      "time_str": "31.12 03:08"
+    },
+    {
+      "sym": "BIOUSDT",
+      "side": "LONG",
+      "price": 0.0144,
+      "stop": 0.013867,
+      "blocked_by": "KNN",
+      "ts": 1798682889.5526485,
+      "time_str": "31.12 03:08"
     }
   ],
   "resolved_rejects": []
