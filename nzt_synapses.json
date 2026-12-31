@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 1956,
+  "iq_cycles": 1960,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -83,6 +83,15 @@
       "blocked_by": "KNN",
       "ts": 1798746002.4682112,
       "time_str": "31.12 20:40"
+    },
+    {
+      "sym": "HYPEUSDT",
+      "side": "LONG",
+      "price": 71.829,
+      "stop": 69.695679,
+      "blocked_by": "KNN",
+      "ts": 1798747123.017113,
+      "time_str": "31.12 20:58"
     }
   ],
   "resolved_rejects": []
