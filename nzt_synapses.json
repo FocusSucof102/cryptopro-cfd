@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 1202,
+  "iq_cycles": 1208,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -514,6 +514,24 @@
       "stop": 0.099553,
       "blocked_by": "KNN",
       "ts": 1798688624.9737194,
+      "time_str": "31.12 04:43"
+    },
+    {
+      "sym": "VVVUSDT",
+      "side": "LONG",
+      "price": 37.177,
+      "stop": 35.777056,
+      "blocked_by": "KNN",
+      "ts": 1798688631.9520288,
+      "time_str": "31.12 04:43"
+    },
+    {
+      "sym": "INJUSDT",
+      "side": "LONG",
+      "price": 5.289,
+      "stop": 5.131917,
+      "blocked_by": "KNN",
+      "ts": 1798688635.2942493,
       "time_str": "31.12 04:43"
     }
   ],
