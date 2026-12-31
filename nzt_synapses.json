@@ -4,33 +4,6 @@
   "missed_wins": 0,
   "pending_rejects": [
     {
-      "sym": "ZECUSDT",
-      "side": "LONG",
-      "price": 1085.95,
-      "stop": 1041.320615,
-      "blocked_by": "KNN",
-      "ts": 1798742383.935886,
-      "time_str": "31.12 19:39"
-    },
-    {
-      "sym": "TAOUSDT",
-      "side": "SHORT",
-      "price": 150.06,
-      "stop": 156.04923,
-      "blocked_by": "KNN",
-      "ts": 1798742386.642651,
-      "time_str": "31.12 19:39"
-    },
-    {
-      "sym": "PUMPUSDT",
-      "side": "LONG",
-      "price": 0.003885,
-      "stop": 0.003705,
-      "blocked_by": "KNN",
-      "ts": 1798742392.2050982,
-      "time_str": "31.12 19:39"
-    },
-    {
       "sym": "HYPEUSDT",
       "side": "LONG",
       "price": 71.829,
