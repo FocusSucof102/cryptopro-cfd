@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 1852,
+  "iq_cycles": 1864,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -281,6 +281,33 @@
       "blocked_by": "KNN",
       "ts": 1798731225.9149294,
       "time_str": "31.12 16:33"
+    },
+    {
+      "sym": "TRIAUSDT",
+      "side": "LONG",
+      "price": 0.003103,
+      "stop": 0.002952,
+      "blocked_by": "KNN",
+      "ts": 1798732294.3892272,
+      "time_str": "31.12 16:51"
+    },
+    {
+      "sym": "CYPHUSDT",
+      "side": "LONG",
+      "price": 22.7398,
+      "stop": 21.634646,
+      "blocked_by": "KNN",
+      "ts": 1798732297.943137,
+      "time_str": "31.12 16:51"
+    },
+    {
+      "sym": "ZAMAUSDT",
+      "side": "LONG",
+      "price": 0.04429,
+      "stop": 0.042138,
+      "blocked_by": "KNN",
+      "ts": 1798732300.285432,
+      "time_str": "31.12 16:51"
     }
   ],
   "resolved_rejects": []
