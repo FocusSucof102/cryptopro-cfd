@@ -2587,3 +2587,112 @@
 [2026-12-30 17:30:06] SELL_50%_TP1 | Pula=KRYPTO | BANANAUSDT LONG | CzasOdZakupu=90.1m | CenaTP1=5.481 | ZyskZrealizowany=+7.54$ | SL->BE
 [2026-12-30 17:30:07] SELL_CLOSE | Pula=TRADFI | XAGUSDT LONG | Prob=76% | Strat=SNIPER_TIGHT | Strat=SNIPER_TIGHT | Rezim=CHOP_RANGE | BTC=+1 | Sesja=NY | Slip=0.04% | Powod=🛑 STOP LOSS (-1.07R) | CzasOdZakupu=77.7m | MaxZysk=+0.00R | MaxObsuwa=-1.25R | Wej=41.233487 -> Zamk=40.584 | Wynik=-15.63$ (-1.07R)
 [2026-12-30 17:30:09] SELL_CLOSE | Pula=TRADFI | XAUUSDT LONG | Prob=76% | Strat=EMA21_PB | Strat=EMA21_PB | Rezim=CHOP_RANGE | BTC=+1 | Sesja=NY | Slip=0.04% | Powod=🛑 STOP LOSS (-1.07R) | CzasOdZakupu=72.4m | MaxZysk=+0.02R | MaxObsuwa=-0.98R | Wej=3554.4212 -> Zamk=3532.93 | Wynik=-15.63$ (-1.07R)
+[2026-12-30 17:32:41] SELL_CLOSE | Pula=KRYPTO | BANANAUSDT LONG | Prob=76% | Strat=MUTANT | Strat=MUTANT | Rezim=CHOP_RANGE | BTC=+1 | Sesja=NY | Slip=0.04% | Powod=🛡️ TP1 + BE (Zysk netto) | CzasOdZakupu=92.8m | CzasOdTP1=2.6m | MaxZysk=+1.09R | MaxObsuwa=-0.08R | Wej=4.320728 -> Zamk=5.456 | Wynik=+7.61$ (+0.51R)
+[2026-12-30 17:32:41] BUY_OPEN | Pula=KRYPTO | MAGMAUSDT LONG | Prob=76% | Strat=BREAKOUT | Rezim=CHOP_RANGE | BTC=+1 | Sesja=NY | Slip=0.04% | Cena=5.969057 | SL=4.686544 | Sztuki=11.3348
+[2026-12-30 17:32:41] BUY_OPEN | Pula=KRYPTO | ANTUSDT LONG | Prob=76% | Strat=EMA21_PB | Rezim=CHOP_RANGE | BTC=+1 | Sesja=NY | Slip=0.04% | Cena=150.250076 | SL=146.922948 | Sztuki=4.4413
+[2026-12-30 17:32:41] BUY_OPEN | Pula=TRADFI | SOXLUSDT LONG | Prob=76% | Strat=MUTANT | Rezim=CHOP_RANGE | BTC=+1 | Sesja=NY | Slip=0.04% | Cena=36.0144 | SL=34.660451 | Sztuki=10.1975
+[2026-12-30 17:32:41] BUY_OPEN | Pula=TRADFI | SOXSUSDT LONG | Prob=76% | Strat=BREAKOUT | Rezim=CHOP_RANGE | BTC=+1 | Sesja=NY | Slip=0.04% | Cena=39.426764 | SL=38.150633 | Sztuki=10.8381
+[2026-12-30 17:32:41] BUY_OPEN | Pula=TRADFI | KORUUSDT LONG | Prob=76% | Strat=EMA21_PB | Rezim=CHOP_RANGE | BTC=+1 | Sesja=NY | Slip=0.04% | Cena=5.87635 | SL=5.72261 | Sztuki=90.2304
+[2026-12-30 17:32:41] BUY_OPEN | Pula=TRADFI | SNDKUSDT LONG | Prob=76% | Strat=MUTANT | Rezim=CHOP_RANGE | BTC=+1 | Sesja=NY | Slip=0.04% | Cena=86.574616 | SL=84.828579 | Sztuki=7.9817
+[2026-12-30 17:33:51] BUY_OPEN | Pula=KRYPTO | NEARUSDT LONG | Prob=76% | Strat=SNIPER_TIGHT | Rezim=CHOP_RANGE | BTC=+1 | Sesja=NY | Slip=0.04% | Cena=2.423369 | SL=2.332892 | Sztuki=162.1082
+[2026-12-30 18:08:27] SELL_50%_TP1 | Pula=KRYPTO | MAGMAUSDT LONG | CzasOdZakupu=37.7m | CenaTP1=7.21876 | ZyskZrealizowany=+7.35$ | SL->BE
+[2026-12-30 18:26:43] SELL_50%_TP1 | Pula=KRYPTO | ANTUSDT LONG | CzasOdZakupu=56.0m | CenaTP1=152.98 | ZyskZrealizowany=+7.35$ | SL->BE
+[2026-12-30 18:29:58] POST_EXIT_1H | SOLUSDT LONG | Strat=EMA21_PB | PostExitMaxR=-0.70R | Werdykt=GOOD_SL_SAVED
+[2026-12-30 18:29:58] POST_EXIT_1H | DRAMUSDT LONG | Strat=MUTANT | PostExitMaxR=-0.87R | Werdykt=GOOD_SL_SAVED
+[2026-12-30 18:29:58] POST_EXIT_1H | XRPUSDT LONG | Strat=BREAKOUT | PostExitMaxR=-0.75R | Werdykt=GOOD_SL_SAVED
+[2026-12-30 18:29:58] POST_EXIT_1H | SKHYNIXUSDT LONG | Strat=BREAKOUT | PostExitMaxR=-1.52R | Werdykt=GOOD_SL_SAVED
+[2026-12-30 18:29:59] POST_EXIT_1H | XAGUSDT LONG | Strat=SNIPER_TIGHT | PostExitMaxR=-1.19R | Werdykt=GOOD_SL_SAVED
+[2026-12-30 18:29:59] POST_EXIT_1H | XAUUSDT LONG | Strat=EMA21_PB | PostExitMaxR=-0.86R | Werdykt=GOOD_SL_SAVED
+[2026-12-30 18:32:35] POST_EXIT_1H | SOLUSDT LONG | Strat=EMA21_PB | PostExitMaxR=-0.83R | Werdykt=GOOD_SL_SAVED
+[2026-12-30 18:32:35] POST_EXIT_1H | DRAMUSDT LONG | Strat=MUTANT | PostExitMaxR=-0.89R | Werdykt=GOOD_SL_SAVED
+[2026-12-30 18:32:36] POST_EXIT_1H | XRPUSDT LONG | Strat=BREAKOUT | PostExitMaxR=-0.84R | Werdykt=GOOD_SL_SAVED
+[2026-12-30 18:32:36] POST_EXIT_1H | SKHYNIXUSDT LONG | Strat=BREAKOUT | PostExitMaxR=-1.61R | Werdykt=GOOD_SL_SAVED
+[2026-12-30 18:32:36] POST_EXIT_1H | XAGUSDT LONG | Strat=SNIPER_TIGHT | PostExitMaxR=-1.30R | Werdykt=GOOD_SL_SAVED
+[2026-12-30 18:32:36] POST_EXIT_1H | XAUUSDT LONG | Strat=EMA21_PB | PostExitMaxR=-0.98R | Werdykt=GOOD_SL_SAVED
+[2026-12-30 18:52:51] SELL_CLOSE | Pula=KRYPTO | ETHUSDT LONG | Prob=76% | Strat=EMA21_PB | Strat=EMA21_PB | Rezim=CHOP_RANGE | BTC=+1 | Sesja=LONDYN | Slip=0.04% | Powod=🛑 STOP LOSS (-1.07R) | CzasOdZakupu=308.7m | MaxZysk=+0.79R | MaxObsuwa=-0.93R | Wej=1579.3815 -> Zamk=1557.98 | Wynik=-16.05$ (-1.07R)
+[2026-12-30 18:54:02] BUY_OPEN | Pula=KRYPTO | SOLUSDT LONG | Prob=76% | Strat=EMA21_PB | Rezim=CHOP_RANGE | BTC=+1 | Sesja=NY | Slip=0.04% | Cena=59.052612 | SL=58.057818 | Sztuki=14.92
+[2026-12-30 20:21:55] POST_EXIT_1H | ETHUSDT LONG | Strat=EMA21_PB | PostExitMaxR=-0.64R | Werdykt=GOOD_SL_SAVED
+[2026-12-30 20:21:55] POST_EXIT_1H | ETHUSDT LONG | Strat=EMA21_PB | PostExitMaxR=-0.64R | Werdykt=GOOD_SL_SAVED
+[2026-12-30 20:21:56] POST_EXIT_1H | ETHUSDT LONG | Strat=EMA21_PB | PostExitMaxR=-0.64R | Werdykt=GOOD_SL_SAVED
+[2026-12-30 20:21:56] POST_EXIT_1H | ETHUSDT LONG | Strat=EMA21_PB | PostExitMaxR=-0.64R | Werdykt=GOOD_SL_SAVED
+[2026-12-30 20:22:00] SELL_CLOSE | Pula=KRYPTO | MAGMAUSDT LONG | Prob=76% | Strat=BREAKOUT | Strat=BREAKOUT | Rezim=CHOP_RANGE | BTC=+1 | Sesja=NY | Slip=0.04% | Powod=🛡️ TP1 + BE (Zysk netto) | CzasOdZakupu=171.2m | CzasOdTP1=133.5m | MaxZysk=+1.31R | MaxObsuwa=-0.13R | Wej=5.969057 -> Zamk=5.80263 | Wynik=+7.42$ (+0.51R)
+[2026-12-30 20:23:11] BUY_OPEN | Pula=KRYPTO | ETHUSDT LONG | Prob=76% | Strat=BREAKOUT | Rezim=CHOP_RANGE | BTC=+1 | Sesja=NOC_US | Slip=0.04% | Cena=1557.242648 | SL=1531.74699 | Sztuki=0.5826
+[2026-12-30 20:29:44] SELL_50%_TP1 | Pula=TRADFI | SOXSUSDT LONG | CzasOdZakupu=178.4m | CenaTP1=40.511 | ZyskZrealizowany=+6.99$ | SL->BE
+[2026-12-30 20:29:48] SELL_CLOSE | Pula=TRADFI | SOXSUSDT LONG | Prob=76% | Strat=BREAKOUT | Strat=BREAKOUT | Rezim=CHOP_RANGE | BTC=+1 | Sesja=NY | Slip=0.04% | Powod=🛡️ TP1 + BE (Zysk netto) | CzasOdZakupu=178.4m | CzasOdTP1=0.0m | MaxZysk=+0.86R | MaxObsuwa=-0.15R | Wej=39.426764 -> Zamk=40.511 | Wynik=+6.99$ (+0.51R)
+[2026-12-30 20:31:04] BUY_OPEN | Pula=TRADFI | XAUUSDT LONG | Prob=76% | Strat=BREAKOUT | Rezim=CHOP_RANGE | BTC=+1 | Sesja=NOC_US | Slip=0.04% | Cena=3535.673704 | SL=3510.720907 | Sztuki=0.585
+[2026-12-30 20:37:09] SELL_CLOSE | Pula=TRADFI | SOXLUSDT LONG | Prob=76% | Strat=MUTANT | Strat=MUTANT | Rezim=CHOP_RANGE | BTC=+1 | Sesja=NY | Slip=0.04% | Powod=🛑 STOP LOSS (-1.07R) | CzasOdZakupu=185.7m | MaxZysk=+0.10R | MaxObsuwa=-1.00R | Wej=36.0144 -> Zamk=34.67 | Wynik=-14.62$ (-1.07R)
+[2026-12-30 20:38:23] BUY_OPEN | Pula=TRADFI | XAGUSDT LONG | Prob=76% | Strat=MUTANT | Rezim=CHOP_RANGE | BTC=+1 | Sesja=NOC_US | Slip=0.04% | Cena=40.56522 | SL=39.985429 | Sztuki=24.0431
+[2026-12-30 20:46:20] SELL_50%_TP1 | Pula=KRYPTO | NEARUSDT LONG | CzasOdZakupu=193.1m | CenaTP1=2.5044 | ZyskZrealizowany=+7.35$ | SL->BE
+[2026-12-30 20:47:02] SELL_CLOSE | Pula=KRYPTO | NEARUSDT LONG | Prob=76% | Strat=SNIPER_TIGHT | Strat=SNIPER_TIGHT | Rezim=CHOP_RANGE | BTC=+1 | Sesja=NY | Slip=0.04% | Powod=🛡️ TP1 + BE (Zysk netto) | CzasOdZakupu=193.8m | CzasOdTP1=0.6m | MaxZysk=+0.94R | MaxObsuwa=-0.27R | Wej=2.423369 -> Zamk=2.5078 | Wynik=+7.42$ (+0.51R)
+[2026-12-30 20:48:14] BUY_OPEN | Pula=KRYPTO | XRPUSDT LONG | Prob=76% | Strat=SNIPER_TIGHT | Rezim=CHOP_RANGE | BTC=+1 | Sesja=NOC_US | Slip=0.04% | Cena=0.744098 | SL=0.733883 | Sztuki=1472.2087
+[2026-12-30 21:37:08] POST_EXIT_1H | SOXLUSDT LONG | Strat=MUTANT | PostExitMaxR=-0.27R | Werdykt=GOOD_SL_SAVED
+[2026-12-30 21:38:27] POST_EXIT_1H | SOXLUSDT LONG | Strat=MUTANT | PostExitMaxR=-0.27R | Werdykt=GOOD_SL_SAVED
+[2026-12-30 21:39:07] POST_EXIT_1H | SOXLUSDT LONG | Strat=MUTANT | PostExitMaxR=-0.24R | Werdykt=GOOD_SL_SAVED
+[2026-12-30 21:39:47] POST_EXIT_1H | SOXLUSDT LONG | Strat=MUTANT | PostExitMaxR=-0.24R | Werdykt=GOOD_SL_SAVED
+[2026-12-30 21:41:06] POST_EXIT_1H | SOXLUSDT LONG | Strat=MUTANT | PostExitMaxR=-0.22R | Werdykt=GOOD_SL_SAVED
+[2026-12-30 21:41:46] POST_EXIT_1H | SOXLUSDT LONG | Strat=MUTANT | PostExitMaxR=-0.22R | Werdykt=GOOD_SL_SAVED
+[2026-12-30 23:11:20] SELL_50%_TP1 | Pula=KRYPTO | BTCUSDT LONG | CzasOdZakupu=567.2m | CenaTP1=49799.9 | ZyskZrealizowany=+7.60$ | SL->BE
+[2026-12-30 23:11:20] SELL_50%_TP1 | Pula=KRYPTO | ZECUSDT LONG | CzasOdZakupu=567.2m | CenaTP1=985.16 | ZyskZrealizowany=+7.60$ | SL->BE
+[2026-12-30 23:11:20] SELL_50%_TP1 | Pula=KRYPTO | SOLUSDT LONG | CzasOdZakupu=257.9m | CenaTP1=60.139 | ZyskZrealizowany=+7.35$ | SL->BE
+[2026-12-30 23:11:20] SELL_50%_TP1 | Pula=KRYPTO | ETHUSDT LONG | CzasOdZakupu=168.8m | CenaTP1=1593.64 | ZyskZrealizowany=+7.35$ | SL->BE
+[2026-12-30 23:11:20] SELL_50%_TP1 | Pula=KRYPTO | XRPUSDT LONG | CzasOdZakupu=143.8m | CenaTP1=0.7588 | ZyskZrealizowany=+15.22$ | SL->BE
+[2026-12-30 23:11:24] SELL_CLOSE | Pula=KRYPTO | XRPUSDT LONG | Prob=76% | Strat=SNIPER_TIGHT | Strat=SNIPER_TIGHT | Rezim=CHOP_RANGE | BTC=+1 | Sesja=NOC_US | Slip=0.04% | Powod=🏆 PELNY CEL +1.6R | CzasOdZakupu=143.8m | CzasOdTP1=0.0m | MaxZysk=+1.48R | MaxObsuwa=-0.45R | Wej=0.744098 -> Zamk=0.7588 | Wynik=+15.22$ (+1.04R)
+[2026-12-30 23:12:46] SELL_CLOSE | Pula=KRYPTO | BTCUSDT LONG | Prob=76% | Strat=BREAKOUT | Strat=BREAKOUT | Rezim=CHOP_RANGE | BTC=+1 | Sesja=LONDYN | Slip=0.04% | Powod=🛡️ TP1 + BE (Zysk netto) | CzasOdZakupu=568.6m | CzasOdTP1=1.4m | MaxZysk=+1.69R | MaxObsuwa=-0.86R | Wej=48728.58364 -> Zamk=49776.6 | Wynik=+7.55$ (+0.50R)
+[2026-12-30 23:12:49] SELL_CLOSE | Pula=KRYPTO | ZECUSDT LONG | Prob=76% | Strat=SNIPER_TIGHT | Strat=SNIPER_TIGHT | Rezim=CHOP_RANGE | BTC=+1 | Sesja=LONDYN | Slip=0.04% | Powod=🛡️ TP1 + BE (Zysk netto) | CzasOdZakupu=568.6m | CzasOdTP1=1.4m | MaxZysk=+0.83R | MaxObsuwa=-0.56R | Wej=955.03186 -> Zamk=979.71 | Wynik=+7.63$ (+0.51R)
+[2026-12-30 23:12:53] SELL_CLOSE | Pula=KRYPTO | SOLUSDT LONG | Prob=76% | Strat=EMA21_PB | Strat=EMA21_PB | Rezim=CHOP_RANGE | BTC=+1 | Sesja=NY | Slip=0.04% | Powod=🛡️ TP1 + BE (Zysk netto) | CzasOdZakupu=259.3m | CzasOdTP1=1.4m | MaxZysk=+1.12R | MaxObsuwa=-0.59R | Wej=59.052612 -> Zamk=60.087 | Wynik=+7.42$ (+0.51R)
+[2026-12-30 23:12:55] SELL_CLOSE | Pula=KRYPTO | ETHUSDT LONG | Prob=76% | Strat=BREAKOUT | Strat=BREAKOUT | Rezim=CHOP_RANGE | BTC=+1 | Sesja=NOC_US | Slip=0.04% | Powod=🛡️ TP1 + BE (Zysk netto) | CzasOdZakupu=170.2m | CzasOdTP1=1.4m | MaxZysk=+1.46R | MaxObsuwa=-0.19R | Wej=1557.242648 -> Zamk=1590.73 | Wynik=+7.42$ (+0.51R)
+[2026-12-30 23:12:55] BUY_OPEN | Pula=KRYPTO | MAGMAUSDT LONG | Prob=76% | Strat=BREAKOUT | Rezim=CHOP_RANGE | BTC=+1 | Sesja=NOC_US | Slip=0.04% | Cena=3.778431 | SL=2.186847 | Sztuki=9.6096
+[2026-12-30 23:14:16] BUY_OPEN | Pula=KRYPTO | NEARUSDT LONG | Prob=76% | Strat=SNIPER_TIGHT | Rezim=CHOP_RANGE | BTC=+1 | Sesja=NOC_US | Slip=0.04% | Cena=2.571628 | SL=2.469507 | Sztuki=151.1481
+[2026-12-30 23:14:16] BUY_OPEN | Pula=KRYPTO | TAOUSDT LONG | Prob=76% | Strat=BREAKOUT | Rezim=CHOP_RANGE | BTC=+1 | Sesja=NOC_US | Slip=0.04% | Cena=155.782288 | SL=147.669544 | Sztuki=1.898
+[2026-12-30 23:14:16] BUY_OPEN | Pula=KRYPTO | BANANAUSDT LONG | Prob=76% | Strat=EMA21_PB | Rezim=CHOP_RANGE | BTC=+1 | Sesja=NOC_US | Slip=0.04% | Cena=4.164665 | SL=3.151892 | Sztuki=15.1121
+[2026-12-30 23:14:16] BUY_OPEN | Pula=KRYPTO | SKYAIUSDT LONG | Prob=76% | Strat=SNIPER_TIGHT | Rezim=CHOP_RANGE | BTC=+1 | Sesja=NOC_US | Slip=0.04% | Cena=0.018057 | SL=0.014174 | Sztuki=3942.5655
+[2026-12-31 00:12:18] SELL_CLOSE | Pula=TRADFI | KORUUSDT LONG | Prob=76% | Strat=EMA21_PB | Strat=EMA21_PB | Rezim=CHOP_RANGE | BTC=+1 | Sesja=NY | Slip=0.04% | Powod=🛑 STOP LOSS (-1.07R) | CzasOdZakupu=400.9m | MaxZysk=+0.06R | MaxObsuwa=-1.00R | Wej=5.87635 -> Zamk=5.725 | Wynik=-14.62$ (-1.07R)
+[2026-12-31 01:12:31] POST_EXIT_1H | KORUUSDT LONG | Strat=EMA21_PB | PostExitMaxR=-0.54R | Werdykt=GOOD_SL_SAVED
+[2026-12-31 01:13:10] POST_EXIT_1H | KORUUSDT LONG | Strat=EMA21_PB | PostExitMaxR=-0.54R | Werdykt=GOOD_SL_SAVED
+[2026-12-31 01:20:41] SELL_50%_TP1 | Pula=KRYPTO | HYPEUSDT LONG | CzasOdZakupu=696.6m | CenaTP1=66.563 | ZyskZrealizowany=+7.60$ | SL->BE
+[2026-12-31 01:20:45] SELL_CLOSE | Pula=KRYPTO | HYPEUSDT LONG | Prob=76% | Strat=MUTANT | Strat=MUTANT | Rezim=CHOP_RANGE | BTC=+1 | Sesja=LONDYN | Slip=0.04% | Powod=🛡️ TP1 + BE (Zysk netto) | CzasOdZakupu=696.6m | CzasOdTP1=0.0m | MaxZysk=+0.85R | MaxObsuwa=-0.92R | Wej=65.433163 -> Zamk=66.563 | Wynik=+7.60$ (+0.51R)
+[2026-12-31 01:21:56] BUY_OPEN | Pula=KRYPTO | BTCUSDT LONG | Prob=76% | Strat=EMA21_PB | Rezim=CHOP_RANGE | BTC=+1 | Sesja=AZJA | Slip=0.04% | Cena=50207.17484 | SL=49382.671531 | Sztuki=0.0191
+[2026-12-31 01:35:29] SELL_50%_TP1 | Pula=KRYPTO | BTCUSDT LONG | CzasOdZakupu=14.2m | CenaTP1=50928.0 | ZyskZrealizowany=+7.81$ | SL->BE
+[2026-12-31 02:20:46] SELL_CLOSE | Pula=KRYPTO | HOMEUSDT LONG | Prob=76% | Strat=SNIPER_TIGHT | Strat=SNIPER_TIGHT | Rezim=CHOP_RANGE | BTC=+1 | Sesja=LONDYN | Slip=0.04% | Powod=TIME_DECAY_756m | CzasOdZakupu=756.6m | MaxZysk=+0.63R | MaxObsuwa=-0.41R | Wej=0.013841 -> Zamk=0.013099 | Wynik=-6.72$ (-0.45R)
+[2026-12-31 02:21:54] BUY_OPEN | Pula=KRYPTO | ETHUSDT LONG | Prob=76% | Strat=MUTANT | Rezim=CHOP_RANGE | BTC=+1 | Sesja=AZJA | Slip=0.04% | Cena=1651.870484 | SL=1617.945745 | Sztuki=0.4633
+[2026-12-31 03:21:13] POST_EXIT_1H | HOMEUSDT LONG | Strat=SNIPER_TIGHT | PostExitMaxR=-0.26R | Werdykt=GOOD_SL_SAVED
+[2026-12-31 03:22:32] POST_EXIT_1H | HOMEUSDT LONG | Strat=SNIPER_TIGHT | PostExitMaxR=-0.26R | Werdykt=GOOD_SL_SAVED
+[2026-12-31 03:23:10] POST_EXIT_1H | HOMEUSDT LONG | Strat=SNIPER_TIGHT | PostExitMaxR=-0.26R | Werdykt=GOOD_SL_SAVED
+[2026-12-31 03:23:49] POST_EXIT_1H | HOMEUSDT LONG | Strat=SNIPER_TIGHT | PostExitMaxR=-0.26R | Werdykt=GOOD_SL_SAVED
+[2026-12-31 03:24:27] POST_EXIT_1H | HOMEUSDT LONG | Strat=SNIPER_TIGHT | PostExitMaxR=-0.26R | Werdykt=GOOD_SL_SAVED
+[2026-12-31 03:25:05] POST_EXIT_1H | HOMEUSDT LONG | Strat=SNIPER_TIGHT | PostExitMaxR=-0.26R | Werdykt=GOOD_SL_SAVED
+[2026-12-31 03:25:44] POST_EXIT_1H | HOMEUSDT LONG | Strat=SNIPER_TIGHT | PostExitMaxR=-0.26R | Werdykt=GOOD_SL_SAVED
+[2026-12-31 03:26:22] POST_EXIT_1H | HOMEUSDT LONG | Strat=SNIPER_TIGHT | PostExitMaxR=-0.26R | Werdykt=GOOD_SL_SAVED
+[2026-12-31 03:45:35] SELL_50%_TP1 | Pula=TRADFI | XAGUSDT LONG | CzasOdZakupu=427.9m | CenaTP1=41.066 | ZyskZrealizowany=+6.87$ | SL->BE
+[2026-12-31 03:46:14] SELL_50%_TP1 | Pula=TRADFI | XAUUSDT LONG | CzasOdZakupu=435.9m | CenaTP1=3555.44 | ZyskZrealizowany=+6.98$ | SL->BE
+[2026-12-31 03:46:17] SELL_CLOSE | Pula=TRADFI | XAGUSDT LONG | Prob=76% | Strat=MUTANT | Strat=MUTANT | Rezim=CHOP_RANGE | BTC=+1 | Sesja=NOC_US | Slip=0.04% | Powod=🛡️ TP1 + BE (Zysk netto) | CzasOdZakupu=428.5m | CzasOdTP1=0.7m | MaxZysk=+0.89R | MaxObsuwa=-0.59R | Wej=40.56522 -> Zamk=41.051 | Wynik=+6.94$ (+0.51R)
+[2026-12-31 03:46:58] SELL_CLOSE | Pula=TRADFI | XAUUSDT LONG | Prob=76% | Strat=BREAKOUT | Strat=BREAKOUT | Rezim=CHOP_RANGE | BTC=+1 | Sesja=NOC_US | Slip=0.04% | Powod=🛡️ TP1 + BE (Zysk netto) | CzasOdZakupu=436.5m | CzasOdTP1=0.7m | MaxZysk=+0.94R | MaxObsuwa=-0.86R | Wej=3535.673704 -> Zamk=3557.89 | Wynik=+7.05$ (+0.51R)
+[2026-12-31 04:16:48] SELL_50%_TP1 | Pula=KRYPTO | NEARUSDT LONG | CzasOdZakupu=303.2m | CenaTP1=2.6574 | ZyskZrealizowany=+7.75$ | SL->BE
+[2026-12-31 04:17:29] SELL_CLOSE | Pula=KRYPTO | NEARUSDT LONG | Prob=76% | Strat=SNIPER_TIGHT | Strat=SNIPER_TIGHT | Rezim=CHOP_RANGE | BTC=+1 | Sesja=NOC_US | Slip=0.04% | Powod=🛡️ TP1 + BE (Zysk netto) | CzasOdZakupu=303.9m | CzasOdTP1=0.6m | MaxZysk=+0.92R | MaxObsuwa=-0.24R | Wej=2.571628 -> Zamk=2.6647 | Wynik=+7.83$ (+0.51R)
+[2026-12-31 04:18:39] BUY_OPEN | Pula=KRYPTO | ZECUSDT LONG | Prob=76% | Strat=SNIPER_TIGHT | Rezim=CHOP_RANGE | BTC=+1 | Sesja=AZJA | Slip=0.04% | Cena=988.185116 | SL=947.122854 | Sztuki=0.3819
+[2026-12-31 05:53:21] SELL_50%_TP1 | Pula=KRYPTO | ZECUSDT LONG | CzasOdZakupu=95.3m | CenaTP1=1036.03 | ZyskZrealizowany=+7.87$ | SL->BE
+[2026-12-31 05:54:00] SELL_CLOSE | Pula=KRYPTO | ZECUSDT LONG | Prob=76% | Strat=SNIPER_TIGHT | Strat=SNIPER_TIGHT | Rezim=CHOP_RANGE | BTC=+1 | Sesja=AZJA | Slip=0.04% | Powod=🛡️ TP1 + BE (Zysk netto) | CzasOdZakupu=95.9m | CzasOdTP1=0.6m | MaxZysk=+1.19R | MaxObsuwa=-0.05R | Wej=988.185116 -> Zamk=1036.7 | Wynik=+7.95$ (+0.51R)
+[2026-12-31 05:55:08] BUY_OPEN | Pula=KRYPTO | SOLUSDT LONG | Prob=76% | Strat=SNIPER_TIGHT | Rezim=CHOP_RANGE | BTC=+1 | Sesja=AZJA | Slip=0.04% | Cena=61.466577 | SL=60.253938 | Sztuki=13.1727
+[2026-12-31 06:03:11] SELL_50%_TP1 | Pula=KRYPTO | MAGMAUSDT LONG | CzasOdZakupu=411.1m | CenaTP1=5.11484 | ZyskZrealizowany=+7.75$ | SL->BE
+[2026-12-31 06:03:50] SELL_CLOSE | Pula=KRYPTO | MAGMAUSDT LONG | Prob=76% | Strat=BREAKOUT | Strat=BREAKOUT | Rezim=CHOP_RANGE | BTC=+1 | Sesja=NOC_US | Slip=0.04% | Powod=🛡️ TP1 + BE (Zysk netto) | CzasOdZakupu=411.8m | CzasOdTP1=0.6m | MaxZysk=+0.84R | MaxObsuwa=-0.58R | Wej=3.778431 -> Zamk=5.11667 | Wynik=+7.83$ (+0.51R)
+[2026-12-31 06:05:00] BUY_OPEN | Pula=KRYPTO | XRPUSDT LONG | Prob=76% | Strat=BREAKOUT | Rezim=CHOP_RANGE | BTC=+1 | Sesja=AZJA | Slip=0.04% | Cena=0.769508 | SL=0.75749 | Sztuki=1346.7104
+[2026-12-31 06:09:59] SELL_CLOSE | Pula=TRADFI | SNDKUSDT LONG | Prob=76% | Strat=MUTANT | Strat=MUTANT | Rezim=CHOP_RANGE | BTC=+1 | Sesja=NY | Slip=0.04% | Powod=TIME_DECAY_758m | CzasOdZakupu=758.6m | MaxZysk=+0.07R | MaxObsuwa=-0.80R | Wej=86.574616 -> Zamk=86.29 | Wynik=-3.23$ (-0.24R)
+[2026-12-31 07:10:15] POST_EXIT_1H | SNDKUSDT LONG | Strat=MUTANT | PostExitMaxR=-0.13R | Werdykt=GOOD_SL_SAVED
+[2026-12-31 07:10:51] POST_EXIT_1H | SNDKUSDT LONG | Strat=MUTANT | PostExitMaxR=-0.13R | Werdykt=GOOD_SL_SAVED
+[2026-12-31 09:01:27] BUY_OPEN | Pula=TRADFI | SOXLUSDT LONG | Prob=76% | Strat=MUTANT | Rezim=CHOP_RANGE | BTC=+1 | Sesja=LONDYN | Slip=0.04% | Cena=34.443772 | SL=33.298279 | Sztuki=11.9199
+[2026-12-31 09:01:27] BUY_OPEN | Pula=TRADFI | XAUUSDT LONG | Prob=76% | Strat=BREAKOUT | Rezim=CHOP_RANGE | BTC=+1 | Sesja=LONDYN | Slip=0.04% | Cena=3569.747328 | SL=3543.532766 | Sztuki=0.5442
+[2026-12-31 09:01:27] BUY_OPEN | Pula=TRADFI | XAGUSDT LONG | Prob=76% | Strat=MUTANT | Rezim=CHOP_RANGE | BTC=+1 | Sesja=LONDYN | Slip=0.04% | Cena=42.31792 | SL=41.654612 | Sztuki=20.8698
+[2026-12-31 09:01:27] BUY_OPEN | Pula=TRADFI | SOXSUSDT LONG | Prob=76% | Strat=SNIPER_TIGHT | Rezim=CHOP_RANGE | BTC=+1 | Sesja=LONDYN | Slip=0.04% | Cena=41.188469 | SL=40.019113 | Sztuki=11.7011
+[2026-12-31 10:25:50] SELL_CLOSE | Pula=KRYPTO | XRPUSDT LONG | Prob=76% | Strat=BREAKOUT | Strat=BREAKOUT | Rezim=CHOP_RANGE | BTC=+1 | Sesja=AZJA | Slip=0.04% | Powod=🛑 STOP LOSS (-1.07R) | CzasOdZakupu=261.4m | MaxZysk=+0.00R | MaxObsuwa=-0.99R | Wej=0.769508 -> Zamk=0.7579 | Wynik=-16.87$ (-1.07R)
+[2026-12-31 10:27:06] BUY_OPEN | Pula=KRYPTO | MAGMAUSDT LONG | Prob=76% | Strat=BREAKOUT | Rezim=CHOP_RANGE | BTC=+1 | Sesja=LONDYN | Slip=0.04% | Cena=5.072768 | SL=3.777843 | Sztuki=11.9963
+[2026-12-31 11:25:49] POST_EXIT_1H | XRPUSDT LONG | Strat=BREAKOUT | PostExitMaxR=-0.78R | Werdykt=GOOD_SL_SAVED
+[2026-12-31 11:27:09] POST_EXIT_1H | XRPUSDT LONG | Strat=BREAKOUT | PostExitMaxR=-0.78R | Werdykt=GOOD_SL_SAVED
+[2026-12-31 11:27:49] POST_EXIT_1H | XRPUSDT LONG | Strat=BREAKOUT | PostExitMaxR=-0.78R | Werdykt=GOOD_SL_SAVED
+[2026-12-31 11:51:41] SELL_CLOSE | Pula=KRYPTO | TAOUSDT LONG | Prob=76% | Strat=BREAKOUT | Strat=BREAKOUT | Rezim=CHOP_RANGE | BTC=+1 | Sesja=NOC_US | Slip=0.04% | Powod=TIME_DECAY_758m | CzasOdZakupu=758.1m | MaxZysk=+0.64R | MaxObsuwa=-0.42R | Wej=155.782288 -> Zamk=157.62 | Wynik=+2.42$ (+0.16R)
+[2026-12-31 11:51:44] SELL_CLOSE | Pula=KRYPTO | BANANAUSDT LONG | Prob=76% | Strat=EMA21_PB | Strat=EMA21_PB | Rezim=CHOP_RANGE | BTC=+1 | Sesja=NOC_US | Slip=0.04% | Powod=TIME_DECAY_758m | CzasOdZakupu=758.1m | MaxZysk=+0.25R | MaxObsuwa=-0.49R | Wej=4.164665 -> Zamk=3.905 | Wynik=-4.99$ (-0.33R)
+[2026-12-31 11:51:46] SELL_CLOSE | Pula=KRYPTO | SKYAIUSDT LONG | Prob=76% | Strat=SNIPER_TIGHT | Strat=SNIPER_TIGHT | Rezim=CHOP_RANGE | BTC=+1 | Sesja=NOC_US | Slip=0.04% | Powod=TIME_DECAY_758m | CzasOdZakupu=758.0m | MaxZysk=+0.56R | MaxObsuwa=-0.41R | Wej=0.018057 -> Zamk=0.01783 | Wynik=-1.96$ (-0.13R)
+[2026-12-31 11:52:58] BUY_OPEN | Pula=KRYPTO | ZECUSDT LONG | Prob=76% | Strat=BREAKOUT | Rezim=CHOP_RANGE | BTC=+1 | Sesja=LONDYN | Slip=0.04% | Cena=1055.52204 | SL=1011.179632 | Sztuki=0.3518
+[2026-12-31 11:52:58] BUY_OPEN | Pula=KRYPTO | XRPUSDT LONG | Prob=76% | Strat=EMA21_PB | Rezim=CHOP_RANGE | BTC=+1 | Sesja=LONDYN | Slip=0.04% | Cena=0.755402 | SL=0.743416 | Sztuki=1322.2743
+[2026-12-31 11:52:58] BUY_OPEN | Pula=KRYPTO | HYPEUSDT LONG | Prob=76% | Strat=SNIPER_TIGHT | Rezim=CHOP_RANGE | BTC=+1 | Sesja=LONDYN | Slip=0.04% | Cena=70.70327 | SL=69.230137 | Sztuki=10.6931
+[2026-12-31 12:04:12] SELL_CLOSE | Pula=KRYPTO | MAGMAUSDT LONG | Prob=76% | Strat=BREAKOUT | Strat=BREAKOUT | Rezim=CHOP_RANGE | BTC=+1 | Sesja=LONDYN | Slip=0.04% | Powod=🛑 STOP LOSS (-1.07R) | CzasOdZakupu=97.7m | MaxZysk=+0.03R | MaxObsuwa=-1.10R | Wej=5.072768 -> Zamk=3.65143 | Wynik=-16.60$ (-1.07R)
+[2026-12-31 12:05:24] BUY_OPEN | Pula=KRYPTO | NEARUSDT LONG | Prob=76% | Strat=BREAKOUT | Rezim=CHOP_RANGE | BTC=+1 | Sesja=LONDYN | Slip=0.04% | Cena=2.645958 | SL=2.565555 | Sztuki=191.568
