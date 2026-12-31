@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 1875,
+  "iq_cycles": 1884,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -227,6 +227,24 @@
       "blocked_by": "KNN",
       "ts": 1798733223.6866598,
       "time_str": "31.12 17:07"
+    },
+    {
+      "sym": "TAOUSDT",
+      "side": "SHORT",
+      "price": 150.06,
+      "stop": 156.129979,
+      "blocked_by": "KNN",
+      "ts": 1798734224.4402864,
+      "time_str": "31.12 17:23"
+    },
+    {
+      "sym": "FLUIDUSDT",
+      "side": "LONG",
+      "price": 1.504,
+      "stop": 1.430906,
+      "blocked_by": "KNN",
+      "ts": 1798734244.7648478,
+      "time_str": "31.12 17:24"
     }
   ],
   "resolved_rejects": []
