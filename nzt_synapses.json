@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 1991,
+  "iq_cycles": 2002,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -146,6 +146,24 @@
       "blocked_by": "KNN",
       "ts": 1798747788.4026635,
       "time_str": "31.12 21:09"
+    },
+    {
+      "sym": "SNXXUSDT",
+      "side": "SHORT",
+      "price": 13.365,
+      "stop": 13.873059,
+      "blocked_by": "KNN",
+      "ts": 1798748502.3631191,
+      "time_str": "31.12 21:21"
+    },
+    {
+      "sym": "BANANAUSDT",
+      "side": "LONG",
+      "price": 4.666,
+      "stop": 4.439232,
+      "blocked_by": "KNN",
+      "ts": 1798748506.6322021,
+      "time_str": "31.12 21:21"
     }
   ],
   "resolved_rejects": []
