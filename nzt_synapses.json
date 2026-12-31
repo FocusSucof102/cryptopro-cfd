@@ -1,26 +1,8 @@
 {
-  "iq_cycles": 2311,
+  "iq_cycles": 2335,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
-    {
-      "sym": "SNXXUSDT",
-      "side": "SHORT",
-      "price": 13.365,
-      "stop": 13.873059,
-      "blocked_by": "KNN",
-      "ts": 1798748502.3631191,
-      "time_str": "31.12 21:21"
-    },
-    {
-      "sym": "BANANAUSDT",
-      "side": "LONG",
-      "price": 4.666,
-      "stop": 4.439232,
-      "blocked_by": "KNN",
-      "ts": 1798748506.6322021,
-      "time_str": "31.12 21:21"
-    },
     {
       "sym": "ZECUSDT",
       "side": "LONG",
@@ -380,6 +362,60 @@
       "blocked_by": "KNN",
       "ts": 1798754657.1254485,
       "time_str": "31.12 23:04"
+    },
+    {
+      "sym": "XRPUSDT",
+      "side": "SHORT",
+      "price": 0.7318,
+      "stop": 0.747782,
+      "blocked_by": "KNN",
+      "ts": 1798754970.2744787,
+      "time_str": "31.12 23:09"
+    },
+    {
+      "sym": "ZHIPUUSDT",
+      "side": "SHORT",
+      "price": 42.09,
+      "stop": 43.338119,
+      "blocked_by": "KNN",
+      "ts": 1798754979.7218175,
+      "time_str": "31.12 23:09"
+    },
+    {
+      "sym": "ONDOUSDT",
+      "side": "SHORT",
+      "price": 0.1303,
+      "stop": 0.134735,
+      "blocked_by": "KNN",
+      "ts": 1798754981.9385254,
+      "time_str": "31.12 23:09"
+    },
+    {
+      "sym": "MINIMAXUSDT",
+      "side": "SHORT",
+      "price": 22.267,
+      "stop": 22.92833,
+      "blocked_by": "KNN",
+      "ts": 1798754983.4683766,
+      "time_str": "31.12 23:09"
+    },
+    {
+      "sym": "ARBUSDT",
+      "side": "SHORT",
+      "price": 0.09256,
+      "stop": 0.095309,
+      "blocked_by": "KNN",
+      "ts": 1798754984.103803,
+      "time_str": "31.12 23:09"
+    },
+    {
+      "sym": "XLMUSDT",
+      "side": "SHORT",
+      "price": 0.10525,
+      "stop": 0.107979,
+      "blocked_by": "KNN",
+      "ts": 1798754985.7965376,
+      "time_str": "31.12 23:09"
     }
   ],
   "resolved_rejects": []
