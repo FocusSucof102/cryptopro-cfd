@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 2045,
+  "iq_cycles": 2054,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -173,6 +173,15 @@
       "blocked_by": "KNN",
       "ts": 1798749872.9576933,
       "time_str": "31.12 21:44"
+    },
+    {
+      "sym": "PIEVERSEUSDT",
+      "side": "LONG",
+      "price": 4.41804,
+      "stop": 4.203323,
+      "blocked_by": "KNN",
+      "ts": 1798750223.6391501,
+      "time_str": "31.12 21:50"
     }
   ],
   "resolved_rejects": []
