@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 2287,
+  "iq_cycles": 2311,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -281,6 +281,105 @@
       "blocked_by": "KNN",
       "ts": 1798753597.493413,
       "time_str": "31.12 22:46"
+    },
+    {
+      "sym": "HYPEUSDT",
+      "side": "LONG",
+      "price": 71.829,
+      "stop": 69.748589,
+      "blocked_by": "KNN",
+      "ts": 1798754637.8304417,
+      "time_str": "31.12 23:03"
+    },
+    {
+      "sym": "TAOUSDT",
+      "side": "SHORT",
+      "price": 151.72,
+      "stop": 157.042159,
+      "blocked_by": "KNN",
+      "ts": 1798754638.969964,
+      "time_str": "31.12 23:03"
+    },
+    {
+      "sym": "ENAUSDT",
+      "side": "SHORT",
+      "price": 0.1201,
+      "stop": 0.123667,
+      "blocked_by": "KNN",
+      "ts": 1798754641.694948,
+      "time_str": "31.12 23:04"
+    },
+    {
+      "sym": "SUIUSDT",
+      "side": "SHORT",
+      "price": 0.5383,
+      "stop": 0.554288,
+      "blocked_by": "KNN",
+      "ts": 1798754642.3108835,
+      "time_str": "31.12 23:04"
+    },
+    {
+      "sym": "DOGEUSDT",
+      "side": "SHORT",
+      "price": 0.04576,
+      "stop": 0.046842,
+      "blocked_by": "KNN",
+      "ts": 1798754642.6837666,
+      "time_str": "31.12 23:04"
+    },
+    {
+      "sym": "ALGOUSDT",
+      "side": "SHORT",
+      "price": 0.10834,
+      "stop": 0.112131,
+      "blocked_by": "KNN",
+      "ts": 1798754647.6565926,
+      "time_str": "31.12 23:04"
+    },
+    {
+      "sym": "APTUSDT",
+      "side": "SHORT",
+      "price": 0.3169,
+      "stop": 0.326312,
+      "blocked_by": "KNN",
+      "ts": 1798754650.9861622,
+      "time_str": "31.12 23:04"
+    },
+    {
+      "sym": "LINKUSDT",
+      "side": "SHORT",
+      "price": 7.315,
+      "stop": 7.520482,
+      "blocked_by": "KNN",
+      "ts": 1798754651.71943,
+      "time_str": "31.12 23:04"
+    },
+    {
+      "sym": "HBARUSDT",
+      "side": "SHORT",
+      "price": 0.04275,
+      "stop": 0.044002,
+      "blocked_by": "KNN",
+      "ts": 1798754653.2637737,
+      "time_str": "31.12 23:04"
+    },
+    {
+      "sym": "DOTUSDT",
+      "side": "SHORT",
+      "price": 0.516,
+      "stop": 0.531325,
+      "blocked_by": "KNN",
+      "ts": 1798754656.5339062,
+      "time_str": "31.12 23:04"
+    },
+    {
+      "sym": "AVAXUSDT",
+      "side": "SHORT",
+      "price": 5.447,
+      "stop": 5.583555,
+      "blocked_by": "KNN",
+      "ts": 1798754657.1254485,
+      "time_str": "31.12 23:04"
     }
   ],
   "resolved_rejects": []
