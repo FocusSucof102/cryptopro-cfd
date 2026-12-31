@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 1483,
+  "iq_cycles": 1496,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -290,6 +290,51 @@
       "blocked_by": "KNN",
       "ts": 1798704800.1454835,
       "time_str": "31.12 09:13"
+    },
+    {
+      "sym": "ENJUSDT",
+      "side": "LONG",
+      "price": 0.0273,
+      "stop": 0.025973,
+      "blocked_by": "KNN",
+      "ts": 1798705712.983048,
+      "time_str": "31.12 09:28"
+    },
+    {
+      "sym": "SNXXUSDT",
+      "side": "SHORT",
+      "price": 14.061,
+      "stop": 14.478612,
+      "blocked_by": "KNN",
+      "ts": 1798705713.9486377,
+      "time_str": "31.12 09:28"
+    },
+    {
+      "sym": "PUMPUSDT",
+      "side": "LONG",
+      "price": 0.003776,
+      "stop": 0.003611,
+      "blocked_by": "KNN",
+      "ts": 1798705718.2393265,
+      "time_str": "31.12 09:28"
+    },
+    {
+      "sym": "BIOUSDT",
+      "side": "LONG",
+      "price": 0.01484,
+      "stop": 0.014232,
+      "blocked_by": "KNN",
+      "ts": 1798705732.3896413,
+      "time_str": "31.12 09:28"
+    },
+    {
+      "sym": "ZAMAUSDT",
+      "side": "LONG",
+      "price": 0.04403,
+      "stop": 0.04189,
+      "blocked_by": "KNN",
+      "ts": 1798705735.756318,
+      "time_str": "31.12 09:28"
     }
   ],
   "resolved_rejects": []
