@@ -1,23 +1,5 @@
 [
   {
-    "ts": "2026-12-01 22:35:37",
-    "status": "RESOLVED",
-    "error": "RuntimeError: QA 5.0 Scope-Guard: Niezdefiniowana zmienna '__file__' w auto_repair_mod.py:108 (run_synthetic_pipeline_canary)!",
-    "resolved": true
-  },
-  {
-    "ts": "2026-12-01 22:38:02",
-    "status": "RESOLVED",
-    "error": "RuntimeError: QA 5.0 Scope-Guard: Niezdefiniowana zmienna '__file__' w auto_repair_mod.py:108 (run_synthetic_pipeline_canary)!",
-    "resolved": true
-  },
-  {
-    "ts": "2026-12-01 22:38:41",
-    "status": "RESOLVED",
-    "error": "RuntimeError: QA 5.0 Scope-Guard: Niezdefiniowana zmienna '__file__' w crypto_pro.py:2721 (cfd_live_bg_loop)!",
-    "resolved": true
-  },
-  {
     "ts": "2026-12-01 22:39:51",
     "status": "RESOLVED",
     "summary": "QA 5.0 PRO+ | Docs:240 | 674834MB | 9/9 ETAPOW OK | Pule: 46/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
@@ -599,5 +581,20 @@
     "ts": "2027-01-01 15:52:30",
     "status": "UNRESOLVED",
     "error": "RuntimeError: Brak/pusty: 'token_predictability_mod.py'"
+  },
+  {
+    "ts": "2027-01-01 15:53:22",
+    "status": "UNRESOLVED",
+    "error": "RuntimeError: Brak/pusty: 'README.md'"
+  },
+  {
+    "ts": "2027-01-01 15:53:52",
+    "status": "UNRESOLVED",
+    "error": "RuntimeError: Brak/pusty: 'CHANGELOG.md'"
+  },
+  {
+    "ts": "2027-01-01 15:54:13",
+    "status": "UNRESOLVED",
+    "error": "RuntimeError: Nadzorca nie zachowa\u0142 us\u0142ug Genesis lub brak wpisu Crypto Pro"
   }
 ]
