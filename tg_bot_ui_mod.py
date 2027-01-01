@@ -87,6 +87,7 @@ def build_opportunity_keyboard(sym):
     ]}
 
 def run_tg_listener_isolated(cp_mod):
+    """Izolowana petla nasluchu polecen i przyciskow Telegrama."""
     hbus.reload_plugins()
     """Uruchamia odizolowana petle obslugi Telegrama z pelnym dostepem do zasobow crypto_pro."""
     import os
