@@ -1,47 +1,5 @@
 [
   {
-    "ts": "2026-12-02 02:47:04",
-    "status": "RESOLVED",
-    "error": "RuntimeError: QA 5.0 Scope-Guard: Niezdefiniowana zmienna '__file__' w auto_repair_mod.py:211 (_apply_autofix_patch)!",
-    "resolved": true
-  },
-  {
-    "ts": "2026-12-02 02:47:40",
-    "status": "RESOLVED",
-    "summary": "QA 5.0 PRO+ | Docs:301 | 674170MB | 9/9 ETAPOW OK | Pule: 47/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
-    "resolved": true
-  },
-  {
-    "ts": "2026-12-02 13:57:49",
-    "status": "RESOLVED",
-    "summary": "QA 5.0 PRO+ | Docs:301 | 674221MB | 9/9 ETAPOW OK | Pule: 46/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
-    "resolved": true
-  },
-  {
-    "ts": "2026-12-02 14:04:10",
-    "status": "RESOLVED",
-    "error": "PyCompileError: Sorry: IndentationError: expected an indented block after 'if' statement on line 2445 (crypto_pro.py, line 2446)",
-    "resolved": true
-  },
-  {
-    "ts": "2026-12-02 14:04:46",
-    "status": "RESOLVED",
-    "error": "PyCompileError: Sorry: IndentationError: expected an indented block after 'if' statement on line 2445 (crypto_pro.py, line 2446)",
-    "resolved": true
-  },
-  {
-    "ts": "2026-12-02 14:05:42",
-    "status": "RESOLVED",
-    "error": "PyCompileError: Sorry: IndentationError: expected an indented block after 'if' statement on line 2445 (crypto_pro.py, line 2446)",
-    "resolved": true
-  },
-  {
-    "ts": "2026-12-02 14:06:36",
-    "status": "RESOLVED",
-    "summary": "QA 5.0 PRO+ | Docs:301 | 674190MB | 9/9 ETAPOW OK | Pule: 46/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
-    "resolved": true
-  },
-  {
     "ts": "2026-12-02 14:09:14",
     "status": "RESOLVED",
     "summary": "QA 5.0 PRO+ | Docs:301 | 674179MB | 9/9 ETAPOW OK | Pule: 46/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
@@ -590,5 +548,40 @@
     "ts": "2027-01-01 16:38:19",
     "status": "UNRESOLVED",
     "error": "RuntimeError: Niepoprawny limit korelacji przy zmianie BTC <= 1.5%"
+  },
+  {
+    "ts": "2027-01-01 16:48:50",
+    "status": "UNRESOLVED",
+    "error": "RuntimeError: Niepoprawny limit korelacji przy zmianie BTC <= 1.5%"
+  },
+  {
+    "ts": "2027-01-01 16:49:43",
+    "status": "UNRESOLVED",
+    "error": "RuntimeError: Niepoprawny limit korelacji przy zmianie BTC > 1.5%"
+  },
+  {
+    "ts": "2027-01-01 16:50:08",
+    "status": "UNRESOLVED",
+    "error": "RuntimeError: CORRELATION_GUARD nie blokuje dodania pozycji ponad limit"
+  },
+  {
+    "ts": "2027-01-01 16:50:56",
+    "status": "UNRESOLVED",
+    "error": "KeyError: 'margin'"
+  },
+  {
+    "ts": "2027-01-01 16:51:43",
+    "status": "UNRESOLVED",
+    "error": "KeyError: 'hit_tps'"
+  },
+  {
+    "ts": "2027-01-01 16:52:24",
+    "status": "UNRESOLVED",
+    "error": "RuntimeError: Defekt Web UI: /api/web_full_state"
+  },
+  {
+    "ts": "2027-01-01 16:56:19",
+    "status": "PASS",
+    "summary": "QA 5.0 PRO+ | Docs:360 | 654824MB | 9/9 ETAPOW OK | Pule: 71/80/100 | Tuner: 58% | Baza: 45 HIST + 0 LIVE"
   }
 ]

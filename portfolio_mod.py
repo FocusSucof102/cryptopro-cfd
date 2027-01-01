@@ -402,11 +402,11 @@ def toggle_tp_hit(pid, tp_idx):
     cfg = cp.load_settings()
     for p in lst:
         if p["id"] == pid and 0 <= tp_idx < len(p.get("hit_tps", [])):
-            was_hit = p["hit_tps"][tp_idx]
-            p["hit_tps"][tp_idx] = not was_hit
-            weights = p.get("tp_weights", [1.0 / max(1, len(p["hit_tps"]))] * len(p["hit_tps"]))
-            multiples = p.get("tp_r", [float(index + 1) for index in range(len(p["hit_tps"]))])
-            pnl_part = round(p["risk"] * weights[tp_idx] * multiples[tp_idx], 2)
+            was_hit = p.get("hit_tps", [])[tp_idx]
+            p.get("hit_tps", [])[tp_idx] = not was_hit
+            weights = p.get("tp_weights", [1.0 / max(1, len(p.get("hit_tps", [])))] * len(p.get("hit_tps", [])))
+            multiples = p.get("tp_r", [float(index + 1) for index in range(len(p.get("hit_tps", [])))])
+            pnl_part = round(p.get("risk", 3.0) * weights[tp_idx] * multiples[tp_idx], 2)
             if not was_hit:
                 cfg["capital"] = round(cfg["capital"] + pnl_part, 2)
                 p["realized_pnl_usdt"] = round(float(p.get("realized_pnl_usdt", 0.0)) + pnl_part, 4)
@@ -451,9 +451,9 @@ def get_portfolio_summary():
     cfg = cp.load_settings()
     cap = float(cfg.get("capital", 200.0))
     lst = load_positions()
-    used_margin = round(sum(p["margin"] for p in lst), 2)
+    used_margin = round(sum(p.get("margin", 0.0) for p in lst), 2)
     # Jesli 1R juz trafione, zakladamy SL na Break-Even (ryzyko = 0)
-    active_risk = round(sum(0.0 if any(p["hit_tps"]) else p["risk"] for p in lst), 2)
+    active_risk = round(sum(0.0 if any(p.get("hit_tps", [])) else p.get("risk", 3.0) for p in lst), 2)
     max_safe_margin = round(cap * 0.80, 2)
     free_margin = round(max(0.0, max_safe_margin - used_margin), 2)
     margin_pct = round((used_margin / cap * 100.0), 1) if cap > 0 else 0.0
@@ -518,7 +518,7 @@ def check_positions_guardian():
         entry, stop = p["entry"], p["stop"]
         td = 1 if side == "LONG" else -1
         pnl_pct = round(td * (cur - entry) / entry * 100.0, 2) if entry > 0 else 0.0
-        lev_pnl = round(pnl_pct * p["lev"], 1)
+        lev_pnl = round(pnl_pct * p.get("lev", 3), 1)
 
         # Analiza zagrozen i przeciwdzialan
         threats, actions = [], []
@@ -576,10 +576,10 @@ def check_positions_guardian():
             actions.append("Zrealizuj czesc zysku i przestaw SL na Break-Even.")
 
         # Sprawdzanie czy cena osiagnela kolejny cel TP 1R-5R
-        for idx, tp_v in enumerate(p["tp"]):
-            if not p["hit_tps"][idx] and ((side == "LONG" and cur >= tp_v) or (side == "SHORT" and cur <= tp_v)):
-                target_label = p.get("tp_r", [float(index + 1) for index in range(len(p["tp"]))])[idx]
-                target_weight = p.get("tp_weights", [1.0 / max(1, len(p["tp"]))] * len(p["tp"]))[idx]
+        for idx, tp_v in enumerate(p.get("tp", [])):
+            if not p.get("hit_tps", [])[idx] and ((side == "LONG" and cur >= tp_v) or (side == "SHORT" and cur <= tp_v)):
+                target_label = p.get("tp_r", [float(index + 1) for index in range(len(p.get("tp", [])))])[idx]
+                target_weight = p.get("tp_weights", [1.0 / max(1, len(p.get("tp", [])))] * len(p.get("tp", [])))[idx]
                 threats.append(f"🎯 OSIAGNIETO CEL TP{idx+1} ({target_label}R, {target_weight:.0%}) ({cp.fmt_p(tp_v).strip()})!")
                 actions.append(f"Zrealizuj {target_weight:.0%} pozycji na gieldzie i odznacz TP{idx+1} w Portfelu.")
                 if idx == 0 and ((td == 1 and stop < entry) or (td == -1 and stop > entry)):
@@ -588,7 +588,7 @@ def check_positions_guardian():
                     actions.append("Przesuń SL na Break-Even po TP1.")
 
         status_line = " | ".join(threats) if threats else f"🟢 Pozycja stabilna ({struct}, RSI {ta['rsi']})"
-        hp = cp.ds24.analyze_hold_potential(ex, sym, side, cur, p["tp"]) if hasattr(cp, "ds24") else {"verdict": "Brak danych", "eta_tp": "?"}
+        hp = cp.ds24.analyze_hold_potential(ex, sym, side, cur, p.get("tp", [])) if hasattr(cp, "ds24") else {"verdict": "Brak danych", "eta_tp": "?"}
         base_act = " ".join(actions) if actions else "Trzymaj plan — brak zagrozen."
         rec_sl, sl_why = ssl.compute_smart_sl(side, entry, cur, stop, atr_1h, ta["smc"]["bos_hi"], ta["smc"]["bos_lo"], p.get("lev", 10))
         action_line = f"{base_act} | 🛡️ Proponowany SL: <code>{cp.fmt_p(rec_sl).strip()}</code> ({sl_why}) | ⏱️ Do TP 3R: {hp['eta_tp']}"
