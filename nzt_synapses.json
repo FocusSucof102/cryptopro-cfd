@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 107,
+  "iq_cycles": 131,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -227,6 +227,15 @@
       "blocked_by": "KNN",
       "ts": 1798776787.4633899,
       "time_str": "01.01 05:13"
+    },
+    {
+      "sym": "VVVUSDT",
+      "side": "LONG",
+      "price": 36.889,
+      "stop": 35.793397,
+      "blocked_by": "KNN",
+      "ts": 1798778654.4448807,
+      "time_str": "01.01 05:44"
     }
   ],
   "resolved_rejects": []
