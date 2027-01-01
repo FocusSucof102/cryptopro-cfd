@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 1165,
+  "iq_cycles": 1183,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -191,6 +191,24 @@
       "blocked_by": "KNN",
       "ts": 1798810546.977391,
       "time_str": "01.01 14:35"
+    },
+    {
+      "sym": "NEARUSDT",
+      "side": "LONG",
+      "price": 2.7285,
+      "stop": 2.647464,
+      "blocked_by": "KNN",
+      "ts": 1798812032.1009736,
+      "time_str": "01.01 15:00"
+    },
+    {
+      "sym": "FARTCOINUSDT",
+      "side": "LONG",
+      "price": 0.07418,
+      "stop": 0.071048,
+      "blocked_by": "KNN",
+      "ts": 1798812046.9530628,
+      "time_str": "01.01 15:00"
     }
   ],
   "resolved_rejects": []
