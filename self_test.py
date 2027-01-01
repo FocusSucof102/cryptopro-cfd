@@ -36,7 +36,7 @@ def run_full_self_test():
             or registered_services.get("genesis_gui") != original_services["genesis_gui"]
             or registered_services.get("cryptopro", {}).get("send_keys") != "2"
             or registered_services.get("cryptopro", {}).get("max_age_sec") != 1080
-            or registered_services.get("cryptopro", {}).get("heartbeat_file") != "~/downloads/market_regime_state.json"
+            or registered_services.get("cryptopro", {}).get("heartbeat_file") != "~/cryptopro-cfd/market_regime_state.json"
         ):
             raise RuntimeError("Nadzorca nie zachował usług Genesis lub brak wpisu Crypto Pro")
     mocked_health = {

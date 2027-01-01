@@ -697,14 +697,20 @@ def format_tg_card(h, ex, tag=""):
         if h.get("correlation_guard") == "CORRELATION_GUARD" else ""
     )
     funding_notice = f"\n{h['funding_warning']}" if h.get("funding_warning") else ""
+    _en_f = float(h.get("entry", 0) or 0)
+    _be_p = _en_f * (1.0012 if str(h.get("side", "")).upper() == "LONG" else 0.9988)
+    _eta_raw = str(h.get("eta_str", ""))
+    _m_eta = __import__("re").search(r"(\d+)m", _eta_raw)
+    _valid_mins = max(30, min(180, int(_m_eta.group(1)) + 15)) if _m_eta else 60
+    _valid_until = datetime.fromtimestamp(time.time() + _valid_mins * 60).strftime("%H:%M")
     return (
         f"{status_icon} <b>{st}{tag} | {h['symbol']} ({ex})</b> | Grupa {group} ({h.get('win_prob', 0)}%)\n"
         f"Kierunek: <b>{h['side']}</b> | Status: <b>{st}</b>\n"
         f"📏 Dystans: <b>{h['dist_pct']:.2f}% ({h['dist_atr']:.2f} ATR)</b>" + (f" ⚠️ <b>Brakuje {h['gap_pct']}% do limitu {ex}!</b>" if not h.get("price_ok", True) else " ✅ <b>W limicie gieldy</b>") + "\n"
-        f"⏱ Przebieg: <b>{h['mom']}</b> | Czas: <b>{h['eta_str']}</b>\n\n"
+        f"⏱ Przebieg: <b>{h['mom']}</b> | Okno: <b>{h['eta_str']}</b> (⏳ Ważny do: <b>{_valid_until} CET</b>)\n\n"
         f"📊 Cena teraz: <code>{fmt_p(h['price']).strip()}</code>\n"
         f"🎯 Wejście: <code>{fmt_p(h['entry']).strip()}</code>\n"
-        f"🛑 Stop Loss: <code>{fmt_p(h['stop']).strip()}</code>\n"
+        f"🛑 Stop Loss: <code>{fmt_p(h['stop']).strip()}</code> | ⚖️ Break-Even (0$ netto): <code>{fmt_p(_be_p).strip()}</code>\n"
         f"🎯 TP1 (0.75R, 50%): <code>{fmt_p(tp1).strip()}</code>\n"
         f"🎯 TP2 (1.5R, 30%): <code>{fmt_p(tp2).strip()}</code>\n"
         f"🎯 TP3 (2.5R, 20%): <code>{fmt_p(tp3).strip()}</code>\n"
