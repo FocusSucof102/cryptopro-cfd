@@ -1,11 +1,5 @@
 [
   {
-    "ts": "2026-12-01 22:39:51",
-    "status": "RESOLVED",
-    "summary": "QA 5.0 PRO+ | Docs:240 | 674834MB | 9/9 ETAPOW OK | Pule: 46/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
-    "resolved": true
-  },
-  {
     "ts": "2026-12-01 23:40:54",
     "status": "RESOLVED",
     "summary": "QA 5.0 PRO+ | Docs:242 | 674373MB | 9/9 ETAPOW OK | Pule: 46/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
@@ -594,6 +588,11 @@
   },
   {
     "ts": "2027-01-01 15:54:13",
+    "status": "UNRESOLVED",
+    "error": "RuntimeError: Nadzorca nie zachowa\u0142 us\u0142ug Genesis lub brak wpisu Crypto Pro"
+  },
+  {
+    "ts": "2027-01-01 15:57:00",
     "status": "UNRESOLVED",
     "error": "RuntimeError: Nadzorca nie zachowa\u0142 us\u0142ug Genesis lub brak wpisu Crypto Pro"
   }
