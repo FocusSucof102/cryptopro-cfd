@@ -1,4 +1,5 @@
 import pullback_ema_mod as pem
+import subprocess
 import paper_ai_distiller_mod as paid
 import tradfi_scanner_mod as tsm
 import asset_catalog_mod as acm
@@ -2728,7 +2729,7 @@ def cfd_live_bg_loop():
                         for h in top3_live:
                             card_l = format_tg_card(h, "BITBASE")
                             kb_l = {"inline_keyboard": [
-                                [{"text": f"✅ Obstawiłem {h['symbol']}", "callback_data": f"addp_{h['symbol']}"}],
+                                [{"text": f"✅ Obstawiłem {h['symbol']}", "callback_data": f"addp_{h['symbol']}"}, {"text": "⏳ Trigger", "callback_data": f"trigp_{h['symbol']}"}],
                                 [{"text": "📈 Wykres", "callback_data": f"ch_{h['symbol']}"}, {"text": "🛡️ Audyt", "callback_data": f"aud_{h['symbol']}"}],
                             ]}
                             requests.post(tg_url(tok_l, "sendMessage"), json={"chat_id": cid_l, "text": card_l, "parse_mode": "HTML", "reply_markup": kb_l}, timeout=15)

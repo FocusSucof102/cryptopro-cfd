@@ -1,23 +1,5 @@
 [
   {
-    "ts": "2026-12-01 18:15:38",
-    "status": "RESOLVED",
-    "summary": "QA 5.0 PRO+ | Docs:200 | 674997MB | 9/9 ETAPOW OK | Pule: 49/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
-    "resolved": true
-  },
-  {
-    "ts": "2026-12-01 18:43:16",
-    "status": "RESOLVED",
-    "summary": "QA 5.0 PRO+ | Docs:213 | 674945MB | 9/9 ETAPOW OK | Pule: 48/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
-    "resolved": true
-  },
-  {
-    "ts": "2026-12-01 19:18:57",
-    "status": "RESOLVED",
-    "summary": "QA 5.0 PRO+ | Docs:213 | 674850MB | 9/9 ETAPOW OK | Pule: 48/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
-    "resolved": true
-  },
-  {
     "ts": "2026-12-01 20:23:01",
     "status": "RESOLVED",
     "summary": "QA 5.0 PRO+ | Docs:226 | 675279MB | 9/9 ETAPOW OK | Pule: 48/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
@@ -603,5 +585,20 @@
     "status": "RESOLVED",
     "error": "RuntimeError: QA 5.0 Code-Smell Guard: Wykryto zduplikowany lancuch warunkowy w crypto_pro.py!",
     "resolved": true
+  },
+  {
+    "ts": "2027-01-01 15:51:20",
+    "status": "UNRESOLVED",
+    "error": "RuntimeError: QA 5.0 Scope-Guard: Niezdefiniowana zmienna 'subprocess' w crypto_pro.py:2813 (cfd_live_bg_loop)!"
+  },
+  {
+    "ts": "2027-01-01 15:51:45",
+    "status": "UNRESOLVED",
+    "error": "RuntimeError: QA 5.0 Scope-Guard: Niezdefiniowana zmienna 'subprocess' w crypto_pro.py:2813 (cfd_live_bg_loop)!"
+  },
+  {
+    "ts": "2027-01-01 15:52:08",
+    "status": "UNRESOLVED",
+    "error": "RuntimeError: QA 5.0 Docstring-Guard: Brak opisu funkcji 'run_tg_listener_isolated' w tg_bot_ui_mod.py:89!"
   }
 ]

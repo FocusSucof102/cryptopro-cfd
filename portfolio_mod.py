@@ -475,6 +475,34 @@ def get_portfolio_summary():
 
 GUARD_COOLDOWN = {}
 
+
+def add_pending_trigger(sym):
+    """Dodaje zlecenie oczekujace (Wywołanie/Trigger) z najnowszego skanu bez blokowania portfela."""
+    sym = str(sym or "").strip().upper()
+    hit = next((x for x in cp.LATEST.get("hits", []) if isinstance(x, dict) and x.get("symbol") == sym), None)
+    if not hit:
+        return f"⚠️ Brak aktualnych danych skanu dla <b>{sym}</b>."
+    en = round(float(hit.get("entry", 0)), 6)
+    sl = round(float(hit.get("stop", 0)), 6)
+    side = str(hit.get("side", "LONG")).upper()
+    tps = [round(float(x), 6) for x in (hit.get("tp") or [])[:3]]
+    lst = load_positions()
+    lst = [p for p in lst if not (p.get("symbol") == sym and p.get("tracked_as") == "PENDING_TRIGGER")]
+    lst.append({
+        "id": f"TRIG_{sym}_{int(time.time())}",
+        "exchange": "BITGET", "symbol": sym, "side": side,
+        "entry": en, "stop": sl, "tp": tps,
+        "tp_r": [0.75, 1.5, 2.5], "tp_weights": [0.5, 0.3, 0.2],
+        "tracked_as": "PENDING_TRIGGER", "qty": 0.0, "margin": 0.0, "risk": 3.0, "lev": 3,
+        "hit_tps": [False] * len(tps), "opened_ts": time.time()
+    })
+    save_positions(lst)
+    return (
+        f"⏳ <b>Dodano Trigger (Zlecenie oczekujące): {sym} ({side})</b>\n"
+        f"🎯 Poziom wywołania: <code>{en}</code> | 🛑 SL: <code>{sl}</code>\n"
+        f"🛡️ <i>Strażnik powiadomi Cię, gdy zlecenie wejdzie w grę LUB gdy setup wygaśnie i trzeba będzie anulować zlecenie na giełdzie.</i>"
+    )
+
 def check_positions_guardian():
     """Straznik 24/7: pilnuje Time-Stop, BE, Trailing SL i SMC."""
     lst = load_positions()
@@ -584,7 +612,7 @@ def check_positions_guardian():
                 )
                 cp.send_telegram(msg)
     if changed:
-        save_positions(lst)
+        save_positions([x for x in lst if x.get('tracked_as') != 'EXPIRED_TRIGGER'])
 
 def check_new_opportunity_margin(new_side, est_margin=35.0, est_risk=15.0):
     """Realizuje logike: check new opportunity margin. Parametry: new_side, est_margin, est_risk."""
@@ -631,5 +659,4 @@ def tp_realization_schedule(tp_count):
     if int(tp_count) == 3:
         return [0.5, 0.3, 0.2], [0.75, 1.5, 2.5]
     return [1.0 / max(1, int(tp_count))] * int(tp_count), [float(i + 1) for i in range(int(tp_count))]
-
 

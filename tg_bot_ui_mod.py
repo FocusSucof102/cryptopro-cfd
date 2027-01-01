@@ -82,7 +82,7 @@ mbm = None
 def build_opportunity_keyboard(sym):
     """Zwraca ujednolicony komplet przyciskow dla kazdej karty okazji (LIVE, SKAN, DEMO)."""
     return {"inline_keyboard": [
-        [{"text": f"✅ Obstawiłem {sym}", "callback_data": f"addp_{sym}"}, {"text": "📋 1-Klik", "callback_data": f"b1c_{sym}"}, {"text": "🧪 Test", "callback_data": f"obstest_{sym}"}],
+        [{"text": f"✅ Obstawiłem {sym}", "callback_data": f"addp_{sym}"}, {"text": "⏳ Trigger", "callback_data": f"trigp_{sym}"}, {"text": "📋 1-Klik", "callback_data": f"b1c_{sym}"}, {"text": "🧪 Test", "callback_data": f"obstest_{sym}"}],
         [{"text": "🧮 Plan", "callback_data": f"plan_{sym}"}, {"text": "📈 Wykres", "callback_data": f"ch_{sym}"}, {"text": "📋 Kryteria", "callback_data": f"crit_{sym}"}, {"text": "🛡️ Audyt", "callback_data": f"aud_{sym}"}]
     ]}
 
@@ -611,6 +611,13 @@ def tg_listener():
                             f"✏️ Edytuj poziomy dla <b>{psym}</b>:\n"
                             f"<code>/edytuj {psym} entry=... sl=... tp1=... tp2=... tp3=...</code>"
                         )
+                    elif cb.startswith("trigp_"):
+                        tsym = cb.replace("trigp_", "").strip()
+                        try:
+                            res_t = pf.add_pending_trigger(tsym)
+                            send_telegram(res_t)
+                        except Exception as err:
+                            send_telegram(f"⚠️ Błąd dodawania Triggera: <code>{err}</code>")
                     elif cb.startswith("addp_"):
                         asym = cb.replace("addp_", "").strip()
                         try:
@@ -906,7 +913,7 @@ def tg_listener():
                                     for h in sorted(alert_hits, key=lambda hit: -hit.get("win_prob", 0))[:2]:
                                         card_m = format_tg_card(h, "BITBASE")
                                         kb_m = {"inline_keyboard": [
-                                            [{"text": f"✅ Obstawiłem {h['symbol']}", "callback_data": f"addp_{h['symbol']}"}, {"text": "📋 1-Klik", "callback_data": f"b1c_{h['symbol']}"}, {"text": "🧪 Test", "callback_data": f"obstest_{h['symbol']}"}],
+                                            [{"text": f"✅ Obstawiłem {h['symbol']}", "callback_data": f"addp_{h['symbol']}"}, {"text": "⏳ Trigger", "callback_data": f"trigp_{h['symbol']}"}, {"text": "📋 1-Klik", "callback_data": f"b1c_{h['symbol']}"}, {"text": "🧪 Test", "callback_data": f"obstest_{h['symbol']}"}],
                                             [{"text": f"🧮 Plan ({h['symbol']})", "callback_data": f"plan_{h['symbol']}"}, {"text": "📈 Wykres", "callback_data": f"ch_{h['symbol']}"}, {"text": "📋 Kryteria", "callback_data": f"crit_{h['symbol']}"}, {"text": "🛡️ Audyt", "callback_data": f"aud_{h['symbol']}"}],
                                         ]}
                                         requests.post(tg_url(tok, "sendMessage"), json={"chat_id": cid, "text": card_m, "parse_mode": "HTML", "reply_markup": kb_m}, timeout=15)
@@ -929,7 +936,7 @@ def tg_listener():
                                 send_telegram("🔴 DAILY DRAWDOWN LOCK AKTYWNY — skan zapisany, alerty wejścia są wstrzymane.")
                                 entry_hits = []
                             for idx, h in enumerate(entry_hits, 1):
-                                kb_h = {"inline_keyboard": [[{"text": f"✅ Obstawiłem {h['symbol']}", "callback_data": f"addp_{h['symbol']}"}, {"text": "📈 Wykres", "callback_data": f"ch_{h['symbol']}"}, {"text": "📋 Kryteria", "callback_data": f"crit_{h['symbol']}"}, {"text": "🧮 Planner", "callback_data": f"plan_{h['symbol']}"}], [{"text": f"🌐 Otworz {ex} ({h['symbol']})", "url": get_exchange_url(ex, h['symbol'])}]]}
+                                kb_h = {"inline_keyboard": [[{"text": f"✅ Obstawiłem {h['symbol']}", "callback_data": f"addp_{h['symbol']}"}, {"text": "⏳ Trigger", "callback_data": f"trigp_{h['symbol']}"}, {"text": "📈 Wykres", "callback_data": f"ch_{h['symbol']}"}, {"text": "📋 Kryteria", "callback_data": f"crit_{h['symbol']}"}, {"text": "🧮 Planner", "callback_data": f"plan_{h['symbol']}"}], [{"text": f"🌐 Otworz {ex} ({h['symbol']})", "url": get_exchange_url(ex, h['symbol'])}]]}
                                 send_telegram(format_tg_card(h, ex, f" #{idx}"), kb_h)
                                 time.sleep(0.35)
                             if hits_sorted and not entry_hits:
