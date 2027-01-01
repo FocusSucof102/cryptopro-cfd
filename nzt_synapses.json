@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 302,
+  "iq_cycles": 353,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -290,6 +290,15 @@
       "blocked_by": "KNN",
       "ts": 1798846336.9352722,
       "time_str": "02.01 00:32"
+    },
+    {
+      "sym": "RIVERUSDT",
+      "side": "SHORT",
+      "price": 1.0391,
+      "stop": 1.0896,
+      "blocked_by": "KNN",
+      "ts": 1798846545.2283742,
+      "time_str": "02.01 00:35"
     }
   ],
   "resolved_rejects": []
