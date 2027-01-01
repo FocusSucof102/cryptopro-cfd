@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 838,
+  "iq_cycles": 858,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -290,6 +290,15 @@
       "blocked_by": "KNN",
       "ts": 1798795693.6318107,
       "time_str": "01.01 10:28"
+    },
+    {
+      "sym": "FLUIDUSDT",
+      "side": "LONG",
+      "price": 1.457,
+      "stop": 1.38619,
+      "blocked_by": "KNN",
+      "ts": 1798796495.8712575,
+      "time_str": "01.01 10:41"
     }
   ],
   "resolved_rejects": []
