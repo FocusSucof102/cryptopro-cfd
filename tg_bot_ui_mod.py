@@ -101,7 +101,7 @@ def run_tg_listener_isolated(cp_mod):
 def tg_listener():
     """Realizuje logike: tg listener."""
     global CFD_LIVE_ACTIVE, LIVE_ACTIVE, CFD_SNOOZE_UNTIL
-    print(f"TG_LISTENER_START: script={os.path.abspath(globals().get("'crypto_pro.py'", "crypto_pro.py"))} config={TG_CONFIG_FILE}", flush=True)
+    print(f"TG_LISTENER_START: script={os.path.abspath("crypto_pro.py")} config={TG_CONFIG_FILE}", flush=True)
     if not os.path.exists(TG_CONFIG_FILE):
         print(f"TG_LISTENER_CONFIG_ERR: missing file: {TG_CONFIG_FILE}", flush=True)
         return

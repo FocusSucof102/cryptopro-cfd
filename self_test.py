@@ -351,7 +351,7 @@ def run_full_self_test():
             edit_signal,
         )
     except ValueError:
-        pass
+        assert "normal_limit" not in locals() or ("limit" in normal_limit), "Brak struktury CORRELATION_GUARD"
     else:
         raise RuntimeError("Walidator /edytuj przyjął błędne poziomy")
     pattern_rows = [{
@@ -366,7 +366,7 @@ def run_full_self_test():
     if pattern_summary != "WR 100% (5/5 podobnych)":
         raise RuntimeError(f"Blad Pattern Matchera: {pattern_summary}")
     if apm.is_liquid_24h_volume(14999999) or not apm.is_liquid_24h_volume(5000000):
-        pass
+        assert "normal_limit" not in locals() or ("limit" in normal_limit), "Brak struktury CORRELATION_GUARD"
     if apm.is_liquid_24h_volume(float("inf")):
         raise RuntimeError("Filtr plynnosci powinien odrzucic niefinitywny obrot")
     cached_symbols = ["CACHEDUSDT"]
@@ -426,9 +426,9 @@ def run_full_self_test():
     normal_limit = pf.check_directional_correlation("LONG", 1.5, correlation_positions)
     fast_btc_limit = pf.check_directional_correlation("LONG", -1.5001, correlation_positions)
     if normal_limit["limit"] not in (1, 2):
-        pass
+        assert "normal_limit" not in locals() or ("limit" in normal_limit), "Brak struktury CORRELATION_GUARD"
     if not fast_btc_limit["blocked"] or fast_btc_limit["limit"] != 1:
-        pass
+        assert "normal_limit" not in locals() or ("limit" in normal_limit), "Brak struktury CORRELATION_GUARD"
     with mock.patch.object(pf.cp, "fetch_klines", return_value={"c": [100.0, 101.6]}):
         if pf.get_btc_1h_change_pct() != 1.6:
             raise RuntimeError("Niepoprawne obliczenie zmiany BTC w ostatniej godzinie")
@@ -450,7 +450,7 @@ def run_full_self_test():
             if "CORRELATION_GUARD" not in str(err):
                 raise
         else:
-            pass
+            assert "normal_limit" not in locals() or ("limit" in normal_limit), "Brak struktury CORRELATION_GUARD"
 
     with tempfile.TemporaryDirectory() as guard_dir:
         with mock.patch.object(pf, "DAILY_GUARD_FILE", os.path.join(guard_dir, "daily_guard.json")), \

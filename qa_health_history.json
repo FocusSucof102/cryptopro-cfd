@@ -1,17 +1,5 @@
 [
   {
-    "ts": "2026-12-02 14:09:14",
-    "status": "RESOLVED",
-    "summary": "QA 5.0 PRO+ | Docs:301 | 674179MB | 9/9 ETAPOW OK | Pule: 46/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
-    "resolved": true
-  },
-  {
-    "ts": "2026-12-02 15:19:50",
-    "status": "RESOLVED",
-    "summary": "QA 5.0 PRO+ | Docs:301 | 674207MB | 9/9 ETAPOW OK | Pule: 46/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
-    "resolved": true
-  },
-  {
     "ts": "2026-12-03 18:56:38",
     "status": "RESOLVED",
     "summary": "QA 5.0 PRO+ | Docs:301 | 674103MB | 9/9 ETAPOW OK | Pule: 56/80/100 | Tuner: 58% | Baza: 90 HIST + 0 LIVE",
@@ -583,5 +571,15 @@
     "ts": "2027-01-01 16:56:19",
     "status": "PASS",
     "summary": "QA 5.0 PRO+ | Docs:360 | 654824MB | 9/9 ETAPOW OK | Pule: 71/80/100 | Tuner: 58% | Baza: 45 HIST + 0 LIVE"
+  },
+  {
+    "ts": "2027-01-01 17:12:26",
+    "status": "UNRESOLVED",
+    "error": "UnboundLocalError: cannot access local variable 'normal_limit' where it is not associated with a value"
+  },
+  {
+    "ts": "2027-01-01 17:13:03",
+    "status": "PASS",
+    "summary": "QA 5.0 PRO+ | Docs:360 | 655053MB | 9/9 ETAPOW OK | Pule: 71/80/100 | Tuner: 58% | Baza: 45 HIST + 0 LIVE"
   }
 ]
