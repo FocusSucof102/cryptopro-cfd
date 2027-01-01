@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 181,
+  "iq_cycles": 206,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -362,6 +362,15 @@
       "blocked_by": "KNN",
       "ts": 1798779585.2450707,
       "time_str": "01.01 05:59"
+    },
+    {
+      "sym": "LTCUSDT",
+      "side": "SHORT",
+      "price": 39.45,
+      "stop": 40.257903,
+      "blocked_by": "KNN",
+      "ts": 1798779734.2774692,
+      "time_str": "01.01 06:02"
     }
   ],
   "resolved_rejects": []
