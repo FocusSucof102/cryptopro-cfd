@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 202,
+  "iq_cycles": 208,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -191,6 +191,15 @@
       "blocked_by": "KNN",
       "ts": 1798842035.9422483,
       "time_str": "01.01 23:20"
+    },
+    {
+      "sym": "FARTCOINUSDT",
+      "side": "LONG",
+      "price": 0.07458,
+      "stop": 0.070955,
+      "blocked_by": "KNN",
+      "ts": 1798842364.90663,
+      "time_str": "01.01 23:26"
     }
   ],
   "resolved_rejects": []
