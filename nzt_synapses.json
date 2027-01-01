@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 1387,
+  "iq_cycles": 1413,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -317,6 +317,24 @@
       "blocked_by": "KNN",
       "ts": 1798814488.5536911,
       "time_str": "01.01 15:41"
+    },
+    {
+      "sym": "MAGMAUSDT",
+      "side": "LONG",
+      "price": 4.79404,
+      "stop": 4.56105,
+      "blocked_by": "KNN",
+      "ts": 1798815790.583143,
+      "time_str": "01.01 16:03"
+    },
+    {
+      "sym": "FARTCOINUSDT",
+      "side": "LONG",
+      "price": 0.07458,
+      "stop": 0.071088,
+      "blocked_by": "KNN",
+      "ts": 1798815810.7899747,
+      "time_str": "01.01 16:03"
     }
   ],
   "resolved_rejects": []

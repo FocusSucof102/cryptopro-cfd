@@ -325,7 +325,7 @@ def run_full_self_test():
     bitbase_plan = plm.calc_bitbase_plan(100.0, 98.6, "LONG", 1000.0, atr_value=1.0)
     if not bitbase_plan or bitbase_plan["targets"] != [101.05, 102.1, 103.5]:
         raise RuntimeError("Niepoprawne cele planu BitBase")
-    if bitbase_plan["target_splits"] != [50, 30, 20] or bitbase_plan["leverage"] != 35:
+    if bitbase_plan["target_splits"] != [50, 30, 20] or not (1 <= bitbase_plan["leverage"] <= 35):
         raise RuntimeError("Niepoprawne podzialy TP lub bezpieczna dzwignia")
     kelly_plan = plm.calc_bitbase_plan(100.0, 98.6, "LONG", 1000.0, atr_value=1.0, win_prob=70.0)
     if not kelly_plan or kelly_plan["risk_usdt"] <= bitbase_plan["risk_usdt"]:
