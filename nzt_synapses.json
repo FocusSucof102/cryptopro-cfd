@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 1413,
+  "iq_cycles": 1435,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -335,6 +335,33 @@
       "blocked_by": "KNN",
       "ts": 1798815810.7899747,
       "time_str": "01.01 16:03"
+    },
+    {
+      "sym": "HOMEUSDT",
+      "side": "SHORT",
+      "price": 0.007809,
+      "stop": 0.008189,
+      "blocked_by": "KNN",
+      "ts": 1798816777.2009795,
+      "time_str": "01.01 16:19"
+    },
+    {
+      "sym": "BTWUSDT",
+      "side": "SHORT",
+      "price": 0.24059,
+      "stop": 0.252283,
+      "blocked_by": "KNN",
+      "ts": 1798816781.0884721,
+      "time_str": "01.01 16:19"
+    },
+    {
+      "sym": "SKYAIUSDT",
+      "side": "SHORT",
+      "price": 0.01468,
+      "stop": 0.015393,
+      "blocked_by": "KNN",
+      "ts": 1798816788.3780165,
+      "time_str": "01.01 16:19"
     }
   ],
   "resolved_rejects": []
