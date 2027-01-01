@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 690,
+  "iq_cycles": 720,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -236,6 +236,87 @@
       "blocked_by": "KNN",
       "ts": 1798790856.5723119,
       "time_str": "01.01 09:07"
+    },
+    {
+      "sym": "ANTUSDT",
+      "side": "SHORT",
+      "price": 142.12,
+      "stop": 144.916723,
+      "blocked_by": "KNN",
+      "ts": 1798791817.956894,
+      "time_str": "01.01 09:23"
+    },
+    {
+      "sym": "XRPUSDT",
+      "side": "SHORT",
+      "price": 0.7318,
+      "stop": 0.743479,
+      "blocked_by": "KNN",
+      "ts": 1798791818.5328069,
+      "time_str": "01.01 09:23"
+    },
+    {
+      "sym": "TAOUSDT",
+      "side": "SHORT",
+      "price": 151.72,
+      "stop": 156.226084,
+      "blocked_by": "KNN",
+      "ts": 1798791819.0965765,
+      "time_str": "01.01 09:23"
+    },
+    {
+      "sym": "BANANAUSDT",
+      "side": "LONG",
+      "price": 5.48,
+      "stop": 5.213672,
+      "blocked_by": "KNN",
+      "ts": 1798791819.2655013,
+      "time_str": "01.01 09:23"
+    },
+    {
+      "sym": "ENAUSDT",
+      "side": "SHORT",
+      "price": 0.1201,
+      "stop": 0.123667,
+      "blocked_by": "KNN",
+      "ts": 1798791822.2766538,
+      "time_str": "01.01 09:23"
+    },
+    {
+      "sym": "SNXXUSDT",
+      "side": "SHORT",
+      "price": 13.365,
+      "stop": 13.76194,
+      "blocked_by": "KNN",
+      "ts": 1798791822.6151927,
+      "time_str": "01.01 09:23"
+    },
+    {
+      "sym": "STRKUSDT",
+      "side": "LONG",
+      "price": 0.084769,
+      "stop": 0.080649,
+      "blocked_by": "KNN",
+      "ts": 1798791822.7032957,
+      "time_str": "01.01 09:23"
+    },
+    {
+      "sym": "DOGEUSDT",
+      "side": "SHORT",
+      "price": 0.04576,
+      "stop": 0.046658,
+      "blocked_by": "KNN",
+      "ts": 1798791825.5615566,
+      "time_str": "01.01 09:23"
+    },
+    {
+      "sym": "ALGOUSDT",
+      "side": "SHORT",
+      "price": 0.10834,
+      "stop": 0.111558,
+      "blocked_by": "KNN",
+      "ts": 1798791831.7509882,
+      "time_str": "01.01 09:23"
     }
   ],
   "resolved_rejects": []
