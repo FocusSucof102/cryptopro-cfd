@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 25,
+  "iq_cycles": 53,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -227,6 +227,33 @@
       "blocked_by": "KNN",
       "ts": 1798771138.9722912,
       "time_str": "01.01 03:38"
+    },
+    {
+      "sym": "SOLUSDT",
+      "side": "SHORT",
+      "price": 59.004,
+      "stop": 60.59373,
+      "blocked_by": "KNN",
+      "ts": 1798771264.7793648,
+      "time_str": "01.01 03:41"
+    },
+    {
+      "sym": "BTCUSDT",
+      "side": "SHORT",
+      "price": 48832.5,
+      "stop": 49848.216231,
+      "blocked_by": "KNN",
+      "ts": 1798771264.948398,
+      "time_str": "01.01 03:41"
+    },
+    {
+      "sym": "PUMPUSDT",
+      "side": "LONG",
+      "price": 0.003885,
+      "stop": 0.003728,
+      "blocked_by": "KNN",
+      "ts": 1798771274.1341832,
+      "time_str": "01.01 03:41"
     }
   ],
   "resolved_rejects": []
