@@ -15,3 +15,5 @@ credentials.json
 token.json
 *.bak
 *.tmp
+
+shifter-backup*.json
