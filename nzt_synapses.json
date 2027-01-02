@@ -1,5 +1,5 @@
 {
-  "iq_cycles": 69,
+  "iq_cycles": 82,
   "saved_losses": 0,
   "missed_wins": 0,
   "pending_rejects": [
@@ -110,6 +110,123 @@
       "blocked_by": "KNN",
       "ts": 1798889080.2711146,
       "time_str": "02.01 12:24"
+    },
+    {
+      "sym": "MAGMAUSDT",
+      "side": "LONG",
+      "price": 4.03066,
+      "stop": 3.83477,
+      "blocked_by": "KNN",
+      "ts": 1798891961.2455971,
+      "time_str": "02.01 13:12"
+    },
+    {
+      "sym": "BANANAUSDT",
+      "side": "LONG",
+      "price": 5.949,
+      "stop": 5.659879,
+      "blocked_by": "KNN",
+      "ts": 1798891967.8790212,
+      "time_str": "02.01 13:12"
+    },
+    {
+      "sym": "SKYAIUSDT",
+      "side": "SHORT",
+      "price": 0.01469,
+      "stop": 0.015404,
+      "blocked_by": "KNN",
+      "ts": 1798891969.197206,
+      "time_str": "02.01 13:12"
+    },
+    {
+      "sym": "BTWUSDT",
+      "side": "SHORT",
+      "price": 0.2418,
+      "stop": 0.253551,
+      "blocked_by": "KNN",
+      "ts": 1798891974.855009,
+      "time_str": "02.01 13:12"
+    },
+    {
+      "sym": "HOMEUSDT",
+      "side": "SHORT",
+      "price": 0.008607,
+      "stop": 0.009025,
+      "blocked_by": "KNN",
+      "ts": 1798891975.9143424,
+      "time_str": "02.01 13:12"
+    },
+    {
+      "sym": "FARTCOINUSDT",
+      "side": "SHORT",
+      "price": 0.06322,
+      "stop": 0.066032,
+      "blocked_by": "KNN",
+      "ts": 1798891977.1144466,
+      "time_str": "02.01 13:12"
+    },
+    {
+      "sym": "ENJUSDT",
+      "side": "LONG",
+      "price": 0.02075,
+      "stop": 0.019742,
+      "blocked_by": "KNN",
+      "ts": 1798891981.4000902,
+      "time_str": "02.01 13:13"
+    },
+    {
+      "sym": "GENIUSUSDT",
+      "side": "SHORT",
+      "price": 0.19171,
+      "stop": 0.197404,
+      "blocked_by": "KNN",
+      "ts": 1798891984.0111313,
+      "time_str": "02.01 13:13"
+    },
+    {
+      "sym": "POWERUSDT",
+      "side": "SHORT",
+      "price": 0.08605,
+      "stop": 0.090232,
+      "blocked_by": "KNN",
+      "ts": 1798891986.1943388,
+      "time_str": "02.01 13:13"
+    },
+    {
+      "sym": "INITUSDT",
+      "side": "LONG",
+      "price": 0.21752,
+      "stop": 0.206949,
+      "blocked_by": "KNN",
+      "ts": 1798891990.3200188,
+      "time_str": "02.01 13:13"
+    },
+    {
+      "sym": "C98USDT",
+      "side": "SHORT",
+      "price": 0.00717,
+      "stop": 0.007518,
+      "blocked_by": "KNN",
+      "ts": 1798891990.893607,
+      "time_str": "02.01 13:13"
+    },
+    {
+      "sym": "FIGHTUSDT",
+      "side": "SHORT",
+      "price": 0.014702,
+      "stop": 0.015417,
+      "blocked_by": "KNN",
+      "ts": 1798891992.01378,
+      "time_str": "02.01 13:13"
+    },
+    {
+      "sym": "QNTUSDT",
+      "side": "SHORT",
+      "price": 113.9,
+      "stop": 117.28283,
+      "blocked_by": "KNN",
+      "ts": 1798891995.1723335,
+      "time_str": "02.01 13:13"
     }
   ],
   "resolved_rejects": []
