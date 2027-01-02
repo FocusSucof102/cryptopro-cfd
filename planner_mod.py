@@ -24,6 +24,157 @@ import crypto_pro as cp
 import quant_arsenal_mod
 import cluster_liquidation_mod
 
+
+import time as _t_mod
+
+_BITGET_STEPS_CACHE = {
+    "ts": 0.0,
+    "steps": {},
+}
+
+def get_bitget_contract_step(symbol):
+    """Zwraca minSz (sizeMultiplier)
+    kontraktu USDT-FUTURES z Bitget."""
+    sym = str(symbol or "").upper()
+    if not sym:
+        return 0.001
+    if not sym.endswith("USDT"):
+        sym += "USDT"
+    now_t = _t_mod.time()
+    cache = _BITGET_STEPS_CACHE
+    if (
+        cache["steps"]
+        and now_t - cache["ts"] < 1800
+    ):
+        return cache["steps"].get(
+            sym, 0.001
+        )
+    try:
+        url = cp.u_join(
+            "https:",
+            "",
+            "https://bitget.com",
+            "api",
+            "v2",
+            "mix",
+            "market",
+            "contracts",
+        )
+        raw = cp.get_json(
+            url,
+            productType="USDT-FUTURES",
+        )
+        data = (
+            raw.get("data", [])
+            if isinstance(raw, dict)
+            else []
+        )
+        new_map = {}
+        for item in data:
+            if not isinstance(item, dict):
+                continue
+            s_k = item.get("symbol", "")
+            sz = item.get(
+                "sizeMultiplier"
+            )
+            mn = item.get("minTradeNum")
+            try:
+                v_sz = float(sz or 0.001)
+                v_mn = float(mn or v_sz)
+                step_v = max(v_sz, v_mn)
+            except (TypeError, ValueError):
+                step_v = 0.001
+            if s_k and step_v > 0:
+                new_map[s_k] = step_v
+        if new_map:
+            cache["steps"] = new_map
+            cache["ts"] = now_t
+    except Exception:
+        pass
+    return cache["steps"].get(sym, 0.001)
+
+
+def _floor_step(val, step):
+    """Zaokragla w dol do kroku step."""
+    q = Decimal(str(max(0.0, float(val))))
+    s = Decimal(str(max(1e-9, float(step))))
+    units = (q / s).to_integral_value(
+        rounding=ROUND_DOWN
+    )
+    return float(units * s)
+
+
+def plan_tp_tranches(
+    qty,
+    targets,
+    min_step,
+    base_splits=None,
+):
+    """Dzieli qty na transze TP >= min_step
+    i scala zbyt male transze."""
+    sp_def = [50, 30, 20]
+    splits = list(
+        base_splits if base_splits else sp_def
+    )
+    tgs = list(targets or [])
+    step = max(
+        1e-9, float(min_step or 0.001)
+    )
+    total_q = _floor_step(qty, step)
+    clamped = False
+    if total_q < step:
+        total_q = step
+        clamped = True
+
+    while len(splits) > 1:
+        raw_last = (
+            total_q * splits[-1] / 100.0
+        )
+        q_last = _floor_step(
+            raw_last, step
+        )
+        if q_last >= step:
+            break
+        last_pct = splits.pop()
+        splits[-1] += last_pct
+
+    tranches = []
+    rem_q = total_q
+    for idx, pct in enumerate(splits):
+        tp_p = (
+            tgs[idx]
+            if idx < len(tgs)
+            else (tgs[-1] if tgs else 0.0)
+        )
+        if idx == len(splits) - 1:
+            q_part = round(rem_q, 6)
+        else:
+            raw_p = total_q * pct / 100.0
+            q_part = _floor_step(
+                raw_p, step
+            )
+            q_part = max(step, q_part)
+            rem_q = max(
+                0.0, rem_q - q_part
+            )
+        tranches.append(
+            {
+                "tp_idx": idx + 1,
+                "price": tp_p,
+                "pct": pct,
+                "qty": round(q_part, 6),
+            }
+        )
+
+    return {
+        "qty": round(total_q, 6),
+        "min_step": step,
+        "splits": splits,
+        "tranches": tranches,
+        "min_step_clamped": clamped,
+    }
+
+
 def calc_plan(ex, sym, capital, risk_pct, max_lev, entry=None, stop=None, side=None):
     """Wylicza wielkosc pozycji, bezpieczna dzwignie, margin i TP1-TP5. Parametry: ex, sym, capital, risk_pct, max_lev, entry, stop, side."""
     ta = None
@@ -44,7 +195,14 @@ def calc_plan(ex, sym, capital, risk_pct, max_lev, entry=None, stop=None, side=N
     fee_slip = ((cp.FEE_SIDE_PCT / 100.0) + (cp.SLIPPAGE_BPS / 10000.0)) * (entry + stop)
     r_unit = stop_dist + fee_slip
 
-    step = 0.001 if entry >= 100 else (0.1 if entry >= 1 else 1.0)
+    step = (
+        get_bitget_contract_step(sym)
+        if ex == "BITGET" and sym
+        else (
+            0.001 if entry >= 100
+            else (0.1 if entry >= 1 else 1.0)
+        )
+    )
     min_notional = 100.0 if sym.startswith("BTC") else 5.5
     raw_qty = risk_usdt / r_unit
     qty = float((Decimal(str(raw_qty)) / Decimal(str(step))).to_integral_value(rounding=ROUND_DOWN) * Decimal(str(step)))
@@ -86,7 +244,11 @@ def calc_plan(ex, sym, capital, risk_pct, max_lev, entry=None, stop=None, side=N
         "qty": qty, "notional": round(notional, 2), "req_lev": req_lev, "used_lev": used_lev,
         "margin": round(margin_req, 2), "risk_usdt": round(real_risk, 2),
         "min_cap": min_cap_needed, "rec_lev": rec_lev, "safe_ceil": safe_ceil, "rec_margin": rec_margin, "liq_price": liq_price, "stop_pct": stop_pct, "lev_grade": lev_grade, "dev_pct": dev_pct, "max_dev": max_d,
-        "passed": passed, "checks": checks
+        "passed": passed, "checks": checks,
+        "min_step": step,
+        "tranches": plan_tp_tranches(
+            qty, tps[:3], step
+        )["tranches"],
     }
 
 def calc_bitbase_plan(entry, stop, side, capital, max_lev=1000, risk_pct=1.5, atr_value=None, symbol=None, win_prob=None):
@@ -141,22 +303,61 @@ def calc_bitbase_plan(entry, stop, side, capital, max_lev=1000, risk_pct=1.5, at
     max_safe_lev = max(1, int(30.0 / stop_pct))
     leverage = min(max(1, int(max_lev)), max_safe_lev)
     margin = notional / leverage
-    targets = [round(entry + td * stop_dist * multiple, 6) for multiple in (0.75, 1.5, 2.5)]
+    targets = [
+        round(
+            entry
+            + td * stop_dist * multiple,
+            6,
+        )
+        for multiple in (0.75, 1.5, 2.5)
+    ]
+    min_step = (
+        get_bitget_contract_step(symbol)
+        if symbol
+        else (
+            0.001
+            if entry >= 100
+            else (
+                0.1
+                if entry >= 1
+                else 1.0
+            )
+        )
+    )
+    tp_plan = plan_tp_tranches(
+        qty, targets, min_step
+    )
+    adj_qty = tp_plan["qty"]
+    notional = adj_qty * entry
+    margin = notional / leverage
     return {
         "side": direction,
         "entry": entry,
         "stop": stop,
         "targets": targets,
-        "target_splits": [50, 30, 20],
-        "qty": round(qty, 6),
+        "target_splits": tp_plan[
+            "splits"
+        ],
+        "tranches": tp_plan["tranches"],
+        "min_step": tp_plan["min_step"],
+        "min_step_clamped": tp_plan[
+            "min_step_clamped"
+        ],
+        "qty": adj_qty,
         "notional": round(notional, 2),
-        "risk_usdt": round(qty * risk_per_unit, 2),
+        "risk_usdt": round(
+            adj_qty * risk_per_unit, 2
+        ),
         "risk_pct": effective_risk_pct,
         "leverage": leverage,
         "max_safe_lev": max_safe_lev,
         "margin": round(margin, 2),
         "sl_pct": round(stop_pct, 3),
-        "sl_atr": round(sl_atr, 3) if sl_atr is not None else None,
+        "sl_atr": (
+            round(sl_atr, 3)
+            if sl_atr is not None
+            else None
+        ),
     }
 
 

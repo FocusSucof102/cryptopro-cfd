@@ -711,9 +711,16 @@ def format_tg_card(h, ex, tag=""):
         f"📊 Cena teraz: <code>{fmt_p(h['price']).strip()}</code>\n"
         f"🎯 Wejście: <code>{fmt_p(h['entry']).strip()}</code>\n"
         f"🛑 Stop Loss: <code>{fmt_p(h['stop']).strip()}</code> | ⚖️ Break-Even (0$ netto): <code>{fmt_p(_be_p).strip()}</code>\n"
-        f"🎯 TP1 (0.75R, 50%): <code>{fmt_p(tp1).strip()}</code>\n"
-        f"🎯 TP2 (1.5R, 30%): <code>{fmt_p(tp2).strip()}</code>\n"
-        f"🎯 TP3 (2.5R, 20%): <code>{fmt_p(tp3).strip()}</code>\n"
+        f"🎯 TP1 (0.75R, {(plan.get('tranches') or [{}])[0].get('pct', 50)}%): "f"<code>{fmt_p(tp1).strip()}</code> "f"({(plan.get('tranches') or [{}])[0].get('qty', '-')} szt)\n"
+        + (
+            f"🎯 TP2 (1.5R, {plan['tranches'][1]['pct']}%): "f"<code>{fmt_p(tp2).strip()}</code> ({plan['tranches'][1]['qty']} szt)\n"
+            if plan and len(plan.get("tranches", [])) >= 2 else ""
+        )
+        + (
+            f"🎯 TP3 (2.5R, {plan['tranches'][2]['pct']}%): "f"<code>{fmt_p(tp3).strip()}</code> ({plan['tranches'][2]['qty']} szt)\n"
+            if plan and len(plan.get("tranches", [])) >= 3 else ""
+        )
+        + f"📐 minSz: <b>{plan.get('min_step', '-') if plan else '-'}</b> | "f"Ilość: <b>{plan.get('qty', '-') if plan else '-'}</b>\n"
         f"⚙️ LEV: <b>{lev}</b> | MARG: <b>{margin}</b> | Ryzyko: <b>{risk}</b>\n"
         f"🧬 Pattern Matcher: <b>{pattern}</b>"
         f"{funding_notice}{guard_notice}"
