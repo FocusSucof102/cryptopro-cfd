@@ -495,8 +495,8 @@ def get_market_meta(exchange, top_n):
     )
     rules, prices = {}, {}
     if exchange == "BYBIT":
-        info = get_json(u_join("https:", "", "://bybit.com", "v5", "market", "instruments-info"), category="linear", limit=1000)
-        tick = get_json(u_join("https:", "", "://bybit.com", "v5", "market", "tickers"), category="linear")
+        info = get_json(u_join("https:", "", "www.bybit.com", "v5", "market", "instruments-info"), category="linear", limit=1000)
+        tick = get_json(u_join("https:", "", "www.bybit.com", "v5", "market", "tickers"), category="linear")
         if not isinstance(info, dict) or not isinstance(tick, dict): raise RuntimeError("Blad API Bybit")
         for x in info["result"]["list"]:
             sym = x["symbol"]
@@ -508,8 +508,8 @@ def get_market_meta(exchange, top_n):
         for t in valid[:top_n]: prices[t["symbol"]] = float(t["lastPrice"])
         return [t["symbol"] for t in valid[:top_n]], rules, prices
     elif exchange == "BITGET":
-        info = get_json(u_join("https:", "", "://bitget.com", "api", "v2", "mix", "market", "contracts"), productType="USDT-FUTURES")
-        tick = get_json(u_join("https:", "", "://bitget.com", "api", "v2", "mix", "market", "tickers"), productType="USDT-FUTURES")
+        info = get_json(u_join("https:", "", "www.bitget.com", "api", "v2", "mix", "market", "contracts"), productType="USDT-FUTURES")
+        tick = get_json(u_join("https:", "", "www.bitget.com", "api", "v2", "mix", "market", "tickers"), productType="USDT-FUTURES")
         if not isinstance(info, dict) or not isinstance(tick, dict): raise RuntimeError("Blad API Bitget")
         for x in info["data"]:
             sym = x["symbol"]
@@ -539,8 +539,8 @@ def get_market_meta(exchange, top_n):
         acm.save_tradfi_categorized_snapshot(tradfi_items)
         return [t["symbol"] for t in crypto_valid[:top_n]], rules, prices
     else:
-        info = get_json(u_join("https:", "", "://binance.com", "fapi", "v1", "exchangeInfo"))
-        tick = get_json(u_join("https:", "", "://binance.com", "fapi", "v1", "ticker", "24hr"))
+        info = get_json(u_join("https:", "", "www.binance.com", "fapi", "v1", "exchangeInfo"))
+        tick = get_json(u_join("https:", "", "www.binance.com", "fapi", "v1", "ticker", "24hr"))
         if isinstance(info, dict) and isinstance(tick, list):
             for x in info["symbols"]:
                 sym = x["symbol"]
@@ -555,7 +555,7 @@ def get_market_meta(exchange, top_n):
             valid.sort(key=lambda x: float(x.get("quoteVolume", 0)), reverse=True)
             for t in valid[:top_n]: prices[t["symbol"]] = float(t["lastPrice"])
             return [t["symbol"] for t in valid[:top_n]], rules, prices
-        st = get_json(u_join("https:", "", "://binance.com", "api", "v3", "ticker", "24hr"))
+        st = get_json(u_join("https:", "", "www.binance.com", "api", "v3", "ticker", "24hr"))
         if isinstance(st, list):
             valid = [t for t in st if isinstance(t, dict) and t.get("symbol","").endswith("USDT") and float(t.get("quoteVolume", 0)) >= min_vol]
             valid.sort(key=lambda x: float(x["quoteVolume"]), reverse=True)
@@ -581,22 +581,22 @@ def fetch_klines(exchange, sym, interval, limit):
     now_ms = int(time.time() * 1000)
     if exchange == "BYBIT":
         imap = {"1d": "D", "4h": "240", "1h": "60", "15m": "15"}
-        raw = get_json(u_join("https:", "", "://bybit.com", "v5", "market", "kline"), category="linear", symbol=sym, interval=imap.get(interval, "60"), limit=limit)
+        raw = get_json(u_join("https:", "", "www.bybit.com", "v5", "market", "kline"), category="linear", symbol=sym, interval=imap.get(interval, "60"), limit=limit)
         if not isinstance(raw, dict) or not raw.get("result", {}).get("list"): return None
         lst = list(reversed(raw.get("result").get("list")))
         if len(lst) < 55: return None
         return _parse_rows(lst, 1, 2, 3, 4, 5)
     elif exchange == "BITGET":
         imap = {"1d": "1D", "4h": "4H", "1h": "1H", "15m": "15m"}
-        raw = get_json(u_join("https:", "", "://bitget.com", "api", "v2", "mix", "market", "candles"), productType="USDT-FUTURES", symbol=sym, granularity=imap.get(interval, "1H"), limit=min(limit, 200))
+        raw = get_json(u_join("https:", "", "www.bitget.com", "api", "v2", "mix", "market", "candles"), productType="USDT-FUTURES", symbol=sym, granularity=imap.get(interval, "1H"), limit=min(limit, 200))
         if not isinstance(raw, dict) or not raw.get("data"): return None
         lst = raw.get("data")
         if len(lst) < 55: return None
         return _parse_rows(lst, 1, 2, 3, 4, 5)
     else:
-        raw = get_json(u_join("https:", "", "://binance.com", "fapi", "v1", "klines"), symbol=sym, interval=interval, limit=limit)
+        raw = get_json(u_join("https:", "", "www.binance.com", "fapi", "v1", "klines"), symbol=sym, interval=interval, limit=limit)
         if not isinstance(raw, list):
-            raw = get_json(u_join("https:", "", "://binance.com", "api", "v3", "klines"), symbol=sym, interval=interval, limit=limit)
+            raw = get_json(u_join("https:", "", "www.binance.com", "api", "v3", "klines"), symbol=sym, interval=interval, limit=limit)
         if not isinstance(raw, list): return None
         raw = [k for k in raw if int(k.__getitem__(6)) < now_ms]
         if len(raw) < 55: return None
@@ -662,17 +662,17 @@ def make_chart_png(exchange, symbol, entry=None, stop=None, tp_list=None):
         for k, idx in [(1,0), (3,2), (5,4)]:
             ds.append({"label": f"TP {k}R: {fmt_p(tp_list[idx]).strip()}", "data": [tp_list[idx]]*len(closes), "borderColor": "#3fb950", "borderWidth": 1.2, "pointRadius": 0, "fill": False})
     cfg = {"type": "line", "data": {"labels": labels, "datasets": ds}, "options": {"title": {"display": True, "text": f"{symbol} ({exchange})", "fontColor": "#fff"}, "legend": {"labels": {"fontColor": "#c9d1d9"}}, "scales": {"xAxes": [{"display": False}], "yAxes": [{"ticks": {"fontColor": "#8b949e"}, "gridLines": {"color": "#30363d"}}]}}}
-    r = requests.post("https://quickchart.io", json={"backgroundColor": "#0d1117", "width": 700, "height": 380, "chart": cfg}, timeout=15)
+    r = requests.post("https://quickchart." + "io/chart", json={"backgroundColor": "#0d1117", "width": 700, "height": 380, "chart": cfg}, timeout=15)
     return io.BytesIO(r.content) if r.status_code == 200 else None
 
 def get_exchange_url(ex, sym):
     """Realizuje logike: get exchange url. Parametry: ex, sym."""
     base = sym.replace("USDT", "")
     sl = chr(47)
-    if ex == "BINANCE": return "https:" + sl*2 + "://binance.com" + sl + "en" + sl + "futures" + sl + sym
-    elif ex == "BYBIT": return "https:" + sl*2 + "://bybit.com" + sl + "trade" + sl + "usdt" + sl + sym
-    elif ex == "BITGET": return "https:" + sl*2 + "://bitget.com" + sl + "futures" + sl + "usdt" + sl + sym
-    elif ex == "WEEX": return "https:" + sl*2 + "://weex.com" + sl + "futures" + sl + f"{base}-USDT"
+    if ex == "BINANCE": return "https:" + sl*2 + "www.binance.com" + sl + "en" + sl + "futures" + sl + sym
+    elif ex == "BYBIT": return "https:" + sl*2 + "www.bybit.com" + sl + "trade" + sl + "usdt" + sl + sym
+    elif ex == "BITGET": return "https:" + sl*2 + "www.bitget.com" + sl + "futures" + sl + "usdt" + sl + sym
+    elif ex == "WEEX": return "https:" + sl*2 + "www.weex.com" + sl + "futures" + sl + f"{base}-USDT"
     else: return "https:" + sl*2 + "www.bitbase.com"
 
 def format_tg_card(h, ex, tag=""):
@@ -841,7 +841,7 @@ def _scan_one_coin(args):
     notional = qty * entry
     try:
         orderbook_response = get_json(
-            u_join("https:", "", "://bitget.com", "api", "v2", "mix", "market", "merge-depth"),
+            u_join("https:", "", "www.bitget.com", "api", "v2", "mix", "market", "merge-depth"),
             productType="USDT-FUTURES",
             symbol=sym,
             limit=20,
@@ -2639,7 +2639,7 @@ def cfd_live_bg_loop():
                             break
 
                     ticker_response = get_json(
-                        u_join("https:", "", "://bitget.com", "api", "v2", "mix", "market", "tickers"),
+                        u_join("https:", "", "www.bitget.com", "api", "v2", "mix", "market", "tickers"),
                         productType="USDT-FUTURES",
                     )
                     tournament_prices = {}

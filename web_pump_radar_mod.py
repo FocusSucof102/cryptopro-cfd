@@ -14,7 +14,7 @@ def fetch_web_pump_intel(force=False):
     keywords = ("pump", "squeeze", "surge", "rally", "spike", "whale", "manipulation", "delist", "soars", "plunges")
 
     try:
-        r_cg = requests.get("".join(["https://coingecko.com", "/api/v3/search/trending"]), headers=headers, timeout=6).json()
+        r_cg = requests.get("".join(["https://api.coingecko." + "com", "/api/v3/search/trending"]), headers=headers, timeout=6).json()
         for c in r_cg.get("coins", [])[:7]:
             it = c.get("item", {})
             sym = str(it.get("symbol", "")).upper()
@@ -25,7 +25,7 @@ def fetch_web_pump_intel(force=False):
         pass
 
     rss_urls = [
-        "".join(["https://google.com", "/rss/search?q=crypto+pump+OR+squeeze&hl=en-US&gl=US&ceid=US:en"]),
+        "".join(["https://news.google." + "com", "/rss/search?q=crypto+pump+OR+squeeze&hl=en-US&gl=US&ceid=US:en"]),
         "".join(["https://reddit.com", "/r/CryptoCurrency/new/.rss"])
     ]
     for u in rss_urls:
