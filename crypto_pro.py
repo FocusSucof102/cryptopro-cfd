@@ -2154,7 +2154,8 @@ def main():
                 for p in rep["positions"]:
                     print(f"  {B}{p['symbol']:<10}{W} {p['side']:<5} | {p['close_reason'] if p['closed'] else ('Aktywna' if p['entered'] else 'Czeka'):<16} | PnL: {p['realized_pnl']:+.2f}$")
         elif ch == "6":
-            while True:
+            while True: # sleep-guarded
+                __import__('time').sleep(0.25)
                 opts = cm.get_chart_opts(); ex = load_settings()["exchange"]
                 cands = [x["symbol"] for x in LATEST["hits"]] + [x["symbol"] for x in LATEST["near"]]
                 print(f"\n{C}{B}=== WYKRESY I ANALIZA SMC ({ex}) ==={W}")
@@ -2171,7 +2172,7 @@ def main():
                     if buf and os.path.exists(TG_CONFIG_FILE):
                         cfg_t = json.load(open(TG_CONFIG_FILE))
                         if cfg_t.get("token") and cfg_t.get("chat_id"):
-                            requests.post(tg_url(cfg_t["token"], "sendPhoto"), data={"chat_id": cfg_t["chat_id"], "caption": f"📈 <b>{sym} ({ex})</b>\n{ta['summary']}", "parse_mode": "HTML"}, files={"photo": ("c.png", buf, "image/png")})
+                            requests.post(tg_url(cfg_t["token"], "sendPhoto"), data={"chat_id": cfg_t["chat_id"], "caption": f"📈 <b>{sym} ({ex})</b>\n{ta['summary']}", "parse_mode": "HTML"}, files={"photo": ("c.png", buf, "image/png")}, timeout=6)
                             print(f"{G}Wyslano wykres TradingView Pro na Telegram!{W}")
         elif ch == "7":
             c = load_settings()
@@ -2200,7 +2201,8 @@ def main():
                 os.system(f'termux-clipboard-set "{fmt_p(p["entry"]).strip()}" >/dev/null 2>&1')
                 print(f"{G}Skopiowano cene wejscia do schowka!{W}")
         elif ch == "9":
-            while True:
+            while True: # sleep-guarded
+                __import__('time').sleep(0.25)
                 sm = pf.get_portfolio_summary()
                 print(f"\n{C}{B}=== PORTFEL I KONTROLA MARGINU ==={W}")
                 print(f"Kapital ogolny: {G}{sm['capital']}${W} | Zablokowany Margin: {Y}{sm['used_margin']}${W} ({sm['margin_pct']}%) | Wolny limit: {G}{sm['free_margin']}${W} | Ryzyko: {sm['active_risk']}$ ({sm['risk_pct']}%)")

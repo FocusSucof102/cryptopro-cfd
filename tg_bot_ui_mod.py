@@ -589,7 +589,7 @@ def tg_listener():
                     elif cb == "tg_plan_menu":
                         cands = [x["symbol"] for x in LATEST.get("hits", []) if isinstance(x, dict)] + [x for x in apm.get_cfd_top60_symbols() if acm.classify_symbol(x)[0]]
                         kb = {"inline_keyboard": [[{"text": f"🧮 Plan CFD: {sym}", "callback_data": f"plan_{sym}"}] for sym in list(dict.fromkeys(cands)).__getitem__(slice(0, 7))] + [[{"text": "🧹 Wyczyść [TEST]", "callback_data": "clear_test_pos"}, {"text": "⬅ Menu", "callback_data": "back_menu"}]]}
-                        requests.post(tg_url(tok, "sendMessage"), json={"chat_id": cid, "text": "🧮 <b>Wybierz monete do obliczenia planu:</b>", "parse_mode": "HTML", "reply_markup": kb})
+                        requests.post(tg_url(tok, "sendMessage"), json={"chat_id": cid, "text": "🧮 <b>Wybierz monete do obliczenia planu:</b>", "parse_mode": "HTML", "reply_markup": kb}, timeout=6)
                     elif cb in ("tg_pf", "show_portfolio"):
                         pf.check_positions_guardian()
                         sm = pf.get_portfolio_summary()
@@ -602,7 +602,7 @@ def tg_listener():
                             row = [{"text": f"TP{i+1}{'✅' if p['hit_tps'].__getitem__(i) else ''}", "callback_data": f"tp_{p['id']}_{i}"} for i in range(len(p["hit_tps"]))] + [{"text": f"❌ {_s_lbl}", "callback_data": f"rmp_{p['id']}"}]
                             kb_rows.append(row)
                         kb_rows.append([{"text": "🧹 Wyczyść [TEST]", "callback_data": "clear_test_pos"}, {"text": "⬅ Menu", "callback_data": "back_menu"}])
-                        requests.post(tg_url(tok, "sendMessage"), json={"chat_id": cid, "text": txt_pf, "parse_mode": "HTML", "reply_markup": {"inline_keyboard": kb_rows}})
+                        requests.post(tg_url(tok, "sendMessage"), json={"chat_id": cid, "text": txt_pf, "parse_mode": "HTML", "reply_markup": {"inline_keyboard": kb_rows}}, timeout=6)
                     elif cb.startswith("pos_confirm_"):
                         psym = cb.replace("pos_confirm_", "").strip()
                         send_telegram(f"🛡️ <b>{psym}</b>: pozycja jest oznaczona jako OBSTAWIONE i będzie monitorowana.")
@@ -705,11 +705,11 @@ def tg_listener():
                             payload = {"chat_id": cid, "reply_markup": kb}
                             if fn == "editMessageReplyMarkup": payload["message_id"] = u["callback_query"]["message"]["message_id"]
                             else: payload["text"] = "⚙️ <b>Panele wykresu:</b>"; payload["parse_mode"] = "HTML"
-                            requests.post(tg_url(tok, fn), json=payload)
+                            requests.post(tg_url(tok, fn), json=payload, timeout=6)
                     elif cb in ("prop_charts", "menu_charts"):
                         cands = ([x["symbol"] for x in LATEST["hits"]] + [x["symbol"] for x in LATEST["near"]]) or ["BTCUSDT", "ETHUSDT", "SOLUSDT"]
                         kb = {"inline_keyboard": [[{"text": f"📈 {sym}", "callback_data": f"ch_{sym}"}] for sym in cands.__getitem__(slice(0, 8))] + [[{"text": "⬅ Powrot", "callback_data": "back_menu"}]]}
-                        requests.post(tg_url(tok, "sendMessage"), json={"chat_id": cid, "text": "📊 <b>Wybierz monete:</b>", "parse_mode": "HTML", "reply_markup": kb})
+                        requests.post(tg_url(tok, "sendMessage"), json={"chat_id": cid, "text": "📊 <b>Wybierz monete:</b>", "parse_mode": "HTML", "reply_markup": kb}, timeout=6)
                     elif cb == "scan_stop":
                         global SCAN_STOP
                         SCAN_STOP = True
@@ -755,7 +755,7 @@ def tg_listener():
                             requests.post(tg_url(tok, "sendMessage"), json={"chat_id": cid, "text": card_t, "parse_mode": "HTML", "reply_markup": kb_c}, timeout=15)
                     elif cb == "scan_cfd10":
                         kb_stop = {"inline_keyboard": [[{"text": "🛑 STOP / Reset Skanu", "callback_data": "scan_stop"}]]}
-                        m = requests.post(tg_url(tok, "sendMessage"), json={"chat_id": cid, "text": "⚡ <b>Skan CFD TOP-100 (Long/Short)...</b>\n<code>[░░░░░░░░░░] 0%</code>", "parse_mode": "HTML", "reply_markup": kb_stop}).json()
+                        m = requests.post(tg_url(tok, "sendMessage"), json={"chat_id": cid, "text": "⚡ <b>Skan CFD TOP-100 (Long/Short)...</b>\n<code>[░░░░░░░░░░] 0%</code>", "parse_mode": "HTML", "reply_markup": kb_stop}, timeout=6).json()
                         mid = m.get("result", {}).get("message_id")
                         def bg_cfd10():
                             global SCAN_STOP
@@ -923,7 +923,7 @@ def tg_listener():
                                 requests.post(tg_url(tok, "sendMessage"), json={"chat_id": cid, "text": f"⚠️ Blad skanu CFD: <code>{error_text}</code>", "parse_mode": "HTML"}, timeout=15)
                         threading.Thread(target=bg_cfd10, daemon=True).start()
                     elif cb == "scan_now":
-                        m = requests.post(tg_url(tok, "sendMessage"), json={"chat_id": cid, "text": f"⏳ <b>Skanuje {ex}...</b>", "parse_mode": "HTML"}).json()
+                        m = requests.post(tg_url(tok, "sendMessage"), json={"chat_id": cid, "text": f"⏳ <b>Skanuje {ex}...</b>", "parse_mode": "HTML"}, timeout=6).json()
                         mid = m.get("result", {}).get("message_id")
                         def bg():
                             run_full_scan(show_term=False, tg_mid=mid)
@@ -932,7 +932,7 @@ def tg_listener():
                                 hit for hit in hits_sorted
                                 if hit.get("correlation_guard") != "CORRELATION_GUARD"
                             ]
-                            requests.post(tg_url(tok, "editMessageText"), json={"chat_id": cid, "message_id": mid, "text": f"✅ <b>Gotowe ({ex})!</b> Znaleziono: <b>{len(hits_sorted)}</b> (od najpewniejszej od gory) | W poblizu: <b>{len(LATEST['near'])}</b>", "parse_mode": "HTML"})
+                            requests.post(tg_url(tok, "editMessageText"), json={"chat_id": cid, "message_id": mid, "text": f"✅ <b>Gotowe ({ex})!</b> Znaleziono: <b>{len(hits_sorted)}</b> (od najpewniejszej od gory) | W poblizu: <b>{len(LATEST['near'])}</b>", "parse_mode": "HTML"}, timeout=6)
                             if pf.get_daily_guard_status()["locked"]:
                                 send_telegram("🔴 DAILY DRAWDOWN LOCK AKTYWNY — skan zapisany, alerty wejścia są wstrzymane.")
                                 entry_hits = []
@@ -972,7 +972,7 @@ def tg_listener():
                             rep = ds24.get_demo_pro_report()
                             kb_p = {"inline_keyboard": [[{"text": "🚀 Start / Reset Symulacji PRO", "callback_data": "demo_pro_new"}, {"text": "🔄 Odswiez PRO", "callback_data": "demo_pro"}], [{"text": "🧹 Wyczyść [TEST]", "callback_data": "clear_test_pos"}, {"text": "⬅ Menu", "callback_data": "back_menu"}]]}
                             if not rep:
-                                requests.post(tg_url(tok, "sendMessage"), json={"chat_id": cid, "text": "🏆 <b>SYMULACJA PRO #2 (1000$ | Plynne + Rezim BTC + Partial TP 1.5R)</b>\nKliknij przycisk ponizej, aby wystartowac ulepszona symulacje rownolegle do obecnej!", "parse_mode": "HTML", "reply_markup": kb_p})
+                                requests.post(tg_url(tok, "sendMessage"), json={"chat_id": cid, "text": "🏆 <b>SYMULACJA PRO #2 (1000$ | Plynne + Rezim BTC + Partial TP 1.5R)</b>\nKliknij przycisk ponizej, aby wystartowac ulepszona symulacje rownolegle do obecnej!", "parse_mode": "HTML", "reply_markup": kb_p}, timeout=6)
                             else:
                                 t_pct = min(10, max(0, int(((24.0 - rep["rem_h"]) / 24.0) * 100)))
                                 t_bar = "█"*(t_pct//10) + "░"*(10 - t_pct//10)
@@ -993,12 +993,12 @@ def tg_listener():
                                         requests.post(tg_url(tok, "sendPhoto"), data={"chat_id": cid, "caption": "📈 Wykres Symulacji PRO #2"}, files={"photo": ("pro.png", cb_img, "image/png")}, timeout=12)
                                 except Exception as err:
                                     log_listener_error("TG_LISTENER_DEMO_PRO_CHART_ERR", err)
-                                requests.post(tg_url(tok, "sendMessage"), json={"chat_id": cid, "text": msg_p, "parse_mode": "HTML", "reply_markup": kb_p})
+                                requests.post(tg_url(tok, "sendMessage"), json={"chat_id": cid, "text": msg_p, "parse_mode": "HTML", "reply_markup": kb_p}, timeout=6)
                         except Exception as err:
                             error_text = log_listener_error("TG_LISTENER_DEMO_PRO_ERR", err)
                             send_telegram(f"⚠️ Blad Symulacji PRO: <code>{error_text}</code>")
                     elif cb == "demo_pro_new":
-                        requests.post(tg_url(tok, "sendMessage"), json={"chat_id": cid, "text": "⏳ <b>Skanuje plynne pary (BYBIT) z filtrem rezimu BTC dla Symulacji PRO #2...</b>", "parse_mode": "HTML"})
+                        requests.post(tg_url(tok, "sendMessage"), json={"chat_id": cid, "text": "⏳ <b>Skanuje plynne pary (BYBIT) z filtrem rezimu BTC dla Symulacji PRO #2...</b>", "parse_mode": "HTML"}, timeout=6)
                         def bg_pro():
                             sim = ds24.start_demo_pro_24h()
                             if not sim:
@@ -1011,7 +1011,7 @@ def tg_listener():
                             rep = ds24.get_demo_report()
                             kb_d = {"inline_keyboard": [[{"text": "🚀 Nowa Symulacja 24H", "callback_data": "demo_24h_new"}, {"text": "🔄 Odswiez Podglad", "callback_data": "demo_24h"}], [{"text": "🧹 Wyczyść [TEST]", "callback_data": "clear_test_pos"}, {"text": "⬅ Menu", "callback_data": "back_menu"}]]}
                             if not rep:
-                                requests.post(tg_url(tok, "sendMessage"), json={"chat_id": cid, "text": "📊 <b>PODGLAD SYMULACJI 24H (1000$)</b>\nBrak aktywnej symulacji. Kliknij <b>🚀 Nowa Symulacja 24H</b>!", "parse_mode": "HTML", "reply_markup": kb_d})
+                                requests.post(tg_url(tok, "sendMessage"), json={"chat_id": cid, "text": "📊 <b>PODGLAD SYMULACJI 24H (1000$)</b>\nBrak aktywnej symulacji. Kliknij <b>🚀 Nowa Symulacja 24H</b>!", "parse_mode": "HTML", "reply_markup": kb_d}, timeout=6)
                             else:
                                 t_pct = min(10, max(0, int(((24.0 - rep["rem_h"]) / 24.0) * 100)))
                                 t_bar = "█"*(t_pct//10) + "░"*(10 - t_pct//10)
@@ -1036,12 +1036,12 @@ def tg_listener():
                                         requests.post(tg_url(tok, "sendPhoto"), data={"chat_id": cid, "caption": f"📈 Wykres Symulacji 24H ({rep['exchange']})"}, files={"photo": ("sim.png", chart_b, "image/png")}, timeout=12)
                                 except Exception as err:
                                     log_listener_error("TG_LISTENER_DEMO_CHART_ERR", err)
-                                requests.post(tg_url(tok, "sendMessage"), json={"chat_id": cid, "text": msg_d, "parse_mode": "HTML", "reply_markup": kb_d})
+                                requests.post(tg_url(tok, "sendMessage"), json={"chat_id": cid, "text": msg_d, "parse_mode": "HTML", "reply_markup": kb_d}, timeout=6)
                         except Exception as err:
                             error_text = log_listener_error("TG_LISTENER_DEMO_24H_ERR", err)
                             send_telegram(f"⚠️ Blad podgladu symulacji: <code>{error_text}</code>")
                     elif cb == "demo_24h_new":
-                        requests.post(tg_url(tok, "sendMessage"), json={"chat_id": cid, "text": "⏳ <b>Tworze Symulacje 24H (1000$) z dopasowanych monet...</b>", "parse_mode": "HTML"})
+                        requests.post(tg_url(tok, "sendMessage"), json={"chat_id": cid, "text": "⏳ <b>Tworze Symulacje 24H (1000$) z dopasowanych monet...</b>", "parse_mode": "HTML"}, timeout=6)
                         def bg_d24():
                             sim = ds24.start_demo_24h()
                             if not sim:
@@ -1117,14 +1117,14 @@ def tg_listener():
                             [{"text": "⚡ CFD Turbo (Squeeze + Piramida)", "callback_data": "bt_CFD"}],
                             [{"text": "🛑 STOP / Reset Backtestu", "callback_data": "bt_stop"}], [{"text": "🧹 Wyczyść [TEST]", "callback_data": "clear_test_pos"}, {"text": "⬅ Menu", "callback_data": "back_menu"}]
                         ]}
-                        requests.post(tg_url(tok, "sendMessage"), json={"chat_id": cid, "text": "📜 <b>BACKTEST HISTORYCZNY</b>\nWybierz monetę (symulacja 1000 USDT, ryzyko 1%; główne pary od 2017-08-17, jeśli historia jest dostępna; koniec: bieżący dzień UTC):", "parse_mode": "HTML", "reply_markup": kb_bt})
+                        requests.post(tg_url(tok, "sendMessage"), json={"chat_id": cid, "text": "📜 <b>BACKTEST HISTORYCZNY</b>\nWybierz monetę (symulacja 1000 USDT, ryzyko 1%; główne pary od 2017-08-17, jeśli historia jest dostępna; koniec: bieżący dzień UTC):", "parse_mode": "HTML", "reply_markup": kb_bt}, timeout=6)
                     elif cb == "bt_stop":
                         bt20.BT_STOP = True
                         send_telegram("🛑 <b>Zatrzymano i zresetowano Backtest!</b> Mozesz uruchomic nowy test.")
                     elif cb.startswith("bt_"):
                         bt20.BT_STOP = False
                         bsym = cb.replace("bt_", "").strip()
-                        m = requests.post(tg_url(tok, "sendMessage"), json={"chat_id": cid, "text": f"⏳ <b>Start {bsym}...</b> [0%]", "parse_mode": "HTML"}).json()
+                        m = requests.post(tg_url(tok, "sendMessage"), json={"chat_id": cid, "text": f"⏳ <b>Start {bsym}...</b> [0%]", "parse_mode": "HTML"}, timeout=6).json()
                         mid = m.get("result", {}).get("message_id")
                         def bg_bt():
                             st = {"t": 0.0}
